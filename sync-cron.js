@@ -1073,13 +1073,17 @@ async function syncSingleIpoRecord(ipo, istTodayStr) {
 
         // 2. Dates, Issue Info, Financials, Lot Sizes & Valuation Ratios
         if (detailData) {
-            if (detailData.name && (!ipo.name || ipo.name === 'New IPO' || /\btest\b/i.test(ipo.name))) {
-                ipo.name = detailData.name;
-                updated = true;
-            }
-            if (!ipo.manualIssueInfo && detailData.type && (!ipo.type || (ipo.type === 'Mainboard' && detailData.type === 'SME'))) {
-                ipo.type = detailData.type;
-                updated = true;
+            if (!ipo.manualBasicInfo) {
+                if (detailData.name && (!ipo.name || ipo.name === 'New IPO' || /\btest\b/i.test(ipo.name))) {
+                    ipo.name = detailData.name;
+                    updated = true;
+                }
+                if (!ipo.manualIssueInfo && detailData.type && (!ipo.type || (ipo.type === 'Mainboard' && detailData.type === 'SME'))) {
+                    ipo.type = detailData.type;
+                    updated = true;
+                }
+            } else {
+                console.log(`  🔒 Basic Company Info manually locked for ${ipo.name} (Kept custom data)`);
             }
 
             // DATES AUTO-SYNC

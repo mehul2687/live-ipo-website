@@ -122,7 +122,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // ૪.૨ યુઝર જ્યારે મેન્યુઅલ ડેટા ટાઈપ કરે ત્યારે તે સેક્શનનું "Lock Manual" ચેકબોક્સ ઓટોમેટિક ઓન થઈ જાય
     const markManualLock = (selector, lockCheckboxId) => {
         document.querySelectorAll(selector).forEach(input => {
-            input.addEventListener('input', () => {
+            const evt = input.tagName === 'SELECT' ? 'change' : 'input';
+            input.addEventListener(evt, () => {
                 const lockCb = document.getElementById(lockCheckboxId);
                 if (lockCb && !lockCb.checked) {
                     lockCb.checked = true;
@@ -131,6 +132,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     };
 
+    markManualLock('#adm_name, #adm_type, #adm_logo, #adm_about', 'lock_manual_basic');
     markManualLock('input[id^="fin_"]', 'lock_manual_fin');
     markManualLock('input[id^="val_"]', 'lock_manual_val');
     markManualLock('#lot_retail, #lot_shni, #lot_bhni, #app_name_retail, #app_name_shni, #app_name_bhni', 'lock_manual_lots');
@@ -277,6 +279,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 },
 
                 // મેન્યુઅલ લોક સેટિંગ્સ - ઓટો સિંક ક્રાઉલરથી ઓવરરાઈટ રોકવા માટે
+                manualBasicInfo: document.getElementById('lock_manual_basic')?.checked || false,
                 manualDates: document.getElementById('lock_manual_dates')?.checked || false,
                 manualIssueInfo: document.getElementById('lock_manual_issue')?.checked || false,
                 manualLots: document.getElementById('lock_manual_lots')?.checked || false,
@@ -674,7 +677,7 @@ function openAddDrawer() {
     updateLotCalculations();
 
     // મેન્યુઅલ લોક ચેકબોક્સ અનચેક કરવા (નવા IPO માટે ઓટો-સિંક ચાલુ રહે)
-    ['lock_manual_dates', 'lock_manual_issue', 'lock_manual_lots', 'lock_manual_fin', 'lock_manual_val', 'lock_manual_sub', 'lock_manual_listing', 'lock_manual_all'].forEach(id => {
+    ['lock_manual_basic', 'lock_manual_dates', 'lock_manual_issue', 'lock_manual_lots', 'lock_manual_fin', 'lock_manual_val', 'lock_manual_sub', 'lock_manual_listing', 'lock_manual_all'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.checked = false;
     });
@@ -870,6 +873,7 @@ async function editIpo(id) {
     updateLotCalculations();
 
     // મેન્યુઅલ લોક ચેકબોક્સ લોડ કરવા
+    if (document.getElementById('lock_manual_basic')) document.getElementById('lock_manual_basic').checked = !!ipo.manualBasicInfo;
     if (document.getElementById('lock_manual_dates')) document.getElementById('lock_manual_dates').checked = !!ipo.manualDates;
     if (document.getElementById('lock_manual_issue')) document.getElementById('lock_manual_issue').checked = !!ipo.manualIssueInfo;
     if (document.getElementById('lock_manual_lots')) document.getElementById('lock_manual_lots').checked = !!ipo.manualLots;
@@ -2317,9 +2321,18 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
             if (idInput) idInput.value = ipoId;
         }
 
+        const isBasicLocked = Boolean(
+            document.getElementById('lock_manual_basic')?.checked ||
+            document.getElementById('lock_manual_all')?.checked
+        );
+        const formBasicName = document.getElementById('adm_name')?.value.trim() || '';
+        const formBasicType = document.getElementById('adm_type')?.value || '';
+        const formBasicLogo = document.getElementById('adm_logo')?.value.trim() || '';
+        const formBasicAbout = document.getElementById('adm_about')?.value || '';
+
         const nameInput = document.getElementById('adm_name');
-        let companyName = nameInput ? nameInput.value.trim() : '';
-        if (!companyName || companyName.includes('Test')) {
+        let companyName = formBasicName;
+        if (!isBasicLocked && (!companyName || companyName.includes('Test'))) {
             const slugMatch = rawVal.match(/\/ipo\/([^\/]+)/);
             if (slugMatch) {
                 const words = slugMatch[1].replace(/-ipo$/i, '').split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -2340,12 +2353,22 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
             existing = {
                 ...existing,
                 id: ipoId,
-                name: d.name || companyName || existing.name || 'New IPO',
+                name: isBasicLocked ? (formBasicName || existing.name || 'New IPO') : (d.name || companyName || existing.name || 'New IPO'),
                 chittorgarhKey: rawVal,
-                type: d.type || document.getElementById('adm_type')?.value || existing.type || 'Mainboard'
+                type: isBasicLocked ? (formBasicType || existing.type || 'Mainboard') : (d.type || formBasicType || existing.type || 'Mainboard'),
+                manualBasicInfo: Boolean(document.getElementById('lock_manual_basic')?.checked)
             };
+            if (isBasicLocked) {
+                existing.logo = formBasicLogo;
+                existing.about = formBasicAbout;
+            } else {
+                if (formBasicLogo) existing.logo = formBasicLogo;
+                if (formBasicAbout) existing.about = formBasicAbout;
+            }
+            const basicSkipFields = new Set(['about']);
             const fillFields = ['openDate', 'closeDate', 'allotmentDate', 'listingDate', 'priceBand', 'cutOff', 'lotRaw', 'lotSize', 'totalSize', 'freshIssue', 'ofs', 'faceValue', 'listingAt', 'bseCode', 'nseCode', 'isinCode', 'about', 'fin', 'valuation', 'reservation', 'subShares', 'subApps'];
             for (const f of fillFields) {
+                if (isBasicLocked && basicSkipFields.has(f)) continue;
                 if (d[f] !== undefined && d[f] !== null && d[f] !== '') {
                     existing[f] = d[f];
                 }
@@ -2380,7 +2403,16 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
             existing.id = ipoId;
             existing.name = companyName || existing.name || 'New IPO';
             existing.chittorgarhKey = rawVal;
-            existing.type = document.getElementById('adm_type')?.value || existing.type || 'Mainboard';
+            existing.type = formBasicType || existing.type || 'Mainboard';
+            if (isBasicLocked) {
+                existing.logo = formBasicLogo;
+                existing.about = formBasicAbout;
+            } else {
+                if (formBasicLogo) existing.logo = formBasicLogo;
+                if (formBasicAbout) existing.about = formBasicAbout;
+            }
+            existing.manualBasicInfo = Boolean(document.getElementById('lock_manual_basic')?.checked);
+            existing.manualLockAll = Boolean(document.getElementById('lock_manual_all')?.checked);
             existing.registrarUrl = currentAllotmentLink;
             dbData[ipoId] = existing;
             await saveAdminDataToCloud(dbData);

@@ -4661,9 +4661,9 @@
   "ME(788": {
     "id": "ME(788",
     "name": "Monomark Engineering (India) IPO Details",
-    "logo": "ME(788",
+    "logo": "https://www.monomark.co.in/wp-content/uploads/2022/01/mono-mark-engineering-blue-e1642414907724.png",
     "type": "Mainboard",
-    "about": "",
+    "about": "The Company was incorporated in Chittorgarh as “Monomark Engineering (India) Private Limited” a private limited company under the Companies Act, 1956, pursuant to a certificate of incorporation dated September 29, 2005, issued by Registrar of Companies, Jaipur, Rajasthan. Thereafter, our Company was converted from a private limited company to a public limited company under the provisions of the Companies Act, 2013, pursuant to a resolution passed in the extraordinary general meeting of our Shareholders held on September 06, 2025. Accordingly, upon conversion the name of our Company was changed to “Monomark Engineering (India) Limited” by deletion of the word ‘Private’. A fresh certificate of incorporation consequent upon conversion of our Company from private limited company to public limited company dated September 15, 2025, was issued by Central Processing Centre bearing Corporate Identification Number “U29221RJ2005PLC021373”. Further the CIN of our Company is changed to “U33200RJ2005PLC021373” by ROC vide letter dated March 24, 2026.",
     "priceBand": "60 to 65",
     "cutOff": 65,
     "lotRaw": 225,
@@ -4690,6 +4690,11 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/monomark-engineering-ipo/2972/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
     "valuation": {
       "eps": "1.26",
       "pe": "51.59",
@@ -4817,12 +4822,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com"
+    "manualLockAll": false
   },
   "ATI446": {
     "id": "ATI446",
@@ -4995,9 +4995,65 @@
   "IPO327": {
     "id": "IPO327",
     "name": "Vishwas Refoils Consumer IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/vishwas-refoils-consumer-ipo/3230/",
+    "logo": "https://vishwasrefoils.com/static/media/Vishwas-Refoils-LLP-Logo.48cc6568aad629503193.png",
     "type": "SME",
+    "about": "Incorporated on March 18, 2023, Vishwas Refoils & Consumer Limited, is engaged in the processing, manufacturing, and packaging of edible oils. Its product range includes refined palmolein, sunflower, groundnut, cottonseed, corn, castor, soybean, and rice bran oils, along with filtered mustard oil and mild mustard oil. The company sells these products under its own brand, “Vishwas”, in various packaging formats, including pouches, bottles, jars, and tins. It also supplies edible oils in bulk to food processing businesses that require large quantities. Its products are used by households and businesses, including bakeries, snack manufacturers, hotels, restaurants, and caterers.",
+    "priceBand": "85 to 90",
+    "cutOff": 90,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "28,64,000 shares (agg. up to ₹25.78 Cr)",
+    "freshIssue": "27,20,000 shares (agg. up to ₹24.48 Cr)",
+    "ofs": "N/A",
+    "listingAt": "BSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-03",
+    "closeDate": "2026-12-07",
+    "allotmentDate": "2026-12-08",
+    "listingDate": "2026-12-10",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/vishwas-refoils-consumer-ipo/3230/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "vishwasrefoils.smeipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "2.98",
+      "pe": "30.2",
+      "ronw": "45.91%",
+      "nav": "22.53",
+      "ebitdaMargin": "2.50%",
+      "patMargin": "1.63%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "48.94%",
+        "shares": "13,31,200"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.88%",
+        "shares": "4,32,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.18%",
+        "shares": "9,56,800"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -5035,18 +5091,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-03",
-    "closeDate": "2026-12-07",
-    "allotmentDate": "2026-12-08",
-    "listingDate": "2026-12-10",
-    "priceBand": "85 to 90",
-    "cutOff": 90,
-    "lotRaw": 1600,
-    "lotSize": "1600 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "28,64,000 shares (agg. up to ₹25.78 Cr)",
-    "freshIssue": "27,20,000 shares (agg. up to ₹24.48 Cr)",
-    "listingAt": "BSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -5091,35 +5152,13 @@
         "prf": "0.71"
       }
     },
-    "valuation": {
-      "ronw": "45.91%",
-      "patMargin": "1.63%",
-      "ebitdaMargin": "2.50%",
-      "nav": "22.53",
-      "eps": "2.98",
-      "pe": "30.2"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "48.94%",
-        "shares": "13,31,200"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15.88%",
-        "shares": "4,32,000"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35.18%",
-        "shares": "9,56,800"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "vishwasrefoils.smeipo@in.mpms.mufg.com"
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false
   }
 }

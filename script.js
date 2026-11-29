@@ -1431,7 +1431,7 @@ const SHARE_SECTION_LABELS = {
     'section-quick-summary': '⚡ IPO Quick Summary',
     'section-combined-details': '📋 Important Dates & Details',
     'section-detailed-subscription': '📈 Subscription Details',
-    'section-consolidated-financials': '💰 Company Financials',
+    'section-consolidated-financials': '💰 Company Financials (₹ in Cr)',
     'section-lotsizes-box': '📦 Lot Size Details',
     'section-listing': '🔔 Listing Details',
     'section-offer-docs': '📄 Offer Documents',
@@ -1459,10 +1459,6 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         shareBtn.disabled = true;
     }
 
-    // Hide any existing static footer
-    const existingFooters = sectionEl.querySelectorAll('.export-brand-footer');
-    existingFooters.forEach(f => f.style.display = 'none');
-
     const escShare = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
     // Get IPO details from page
@@ -1474,157 +1470,195 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     const sectionLabel = getShareSectionBadgeLabel(sectionEl, sectionId, fileNamePrefix);
     const brandLogoUrl = new URL('liveipo-logo.jpg', window.location.href).href;
 
-    // Match card padding dynamically so header & footer sit flush on every viewport/card type
-    const cardStyle = window.getComputedStyle(sectionEl);
-    const padTop = parseFloat(cardStyle.paddingTop) || 13;
-    const padRight = parseFloat(cardStyle.paddingRight) || 15;
-    const padBottom = parseFloat(cardStyle.paddingBottom) || 13;
-    const padLeft = parseFloat(cardStyle.paddingLeft) || 15;
-
-    // Meta details line
-    let metaParts = [];
-    if (ipoPrice) metaParts.push(`Price: ${ipoPrice}`);
-    if (ipoDates) metaParts.push(`Dates: ${ipoDates}`);
+    const metaParts = [];
+    if (ipoPrice && ipoPrice !== '-') metaParts.push(`Price: ${ipoPrice}`);
+    if (ipoDates && ipoDates !== '-') metaParts.push(`Dates: ${ipoDates}`);
     const metaLine = metaParts.join('  •  ');
 
-    // 1. Create Branded Header at the TOP (Left: LiveIPO Logo, Right: Section Pill, Center: IPO Name + Type + Meta)
+    // Build an isolated off-screen widescreen poster so desktop & mobile both generate crisp, aligned HD posters without flickering UI
+    const posterWidth = Math.min(Math.max(sectionEl.offsetWidth || 880, 880), 1140);
+    const posterHost = document.createElement('div');
+    posterHost.style.cssText = `
+        position: fixed;
+        left: -99999px;
+        top: 0;
+        width: ${posterWidth}px;
+        background: #ffffff;
+        z-index: -1;
+        pointer-events: none;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    `;
+
+    const posterCard = document.createElement('div');
+    posterCard.style.cssText = `
+        width: ${posterWidth}px;
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 14px;
+        overflow: hidden;
+        box-sizing: border-box;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: geometricPrecision;
+    `;
+
+    // 1. Sleek Single-Row 3-Column Header: Left = LiveIPO Logo | Center = IPO Name + Type + Price/Dates | Right = Section Pill
     const exportHeader = document.createElement('div');
-    exportHeader.className = 'dynamic-export-header';
     exportHeader.style.cssText = `
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        background: linear-gradient(135deg, #09152b 0%, #172a4f 55%, #0f172a 100%);
         color: #ffffff;
-        padding: 12px 18px 15px 18px;
-        border-radius: 9px 9px 0 0;
-        margin: -${padTop}px -${padRight}px 14px -${padLeft}px;
+        padding: 15px 22px;
         display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        border-bottom: 2.5px solid #0284c7;
-        font-family: inherit;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 3px solid #38bdf8;
         box-sizing: border-box;
     `;
     exportHeader.innerHTML = `
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex-wrap: wrap;">
-            <div style="background: #ffffff; padding: 3px 7px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); display: inline-flex; align-items: center; flex-shrink: 0;">
-                <img src="${escShare(brandLogoUrl)}" alt="LiveIPO" style="height: 28px; width: auto; display: block; object-fit: contain;">
-            </div>
-            <div style="background: rgba(2, 132, 199, 0.24); border: 1px solid rgba(56, 189, 248, 0.5); color: #e0f2fe; padding: 4px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1px; white-space: nowrap; flex-shrink: 0;">
-                ${escShare(sectionLabel)}
-            </div>
+        <div style="flex: 0 0 auto; background: #ffffff; padding: 4px 8px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); display: inline-flex; align-items: center; justify-content: center;">
+            <img src="${escShare(brandLogoUrl)}" alt="LiveIPO" style="height: 36px; width: auto; display: block; object-fit: contain;">
         </div>
-        <div style="text-align: center; width: 100%;">
+        <div style="flex: 1 1 auto; text-align: center; min-width: 0; padding: 0 4px;">
             <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
-                <span style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.2px;">${escShare(ipoName)}</span>
-                <span style="background: ${isSme ? '#9333ea' : '#0284c7'}; color: #ffffff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">${escShare(ipoType)}</span>
+                <span style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.25px; line-height: 1.25;">${escShare(ipoName)}</span>
+                <span style="background: ${isSme ? 'linear-gradient(135deg, #9333ea 0%, #7e22ce 100%)' : 'linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%)'}; color: #ffffff; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 800; letter-spacing: 0.2px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">${escShare(ipoType)}</span>
             </div>
-            ${metaLine ? `<div style="font-size: 12px; color: #94a3b8; margin-top: 4px; font-weight: 500;">${escShare(metaLine)}</div>` : ''}
+            ${metaLine ? `<div style="font-size: 12px; color: #cbd5e1; margin-top: 5px; font-weight: 600; letter-spacing: 0.1px;">${escShare(metaLine)}</div>` : ''}
+        </div>
+        <div style="flex: 0 0 auto; background: rgba(14, 165, 233, 0.2); border: 1.5px solid rgba(56, 189, 248, 0.65); color: #f0f9ff; padding: 6px 14px; border-radius: 22px; font-size: 12px; font-weight: 800; letter-spacing: 0.15px; white-space: nowrap; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);">
+            ${escShare(sectionLabel)}
         </div>
     `;
 
-    // 2. Create Branded Footer at the BOTTOM of the section
+    // 2. Clone card content into clean infographic body
+    const bodyClone = sectionEl.cloneNode(true);
+    bodyClone.removeAttribute('id');
+    bodyClone.className = sectionEl.className;
+    bodyClone.style.cssText = `
+        margin: 0 !important;
+        padding: 16px 22px 14px 22px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    `;
+
+    // Remove interactive share buttons & redundant static footers inside clone
+    bodyClone.querySelectorAll('.btn-share, .export-brand-footer').forEach(el => el.remove());
+
+    // Section badge is already cleanly displayed in the top banner, so hide duplicate inner card-detail-header
+    if (sectionId !== 'section-hero') {
+        bodyClone.querySelectorAll('.card-detail-header').forEach(h => {
+            h.style.display = 'none';
+        });
+    }
+
+    // Ensure horizontal scroll wrappers expand cleanly in exported image without clipping columns
+    bodyClone.querySelectorAll('[style*="overflow"]').forEach(el => {
+        el.style.overflow = 'visible';
+        el.style.overflowX = 'visible';
+    });
+
+    // Subtle infographic polish on table rows & headers inside cloned poster
+    bodyClone.querySelectorAll('.sub-section-title').forEach((titleEl, idx) => {
+        titleEl.style.fontSize = '13px';
+        titleEl.style.fontWeight = '800';
+        titleEl.style.color = '#0369a1';
+        titleEl.style.letterSpacing = '0.15px';
+        titleEl.style.marginTop = idx === 0 ? '2px' : '14px';
+        titleEl.style.marginBottom = '6px';
+        titleEl.style.paddingLeft = '8px';
+        titleEl.style.borderLeft = '3.5px solid #0284c7';
+    });
+
+    bodyClone.querySelectorAll('table.table-data tbody tr, table.structured-table tbody tr').forEach((tr, idx) => {
+        if (idx % 2 === 1 && !tr.style.background && !tr.style.backgroundColor) {
+            tr.style.backgroundColor = '#f8fafc';
+        }
+    });
+
+    // Preserve pre-cached company logo in hero card
+    const clonedLogoWrap = bodyClone.querySelector('#d_logo_wrap');
+    if (clonedLogoWrap) {
+        const clonedImg = clonedLogoWrap.querySelector('img');
+        if (clonedImg && window.__currentIpoLogoBase64) {
+            clonedImg.src = window.__currentIpoLogoBase64;
+            clonedImg.style.width = '100%';
+            clonedImg.style.height = '100%';
+            clonedImg.style.objectFit = 'contain';
+            clonedImg.style.display = 'block';
+        }
+    }
+
+    // 3. Branded Footer Bar
     const exportFooter = document.createElement('div');
-    exportFooter.className = 'dynamic-export-footer';
     exportFooter.style.cssText = `
-        background: #f8fafc;
+        background: linear-gradient(90deg, #f8fafc 0%, #f1f5f9 100%);
         border-top: 1.5px solid #e2e8f0;
-        padding: 10px 18px;
-        margin: 14px -${padRight}px -${padBottom}px -${padLeft}px;
-        border-radius: 0 0 9px 9px;
+        padding: 11px 22px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-family: inherit;
+        gap: 12px;
         box-sizing: border-box;
     `;
     exportFooter.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 6px; text-align: left;">
-            <span style="font-size: 13px; font-weight: 800; color: #1d4ed8;">📊 Live IPO Portal</span>
-            <span style="font-size: 11px; color: #64748b; font-weight: 500;">• Real-Time IPO Tracking, Live GMP & Subscriptions</span>
+        <div style="display: flex; align-items: center; gap: 8px; text-align: left;">
+            <span style="font-size: 13px; font-weight: 800; color: #0f172a;">📊 Live IPO Portal</span>
+            <span style="font-size: 11.5px; color: #475569; font-weight: 600;">• Live IPO Tracking, GMP, Subscription &amp; Allotment</span>
         </div>
-        <div style="font-size: 11.5px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 10px; border-radius: 20px; border: 1px solid #bae6fd; white-space: nowrap;">
+        <div style="font-size: 11.5px; font-weight: 800; color: #ffffff; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); padding: 4px 13px; border-radius: 20px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25); white-space: nowrap;">
             🌐 www.liveipo.in
         </div>
     `;
 
-    // Temporarily insert header & footer into DOM
-    sectionEl.insertBefore(exportHeader, sectionEl.firstChild);
-    sectionEl.appendChild(exportFooter);
-
-    // Ensure all images (including IPO & LiveIPO Logos) are converted to Base64 so html2canvas renders them without CORS blanks
-    const allImgs = Array.from(sectionEl.querySelectorAll('img'));
-    await Promise.all(allImgs.map(async (img) => {
-        if (img.src && (img.src.startsWith('http://') || img.src.startsWith('https://'))) {
-            try {
-                const b64 = await convertImageUrlToBase64(img.src);
-                if (b64) {
-                    img.setAttribute('data-original-src', img.src);
-                    img.src = b64;
-                }
-            } catch (_) {}
-        }
-    }));
-
-    // Wait for all images in the section to be decoded & ready
-    await Promise.all(allImgs.map(async (img) => {
-        if (!img.complete) {
-            await new Promise(resolve => {
-                img.onload = resolve;
-                img.onerror = resolve;
-                setTimeout(resolve, 1500);
-            });
-        }
-        if (typeof img.decode === 'function') {
-            await img.decode().catch(() => {});
-        }
-    }));
+    posterCard.appendChild(exportHeader);
+    posterCard.appendChild(bodyClone);
+    posterCard.appendChild(exportFooter);
+    posterHost.appendChild(posterCard);
+    document.body.appendChild(posterHost);
 
     try {
-        // Ultra-HD 3x resolution scale for pin-sharp, crisp, and non-blurry output
-        const canvas = await html2canvas(sectionEl, {
+        // Convert all images (LiveIPO & Company logos) to Base64 inside cloned poster and wait for bitmap decode
+        const allImgs = Array.from(posterCard.querySelectorAll('img'));
+        await Promise.all(allImgs.map(async (img) => {
+            if (img.src && (img.src.startsWith('http://') || img.src.startsWith('https://'))) {
+                try {
+                    const b64 = await convertImageUrlToBase64(img.src);
+                    if (b64) img.src = b64;
+                } catch (_) {}
+            }
+        }));
+
+        await Promise.all(allImgs.map(async (img) => {
+            if (!img.complete) {
+                await new Promise(resolve => {
+                    img.onload = resolve;
+                    img.onerror = resolve;
+                    setTimeout(resolve, 1500);
+                });
+            }
+            if (typeof img.decode === 'function') {
+                await img.decode().catch(() => {});
+            }
+        }));
+
+        // Give browser layout engine one frame to settle width & table wrapping
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        const canvas = await html2canvas(posterCard, {
             scale: 3,
+            width: posterWidth,
+            height: posterCard.scrollHeight,
+            windowWidth: posterWidth + 80,
             backgroundColor: '#ffffff',
             useCORS: true,
             allowTaint: false,
             imageTimeout: 15000,
-            logging: false,
-            onclone: (clonedDoc, clonedEl) => {
-                const cloneBtns = clonedEl.querySelectorAll('.btn-share');
-                cloneBtns.forEach(b => b.style.display = 'none');
-
-                clonedEl.style.webkitFontSmoothing = 'antialiased';
-                clonedEl.style.mozOsxFontSmoothing = 'grayscale';
-                clonedEl.style.textRendering = 'geometricPrecision';
-
-                const clonedLogoWrap = clonedEl.querySelector('#d_logo_wrap');
-                if (clonedLogoWrap) {
-                    const clonedImg = clonedLogoWrap.querySelector('img');
-                    if (clonedImg && window.__currentIpoLogoBase64) {
-                        clonedImg.src = window.__currentIpoLogoBase64;
-                        clonedImg.style.width = '100%';
-                        clonedImg.style.height = '100%';
-                        clonedImg.style.objectFit = 'contain';
-                        clonedImg.style.display = 'block';
-                    }
-                }
-            }
-        });
-
-        // Clean up temporary DOM elements
-        exportHeader.remove();
-        exportFooter.remove();
-        if (shareBtn) {
-            shareBtn.innerText = originalBtnText;
-            shareBtn.disabled = false;
-            shareBtn.style.display = '';
-        }
-
-        // Restore original image sources if replaced
-        allImgs.forEach(img => {
-            const orig = img.getAttribute('data-original-src');
-            if (orig) {
-                img.src = orig;
-                img.removeAttribute('data-original-src');
-            }
+            logging: false
         });
 
         canvas.toBlob(async (blob) => {
@@ -1633,7 +1667,7 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
             const fileName = `${safeName}_${fileNamePrefix}.png`;
             const file = new File([blob], fileName, { type: 'image/png' });
 
-            const shareText = `📊 ${ipoName}\n${fileNamePrefix.replace(/[-_]/g, ' ')}\n👉 Track Live on Live IPO Portal: https://liveipo.in`;
+            const shareText = `📊 ${ipoName}\n${sectionLabel}\n👉 Track Live on Live IPO Portal: https://liveipo.in`;
 
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 try {
@@ -1651,20 +1685,13 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         }, 'image/png');
     } catch (error) {
         console.error('Error generating image:', error);
-        exportHeader.remove();
-        exportFooter.remove();
+    } finally {
+        posterHost.remove();
         if (shareBtn) {
             shareBtn.innerText = originalBtnText;
             shareBtn.disabled = false;
             shareBtn.style.display = '';
         }
-        allImgs.forEach(img => {
-            const orig = img.getAttribute('data-original-src');
-            if (orig) {
-                img.src = orig;
-                img.removeAttribute('data-original-src');
-            }
-        });
     }
 }
 

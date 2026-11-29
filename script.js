@@ -1426,6 +1426,28 @@ async function convertImageUrlToBase64(url) {
     return null;
 }
 
+const SHARE_SECTION_LABELS = {
+    'section-hero': '📌 IPO Overview & Schedule',
+    'section-quick-summary': '⚡ IPO Quick Summary',
+    'section-combined-details': '📋 Important Dates & Details',
+    'section-detailed-subscription': '📈 Subscription Details',
+    'section-consolidated-financials': '💰 Company Financials',
+    'section-lotsizes-box': '📦 Lot Size Details',
+    'section-listing': '🔔 Listing Details',
+    'section-offer-docs': '📄 Offer Documents',
+    'section-valuation': '📊 Company Valuation',
+    'section-gmp': '📈 Live GMP',
+    'section-reservation': '🎯 IPO Reservation Quota',
+    'section-registrar': '🏢 IPO Registrar'
+};
+
+function getShareSectionBadgeLabel(sectionEl, sectionId, fileNamePrefix) {
+    if (SHARE_SECTION_LABELS[sectionId]) return SHARE_SECTION_LABELS[sectionId];
+    const headingText = sectionEl?.querySelector('.card-detail-header h3')?.textContent?.replace(/\s+/g, ' ').trim();
+    if (headingText) return headingText;
+    return String(fileNamePrefix || 'IPO Details').replace(/[-_]+/g, ' ').trim();
+}
+
 async function shareSectionAsImage(sectionId, fileNamePrefix) {
     const sectionEl = document.getElementById(sectionId);
     if (!sectionEl) return;
@@ -1441,12 +1463,23 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     const existingFooters = sectionEl.querySelectorAll('.export-brand-footer');
     existingFooters.forEach(f => f.style.display = 'none');
 
+    const escShare = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
     // Get IPO details from page
     const ipoName = (document.getElementById('d_name') ? document.getElementById('d_name').innerText.trim() : '') || 'IPO Details';
     const ipoType = (document.getElementById('d_type') ? document.getElementById('d_type').innerText.trim() : '') || 'Mainboard IPO';
     const ipoDates = (document.getElementById('d_dates') ? document.getElementById('d_dates').innerText.trim() : '');
     const ipoPrice = (document.getElementById('d_priceband') ? document.getElementById('d_priceband').innerText.trim() : '');
     const isSme = ipoType.toLowerCase().includes('sme');
+    const sectionLabel = getShareSectionBadgeLabel(sectionEl, sectionId, fileNamePrefix);
+    const brandLogoUrl = new URL('liveipo-logo.jpg', window.location.href).href;
+
+    // Match card padding dynamically so header & footer sit flush on every viewport/card type
+    const cardStyle = window.getComputedStyle(sectionEl);
+    const padTop = parseFloat(cardStyle.paddingTop) || 13;
+    const padRight = parseFloat(cardStyle.paddingRight) || 15;
+    const padBottom = parseFloat(cardStyle.paddingBottom) || 13;
+    const padLeft = parseFloat(cardStyle.paddingLeft) || 15;
 
     // Meta details line
     let metaParts = [];
@@ -1454,31 +1487,37 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     if (ipoDates) metaParts.push(`Dates: ${ipoDates}`);
     const metaLine = metaParts.join('  •  ');
 
-    // 1. Create Branded Header at the TOP of the section (Centered IPO Name)
+    // 1. Create Branded Header at the TOP (Left: LiveIPO Logo, Right: Section Pill, Center: IPO Name + Type + Meta)
     const exportHeader = document.createElement('div');
     exportHeader.className = 'dynamic-export-header';
     exportHeader.style.cssText = `
         background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
         color: #ffffff;
-        padding: 16px 18px;
+        padding: 12px 18px 15px 18px;
         border-radius: 9px 9px 0 0;
-        margin: -16px -18px 14px -18px;
+        margin: -${padTop}px -${padRight}px 14px -${padLeft}px;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
+        align-items: stretch;
         border-bottom: 2.5px solid #0284c7;
         font-family: inherit;
         box-sizing: border-box;
     `;
     exportHeader.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.22); flex-wrap: wrap;">
+            <div style="background: #ffffff; padding: 3px 7px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); display: inline-flex; align-items: center; flex-shrink: 0;">
+                <img src="${escShare(brandLogoUrl)}" alt="LiveIPO" style="height: 28px; width: auto; display: block; object-fit: contain;">
+            </div>
+            <div style="background: rgba(2, 132, 199, 0.24); border: 1px solid rgba(56, 189, 248, 0.5); color: #e0f2fe; padding: 4px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1px; white-space: nowrap; flex-shrink: 0;">
+                ${escShare(sectionLabel)}
+            </div>
+        </div>
         <div style="text-align: center; width: 100%;">
             <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
-                <span style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.2px;">${ipoName}</span>
-                <span style="background: ${isSme ? '#9333ea' : '#0284c7'}; color: #ffffff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">${ipoType}</span>
+                <span style="font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.2px;">${escShare(ipoName)}</span>
+                <span style="background: ${isSme ? '#9333ea' : '#0284c7'}; color: #ffffff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">${escShare(ipoType)}</span>
             </div>
-            ${metaLine ? `<div style="font-size: 12px; color: #94a3b8; margin-top: 4px; font-weight: 500;">${metaLine}</div>` : ''}
+            ${metaLine ? `<div style="font-size: 12px; color: #94a3b8; margin-top: 4px; font-weight: 500;">${escShare(metaLine)}</div>` : ''}
         </div>
     `;
 
@@ -1489,7 +1528,7 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         background: #f8fafc;
         border-top: 1.5px solid #e2e8f0;
         padding: 10px 18px;
-        margin: 14px -18px -16px -18px;
+        margin: 14px -${padRight}px -${padBottom}px -${padLeft}px;
         border-radius: 0 0 9px 9px;
         display: flex;
         justify-content: space-between;
@@ -1511,7 +1550,7 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     sectionEl.insertBefore(exportHeader, sectionEl.firstChild);
     sectionEl.appendChild(exportFooter);
 
-    // Ensure all images (including IPO Logo) are converted to Base64 so html2canvas renders them without CORS blanks
+    // Ensure all images (including IPO & LiveIPO Logos) are converted to Base64 so html2canvas renders them without CORS blanks
     const allImgs = Array.from(sectionEl.querySelectorAll('img'));
     await Promise.all(allImgs.map(async (img) => {
         if (img.src && (img.src.startsWith('http://') || img.src.startsWith('https://'))) {
@@ -1525,14 +1564,18 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         }
     }));
 
-    // Wait for all images in the section to be fully ready
-    await Promise.all(allImgs.map(img => {
-        if (img.complete) return Promise.resolve();
-        return new Promise(resolve => {
-            img.onload = resolve;
-            img.onerror = resolve;
-            setTimeout(resolve, 1500);
-        });
+    // Wait for all images in the section to be decoded & ready
+    await Promise.all(allImgs.map(async (img) => {
+        if (!img.complete) {
+            await new Promise(resolve => {
+                img.onload = resolve;
+                img.onerror = resolve;
+                setTimeout(resolve, 1500);
+            });
+        }
+        if (typeof img.decode === 'function') {
+            await img.decode().catch(() => {});
+        }
     }));
 
     try {

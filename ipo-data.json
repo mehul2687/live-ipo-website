@@ -5160,5 +5160,134 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "IPO156": {
+    "id": "IPO156",
+    "name": "Swara Baby Products IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/swara-baby-products-ipo/3186/",
+    "type": "Mainboard",
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-02",
+    "closeDate": "2026-12-04",
+    "allotmentDate": "2026-12-07",
+    "listingDate": "2026-12-09",
+    "priceBand": "105 to 111",
+    "cutOff": 111,
+    "lotRaw": 135,
+    "lotSize": "135 Shares",
+    "faceValue": "₹2 per share",
+    "totalSize": "7,20,72,072 shares (agg. up to ₹799.88 Cr)",
+    "freshIssue": "4,50,45,045 shares (agg. up to ₹499.88 Cr)",
+    "ofs": "2,70,27,027 shares of ₹2 (agg. up to ₹300.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "empDiscount": "₹10.00",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 67
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "780.15",
+        "rev": "766.61",
+        "exp": "-",
+        "prf": "93.97"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "1,002.31",
+        "rev": "959.67",
+        "exp": "-",
+        "prf": "80.67"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "1,368.20",
+        "rev": "1,212.44",
+        "exp": "-",
+        "prf": "95.59"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "1,437.15",
+        "rev": "334.83",
+        "exp": "-",
+        "prf": "16.61"
+      }
+    },
+    "valuation": {
+      "ronw": "17.28%",
+      "patMargin": "8.21%",
+      "ebitdaMargin": "15.90%",
+      "nav": "22.65",
+      "eps": "2.30",
+      "pe": "48.26"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "swarababy.ipo@in.mpms.mufg.com"
   }
 }

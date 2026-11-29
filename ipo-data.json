@@ -5164,9 +5164,62 @@
   "IPO156": {
     "id": "IPO156",
     "name": "Swara Baby Products IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/swara-baby-products-ipo/3186/",
+    "logo": "https://www.swarababy.com/wp-content/uploads/2026/08/site-footer-swara-baby-group-logo-1.png",
     "type": "Mainboard",
+    "about": "Swara Baby Products Limited is one of India’s largest independent contract manufacturers in the hygiene products sector. Through an integrated manufacturing platform spanning baby care, adult care and feminine hygiene, the Group partners with domestic and international brands while continuing to strengthen its manufacturing capabilities through technology, innovation and operational excellence.",
+    "priceBand": "105 to 111",
+    "cutOff": 111,
+    "lotRaw": 135,
+    "lotSize": "135 Shares",
+    "faceValue": "₹2 per share",
+    "empDiscount": "₹10.00",
+    "totalSize": "7,20,72,072 shares (agg. up to ₹799.88 Cr)",
+    "freshIssue": "4,50,45,045 shares (agg. up to ₹499.88 Cr)",
+    "ofs": "2,70,27,027 shares of ₹2 (agg. up to ₹300.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-02",
+    "closeDate": "2026-12-04",
+    "allotmentDate": "2026-12-07",
+    "listingDate": "2026-12-09",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/swara-baby-products-ipo/3186/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "swarababy.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "2.30",
+      "pe": "48.26",
+      "ronw": "17.28%",
+      "nav": "22.65",
+      "ebitdaMargin": "15.90%",
+      "patMargin": "8.21%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -5204,20 +5257,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-02",
-    "closeDate": "2026-12-04",
-    "allotmentDate": "2026-12-07",
-    "listingDate": "2026-12-09",
-    "priceBand": "105 to 111",
-    "cutOff": 111,
-    "lotRaw": 135,
-    "lotSize": "135 Shares",
-    "faceValue": "₹2 per share",
-    "totalSize": "7,20,72,072 shares (agg. up to ₹799.88 Cr)",
-    "freshIssue": "4,50,45,045 shares (agg. up to ₹499.88 Cr)",
-    "ofs": "2,70,27,027 shares of ₹2 (agg. up to ₹300.00 Cr)",
-    "listingAt": "BSE, NSE",
-    "empDiscount": "₹10.00",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -5262,32 +5318,13 @@
         "prf": "16.61"
       }
     },
-    "valuation": {
-      "ronw": "17.28%",
-      "patMargin": "8.21%",
-      "ebitdaMargin": "15.90%",
-      "nav": "22.65",
-      "eps": "2.30",
-      "pe": "48.26"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "swarababy.ipo@in.mpms.mufg.com"
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false
   }
 }

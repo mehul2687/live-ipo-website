@@ -4991,5 +4991,135 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "IPO327": {
+    "id": "IPO327",
+    "name": "Vishwas Refoils Consumer IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/vishwas-refoils-consumer-ipo/3230/",
+    "type": "SME",
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-03",
+    "closeDate": "2026-12-07",
+    "allotmentDate": "2026-12-08",
+    "listingDate": "2026-12-10",
+    "priceBand": "85 to 90",
+    "cutOff": 90,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "28,64,000 shares (agg. up to ₹25.78 Cr)",
+    "freshIssue": "27,20,000 shares (agg. up to ₹24.48 Cr)",
+    "listingAt": "BSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 3
+      },
+      {
+        "app": "Big HNI",
+        "lot": 7
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "15.02",
+        "rev": "79.79",
+        "exp": "-",
+        "prf": "0.73"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "20.06",
+        "rev": "237.30",
+        "exp": "-",
+        "prf": "2.74"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "28.56",
+        "rev": "310.27",
+        "exp": "-",
+        "prf": "5.06"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "29.60",
+        "rev": "62.06",
+        "exp": "-",
+        "prf": "0.71"
+      }
+    },
+    "valuation": {
+      "ronw": "45.91%",
+      "patMargin": "1.63%",
+      "ebitdaMargin": "2.50%",
+      "nav": "22.53",
+      "eps": "2.98",
+      "pe": "30.2"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "48.94%",
+        "shares": "13,31,200"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.88%",
+        "shares": "4,32,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.18%",
+        "shares": "9,56,800"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "vishwasrefoils.smeipo@in.mpms.mufg.com"
   }
 }

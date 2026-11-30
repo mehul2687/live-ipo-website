@@ -5326,5 +5326,135 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "IPO970": {
+    "id": "IPO970",
+    "name": "Integris Medtech IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/integris-medtech-ipo/2774/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "https://ipostatus.kfintech.com/",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-04",
+    "closeDate": "2026-12-08",
+    "allotmentDate": "2026-12-09",
+    "listingDate": "2026-12-11",
+    "priceBand": "450 to 473",
+    "cutOff": 473,
+    "lotRaw": 31,
+    "lotSize": "31 Shares",
+    "faceValue": "₹1 per share",
+    "totalSize": "2,35,22,255 shares (agg. up to ₹1,112.60 Cr)",
+    "freshIssue": "1,26,84,989 shares (agg. up to ₹600.00 Cr)",
+    "ofs": "1,08,37,266 shares of ₹1 (agg. up to ₹512.60 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 69
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "2,989.20",
+        "rev": "1,582.26",
+        "exp": "-",
+        "prf": "-4.88"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "3,641.34",
+        "rev": "1,959.58",
+        "exp": "-",
+        "prf": "70.68"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "4,196.89",
+        "rev": "2,656.76",
+        "exp": "-",
+        "prf": "291.65"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "4,182.04",
+        "rev": "744.03",
+        "exp": "-",
+        "prf": "43.90"
+      }
+    },
+    "valuation": {
+      "ronw": "7.47%",
+      "patMargin": "11.31%",
+      "ebitdaMargin": "15.99%",
+      "nav": "363.77",
+      "eps": "14.51",
+      "pe": "32.6"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "75%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "10%"
+      }
+    ],
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "integris.ipo@kfintech.com"
   }
 }

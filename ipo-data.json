@@ -4015,7 +4015,7 @@
     "estPrice": "",
     "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shree-siddhivinayak-greentech-industries-ipo/3195/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://www.masserv.com/opt.asp",
     "valuation": {
       "eps": "5.48",
@@ -4909,7 +4909,7 @@
       {
         "cat": "Retail",
         "off": 1708800,
-        "app": 2505600
+        "app": 2510400
       },
       {
         "cat": "Employee",
@@ -5332,7 +5332,7 @@
     "name": "Integris Medtech IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/integris-medtech-logo.png",
     "type": "Mainboard",
-    "about": "",
+    "about": "Integris Medtech is a diversified India-based global medical products and laboratory solutions company with expertise in developing, manufacturing, commercialising and selling a broad and integrated portfolio of medical devices and solutions",
     "priceBand": "450 to 473",
     "cutOff": 473,
     "lotRaw": 31,

@@ -4002,8 +4002,8 @@
     "ofs": "N/A",
     "listingAt": "NSE SME",
     "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
+    "nseCode": "SHREESIDHI",
+    "isinCode": "INE1NVJ01026",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -4214,28 +4214,28 @@
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 566400,
+        "app": 6598400
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 432000,
+        "app": 869600
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 288000,
+        "app": 655200
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 144000,
+        "app": 214400
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 1011200,
+        "app": 2614400
       },
       {
         "cat": "Employee",
@@ -4535,42 +4535,45 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "50.00%",
+        "shares": "36,38,491"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.00%",
+        "shares": "10,91,547"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "35.00%",
+        "shares": "25,46,943"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 1455401,
+        "app": 15306345
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 1091547,
+        "app": 12461619
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 727698,
+        "app": 7326705
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 363849,
+        "app": 5134914
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 2546943,
+        "app": 21560601
       },
       {
         "cat": "Employee",
@@ -4894,7 +4897,7 @@
       {
         "cat": "NII",
         "off": 1711200,
-        "app": 1033200
+        "app": 2036400
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4909,7 +4912,7 @@
       {
         "cat": "Retail",
         "off": 1708800,
-        "app": 2536800
+        "app": 4135200
       },
       {
         "cat": "Employee",

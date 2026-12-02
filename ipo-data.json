@@ -4004,8 +4004,8 @@
     "bseCode": "",
     "nseCode": "SHREESIDHI",
     "isinCode": "INE1NVJ01026",
-    "mcScId": "SSG03",
-    "listingPriceNse": 141,
+    "mcScId": "",
+    "listingPriceNse": null,
     "listingPriceBse": null,
     "openDate": "2026-11-25",
     "closeDate": "2026-11-27",
@@ -4220,7 +4220,7 @@
       {
         "cat": "NII",
         "off": 432000,
-        "app": 2552000
+        "app": 2554400
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4230,12 +4230,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 144000,
-        "app": 742400
+        "app": 744800
       },
       {
         "cat": "Retail",
         "off": 1011200,
-        "app": 7473600
+        "app": 7526400
       },
       {
         "cat": "Employee",
@@ -4553,27 +4553,27 @@
       {
         "cat": "QIB",
         "off": 1455401,
-        "app": 15443196
+        "app": 15444414
       },
       {
         "cat": "NII",
         "off": 1091547,
-        "app": 64999005
+        "app": 65873094
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 727698,
-        "app": 41360931
+        "app": 41902158
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 363849,
-        "app": 23638074
+        "app": 23970936
       },
       {
         "cat": "Retail",
         "off": 2546943,
-        "app": 77049549
+        "app": 77818194
       },
       {
         "cat": "Employee",
@@ -4727,27 +4727,27 @@
       {
         "cat": "QIB",
         "off": 5394600,
-        "app": 4140450
+        "app": 4151700
       },
       {
         "cat": "NII",
         "off": 4060800,
-        "app": 52316325
+        "app": 53026200
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2707200,
-        "app": 29281725
+        "app": 29514600
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1353600,
-        "app": 23034600
+        "app": 23511600
       },
       {
         "cat": "Retail",
         "off": 9454500,
-        "app": 94173525
+        "app": 95465700
       },
       {
         "cat": "Employee",
@@ -5238,7 +5238,7 @@
       {
         "cat": "NII",
         "off": 10793919,
-        "app": 306855
+        "app": 308745
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -5248,17 +5248,17 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 3597973,
-        "app": 184140
+        "app": 186030
       },
       {
         "cat": "Retail",
         "off": 25185811,
-        "app": 2428650
+        "app": 2448090
       },
       {
         "cat": "Employee",
         "off": 123762,
-        "app": 54675
+        "app": 55080
       },
       {
         "cat": "Shareholder",

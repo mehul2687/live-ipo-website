@@ -4220,22 +4220,22 @@
       {
         "cat": "NII",
         "off": 432000,
-        "app": 1796800
+        "app": 1850400
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 288000,
-        "app": 1284800
+        "app": 1324000
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 144000,
-        "app": 512000
+        "app": 526400
       },
       {
         "cat": "Retail",
         "off": 1011200,
-        "app": 5518400
+        "app": 5643200
       },
       {
         "cat": "Employee",
@@ -4367,17 +4367,17 @@
       {
         "category": "QIB",
         "percentage": "75.00%",
-        "shares": "1,41,65,804"
+        "shares": "1,41,65,805"
       },
       {
         "category": "NII (HNI)",
         "percentage": "15.00%",
-        "shares": "28,33,161"
+        "shares": "28,33,160"
       },
       {
         "category": "Retail",
         "percentage": "10.00%",
-        "shares": "18,88,774"
+        "shares": "18,88,773"
       }
     ],
     "subShares": [
@@ -4535,42 +4535,45 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "50.00%",
+        "shares": "36,38,491"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.00%",
+        "shares": "10,91,547"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "35.00%",
+        "shares": "25,46,943"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
         "off": 1455401,
-        "app": 15314610
+        "app": 15324093
       },
       {
         "cat": "NII",
         "off": 1091547,
-        "app": 37053213
+        "app": 39618495
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 727698,
-        "app": 22984269
+        "app": 24565146
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 363849,
-        "app": 14068944
+        "app": 15053349
       },
       {
         "cat": "Retail",
         "off": 2546943,
-        "app": 53517789
+        "app": 55708536
       },
       {
         "cat": "Employee",
@@ -4724,27 +4727,27 @@
       {
         "cat": "QIB",
         "off": 5394600,
-        "app": 4027950
+        "app": 4037400
       },
       {
         "cat": "NII",
         "off": 4060800,
-        "app": 22468950
+        "app": 23926050
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2707200,
-        "app": 12214350
+        "app": 13022775
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1353600,
-        "app": 10254600
+        "app": 10903275
       },
       {
         "cat": "Retail",
         "off": 9454500,
-        "app": 55269900
+        "app": 57978000
       },
       {
         "cat": "Employee",
@@ -5229,33 +5232,33 @@
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
+        "off": 14391892,
         "app": 0
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 10793919,
+        "app": 171045
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 7195946,
+        "app": 55215
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 3597973,
+        "app": 115830
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 25185811,
+        "app": 1848960
       },
       {
         "cat": "Employee",
-        "off": 0,
-        "app": 0
+        "off": 123762,
+        "app": 38205
       },
       {
         "cat": "Shareholder",

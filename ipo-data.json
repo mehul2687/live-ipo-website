@@ -4235,7 +4235,7 @@
       {
         "cat": "Retail",
         "off": 1011200,
-        "app": 7553600
+        "app": 7588800
       },
       {
         "cat": "Employee",
@@ -4339,9 +4339,9 @@
     "freshIssue": "1,00,52,356 shares (agg. up to ₹192.00 Cr)",
     "ofs": "88,35,382 shares of ₹2 (agg. up to ₹168.76 Cr)",
     "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
+    "bseCode": "545033",
+    "nseCode": "FOODLINK",
+    "isinCode": "INE0PJD01021",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -4558,7 +4558,7 @@
       {
         "cat": "NII",
         "off": 1091547,
-        "app": 65920074
+        "app": 65999766
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4568,12 +4568,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 363849,
-        "app": 24017916
+        "app": 24097608
       },
       {
         "cat": "Retail",
         "off": 2546943,
-        "app": 78030300
+        "app": 78401355
       },
       {
         "cat": "Employee",
@@ -4732,7 +4732,7 @@
       {
         "cat": "NII",
         "off": 4060800,
-        "app": 53064000
+        "app": 53108100
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4742,12 +4742,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1353600,
-        "app": 23549400
+        "app": 23593500
       },
       {
         "cat": "Retail",
         "off": 9454500,
-        "app": 95643450
+        "app": 96261975
       },
       {
         "cat": "Employee",
@@ -5238,7 +5238,7 @@
       {
         "cat": "NII",
         "off": 10793919,
-        "app": 308745
+        "app": 310635
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -5248,17 +5248,17 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 3597973,
-        "app": 186030
+        "app": 187920
       },
       {
         "cat": "Retail",
         "off": 25185811,
-        "app": 2462265
+        "app": 2484135
       },
       {
         "cat": "Employee",
         "off": 123762,
-        "app": 55890
+        "app": 56565
       },
       {
         "cat": "Shareholder",

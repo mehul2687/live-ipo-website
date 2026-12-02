@@ -4004,8 +4004,8 @@
     "bseCode": "",
     "nseCode": "SHREESIDHI",
     "isinCode": "INE1NVJ01026",
-    "mcScId": "",
-    "listingPriceNse": null,
+    "mcScId": "SSG03",
+    "listingPriceNse": 141,
     "listingPriceBse": null,
     "openDate": "2026-11-25",
     "closeDate": "2026-11-27",
@@ -4235,7 +4235,7 @@
       {
         "cat": "Retail",
         "off": 1011200,
-        "app": 7526400
+        "app": 7553600
       },
       {
         "cat": "Employee",
@@ -4558,7 +4558,7 @@
       {
         "cat": "NII",
         "off": 1091547,
-        "app": 65873094
+        "app": 65920074
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4568,12 +4568,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 363849,
-        "app": 23970936
+        "app": 24017916
       },
       {
         "cat": "Retail",
         "off": 2546943,
-        "app": 77818194
+        "app": 78030300
       },
       {
         "cat": "Employee",
@@ -4732,7 +4732,7 @@
       {
         "cat": "NII",
         "off": 4060800,
-        "app": 53026200
+        "app": 53064000
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4742,12 +4742,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1353600,
-        "app": 23511600
+        "app": 23549400
       },
       {
         "cat": "Retail",
         "off": 9454500,
-        "app": 95465700
+        "app": 95643450
       },
       {
         "cat": "Employee",
@@ -5253,12 +5253,12 @@
       {
         "cat": "Retail",
         "off": 25185811,
-        "app": 2448090
+        "app": 2462265
       },
       {
         "cat": "Employee",
         "off": 123762,
-        "app": 55080
+        "app": 55890
       },
       {
         "cat": "Shareholder",

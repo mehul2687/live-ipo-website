@@ -5505,12 +5505,62 @@
   "SBT992": {
     "id": "SBT992",
     "name": "Shree Balajee Tapes Packaging IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/shree-balajee-tapes-packaging-ipo/3232/",
+    "logo": "https://www.chittorgarh.net/images/ipo/shree-balajee-tapes-packaging-logo.jpg",
     "type": "SME",
-    "lastUpdated": "2026-12-02T15:52:47.739Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
+    "about": "Test",
+    "priceBand": "114",
+    "cutOff": 114,
+    "lotRaw": 1200,
+    "lotSize": "1200 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "14,50,800 shares (agg. up to ₹16.54 Cr)",
+    "freshIssue": "13,77,600 shares (agg. up to ₹15.70 Cr)",
+    "ofs": "N/A",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-04",
+    "closeDate": "2026-12-08",
+    "allotmentDate": "2026-12-09",
+    "listingDate": "2026-12-11",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/shree-balajee-tapes-packaging-ipo/3232/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://www.masserv.com/opt.asp",
+    "registrarId": "MAS",
+    "regName": "Mas Services Limited",
+    "regWeb": "masserv.com",
+    "regMobile": "011-2638728182",
+    "regEmail": "info@masserv.com",
+    "valuation": {
+      "eps": "2.36",
+      "pe": "48.31",
+      "ronw": "51.57%",
+      "nav": "16.95",
+      "ebitdaMargin": "28.00%",
+      "patMargin": "19.95%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "50%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -5548,18 +5598,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-04",
-    "closeDate": "2026-12-08",
-    "allotmentDate": "2026-12-09",
-    "listingDate": "2026-12-11",
-    "priceBand": "114",
-    "cutOff": 114,
-    "lotRaw": 1200,
-    "lotSize": "1200 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "14,50,800 shares (agg. up to ₹16.54 Cr)",
-    "freshIssue": "13,77,600 shares (agg. up to ₹15.70 Cr)",
-    "listingAt": "NSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -5604,32 +5659,15 @@
         "prf": "-"
       }
     },
-    "valuation": {
-      "ronw": "51.57%",
-      "patMargin": "19.95%",
-      "ebitdaMargin": "28.00%",
-      "nav": "16.95",
-      "eps": "2.36",
-      "pe": "48.31"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "0%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "50%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "50%"
-      }
-    ],
-    "registrarId": "MAS",
-    "regName": "Mas Services Limited",
-    "regWeb": "masserv.com",
-    "regMobile": "011-2638728182",
-    "regEmail": "info@masserv.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T15:53:28.393Z"
   }
 }

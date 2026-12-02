@@ -336,11 +336,112 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
     }
 }
 
+const MAX_JSONBIN_BYTES = 90000;
+
+function byteLengthUtf8(str) {
+    return new TextEncoder().encode(String(str || '')).length;
+}
+
+function sortIpoIdsForJsonBin(dbData) {
+    return Object.keys(dbData || {}).sort((a, b) => {
+        const ia = dbData[a] || {};
+        const ib = dbData[b] || {};
+        const priority = (x) => {
+            const hasOpen = x.openDate && x.openDate !== 'N/A';
+            const hasList = x.listingDate && x.listingDate !== 'N/A';
+            const isOut = Boolean(x.isAllotmentOut);
+            return (!isOut || !hasList || !hasOpen) ? 2 : 1;
+        };
+        const pa = priority(ia);
+        const pb = priority(ib);
+        if (pa !== pb) return pb - pa;
+        const da = String(ia.openDate || ia.closeDate || ia.listingDate || ia.lastUpdated || '');
+        const db = String(ib.openDate || ib.closeDate || ib.listingDate || ib.lastUpdated || '');
+        return db.localeCompare(da);
+    });
+}
+
+function fitJsonBinPayload(dbData, envelopeExtras = {}, maxBytes = MAX_JSONBIN_BYTES) {
+    const build = (iposObj) => ({
+        ...envelopeExtras,
+        ipos: iposObj,
+        updatedAt: new Date().toISOString()
+    });
+    const fits = (obj) => byteLengthUtf8(JSON.stringify(obj)) <= maxBytes;
+
+    const working = {};
+    for (const [k, v] of Object.entries(dbData || {})) {
+        if (v && typeof v === 'object') working[k] = { ...v };
+    }
+
+    let candidate = build(working);
+    if (fits(candidate)) return { payload: candidate, compacted: false, tier: 0 };
+
+    // Tier 1: Omit default false manual* flags & empty strings
+    for (const id of Object.keys(working)) {
+        const o = working[id];
+        for (const k of Object.keys(o)) {
+            if (o[k] === null || o[k] === undefined || o[k] === '' || (k.startsWith('manual') && o[k] === false)) {
+                delete o[k];
+            }
+        }
+    }
+    candidate = build(working);
+    if (fits(candidate)) return { payload: candidate, compacted: true, tier: 1 };
+
+    // Tier 2: Trim long 'about' summaries to stay safely under JSONBin's 100KB ceiling
+    const prioritized = sortIpoIdsForJsonBin(working);
+    for (let i = prioritized.length - 1; i >= 0; i--) {
+        const o = working[prioritized[i]];
+        if (typeof o.about === 'string' && o.about.length > 160) {
+            o.about = o.about.slice(0, 157).trim() + '...';
+            candidate = build(working);
+            if (fits(candidate)) return { payload: candidate, compacted: true, tier: 2 };
+        }
+    }
+
+    // Tier 3: Strip bulky archival tables on oldest listed IPOs
+    for (let i = prioritized.length - 1; i >= 0; i--) {
+        const o = working[prioritized[i]];
+        for (const heavyKey of ['about', 'subApps', 'customLots', 'fin', 'valuation']) {
+            delete o[heavyKey];
+        }
+        candidate = build(working);
+        if (fits(candidate)) return { payload: candidate, compacted: true, tier: 3 };
+    }
+
+    // Tier 4: Retain newest/active IPOs that fit within 90KB JSONBin window
+    while (prioritized.length > 1) {
+        const oldestId = prioritized.pop();
+        delete working[oldestId];
+        candidate = build(working);
+        if (fits(candidate)) return { payload: candidate, compacted: true, tier: 4 };
+    }
+
+    return { payload: build(working), compacted: true, tier: 4 };
+}
+
 async function fetchAdminDataFromCloud({ strictCloud = false } = {}) {
     window._lastCloudFetchOk = false;
     window._lastCloudFetchSource = 'none';
 
-    try {
+    const tryWorkerCloudData = async () => {
+        const wRes = await fetchWithTimeout(`${SYNC_WORKER_URL}/cloud-data?_t=${Date.now()}`, {
+            cache: 'no-store'
+        }, 8000);
+        if (wRes.ok) {
+            const wJson = await wRes.json();
+            if (wJson && wJson.ok && wJson.ipos && typeof wJson.ipos === 'object' && Object.keys(wJson.ipos).length > 0) {
+                localStorage.setItem('live_ipo_master_cloud_data', JSON.stringify(wJson.ipos));
+                window._lastCloudFetchOk = true;
+                window._lastCloudFetchSource = 'worker';
+                return wJson.ipos;
+            }
+        }
+        return null;
+    };
+
+    const tryDirectJsonBin = async () => {
         const response = await fetchWithTimeout(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}/latest?t=${Date.now()}`, {
             cache: 'no-store',
             headers: { 'X-Master-Key': ADMIN_API_KEY }
@@ -358,26 +459,37 @@ async function fetchAdminDataFromCloud({ strictCloud = false } = {}) {
                 return cloudData;
             }
         }
-    } catch (err) {
-        console.warn("Direct JSONBin read failed, trying Cloudflare Worker fallback:", err.message || err);
-    }
+        return null;
+    };
 
-    // Fallback via Cloudflare Worker Edge Proxy (bypasses Indian ISP timeouts/blocks on api.jsonbin.io)
-    try {
-        const wRes = await fetchWithTimeout(`${SYNC_WORKER_URL}/cloud-data?_t=${Date.now()}`, {
-            cache: 'no-store'
-        }, 8000);
-        if (wRes.ok) {
-            const wJson = await wRes.json();
-            if (wJson && wJson.ok && wJson.ipos && typeof wJson.ipos === 'object' && Object.keys(wJson.ipos).length > 0) {
-                localStorage.setItem('live_ipo_master_cloud_data', JSON.stringify(wJson.ipos));
-                window._lastCloudFetchOk = true;
-                window._lastCloudFetchSource = 'worker';
-                return wJson.ipos;
-            }
+    // Prefer Hybrid Worker endpoint first when hybridArchive is live (reads full GitHub archive + JSONBin overlay)
+    const preferWorker = Boolean(window._workerHealth && window._workerHealth.hybridArchive);
+    if (preferWorker) {
+        try {
+            const fromWorker = await tryWorkerCloudData();
+            if (fromWorker) return fromWorker;
+        } catch (wErr) {
+            console.warn("Worker /cloud-data read failed, falling back to direct JSONBin:", wErr.message || wErr);
         }
-    } catch (wErr) {
-        console.warn("Worker /cloud-data fallback unavailable:", wErr.message || wErr);
+        try {
+            const fromBin = await tryDirectJsonBin();
+            if (fromBin) return fromBin;
+        } catch (err) {
+            console.warn("Direct JSONBin read fallback failed:", err.message || err);
+        }
+    } else {
+        try {
+            const fromBin = await tryDirectJsonBin();
+            if (fromBin) return fromBin;
+        } catch (err) {
+            console.warn("Direct JSONBin read failed, trying Cloudflare Worker fallback:", err.message || err);
+        }
+        try {
+            const fromWorker = await tryWorkerCloudData();
+            if (fromWorker) return fromWorker;
+        } catch (wErr) {
+            console.warn("Worker /cloud-data fallback unavailable:", wErr.message || wErr);
+        }
     }
 
     if (strictCloud) {
@@ -411,45 +523,19 @@ async function fetchAdminDataFromCloud({ strictCloud = false } = {}) {
 }
 
 async function saveAdminDataToCloud(dbData, { upsertMeta = null } = {}) {
+    if (upsertMeta && upsertMeta.action === 'upsert' && upsertMeta.ipoId) {
+        const nowIso = new Date().toISOString();
+        if (dbData[upsertMeta.ipoId]) dbData[upsertMeta.ipoId].lastUpdated = nowIso;
+        if (upsertMeta.ipoData) upsertMeta.ipoData.lastUpdated = nowIso;
+    }
     localStorage.setItem('live_ipo_master_cloud_data', JSON.stringify(dbData));
 
-    const payload = {
-        ipos: dbData,
-        updatedAt: new Date().toISOString()
-    };
+    const envelopeExtras = {};
     if (window._cloudToken) {
-        payload.ghToken = window._cloudToken;
+        envelopeExtras.ghToken = window._cloudToken;
     }
 
-    const tryDirectJsonBinPut = async () => {
-        const res = await fetchWithTimeout(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Master-Key': ADMIN_API_KEY
-            },
-            body: JSON.stringify(payload)
-        }, 9000);
-        if (!res.ok) {
-            throw new Error(`JSONBin HTTP ${res.status}`);
-        }
-        return { ok: true, source: 'jsonbin' };
-    };
-
-    try {
-        return await tryDirectJsonBinPut();
-    } catch (firstErr) {
-        console.warn("Primary JSONBin save failed, retrying once...", firstErr.message || firstErr);
-        await new Promise(r => setTimeout(r, 1000));
-        try {
-            return await tryDirectJsonBinPut();
-        } catch (retryErr) {
-            console.warn("Direct JSONBin retry failed, trying Cloudflare Worker /cloud-upsert...", retryErr.message || retryErr);
-        }
-    }
-
-    // Fallback atomic save through Cloudflare Worker Edge Proxy
-    try {
+    const tryWorkerUpsert = async () => {
         const headers = { 'Content-Type': 'application/json' };
         const pin = getStoredAdminPin();
         if (pin) headers['x-admin-key'] = pin;
@@ -462,7 +548,7 @@ async function saveAdminDataToCloud(dbData, { upsertMeta = null } = {}) {
             method: 'POST',
             headers,
             body: JSON.stringify(body)
-        }, 10000);
+        }, 12000);
 
         let wJson = {};
         try { wJson = await wRes.json(); } catch (_) {}
@@ -476,11 +562,70 @@ async function saveAdminDataToCloud(dbData, { upsertMeta = null } = {}) {
         if (wRes.status === 401) {
             localStorage.removeItem(SYNC_ADMIN_PIN_KEY);
         }
-    } catch (wErr) {
-        console.warn("Worker /cloud-upsert fallback error:", wErr.message || wErr);
+        throw new Error((wJson && wJson.error) || `Worker HTTP ${wRes.status}`);
+    };
+
+    const tryDirectJsonBinPut = async () => {
+        const { payload, compacted, tier } = fitJsonBinPayload(dbData, envelopeExtras, MAX_JSONBIN_BYTES);
+        if (compacted) {
+            console.info(`Auto-compacted JSONBin write payload (Tier ${tier}) under 90KB limit.`);
+        }
+        const res = await fetchWithTimeout(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Master-Key': ADMIN_API_KEY
+            },
+            body: JSON.stringify(payload)
+        }, 9000);
+        if (!res.ok) {
+            let errText = '';
+            try { errText = await res.text(); } catch (_) {}
+            throw new Error(`JSONBin HTTP ${res.status}${errText ? ': ' + errText.slice(0, 120) : ''}`);
+        }
+        return { ok: true, source: 'jsonbin' };
+    };
+
+    // Ensure health info is initialized before picking write transport
+    const health = (window._workerHealth && window._workerHealth.reachable)
+        ? window._workerHealth
+        : await checkSyncWorkerHealth().catch(() => ({}));
+
+    let lastErr = null;
+    if (health && health.hybridArchive) {
+        try {
+            return await tryWorkerUpsert();
+        } catch (wErr) {
+            lastErr = wErr;
+            console.warn("Hybrid Worker /cloud-upsert failed, falling back to compacted direct JSONBin:", wErr.message || wErr);
+        }
     }
 
-    throw new Error('ક્લાઉડ ડેટાબેઝ (JSONBin) પર ડેટા સેવ થઈ શક્યો નથી. ઇન્ટરનેટ / VPN અથવા Cloudflare Worker (/cloud-upsert) અપડેટ ચકાસો.');
+    try {
+        return await tryDirectJsonBinPut();
+    } catch (firstErr) {
+        lastErr = firstErr;
+        console.warn("Primary JSONBin save failed, retrying once...", firstErr.message || firstErr);
+        await new Promise(r => setTimeout(r, 1000));
+        try {
+            return await tryDirectJsonBinPut();
+        } catch (retryErr) {
+            lastErr = retryErr;
+            console.warn("Direct JSONBin retry failed:", retryErr.message || retryErr);
+        }
+    }
+
+    if (!(health && health.hybridArchive)) {
+        try {
+            return await tryWorkerUpsert();
+        } catch (wErr) {
+            lastErr = wErr;
+            console.warn("Worker /cloud-upsert fallback error:", wErr.message || wErr);
+        }
+    }
+
+    const detail = lastErr && lastErr.message ? `\n(${lastErr.message})` : '';
+    throw new Error(`ક્લાઉડ ડેટાબેઝ (JSONBin / GitHub) પર ડેટા સેવ થઈ શક્યો નથી. ઇન્ટરનેટ / VPN અથવા Cloudflare Worker (/cloud-upsert) અપડેટ ચકાસો.${detail}`);
 }
 
 // ==========================================
@@ -2019,6 +2164,7 @@ async function checkSyncWorkerHealth(force = false) {
                 hasToken: Boolean(j && j.hasToken),
                 requiresPin: Boolean(j && j.requiresPin),
                 cloudProxy: Boolean(j && j.cloudProxy),
+                hybridArchive: Boolean(j && j.hybridArchive),
                 smartCron: Boolean(j && j.smartCron),
                 smartSchedule: (j && j.smartSchedule) || ''
             };

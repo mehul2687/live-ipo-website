@@ -1259,7 +1259,118 @@ async function syncSingleIpoRecord(ipo, istTodayStr) {
     if (await enrichIpoMarketData(ipo, detailData, istTodayStr)) {
         updated = true;
     }
+    if (updated) {
+        ipo.lastUpdated = new Date().toISOString();
+    }
     return updated;
+}
+
+const MAX_JSONBIN_BYTES = 90000;
+
+function sortIpoIdsForJsonBin(dbData) {
+    return Object.keys(dbData || {}).sort((a, b) => {
+        const ia = dbData[a] || {};
+        const ib = dbData[b] || {};
+        const priority = (x) => {
+            const hasOpen = x.openDate && x.openDate !== 'N/A';
+            const hasList = x.listingDate && x.listingDate !== 'N/A';
+            const isOut = Boolean(x.isAllotmentOut);
+            return (!isOut || !hasList || !hasOpen) ? 2 : 1;
+        };
+        const pa = priority(ia);
+        const pb = priority(ib);
+        if (pa !== pb) return pb - pa;
+        const da = String(ia.openDate || ia.closeDate || ia.listingDate || ia.lastUpdated || '');
+        const db = String(ib.openDate || ib.closeDate || ib.listingDate || ib.lastUpdated || '');
+        return db.localeCompare(da);
+    });
+}
+
+function fitJsonBinPayload(dbData, envelopeExtras = {}, maxBytes = MAX_JSONBIN_BYTES) {
+    const build = (iposObj) => ({
+        ...envelopeExtras,
+        ipos: iposObj,
+        updatedAt: new Date().toISOString()
+    });
+    const byteLen = (obj) => Buffer.byteLength(JSON.stringify(obj), 'utf8');
+    const fits = (obj) => byteLen(obj) <= maxBytes;
+
+    const working = {};
+    for (const [k, v] of Object.entries(dbData || {})) {
+        if (v && typeof v === 'object') working[k] = { ...v };
+    }
+
+    let candidate = build(working);
+    if (fits(candidate)) return { payload: candidate, compacted: false, tier: 0, bytes: byteLen(candidate) };
+
+    // Tier 1: Omit default false manual* flags & null/empty strings
+    for (const id of Object.keys(working)) {
+        const o = working[id];
+        for (const k of Object.keys(o)) {
+            if (o[k] === null || o[k] === undefined || o[k] === '' || (k.startsWith('manual') && o[k] === false)) {
+                delete o[k];
+            }
+        }
+    }
+    candidate = build(working);
+    if (fits(candidate)) return { payload: candidate, compacted: true, tier: 1, bytes: byteLen(candidate) };
+
+    // Tier 2: Trim long 'about' descriptions (full copy kept in ipo-data.json)
+    const prioritized = sortIpoIdsForJsonBin(working);
+    for (let i = prioritized.length - 1; i >= 0; i--) {
+        const o = working[prioritized[i]];
+        if (typeof o.about === 'string' && o.about.length > 160) {
+            o.about = o.about.slice(0, 157).trim() + '...';
+            candidate = build(working);
+            if (fits(candidate)) return { payload: candidate, compacted: true, tier: 2, bytes: byteLen(candidate) };
+        }
+    }
+
+    // Tier 3: Strip bulky archival tables on oldest listed IPOs
+    for (let i = prioritized.length - 1; i >= 0; i--) {
+        const o = working[prioritized[i]];
+        for (const heavyKey of ['about', 'subApps', 'customLots', 'fin', 'valuation']) {
+            delete o[heavyKey];
+        }
+        candidate = build(working);
+        if (fits(candidate)) return { payload: candidate, compacted: true, tier: 3, bytes: byteLen(candidate) };
+    }
+
+    // Tier 4: Keep active + newest IPOs within JSONBin limit (full archive stays in ipo-data.json)
+    while (prioritized.length > 1) {
+        const oldestId = prioritized.pop();
+        delete working[oldestId];
+        candidate = build(working);
+        if (fits(candidate)) return { payload: candidate, compacted: true, tier: 4, bytes: byteLen(candidate) };
+    }
+
+    return { payload: build(working), compacted: true, tier: 4, bytes: byteLen(build(working)) };
+}
+
+function mergeIpoRecords(localRec = {}, cloudRec = {}) {
+    if (!localRec || typeof localRec !== 'object') return cloudRec;
+    if (!cloudRec || typeof cloudRec !== 'object') return localRec;
+
+    const localMs = localRec.lastUpdated ? new Date(localRec.lastUpdated).getTime() : 0;
+    const cloudMs = cloudRec.lastUpdated ? new Date(cloudRec.lastUpdated).getTime() : 0;
+    const merged = (cloudMs > localMs) ? { ...localRec, ...cloudRec } : { ...cloudRec, ...localRec };
+
+    // Protect full 'about' & archival sub-tables from compacted JSONBin copies
+    if (localRec.about && (!cloudRec.about || (typeof cloudRec.about === 'string' && cloudRec.about.endsWith('...') && localRec.about.length > cloudRec.about.length))) {
+        merged.about = localRec.about;
+    }
+    for (const key of ['fin', 'valuation', 'customLots', 'subApps', 'subShares', 'reservation']) {
+        if (localRec[key] !== undefined && (cloudRec[key] === undefined || cloudRec[key] === null)) {
+            merged[key] = localRec[key];
+        }
+    }
+    if (cloudMs > localMs && Array.isArray(cloudRec.subShares)) {
+        merged.subShares = cloudRec.subShares;
+    }
+    if (cloudMs > localMs && Array.isArray(cloudRec.subApps)) {
+        merged.subApps = cloudRec.subApps;
+    }
+    return merged;
 }
 
 function extractChittorgarhTargetParts(rawUrl = '') {
@@ -1275,18 +1386,59 @@ function extractChittorgarhTargetParts(rawUrl = '') {
 
 async function syncAllIposFromChittorgarh(targetIpoId = '', targetChittorgarhUrl = '') {
     try {
-        console.log("🔄 Fetching Master IPO data from JSONBin.io...");
-        const response = await axios.get(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}/latest?t=${Date.now()}`, {
-            headers: { 'X-Master-Key': ADMIN_API_KEY }
-        });
+        // 1. Load full master archive from checked-out ipo-data.json (if present)
+        let localArchive = {};
+        try {
+            if (fs.existsSync('ipo-data.json')) {
+                const rawLocal = JSON.parse(fs.readFileSync('ipo-data.json', 'utf8'));
+                localArchive = (rawLocal && rawLocal.ipos && typeof rawLocal.ipos === 'object') ? rawLocal.ipos : (rawLocal || {});
+            }
+        } catch (localErr) {
+            console.warn("⚠️ Could not read local ipo-data.json:", localErr.message);
+        }
 
-        const recordEnvelope = (response.data && response.data.record && typeof response.data.record === 'object')
-            ? response.data.record
-            : {};
-        let dbData = recordEnvelope.ipos || response.data.record;
-        if (!dbData || typeof dbData !== 'object') {
-            console.log("❌ No IPO data found in cloud.");
-            return;
+        // 2. Fetch live JSONBin cloud state (with graceful fallback to localArchive)
+        let recordEnvelope = {};
+        let cloudMap = {};
+        try {
+            console.log("🔄 Fetching Master IPO data from JSONBin.io...");
+            const response = await axios.get(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}/latest?t=${Date.now()}`, {
+                headers: { 'X-Master-Key': ADMIN_API_KEY },
+                timeout: 12000
+            });
+            recordEnvelope = (response.data && response.data.record && typeof response.data.record === 'object')
+                ? response.data.record
+                : {};
+            cloudMap = recordEnvelope.ipos || response.data.record || {};
+        } catch (jbErr) {
+            console.warn("⚠️ JSONBin read failed, proceeding with local ipo-data.json archive:", jbErr.message);
+        }
+
+        // 3. Merge full localArchive with cloudMap (preserving full about/fin & newest live updates)
+        let dbData = {};
+        const hasLocalArchive = localArchive && Object.keys(localArchive).length > 0;
+        const hasCloudMap = cloudMap && Object.keys(cloudMap).length > 0;
+        if (hasLocalArchive) {
+            for (const [id, rec] of Object.entries(localArchive)) {
+                dbData[id] = hasCloudMap ? mergeIpoRecords(rec, cloudMap[id]) : rec;
+            }
+            if (hasCloudMap) {
+                for (const [id, rec] of Object.entries(cloudMap)) {
+                    if (!dbData[id] && rec && typeof rec === 'object') {
+                        dbData[id] = rec;
+                    }
+                }
+            }
+        } else if (hasCloudMap) {
+            dbData = cloudMap;
+        }
+
+        if (!dbData || typeof dbData !== 'object' || Object.keys(dbData).length === 0) {
+            if (!targetChittorgarhUrl) {
+                console.log("❌ No IPO data found in cloud or local archive.");
+                return;
+            }
+            dbData = {};
         }
 
         let updated = false;
@@ -1388,11 +1540,16 @@ async function syncAllIposFromChittorgarh(targetIpoId = '', targetChittorgarhUrl
 
         if (updated) {
             console.log("\n☁️ Saving updated data back to JSONBin.io...");
-            const putPayload = {
-                ...(recordEnvelope.ipos ? recordEnvelope : {}),
-                ipos: dbData,
-                updatedAt: new Date().toISOString()
-            };
+            const envelopeExtras = {};
+            if (recordEnvelope && recordEnvelope.ipos) {
+                for (const [k, v] of Object.entries(recordEnvelope)) {
+                    if (k !== 'ipos' && k !== 'updatedAt') envelopeExtras[k] = v;
+                }
+            }
+            const { payload: putPayload, compacted, tier, bytes } = fitJsonBinPayload(dbData, envelopeExtras, MAX_JSONBIN_BYTES);
+            if (compacted) {
+                console.log(`📦 Auto-compacted JSONBin payload (Tier ${tier}): ${(bytes / 1024).toFixed(1)} KB (full master stored in ipo-data.json)`);
+            }
             await axios.put(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}`, putPayload, {
                 headers: {
                     'Content-Type': 'application/json',

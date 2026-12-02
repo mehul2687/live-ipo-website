@@ -91,22 +91,98 @@ const initialDefaultData = {
 // ==========================================
 // MASTER DATA FETCHING (Cloud & Local Sync)
 // ==========================================
+function mergePublicIpoRecords(archiveRec = {}, liveRec = {}) {
+    if (!archiveRec || typeof archiveRec !== 'object') return liveRec;
+    if (!liveRec || typeof liveRec !== 'object') return archiveRec;
+    const archMs = archiveRec.lastUpdated ? new Date(archiveRec.lastUpdated).getTime() : 0;
+    const liveMs = liveRec.lastUpdated ? new Date(liveRec.lastUpdated).getTime() : 0;
+    const merged = (liveMs >= archMs) ? { ...archiveRec, ...liveRec } : { ...liveRec, ...archiveRec };
+
+    // Keep full description & archival sub-tables from ipo-data.json if JSONBin was compacted
+    if (archiveRec.about && (!liveRec.about || (typeof liveRec.about === 'string' && liveRec.about.endsWith('...') && archiveRec.about.length > liveRec.about.length))) {
+        merged.about = archiveRec.about;
+    }
+    for (const key of ['fin', 'valuation', 'customLots', 'subApps', 'subShares', 'reservation']) {
+        if (archiveRec[key] !== undefined && (liveRec[key] === undefined || liveRec[key] === null)) {
+            merged[key] = archiveRec[key];
+        }
+    }
+    if (liveMs > archMs && Array.isArray(liveRec.subShares)) merged.subShares = liveRec.subShares;
+    if (liveMs > archMs && Array.isArray(liveRec.subApps)) merged.subApps = liveRec.subApps;
+    return merged;
+}
+
 async function getMasterIpoData() {
-    try {
-        const response = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest?t=${Date.now()}`, {
+    const fetchWithTimeout = async (url, opts = {}, ms = 7500) => {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), ms);
+        try {
+            return await fetch(url, { ...opts, signal: ctrl.signal });
+        } finally {
+            clearTimeout(tid);
+        }
+    };
+
+    let archiveData = null;
+    let jsonbinData = null;
+
+    const [archRes, binRes] = await Promise.allSettled([
+        fetchWithTimeout(`./ipo-data.json?t=${Date.now()}`, { cache: 'no-store' }, 6000),
+        fetchWithTimeout(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest?t=${Date.now()}`, {
             cache: 'no-store',
             headers: { 'X-Master-Key': API_KEY }
-        });
-        if (response.ok) {
-            const result = await response.json();
-            const cloudData = result.record?.ipos || result.record;
-            if (cloudData && typeof cloudData === 'object' && Object.keys(cloudData).length > 0) {
-                localStorage.setItem(MASTER_IPO_KEY, JSON.stringify(cloudData));
-                return cloudData;
+        }, 7000)
+    ]);
+
+    if (archRes.status === 'fulfilled' && archRes.value && archRes.value.ok) {
+        try {
+            const parsed = await archRes.value.json();
+            const d = (parsed && parsed.ipos && typeof parsed.ipos === 'object') ? parsed.ipos : parsed;
+            if (d && typeof d === 'object' && Object.keys(d).length > 0) archiveData = d;
+        } catch (_) {}
+    }
+
+    if (binRes.status === 'fulfilled' && binRes.value && binRes.value.ok) {
+        try {
+            const result = await binRes.value.json();
+            const d = result && result.record && (result.record.ipos || result.record);
+            if (d && typeof d === 'object' && Object.keys(d).length > 0) jsonbinData = d;
+        } catch (_) {}
+    }
+
+    // Fallback via Cloudflare Worker Edge Proxy if JSONBin direct read failed/timed out
+    if (!jsonbinData) {
+        try {
+            const wRes = await fetchWithTimeout(`https://liveipo-sync.mehul2687.workers.dev/cloud-data?_t=${Date.now()}`, {
+                cache: 'no-store'
+            }, 6500);
+            if (wRes.ok) {
+                const wJson = await wRes.json();
+                if (wJson && wJson.ok && wJson.ipos && typeof wJson.ipos === 'object' && Object.keys(wJson.ipos).length > 0) {
+                    jsonbinData = wJson.ipos;
+                }
+            }
+        } catch (err) {
+            console.warn("Worker /cloud-data fallback error:", err);
+        }
+    }
+
+    if (archiveData || jsonbinData) {
+        const merged = {};
+        if (archiveData) {
+            for (const [id, rec] of Object.entries(archiveData)) {
+                merged[id] = jsonbinData ? mergePublicIpoRecords(rec, jsonbinData[id]) : rec;
             }
         }
-    } catch (err) {
-        console.warn("Cloud fetch error, falling back to local storage:", err);
+        if (jsonbinData) {
+            for (const [id, rec] of Object.entries(jsonbinData)) {
+                if (!merged[id] && rec && typeof rec === 'object') merged[id] = rec;
+            }
+        }
+        if (Object.keys(merged).length > 0) {
+            localStorage.setItem(MASTER_IPO_KEY, JSON.stringify(merged));
+            return merged;
+        }
     }
 
     try {

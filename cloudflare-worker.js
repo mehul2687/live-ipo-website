@@ -1432,6 +1432,222 @@ async function dispatchFastGitHubIpoSyncIfIdle(token, minCooldownMs = 4 * 60 * 1
   }
 }
 
+const MAX_JSONBIN_BYTES = 90000;
+
+function byteLengthUtf8(str) {
+  return new TextEncoder().encode(String(str || "")).length;
+}
+
+function decodeUtf8Base64(b64) {
+  const clean = String(b64 || "").replace(/\s+/g, "");
+  const bin = atob(clean);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeUtf8Base64(str) {
+  const bytes = new TextEncoder().encode(String(str || ""));
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function sortIpoIdsForJsonBin(dbData) {
+  return Object.keys(dbData || {}).sort((a, b) => {
+    const ia = dbData[a] || {};
+    const ib = dbData[b] || {};
+    const priority = (x) => {
+      const hasOpen = x.openDate && x.openDate !== "N/A";
+      const hasList = x.listingDate && x.listingDate !== "N/A";
+      const isOut = Boolean(x.isAllotmentOut);
+      return (!isOut || !hasList || !hasOpen) ? 2 : 1;
+    };
+    const pa = priority(ia);
+    const pb = priority(ib);
+    if (pa !== pb) return pb - pa;
+    const da = String(ia.openDate || ia.closeDate || ia.listingDate || ia.lastUpdated || "");
+    const db = String(ib.openDate || ib.closeDate || ib.listingDate || ib.lastUpdated || "");
+    return db.localeCompare(da);
+  });
+}
+
+function fitJsonBinPayload(dbData, envelopeExtras = {}, maxBytes = MAX_JSONBIN_BYTES) {
+  const build = (iposObj) => ({
+    ...envelopeExtras,
+    ipos: iposObj,
+    updatedAt: new Date().toISOString()
+  });
+  const fits = (obj) => byteLengthUtf8(JSON.stringify(obj)) <= maxBytes;
+
+  const working = {};
+  for (const [k, v] of Object.entries(dbData || {})) {
+    if (v && typeof v === "object") working[k] = { ...v };
+  }
+
+  let candidate = build(working);
+  if (fits(candidate)) return { payload: candidate, compacted: false, tier: 0 };
+
+  // Tier 1: Omit default false manual* flags & null/empty strings
+  for (const id of Object.keys(working)) {
+    const o = working[id];
+    for (const k of Object.keys(o)) {
+      if (o[k] === null || o[k] === undefined || o[k] === "" || (k.startsWith("manual") && o[k] === false)) {
+        delete o[k];
+      }
+    }
+  }
+  candidate = build(working);
+  if (fits(candidate)) return { payload: candidate, compacted: true, tier: 1 };
+
+  // Tier 2: Trim long 'about' summaries to <= 160 chars (full about remains in GitHub ipo-data.json)
+  const prioritized = sortIpoIdsForJsonBin(working);
+  for (let i = prioritized.length - 1; i >= 0; i--) {
+    const o = working[prioritized[i]];
+    if (typeof o.about === "string" && o.about.length > 160) {
+      o.about = o.about.slice(0, 157).trim() + "...";
+      candidate = build(working);
+      if (fits(candidate)) return { payload: candidate, compacted: true, tier: 2 };
+    }
+  }
+
+  // Tier 3: Strip bulky archival tables on oldest listed IPOs
+  for (let i = prioritized.length - 1; i >= 0; i--) {
+    const o = working[prioritized[i]];
+    for (const heavyKey of ["about", "subApps", "customLots", "fin", "valuation"]) {
+      delete o[heavyKey];
+    }
+    candidate = build(working);
+    if (fits(candidate)) return { payload: candidate, compacted: true, tier: 3 };
+  }
+
+  // Tier 4: Retain active & most recent IPOs within JSONBin size limit (full archive stays in GitHub)
+  while (prioritized.length > 1) {
+    const oldestId = prioritized.pop();
+    delete working[oldestId];
+    candidate = build(working);
+    if (fits(candidate)) return { payload: candidate, compacted: true, tier: 4 };
+  }
+
+  return { payload: build(working), compacted: true, tier: 4 };
+}
+
+function mergeIpoRecords(fullRec = {}, cloudRec = {}) {
+  if (!fullRec || typeof fullRec !== "object") return cloudRec;
+  if (!cloudRec || typeof cloudRec !== "object") return fullRec;
+
+  const fullMs = fullRec.lastUpdated ? new Date(fullRec.lastUpdated).getTime() : 0;
+  const cloudMs = cloudRec.lastUpdated ? new Date(cloudRec.lastUpdated).getTime() : 0;
+  const merged = (cloudMs > fullMs) ? { ...fullRec, ...cloudRec } : { ...cloudRec, ...fullRec };
+
+  // Never downgrade full 'about' or archival sub-tables with compacted JSONBin summaries/omissions
+  if (fullRec.about && (!cloudRec.about || (typeof cloudRec.about === "string" && cloudRec.about.endsWith("...") && fullRec.about.length > cloudRec.about.length))) {
+    merged.about = fullRec.about;
+  }
+  for (const key of ["fin", "valuation", "customLots", "subApps", "subShares", "reservation"]) {
+    if (fullRec[key] !== undefined && (cloudRec[key] === undefined || cloudRec[key] === null)) {
+      merged[key] = fullRec[key];
+    }
+  }
+  if (fullMs && cloudMs > fullMs && Array.isArray(cloudRec.subShares)) {
+    merged.subShares = cloudRec.subShares;
+  }
+  if (fullMs && cloudMs > fullMs && Array.isArray(cloudRec.subApps)) {
+    merged.subApps = cloudRec.subApps;
+  }
+  return merged;
+}
+
+function mergeGitHubAndJsonBin(githubIpos = {}, jsonbinIpos = {}, { allowJsonBinOnlyKeys = true } = {}) {
+  const merged = {};
+  for (const [id, rec] of Object.entries(githubIpos || {})) {
+    merged[id] = mergeIpoRecords(rec, jsonbinIpos ? jsonbinIpos[id] : null);
+  }
+  if (allowJsonBinOnlyKeys && jsonbinIpos) {
+    for (const [id, rec] of Object.entries(jsonbinIpos)) {
+      if (!merged[id] && rec && typeof rec === "object") {
+        merged[id] = rec;
+      }
+    }
+  }
+  return merged;
+}
+
+async function readGitHubIpoData(env) {
+  const token = (env.GITHUB_PAT || "").trim();
+  if (!token) return { ok: false, status: 0, reason: "missing_github_pat" };
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${OWNER_REPO}/contents/ipo-data.json?ref=main&_t=${Date.now()}`,
+      {
+        headers: githubHeaders(token),
+        signal: AbortSignal.timeout(7000)
+      }
+    );
+    if (res.status === 404) {
+      return { ok: true, ipos: {}, sha: null };
+    }
+    if (!res.ok) {
+      return { ok: false, status: res.status, reason: `github_read_http_${res.status}` };
+    }
+    const meta = await res.json();
+    let rawContent = "";
+    if (meta && meta.content) {
+      rawContent = decodeUtf8Base64(meta.content);
+    } else if (meta && meta.sha) {
+      const blobRes = await fetch(
+        `https://api.github.com/repos/${OWNER_REPO}/git/blobs/${meta.sha}`,
+        { headers: githubHeaders(token), signal: AbortSignal.timeout(7000) }
+      );
+      if (!blobRes.ok) {
+        return { ok: false, status: blobRes.status, reason: `github_blob_http_${blobRes.status}` };
+      }
+      const blobJson = await blobRes.json();
+      rawContent = decodeUtf8Base64(blobJson.content);
+    }
+    const parsed = rawContent ? JSON.parse(rawContent) : {};
+    const ipos = (parsed && parsed.ipos && typeof parsed.ipos === "object") ? parsed.ipos : parsed;
+    if (!ipos || typeof ipos !== "object") {
+      return { ok: false, status: 502, reason: "invalid_github_ipo_json" };
+    }
+    return { ok: true, ipos, sha: meta.sha || null };
+  } catch (err) {
+    return { ok: false, status: 502, reason: err.message || "github_read_error" };
+  }
+}
+
+async function writeGitHubIpoData(env, dbData, commitMessage, expectedSha = null) {
+  const token = (env.GITHUB_PAT || "").trim();
+  if (!token) return { ok: false, status: 0, reason: "missing_github_pat" };
+
+  const body = {
+    message: commitMessage || "Admin panel update ipo-data.json",
+    content: encodeUtf8Base64(JSON.stringify(dbData, null, 2)),
+    branch: "main"
+  };
+  if (expectedSha) body.sha = expectedSha;
+
+  const res = await fetch(
+    `https://api.github.com/repos/${OWNER_REPO}/contents/ipo-data.json`,
+    {
+      method: "PUT",
+      headers: githubHeaders(token),
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(8000)
+    }
+  );
+  if (!res.ok) {
+    let errText = "";
+    try { errText = await res.text(); } catch (_) {}
+    return { ok: false, status: res.status, reason: `github_write_http_${res.status}`, detail: errText.slice(0, 180) };
+  }
+  return { ok: true, status: res.status };
+}
+
 function getJsonBinKey(env) {
   return (env.JSONBIN_KEY || env.ADMIN_API_KEY || "").trim() || DEFAULT_JSONBIN_KEY;
 }
@@ -1456,11 +1672,13 @@ async function readJsonBinRecord(env) {
 
 async function writeJsonBinRecord(env, envelope, dbData) {
   const binKey = getJsonBinKey(env);
-  const putPayload = {
-    ...(envelope && envelope.ipos ? envelope : {}),
-    ipos: dbData,
-    updatedAt: new Date().toISOString()
-  };
+  const envelopeExtras = {};
+  if (envelope && typeof envelope === "object" && envelope.ipos) {
+    for (const [k, v] of Object.entries(envelope)) {
+      if (k !== "ipos" && k !== "updatedAt") envelopeExtras[k] = v;
+    }
+  }
+  const { payload: putPayload, compacted, tier } = fitJsonBinPayload(dbData, envelopeExtras, MAX_JSONBIN_BYTES);
   const putRes = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
     method: "PUT",
     headers: {
@@ -1470,7 +1688,18 @@ async function writeJsonBinRecord(env, envelope, dbData) {
     body: JSON.stringify(putPayload),
     signal: AbortSignal.timeout(7000)
   });
-  return { ok: putRes.ok, status: putRes.status, payload: putPayload };
+  let errDetail = "";
+  if (!putRes.ok) {
+    try { errDetail = await putRes.text(); } catch (_) {}
+  }
+  return {
+    ok: putRes.ok,
+    status: putRes.status,
+    payload: putPayload,
+    compacted,
+    tier,
+    detail: errDetail.slice(0, 180)
+  };
 }
 
 async function runSmartScheduledSync(env, { force = false, dryRun = false } = {}) {
@@ -1506,6 +1735,7 @@ async function runSmartScheduledSync(env, { force = false, dryRun = false } = {}
     batch.map(async ipo => {
       const res = await fetchLiveSubscriptionForWorker(ipo.chittorgarhKey);
       const changed = res.data ? mergeSubscriptionIntoIpo(ipo, res.data) : false;
+      if (changed) ipo.lastUpdated = new Date().toISOString();
       return { id: ipo.id, name: ipo.name, fetched: Boolean(res.data), blocked: res.blocked, changed };
     })
   );
@@ -1577,6 +1807,7 @@ export default {
         requiresPin: Boolean((env.ADMIN_KEY || "").trim()),
         allotmentProxy: true,
         cloudProxy: true,
+        hybridArchive: true,
         smartCron: true,
         smartSchedule: "Mon-Fri 09:30-17:30 IST (5m) + 30m GitHub Sync",
         kfinAuto: true,
@@ -1589,19 +1820,26 @@ export default {
       }, 200, origin);
     }
 
-    // 1A. Reliable Edge JSONBin Proxy (bypasses Indian ISP timeouts/drops on api.jsonbin.io)
+    // 1A. Reliable Hybrid Cloud Proxy (GitHub full archive + JSONBin compacted live store)
     if (request.method === "GET" && path === "/cloud-data") {
       const auth = authorizeRequest(request, env, origin, { checkPin: false });
       if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
       try {
-        const readRes = await readJsonBinRecord(env);
-        if (!readRes.ok) {
-          return jsonResponse({ ok: false, error: readRes.reason }, 502, origin);
+        const [ghRes, jbRes] = await Promise.all([
+          readGitHubIpoData(env),
+          readJsonBinRecord(env)
+        ]);
+        if (!ghRes.ok && !jbRes.ok) {
+          return jsonResponse({ ok: false, error: jbRes.reason || ghRes.reason }, 502, origin);
         }
+        const merged = ghRes.ok
+          ? mergeGitHubAndJsonBin(ghRes.ipos, jbRes.ok ? jbRes.dbData : null, { allowJsonBinOnlyKeys: !jbRes.ok ? false : true })
+          : jbRes.dbData;
         return jsonResponse({
           ok: true,
-          ipos: readRes.dbData,
-          updatedAt: readRes.envelope.updatedAt || null
+          ipos: merged,
+          source: ghRes.ok ? (jbRes.ok ? "hybrid" : "github") : "jsonbin",
+          updatedAt: (jbRes.ok && jbRes.envelope.updatedAt) || new Date().toISOString()
         }, 200, origin);
       } catch (err) {
         return jsonResponse({ ok: false, error: err.message || "Cloud read failed" }, 502, origin);
@@ -1623,39 +1861,87 @@ export default {
       const cleanId = String(body.ipoId || "").trim().toUpperCase();
       const cleanOldId = String(body.oldIpoId || "").trim().toUpperCase();
 
-      try {
-        const readRes = await readJsonBinRecord(env);
-        if (!readRes.ok) {
-          return jsonResponse({ ok: false, error: readRes.reason }, 502, origin);
-        }
-
-        let nextData = { ...readRes.dbData };
+      const applyMutation = (baseMap) => {
+        let next = { ...(baseMap || {}) };
         if (action === "delete") {
-          if (!cleanId) return jsonResponse({ ok: false, error: "Missing ipoId for delete" }, 400, origin);
-          delete nextData[cleanId];
+          if (!cleanId) return { err: "Missing ipoId for delete" };
+          delete next[cleanId];
         } else if (action === "replace") {
           if (!body.ipos || typeof body.ipos !== "object") {
-            return jsonResponse({ ok: false, error: "Missing ipos object for replace" }, 400, origin);
+            return { err: "Missing ipos object for replace" };
           }
-          nextData = body.ipos;
+          next = { ...body.ipos };
         } else {
           if (!cleanId || !body.ipoData || typeof body.ipoData !== "object") {
-            return jsonResponse({ ok: false, error: "Missing ipoId or ipoData for upsert" }, 400, origin);
+            return { err: "Missing ipoId or ipoData for upsert" };
           }
           if (cleanOldId && cleanOldId !== cleanId) {
-            delete nextData[cleanOldId];
+            delete next[cleanOldId];
           }
-          nextData[cleanId] = body.ipoData;
+          next[cleanId] = {
+            ...body.ipoData,
+            lastUpdated: new Date().toISOString()
+          };
+        }
+        return { next };
+      };
+
+      try {
+        const [ghRead, jbRead] = await Promise.all([
+          readGitHubIpoData(env),
+          readJsonBinRecord(env)
+        ]);
+        if (!ghRead.ok && !jbRead.ok) {
+          return jsonResponse({ ok: false, error: jbRead.reason || ghRead.reason }, 502, origin);
         }
 
-        const writeRes = await writeJsonBinRecord(env, readRes.envelope, nextData);
-        if (!writeRes.ok) {
-          return jsonResponse({ ok: false, error: `jsonbin_write_http_${writeRes.status}` }, 502, origin);
+        const baseMerged = ghRead.ok
+          ? mergeGitHubAndJsonBin(ghRead.ipos, jbRead.ok ? jbRead.dbData : null, { allowJsonBinOnlyKeys: action !== "delete" })
+          : jbRead.dbData;
+
+        const mutated = applyMutation(baseMerged);
+        if (mutated.err) {
+          return jsonResponse({ ok: false, error: mutated.err }, 400, origin);
         }
+        let nextData = mutated.next;
+
+        // 1. Write full 100% uncompressed record to GitHub ipo-data.json (retry once on 409 SHA conflict)
+        let ghWrite = { ok: false, reason: ghRead.reason || "skipped" };
+        if (token) {
+          const commitMsg = action === "delete"
+            ? `Admin delete IPO ${cleanId}`
+            : `Admin update ${cleanId || "IPO data"}`;
+          ghWrite = await writeGitHubIpoData(env, nextData, commitMsg, ghRead.ok ? ghRead.sha : null);
+          if (!ghWrite.ok && ghWrite.status === 409) {
+            const freshGh = await readGitHubIpoData(env);
+            if (freshGh.ok) {
+              const reMutated = applyMutation(mergeGitHubAndJsonBin(freshGh.ipos, nextData, { allowJsonBinOnlyKeys: action !== "delete" }));
+              if (!reMutated.err) {
+                nextData = reMutated.next;
+                ghWrite = await writeGitHubIpoData(env, nextData, commitMsg, freshGh.sha);
+              }
+            }
+          }
+        }
+
+        // 2. Write auto-compacted <= 90KB mirror to JSONBin (preserves Android & Smart Cron compatibility)
+        const jbWrite = await writeJsonBinRecord(env, jbRead.ok ? jbRead.envelope : {}, nextData);
+
+        if (!ghWrite.ok && !jbWrite.ok) {
+          return jsonResponse({
+            ok: false,
+            error: `Cloud save failed (JSONBin HTTP ${jbWrite.status}: ${jbWrite.detail || "error"}; GitHub: ${ghWrite.reason || "error"})`
+          }, 502, origin);
+        }
+
         return jsonResponse({
           ok: true,
           ipos: nextData,
-          updatedAt: writeRes.payload.updatedAt
+          githubSaved: ghWrite.ok,
+          jsonbinSaved: jbWrite.ok,
+          jsonbinCompacted: Boolean(jbWrite.compacted),
+          jsonbinTier: jbWrite.tier || 0,
+          updatedAt: jbWrite.payload.updatedAt
         }, 200, origin);
       } catch (err) {
         return jsonResponse({ ok: false, error: err.message || "Cloud write failed" }, 502, origin);

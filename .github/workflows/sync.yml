@@ -77,6 +77,6 @@ jobs:
             echo "✓ No data changes to commit. Everything up to date."
           else
             git commit -m "Auto sync daily market data [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-            git pull --rebase origin main || true
+            git pull --rebase -X theirs origin main || { git rebase --abort || true; }
             git push origin main || git push origin main --force-with-lease || echo "⚠️ Push failed, will retry on next schedule"
           fi

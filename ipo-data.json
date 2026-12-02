@@ -3653,7 +3653,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:16.164Z"
   },
   "WRD524": {
     "id": "WRD524",
@@ -3822,7 +3823,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:17.074Z"
   },
   "MCD464": {
     "id": "MCD464",
@@ -3991,7 +3993,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:16.171Z"
   },
   "SSG668": {
     "id": "SSG668",
@@ -4146,10 +4149,10 @@
     "regMobile": "011-2638728182",
     "regEmail": "ipo@masserv.com",
     "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
+    "nseCode": "SHREESIDHI",
+    "isinCode": "INE1NVJ01026",
+    "mcScId": "SSG03",
+    "listingPriceNse": 141,
     "listingPriceBse": null,
     "estPrice": "",
     "bookProfit": "",
@@ -4160,7 +4163,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:17.661Z"
   },
   "AJP633": {
     "id": "AJP633",
@@ -4214,28 +4218,28 @@
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 566400,
+        "app": 6598400
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 432000,
+        "app": 2554400
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 288000,
+        "app": 1809600
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 144000,
+        "app": 744800
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 1011200,
+        "app": 7588800
       },
       {
         "cat": "Employee",
@@ -4329,7 +4333,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:16.547Z"
   },
   "FFH959": {
     "id": "FFH959",
@@ -4367,17 +4372,17 @@
       {
         "category": "QIB",
         "percentage": "75.00%",
-        "shares": "1,41,65,804"
+        "shares": "1,41,65,805"
       },
       {
         "category": "NII (HNI)",
         "percentage": "15.00%",
-        "shares": "28,33,161"
+        "shares": "28,33,160"
       },
       {
         "category": "Retail",
         "percentage": "10.00%",
-        "shares": "18,88,774"
+        "shares": "18,88,773"
       }
     ],
     "subShares": [
@@ -4483,9 +4488,9 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "foodlink.ipo@in.mpms.mufg.com",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
+    "bseCode": "545033",
+    "nseCode": "FOODLINK",
+    "isinCode": "INE0PJD01021",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -4498,7 +4503,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:23.576Z"
   },
   "MRD855": {
     "id": "MRD855",
@@ -4535,42 +4541,45 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "50.00%",
+        "shares": "36,38,491"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.00%",
+        "shares": "10,91,547"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "35.00%",
+        "shares": "25,46,943"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 1455401,
+        "app": 15444414
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 1091547,
+        "app": 65999766
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 727698,
+        "app": 41902158
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 363849,
+        "app": 24097608
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 2546943,
+        "app": 78401355
       },
       {
         "cat": "Employee",
@@ -4664,7 +4673,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:18.028Z"
   },
   "ME(788": {
     "id": "ME(788",
@@ -4706,42 +4716,45 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "49.94%",
+        "shares": "1,34,84,700"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.04%",
+        "shares": "40,60,800"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "35.02%",
+        "shares": "94,54,500"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 5394600,
+        "app": 4151700
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 4060800,
+        "app": 53108100
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 2707200,
+        "app": 29514600
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 1353600,
+        "app": 23593500
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 9454500,
+        "app": 96261975
       },
       {
         "cat": "Employee",
@@ -4830,7 +4843,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:18.026Z"
   },
   "ATI446": {
     "id": "ATI446",
@@ -4892,7 +4906,7 @@
       {
         "cat": "NII",
         "off": 1711200,
-        "app": 1033200
+        "app": 2036400
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4907,7 +4921,7 @@
       {
         "cat": "Retail",
         "off": 1708800,
-        "app": 2536800
+        "app": 4135200
       },
       {
         "cat": "Employee",
@@ -4998,7 +5012,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:18.527Z"
   },
   "IPO327": {
     "id": "IPO327",
@@ -5167,7 +5182,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:18.024Z"
   },
   "IPO156": {
     "id": "IPO156",
@@ -5208,47 +5224,50 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "50.00%",
+        "shares": "3,59,79,729"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.00%",
+        "shares": "1,07,93,919"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "35.00%",
+        "shares": "2,51,85,811"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 14391892,
+        "app": 6351615
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 10793919,
+        "app": 310635
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 7195946,
+        "app": 122715
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 3597973,
+        "app": 187920
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 25185811,
+        "app": 2484135
       },
       {
         "cat": "Employee",
-        "off": 0,
-        "app": 0
+        "off": 123762,
+        "app": 56565
       },
       {
         "cat": "Shareholder",
@@ -5333,7 +5352,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:23.959Z"
   },
   "IPO970": {
     "id": "IPO970",
@@ -5500,7 +5520,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-02T16:42:24.096Z"
   },
   "SBT992": {
     "id": "SBT992",
@@ -5517,20 +5538,11 @@
     "totalSize": "14,50,800 shares (agg. up to ₹16.54 Cr)",
     "freshIssue": "13,77,600 shares (agg. up to ₹15.70 Cr)",
     "ofs": "N/A",
-    "listingAt": "NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
+    "listingAt": "NSE SME",
     "openDate": "2026-12-04",
     "closeDate": "2026-12-08",
     "allotmentDate": "2026-12-09",
     "listingDate": "2026-12-11",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shree-balajee-tapes-packaging-ipo/3232/",
     "isAllotmentOut": false,
     "registrarUrl": "https://www.masserv.com/opt.asp",
@@ -5660,6 +5672,16 @@
       }
     },
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-02T16:42:24.858Z",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -5667,7 +5689,6 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T15:53:28.393Z"
+    "manualLockAll": false
   }
 }

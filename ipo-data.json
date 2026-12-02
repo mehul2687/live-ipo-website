@@ -5501,5 +5501,15 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "SBT992": {
+    "id": "SBT992",
+    "name": "Shree Balajee Tapes Packaging IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/shree-balajee-tapes-packaging-ipo/3232/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-02T15:52:28.483Z"
   }
 }

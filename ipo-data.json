@@ -3348,7 +3348,7 @@
     "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/bombay-coated-and-special-steels-ipo/2671/",
     "isAllotmentOut": true,
-    "registrarUrl": "",
+    "registrarUrl": "https://ipostatus.kfintech.com/",
     "valuation": {
       "eps": "9.60",
       "pe": "8.54",
@@ -3360,15 +3360,18 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "50.00%",
+        "shares": "1,11,62,060"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.00%",
+        "shares": "33,48,618"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "35.00%",
+        "shares": "78,13,442"
       }
     ],
     "subShares": [
@@ -3476,7 +3479,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "einward.ris@kfintech.com"
   },
   "CCP285": {
     "id": "CCP285",

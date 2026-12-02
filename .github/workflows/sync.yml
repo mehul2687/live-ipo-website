@@ -11,6 +11,11 @@ on:
         required: false
         default: ''
         type: string
+      target_chittorgarh_url:
+        description: 'Optional Chittorgarh URL/key for self-healing single-IPO sync'
+        required: false
+        default: ''
+        type: string
       sync_mode:
         description: 'Sync scope: ipos (fast) or all'
         required: false
@@ -44,10 +49,15 @@ jobs:
       - name: Run sync script
         env:
           TARGET_IPO_ID: ${{ github.event.inputs.target_ipo_id || '' }}
+          TARGET_CHITTORGARH_URL: ${{ github.event.inputs.target_chittorgarh_url || '' }}
           SYNC_MODE: ${{ github.event.inputs.sync_mode || 'all' }}
         run: |
-          if [ -n "$TARGET_IPO_ID" ]; then
+          if [ -n "$TARGET_IPO_ID" ] && [ -n "$TARGET_CHITTORGARH_URL" ]; then
+            node sync-cron.js --once --ipo="$TARGET_IPO_ID" --chittorgarh="$TARGET_CHITTORGARH_URL"
+          elif [ -n "$TARGET_IPO_ID" ]; then
             node sync-cron.js --once --ipo="$TARGET_IPO_ID"
+          elif [ -n "$TARGET_CHITTORGARH_URL" ]; then
+            node sync-cron.js --once --chittorgarh="$TARGET_CHITTORGARH_URL"
           elif [ "$SYNC_MODE" = "ipos" ]; then
             node sync-cron.js --once --ipos-only
           else

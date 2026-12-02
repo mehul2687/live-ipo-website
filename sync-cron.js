@@ -1262,54 +1262,106 @@ async function syncSingleIpoRecord(ipo, istTodayStr) {
     return updated;
 }
 
-async function syncAllIposFromChittorgarh(targetIpoId = '') {
+function extractChittorgarhTargetParts(rawUrl = '') {
+    const clean = String(rawUrl || '').trim();
+    const numMatch = clean.match(/\/(\d+)\/?(?:\?|#|$)/);
+    const slugMatch = clean.match(/\/ipo\/([^\/]+)/i);
+    return {
+        raw: clean,
+        numId: numMatch ? numMatch[1] : '',
+        slug: slugMatch ? slugMatch[1].toLowerCase() : ''
+    };
+}
+
+async function syncAllIposFromChittorgarh(targetIpoId = '', targetChittorgarhUrl = '') {
     try {
         console.log("🔄 Fetching Master IPO data from JSONBin.io...");
         const response = await axios.get(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}/latest?t=${Date.now()}`, {
             headers: { 'X-Master-Key': ADMIN_API_KEY }
         });
 
-        let dbData = response.data.record.ipos || response.data.record;
-        if (!dbData) {
+        const recordEnvelope = (response.data && response.data.record && typeof response.data.record === 'object')
+            ? response.data.record
+            : {};
+        let dbData = recordEnvelope.ipos || response.data.record;
+        if (!dbData || typeof dbData !== 'object') {
             console.log("❌ No IPO data found in cloud.");
             return;
         }
 
         let updated = false;
         const istTodayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+        const cleanTargetId = String(targetIpoId || '').trim().toUpperCase();
+        const cleanTargetUrl = String(targetChittorgarhUrl || '').trim();
 
-        if (targetIpoId) {
-            let matchedKey = Object.keys(dbData).find(k => k.toUpperCase() === targetIpoId.toUpperCase());
+        if (cleanTargetId || cleanTargetUrl) {
+            let matchedKey = cleanTargetId
+                ? Object.keys(dbData).find(k => k.toUpperCase() === cleanTargetId)
+                : '';
 
-            // 1. Prefix initials match (e.g. 'CCP' matches 'CCP285' or 'CCP205')
-            if (!matchedKey) {
-                const prefix = targetIpoId.replace(/\d+$/, '').toUpperCase();
-                if (prefix && prefix.length >= 2) {
-                    matchedKey = Object.keys(dbData).find(k => k.toUpperCase().startsWith(prefix));
+            // 1. If a Chittorgarh URL was supplied without an ID, match existing IPO by URL/numeric ID/slug
+            if (!matchedKey && cleanTargetUrl && !cleanTargetId) {
+                const { numId, slug } = extractChittorgarhTargetParts(cleanTargetUrl);
+                matchedKey = Object.keys(dbData).find(k => {
+                    const u = String(dbData[k]?.chittorgarhKey || dbData[k]?.chittorgarh_key || '').trim();
+                    if (!u) return false;
+                    if (u.toLowerCase() === cleanTargetUrl.toLowerCase()) return true;
+                    if (numId && new RegExp(`/${numId}(?:/|$)`).test(u)) return true;
+                    if (slug && u.toLowerCase().includes(slug)) return true;
+                    return false;
+                });
+            }
+
+            // 2. Prefix initials match ONLY when bare initials are passed (never generic 'IPO' or codes with trailing digits like 'IPO880')
+            if (!matchedKey && cleanTargetId && !/\d+$/.test(cleanTargetId) && cleanTargetId.length >= 2 && cleanTargetId !== 'IPO') {
+                matchedKey = Object.keys(dbData).find(k => k.toUpperCase().startsWith(cleanTargetId));
+            }
+
+            // 3. Explicit numeric/slug/name lookup ONLY when caller didn't pass a Chittorgarh URL to create a missing IPO
+            if (!matchedKey && cleanTargetId && !cleanTargetUrl) {
+                const isGeneratedCode = /^(?:IPO|[A-Z]{2,4})\d+$/.test(cleanTargetId);
+                if (/^\d{3,}$/.test(cleanTargetId)) {
+                    matchedKey = Object.keys(dbData).find(k => {
+                        const u = String(dbData[k]?.chittorgarhKey || dbData[k]?.chittorgarh_key || '').toLowerCase();
+                        return new RegExp(`/${cleanTargetId}(?:/|$)`).test(u);
+                    });
+                } else if (!isGeneratedCode && cleanTargetId.length >= 4) {
+                    matchedKey = Object.keys(dbData).find(k => {
+                        const u = String(dbData[k]?.chittorgarhKey || dbData[k]?.chittorgarh_key || '').toLowerCase();
+                        const n = String(dbData[k]?.name || '').toLowerCase();
+                        return u.includes(cleanTargetId.toLowerCase()) || n.includes(cleanTargetId.toLowerCase());
+                    });
                 }
             }
 
-            // 2. Chittorgarh URL match
-            if (!matchedKey) {
-                matchedKey = Object.keys(dbData).find(k => {
-                    const u = (dbData[k].chittorgarhKey || dbData[k].chittorgarh_key || '').toLowerCase();
-                    return u.includes(targetIpoId.toLowerCase());
-                });
-            }
-
-            // 3. Name match
-            if (!matchedKey) {
-                matchedKey = Object.keys(dbData).find(k => {
-                    const n = (dbData[k].name || '').toLowerCase();
-                    return n.includes(targetIpoId.toLowerCase());
-                });
-            }
-
             if (matchedKey) {
-                console.log(`🎯 Fast Single-IPO Sync mode for: ${matchedKey} (requested: ${targetIpoId})`);
-                updated = await syncSingleIpoRecord(dbData[matchedKey], istTodayStr);
+                if (cleanTargetUrl && !dbData[matchedKey].chittorgarhKey && !dbData[matchedKey].chittorgarh_key) {
+                    dbData[matchedKey].chittorgarhKey = cleanTargetUrl;
+                    updated = true;
+                }
+                console.log(`🎯 Fast Single-IPO Sync mode for: ${matchedKey} (requested: ${cleanTargetId || cleanTargetUrl})`);
+                const synced = await syncSingleIpoRecord(dbData[matchedKey], istTodayStr);
+                if (synced) updated = true;
+            } else if (cleanTargetUrl) {
+                const newId = cleanTargetId || ('IPO' + Math.floor(100 + Math.random() * 900));
+                const { slug } = extractChittorgarhTargetParts(cleanTargetUrl);
+                const fallbackName = slug
+                    ? slug.replace(/-ipo$/i, '').split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + ' IPO Details'
+                    : 'New IPO';
+                dbData[newId] = {
+                    id: newId,
+                    name: 'New IPO',
+                    chittorgarhKey: cleanTargetUrl,
+                    type: 'Mainboard'
+                };
+                console.log(`🆕 Creating & syncing missing target IPO ${newId} from Chittorgarh URL: ${cleanTargetUrl}`);
+                await syncSingleIpoRecord(dbData[newId], istTodayStr);
+                if (!dbData[newId].name || dbData[newId].name === 'New IPO') {
+                    dbData[newId].name = fallbackName;
+                }
+                updated = true;
             } else {
-                console.warn(`⚠️ Target IPO ID "${targetIpoId}" not directly found in JSONBin. Auto-syncing active IPOs as fallback...`);
+                console.warn(`⚠️ Target IPO ID "${cleanTargetId}" not found in JSONBin (skipping unsafe fallback prefix match). Auto-syncing active IPOs instead...`);
                 const activeIds = Object.keys(dbData).filter(id => !isIpoHistoricalComplete(dbData[id], istTodayStr));
                 for (const id of activeIds) {
                     const r = await syncSingleIpoRecord(dbData[id], istTodayStr);
@@ -1336,10 +1388,12 @@ async function syncAllIposFromChittorgarh(targetIpoId = '') {
 
         if (updated) {
             console.log("\n☁️ Saving updated data back to JSONBin.io...");
-            await axios.put(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}`, {
+            const putPayload = {
+                ...(recordEnvelope.ipos ? recordEnvelope : {}),
                 ipos: dbData,
                 updatedAt: new Date().toISOString()
-            }, {
+            };
+            await axios.put(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}`, putPayload, {
                 headers: {
                     'Content-Type': 'application/json',
                     'X-Master-Key': ADMIN_API_KEY
@@ -1359,8 +1413,12 @@ async function syncAllIposFromChittorgarh(targetIpoId = '') {
 const args = process.argv.slice(2);
 const runOnce = args.includes('--once') || args.includes('-1');
 const ipoArg = args.find(a => a.startsWith('--ipo='));
-const cliTargetIpoId = ipoArg ? ipoArg.split('=')[1].trim().toUpperCase() : '';
-const iposOnly = args.includes('--ipos-only') || Boolean(cliTargetIpoId);
+const cliTargetIpoId = ipoArg ? ipoArg.slice('--ipo='.length).trim().toUpperCase() : '';
+const chittorgarhArg = args.find(a => a.startsWith('--chittorgarh='));
+const cliTargetChittorgarhUrl = chittorgarhArg
+    ? chittorgarhArg.slice('--chittorgarh='.length).trim()
+    : String(process.env.TARGET_CHITTORGARH_URL || '').trim();
+const iposOnly = args.includes('--ipos-only') || Boolean(cliTargetIpoId) || Boolean(cliTargetChittorgarhUrl);
 
 let intervalMinutes = 1;
 const intervalArgIndex = args.findIndex(arg => arg === '--interval' || arg === '-i');
@@ -1384,7 +1442,7 @@ async function executeSync() {
     console.log(`======================================================`);
 
     try {
-        await syncAllIposFromChittorgarh(cliTargetIpoId);
+        await syncAllIposFromChittorgarh(cliTargetIpoId, cliTargetChittorgarhUrl);
         if (!iposOnly) {
             try {
                 await fetchAndSaveFiiDiiData();

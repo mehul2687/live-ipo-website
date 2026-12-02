@@ -1432,6 +1432,47 @@ async function dispatchFastGitHubIpoSyncIfIdle(token, minCooldownMs = 4 * 60 * 1
   }
 }
 
+function getJsonBinKey(env) {
+  return (env.JSONBIN_KEY || env.ADMIN_API_KEY || "").trim() || DEFAULT_JSONBIN_KEY;
+}
+
+async function readJsonBinRecord(env) {
+  const binKey = getJsonBinKey(env);
+  const binRes = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest?t=${Date.now()}`, {
+    headers: { "X-Master-Key": binKey },
+    signal: AbortSignal.timeout(7000)
+  });
+  if (!binRes.ok) {
+    return { ok: false, status: binRes.status, reason: `jsonbin_read_http_${binRes.status}` };
+  }
+  const binJson = await binRes.json();
+  const envelope = binJson && binJson.record && typeof binJson.record === "object" ? binJson.record : {};
+  const dbData = envelope.ipos || envelope;
+  if (!dbData || typeof dbData !== "object") {
+    return { ok: false, status: 502, reason: "invalid_jsonbin_record" };
+  }
+  return { ok: true, envelope, dbData };
+}
+
+async function writeJsonBinRecord(env, envelope, dbData) {
+  const binKey = getJsonBinKey(env);
+  const putPayload = {
+    ...(envelope && envelope.ipos ? envelope : {}),
+    ipos: dbData,
+    updatedAt: new Date().toISOString()
+  };
+  const putRes = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Master-Key": binKey
+    },
+    body: JSON.stringify(putPayload),
+    signal: AbortSignal.timeout(7000)
+  });
+  return { ok: putRes.ok, status: putRes.status, payload: putPayload };
+}
+
 async function runSmartScheduledSync(env, { force = false, dryRun = false } = {}) {
   const clock = getIstClock();
   if (!force && !clock.isMarketHours) {
@@ -1443,26 +1484,11 @@ async function runSmartScheduledSync(env, { force = false, dryRun = false } = {}
     };
   }
 
-  const binKey = (env.JSONBIN_KEY || env.ADMIN_API_KEY || "").trim() || DEFAULT_JSONBIN_KEY;
-  const binRes = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest?t=${Date.now()}`, {
-    headers: { "X-Master-Key": binKey },
-    signal: AbortSignal.timeout(7000)
-  });
-
-  if (!binRes.ok) {
-    return {
-      ok: false,
-      reason: `jsonbin_read_http_${binRes.status}`,
-      clock
-    };
+  const readRes = await readJsonBinRecord(env);
+  if (!readRes.ok) {
+    return { ok: false, reason: readRes.reason, clock };
   }
-
-  const binJson = await binRes.json();
-  const envelope = binJson && binJson.record && typeof binJson.record === "object" ? binJson.record : {};
-  const dbData = envelope.ipos || envelope;
-  if (!dbData || typeof dbData !== "object") {
-    return { ok: false, reason: "invalid_jsonbin_record", clock };
-  }
+  const { envelope, dbData } = readRes;
 
   const { liveSubIpos, needsFullSyncIpos } = selectActiveMarketIpos(dbData, clock.todayStr);
   if (liveSubIpos.length === 0 && needsFullSyncIpos.length === 0) {
@@ -1489,21 +1515,8 @@ async function runSmartScheduledSync(env, { force = false, dryRun = false } = {}
 
   let jsonbinUpdated = false;
   if (updatedIds.length > 0 && !dryRun) {
-    const putPayload = {
-      ...(envelope.ipos ? envelope : {}),
-      ipos: dbData,
-      updatedAt: new Date().toISOString()
-    };
-    const putRes = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Master-Key": binKey
-      },
-      body: JSON.stringify(putPayload),
-      signal: AbortSignal.timeout(7000)
-    });
-    jsonbinUpdated = putRes.ok;
+    const writeRes = await writeJsonBinRecord(env, envelope, dbData);
+    jsonbinUpdated = writeRes.ok;
   }
 
   let githubFallback = null;
@@ -1563,6 +1576,7 @@ export default {
         hasToken: Boolean(token),
         requiresPin: Boolean((env.ADMIN_KEY || "").trim()),
         allotmentProxy: true,
+        cloudProxy: true,
         smartCron: true,
         smartSchedule: "Mon-Fri 09:30-17:30 IST (5m) + 30m GitHub Sync",
         kfinAuto: true,
@@ -1573,6 +1587,79 @@ export default {
         masAuto: true,
         repo: OWNER_REPO
       }, 200, origin);
+    }
+
+    // 1A. Reliable Edge JSONBin Proxy (bypasses Indian ISP timeouts/drops on api.jsonbin.io)
+    if (request.method === "GET" && path === "/cloud-data") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      try {
+        const readRes = await readJsonBinRecord(env);
+        if (!readRes.ok) {
+          return jsonResponse({ ok: false, error: readRes.reason }, 502, origin);
+        }
+        return jsonResponse({
+          ok: true,
+          ipos: readRes.dbData,
+          updatedAt: readRes.envelope.updatedAt || null
+        }, 200, origin);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || "Cloud read failed" }, 502, origin);
+      }
+    }
+
+    if (request.method === "POST" && path === "/cloud-upsert") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+
+      let body = {};
+      try {
+        body = await request.json();
+      } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+
+      const action = String(body.action || "upsert").trim().toLowerCase();
+      const cleanId = String(body.ipoId || "").trim().toUpperCase();
+      const cleanOldId = String(body.oldIpoId || "").trim().toUpperCase();
+
+      try {
+        const readRes = await readJsonBinRecord(env);
+        if (!readRes.ok) {
+          return jsonResponse({ ok: false, error: readRes.reason }, 502, origin);
+        }
+
+        let nextData = { ...readRes.dbData };
+        if (action === "delete") {
+          if (!cleanId) return jsonResponse({ ok: false, error: "Missing ipoId for delete" }, 400, origin);
+          delete nextData[cleanId];
+        } else if (action === "replace") {
+          if (!body.ipos || typeof body.ipos !== "object") {
+            return jsonResponse({ ok: false, error: "Missing ipos object for replace" }, 400, origin);
+          }
+          nextData = body.ipos;
+        } else {
+          if (!cleanId || !body.ipoData || typeof body.ipoData !== "object") {
+            return jsonResponse({ ok: false, error: "Missing ipoId or ipoData for upsert" }, 400, origin);
+          }
+          if (cleanOldId && cleanOldId !== cleanId) {
+            delete nextData[cleanOldId];
+          }
+          nextData[cleanId] = body.ipoData;
+        }
+
+        const writeRes = await writeJsonBinRecord(env, readRes.envelope, nextData);
+        if (!writeRes.ok) {
+          return jsonResponse({ ok: false, error: `jsonbin_write_http_${writeRes.status}` }, 502, origin);
+        }
+        return jsonResponse({
+          ok: true,
+          ipos: nextData,
+          updatedAt: writeRes.payload.updatedAt
+        }, 200, origin);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || "Cloud write failed" }, 502, origin);
+      }
     }
 
     // 1B. Manual test/trigger endpoint for Smart Market-Aware Sync (PIN / origin protected)
@@ -1721,11 +1808,15 @@ export default {
       } catch (_) {}
 
       const cleanId = String(body.targetIpoId || "").trim().toUpperCase();
+      const cleanUrl = String(body.targetChittorgarhUrl || "").trim();
       const inputs = {
-        sync_mode: cleanId ? "single" : String(body.syncMode || "all")
+        sync_mode: (cleanId || cleanUrl) ? "single" : String(body.syncMode || "all")
       };
       if (cleanId) {
         inputs.target_ipo_id = cleanId;
+      }
+      if (cleanUrl) {
+        inputs.target_chittorgarh_url = cleanUrl;
       }
 
       const dispatchStartedAt = Date.now() - 8000;

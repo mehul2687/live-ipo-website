@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return null;
             }
 
-            let dbData = await fetchAdminDataFromCloud();
+            let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
 
             // જો એડિટ કરતી વખતે યુઝરે આઈડી બદલ્યો હોય, તો જૂનો આઈડી ડીલીટ કરવો જેથી ડુપ્લિકેટ ન બને
             if (currentEditingId && currentEditingId !== ipoId) {
@@ -290,10 +290,18 @@ document.addEventListener('DOMContentLoaded', async () => {
                 manualLockAll: document.getElementById('lock_manual_all')?.checked || false
             };
 
+            const oldEditingId = (currentEditingId && currentEditingId !== ipoId) ? currentEditingId : '';
             dbData[ipoId] = ipoData;
             
             // ક્લાઉડ અને લોકલસ્ટોરેજ બંનેમાં સેવ કરો
-            await saveAdminDataToCloud(dbData);
+            await saveAdminDataToCloud(dbData, {
+                upsertMeta: {
+                    action: 'upsert',
+                    ipoId,
+                    ipoData,
+                    oldIpoId: oldEditingId
+                }
+            });
             currentEditingId = ipoId;
 
             if (!silent && !window._isSaveAndSyncTriggered) {
@@ -316,30 +324,70 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 // ==========================================
-// JSONBIN.IO CLOUD SYNC FUNCTIONS
+// JSONBIN.IO CLOUD SYNC FUNCTIONS (+ WORKER EDGE FALLBACK)
 // ==========================================
-async function fetchAdminDataFromCloud() {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-        const response = await fetch(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}/latest?t=${Date.now()}`, {
+        return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function fetchAdminDataFromCloud({ strictCloud = false } = {}) {
+    window._lastCloudFetchOk = false;
+    window._lastCloudFetchSource = 'none';
+
+    try {
+        const response = await fetchWithTimeout(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}/latest?t=${Date.now()}`, {
             cache: 'no-store',
             headers: { 'X-Master-Key': ADMIN_API_KEY }
-        });
+        }, 8000);
         if (response.ok) {
             const result = await response.json();
             if (result.record && result.record.ghToken) {
                 window._cloudToken = result.record.ghToken;
             }
-            const cloudData = result.record.ipos || result.record;
+            const cloudData = result.record && (result.record.ipos || result.record);
             if (cloudData && typeof cloudData === 'object' && Object.keys(cloudData).length > 0) {
                 localStorage.setItem('live_ipo_master_cloud_data', JSON.stringify(cloudData));
+                window._lastCloudFetchOk = true;
+                window._lastCloudFetchSource = 'jsonbin';
                 return cloudData;
             }
         }
     } catch (err) {
-        console.error("Cloud fetch error, falling back to local storage:", err);
+        console.warn("Direct JSONBin read failed, trying Cloudflare Worker fallback:", err.message || err);
     }
-    
-    let local = JSON.parse(localStorage.getItem('live_ipo_master_cloud_data'));
+
+    // Fallback via Cloudflare Worker Edge Proxy (bypasses Indian ISP timeouts/blocks on api.jsonbin.io)
+    try {
+        const wRes = await fetchWithTimeout(`${SYNC_WORKER_URL}/cloud-data?_t=${Date.now()}`, {
+            cache: 'no-store'
+        }, 8000);
+        if (wRes.ok) {
+            const wJson = await wRes.json();
+            if (wJson && wJson.ok && wJson.ipos && typeof wJson.ipos === 'object' && Object.keys(wJson.ipos).length > 0) {
+                localStorage.setItem('live_ipo_master_cloud_data', JSON.stringify(wJson.ipos));
+                window._lastCloudFetchOk = true;
+                window._lastCloudFetchSource = 'worker';
+                return wJson.ipos;
+            }
+        }
+    } catch (wErr) {
+        console.warn("Worker /cloud-data fallback unavailable:", wErr.message || wErr);
+    }
+
+    if (strictCloud) {
+        throw new Error('ક્લાઉડ ડેટાબેઝ (JSONBin) સાથે કનેક્ટ થઈ શક્યું નથી. જૂના લોકલ ડેટાથી ક્લાઉડ ઓવરરાઈટ ન થાય તે માટે પ્રક્રિયા રોકી દેવામાં આવી છે — થોડીવાર પછી ફરી પ્રયાસ કરો.');
+    }
+
+    let local = null;
+    try {
+        local = JSON.parse(localStorage.getItem('live_ipo_master_cloud_data'));
+    } catch (_) {}
     if (local && Object.keys(local).length > 0) return local;
 
     // Default Fallback
@@ -362,27 +410,77 @@ async function fetchAdminDataFromCloud() {
     };
 }
 
-async function saveAdminDataToCloud(dbData) {
+async function saveAdminDataToCloud(dbData, { upsertMeta = null } = {}) {
     localStorage.setItem('live_ipo_master_cloud_data', JSON.stringify(dbData));
-    try {
-        const payload = {
-            ipos: dbData,
-            updatedAt: new Date().toISOString()
-        };
-        if (window._cloudToken) {
-            payload.ghToken = window._cloudToken;
-        }
-        await fetch(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}`, {
+
+    const payload = {
+        ipos: dbData,
+        updatedAt: new Date().toISOString()
+    };
+    if (window._cloudToken) {
+        payload.ghToken = window._cloudToken;
+    }
+
+    const tryDirectJsonBinPut = async () => {
+        const res = await fetchWithTimeout(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
                 'X-Master-Key': ADMIN_API_KEY
             },
             body: JSON.stringify(payload)
-        });
-    } catch (err) {
-        console.error("Cloud sync error during save:", err);
+        }, 9000);
+        if (!res.ok) {
+            throw new Error(`JSONBin HTTP ${res.status}`);
+        }
+        return { ok: true, source: 'jsonbin' };
+    };
+
+    try {
+        return await tryDirectJsonBinPut();
+    } catch (firstErr) {
+        console.warn("Primary JSONBin save failed, retrying once...", firstErr.message || firstErr);
+        await new Promise(r => setTimeout(r, 1000));
+        try {
+            return await tryDirectJsonBinPut();
+        } catch (retryErr) {
+            console.warn("Direct JSONBin retry failed, trying Cloudflare Worker /cloud-upsert...", retryErr.message || retryErr);
+        }
     }
+
+    // Fallback atomic save through Cloudflare Worker Edge Proxy
+    try {
+        const headers = { 'Content-Type': 'application/json' };
+        const pin = getStoredAdminPin();
+        if (pin) headers['x-admin-key'] = pin;
+
+        const body = (upsertMeta && upsertMeta.action)
+            ? upsertMeta
+            : { action: 'replace', ipos: dbData };
+
+        const wRes = await fetchWithTimeout(`${SYNC_WORKER_URL}/cloud-upsert`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(body)
+        }, 10000);
+
+        let wJson = {};
+        try { wJson = await wRes.json(); } catch (_) {}
+
+        if (wRes.ok && wJson && wJson.ok) {
+            if (wJson.ipos && typeof wJson.ipos === 'object') {
+                localStorage.setItem('live_ipo_master_cloud_data', JSON.stringify(wJson.ipos));
+            }
+            return { ok: true, source: 'worker', ipos: wJson.ipos || dbData };
+        }
+        if (wRes.status === 401) {
+            localStorage.removeItem(SYNC_ADMIN_PIN_KEY);
+        }
+    } catch (wErr) {
+        console.warn("Worker /cloud-upsert fallback error:", wErr.message || wErr);
+    }
+
+    throw new Error('ક્લાઉડ ડેટાબેઝ (JSONBin) પર ડેટા સેવ થઈ શક્યો નથી. ઇન્ટરનેટ / VPN અથવા Cloudflare Worker (/cloud-upsert) અપડેટ ચકાસો.');
 }
 
 // ==========================================
@@ -617,19 +715,25 @@ window.handleAdminSearch = function(val) {
 
 // ડેશબોર્ડ ટેબલ પરથી જ ડાયરેક્ટ GMP અને અલોટમેન્ટ સેવ કરવા માટે
 async function quickSaveFromDashboard(ipoId) {
-    let dbData = await fetchAdminDataFromCloud();
-    if (!dbData[ipoId]) return;
+    try {
+        let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
+        if (!dbData[ipoId]) return;
 
-    const gmpInput = document.getElementById(`dash_gmp_${ipoId}`);
-    const allotCheckbox = document.getElementById(`dash_allot_${ipoId}`);
+        const gmpInput = document.getElementById(`dash_gmp_${ipoId}`);
+        const allotCheckbox = document.getElementById(`dash_allot_${ipoId}`);
 
-    if (gmpInput) dbData[ipoId].gmp = gmpInput.value.trim();
-    if (allotCheckbox) dbData[ipoId].isAllotmentOut = allotCheckbox.checked;
+        if (gmpInput) dbData[ipoId].gmp = gmpInput.value.trim();
+        if (allotCheckbox) dbData[ipoId].isAllotmentOut = allotCheckbox.checked;
 
-    await saveAdminDataToCloud(dbData);
+        await saveAdminDataToCloud(dbData, {
+            upsertMeta: { action: 'upsert', ipoId, ipoData: dbData[ipoId] }
+        });
 
-    alert(`✓ IPO "${dbData[ipoId].name}" સફળતાપૂર્વક ક્લાઉડ પર અપડેટ થઈ ગયો છે!`);
-    await loadAdminDashboard();
+        alert(`✓ IPO "${dbData[ipoId].name}" સફળતાપૂર્વક ક્લાઉડ પર અપડેટ થઈ ગયો છે!`);
+        await loadAdminDashboard();
+    } catch (err) {
+        alert(`❌ ક્લાઉડ અપડેટ નિષ્ફળ:\n${err.message}`);
+    }
 }
 
 // ડ્રોઅર ઓપન/ક્લોઝ કરવા માટે
@@ -893,13 +997,19 @@ async function editIpo(id) {
 // ડીલીટ કરવા માટે
 async function deleteIpo(id) {
     if (confirm(`Are you sure you want to delete IPO: ${id}?`)) {
-        let dbData = await fetchAdminDataFromCloud();
-        delete dbData[id];
-        
-        await saveAdminDataToCloud(dbData);
+        try {
+            let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
+            delete dbData[id];
+            
+            await saveAdminDataToCloud(dbData, {
+                upsertMeta: { action: 'delete', ipoId: id }
+            });
 
-        await loadAdminDashboard();
-        alert(`✓ IPO ${id} deleted successfully from cloud.`);
+            await loadAdminDashboard();
+            alert(`✓ IPO ${id} deleted successfully from cloud.`);
+        } catch (err) {
+            alert(`❌ IPO ડીલીટ કરવામાં ક્ષતિ આવી:\n${err.message}`);
+        }
     }
 }
 
@@ -1908,6 +2018,7 @@ async function checkSyncWorkerHealth(force = false) {
                 reachable: true,
                 hasToken: Boolean(j && j.hasToken),
                 requiresPin: Boolean(j && j.requiresPin),
+                cloudProxy: Boolean(j && j.cloudProxy),
                 smartCron: Boolean(j && j.smartCron),
                 smartSchedule: (j && j.smartSchedule) || ''
             };
@@ -2072,21 +2183,27 @@ async function ensureSyncTransport() {
     return { mode: 'direct', token };
 }
 
-async function dispatchCloudSync(targetIpoId = '', syncMode = 'all', transport = null) {
+async function dispatchCloudSync(targetIpoId = '', syncMode = 'all', transport = null, targetChittorgarhUrl = '') {
     try {
         const activeTransport = transport || await ensureSyncTransport();
+        const cleanUrl = String(targetChittorgarhUrl || '').trim();
 
         if (activeTransport.mode === 'worker') {
             const headers = { 'Content-Type': 'application/json' };
             if (activeTransport.pin) headers['x-admin-key'] = activeTransport.pin;
 
+            const workerBody = {
+                targetIpoId: targetIpoId || '',
+                syncMode: (targetIpoId || cleanUrl) ? 'single' : (syncMode || 'all')
+            };
+            if (cleanUrl) {
+                workerBody.targetChittorgarhUrl = cleanUrl;
+            }
+
             const res = await fetch(`${SYNC_WORKER_URL}/dispatch`, {
                 method: 'POST',
                 headers,
-                body: JSON.stringify({
-                    targetIpoId: targetIpoId || '',
-                    syncMode: targetIpoId ? 'single' : (syncMode || 'all')
-                })
+                body: JSON.stringify(workerBody)
             });
 
             let data = {};
@@ -2121,10 +2238,13 @@ async function dispatchCloudSync(targetIpoId = '', syncMode = 'all', transport =
         }
 
         const inputs = {
-            sync_mode: targetIpoId ? 'single' : (syncMode || 'all')
+            sync_mode: (targetIpoId || cleanUrl) ? 'single' : (syncMode || 'all')
         };
         if (targetIpoId) {
             inputs.target_ipo_id = targetIpoId;
+        }
+        if (cleanUrl) {
+            inputs.target_chittorgarh_url = cleanUrl;
         }
 
         const dispatchStartedAt = Date.now() - 8000;
@@ -2212,7 +2332,7 @@ async function fetchLatestWorkflowRun(transport, dispatchStartedAt, matchedRunId
     }
 }
 
-async function runUnifiedCloudSync({ ipoId = '', syncMode = 'all', onStatus = null } = {}) {
+async function runUnifiedCloudSync({ ipoId = '', chittorgarhUrl = '', syncMode = 'all', onStatus = null } = {}) {
     const transport = await ensureSyncTransport();
 
     const notify = (msg, phase = 'info') => {
@@ -2224,7 +2344,7 @@ async function runUnifiedCloudSync({ ipoId = '', syncMode = 'all', onStatus = nu
     const preCloudData = await fetchAdminDataFromCloud();
     const preUpdatedAt = ipoId && preCloudData[ipoId] ? (preCloudData[ipoId].lastUpdated || null) : null;
 
-    const dispatch = await dispatchCloudSync(ipoId, syncMode, transport);
+    const dispatch = await dispatchCloudSync(ipoId, syncMode, transport, chittorgarhUrl);
     if (!dispatch.ok) {
         throw new Error(dispatch.error || 'GitHub Actions ટ્રિગર થઈ શક્યું નહીં.');
     }
@@ -2243,7 +2363,7 @@ async function runUnifiedCloudSync({ ipoId = '', syncMode = 'all', onStatus = nu
             if (run.status === 'completed') {
                 if (run.conclusion === 'success') {
                     notify('✅ Cloud Sync પૂર્ણ! નવો ડેટા લોડ થઈ રહ્યો છે...', 'success');
-                    const freshData = await fetchAdminDataFromCloud();
+                    const freshData = await fetchAdminDataFromCloud({ strictCloud: true });
                     return {
                         ok: true,
                         allData: freshData,
@@ -2253,7 +2373,7 @@ async function runUnifiedCloudSync({ ipoId = '', syncMode = 'all', onStatus = nu
                 }
 
                 // ડબલ-ચેક: જો રનરમાં કોઈ ગિટ પુશ વોર્નિંગ આવી હોય છતાં JSONBin માં ડેટા અપડેટ થઈ ગયો હોય
-                const freshCheck = await fetchAdminDataFromCloud();
+                const freshCheck = await fetchAdminDataFromCloud({ strictCloud: true });
                 if (freshCheck && ipoId && freshCheck[ipoId]) {
                     const freshIpo = freshCheck[ipoId];
                     if (freshIpo.lastUpdated && freshIpo.lastUpdated !== preUpdatedAt) {
@@ -2281,6 +2401,15 @@ async function runUnifiedCloudSync({ ipoId = '', syncMode = 'all', onStatus = nu
     }
 
     throw new Error('90 સેકન્ડ પછી પણ Cloud Sync પૂર્ણ થયું નથી. GitHub Actions હજુ બેકગ્રાઉન્ડમાં ચાલુ હોઈ શકે છે — થોડીવાર પછી Page Refresh કરો.');
+}
+
+function hasCoreIpoData(ipo) {
+    return Boolean(
+        ipo &&
+        ((ipo.openDate && ipo.openDate !== 'N/A') ||
+         (ipo.priceBand && ipo.priceBand !== '₹-') ||
+         (ipo.totalSize && ipo.totalSize !== 'N/A'))
+    );
 }
 
 // ફોર્મમાં Chittorgarh પરથી ઓટો-ફેચ કરીને તમામ ઇનપુટ ભરવા માટેનું મુખ્ય ફંક્શન
@@ -2312,15 +2441,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
     setStatus('⏳ Chittorgarh કનેક્શન તપાસી રહ્યા છીએ...', '#0284c7');
 
     try {
-        // ૧. Unique Code અને Name સુનિશ્ચિત કરો
-        const idInput = document.getElementById('adm_id');
-        let ipoId = idInput ? idInput.value.trim().toUpperCase() : '';
-        if (!ipoId) {
-            autoGenerateIpoCode();
-            ipoId = idInput ? idInput.value.trim().toUpperCase() : 'IPO' + Math.floor(100 + Math.random() * 900);
-            if (idInput) idInput.value = ipoId;
-        }
-
+        // ૧. પહેલા URL સ્લગ પરથી Company Name કાઢો, અને ત્યારબાદ જ Unique Code (ID) બનાવો
         const isBasicLocked = Boolean(
             document.getElementById('lock_manual_basic')?.checked ||
             document.getElementById('lock_manual_all')?.checked
@@ -2332,13 +2453,23 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
 
         const nameInput = document.getElementById('adm_name');
         let companyName = formBasicName;
-        if (!isBasicLocked && (!companyName || companyName.includes('Test'))) {
+        if (!isBasicLocked && (!companyName || /^new ipo$/i.test(companyName) || /\btest\b/i.test(companyName))) {
             const slugMatch = rawVal.match(/\/ipo\/([^\/]+)/);
             if (slugMatch) {
-                const words = slugMatch[1].replace(/-ipo$/i, '').split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-                companyName = words + ' IPO Details';
-                if (nameInput) nameInput.value = companyName;
+                const words = slugMatch[1].replace(/-ipo$/i, '').split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                if (words) {
+                    companyName = words + ' IPO Details';
+                    if (nameInput) nameInput.value = companyName;
+                }
             }
+        }
+
+        const idInput = document.getElementById('adm_id');
+        let ipoId = idInput ? idInput.value.trim().toUpperCase() : '';
+        if (!ipoId || (!currentEditingId && !isManualId && /^IPO\d{3}$/.test(ipoId) && companyName && !/^new ipo$/i.test(companyName))) {
+            autoGenerateIpoCode();
+            ipoId = idInput ? idInput.value.trim().toUpperCase() : 'IPO' + Math.floor(100 + Math.random() * 900);
+            if (idInput) idInput.value = ipoId;
         }
 
         // ૨. લોકલહોસ્ટ પર લોકલ બેકએન્ડ ચાલુ હોય તો તેનો ઉપયોગ કરો, નહીંતર Cloud Sync પહેલા ટોકન ચકાસો
@@ -2347,7 +2478,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
         let populatedIpo = null;
 
         if (localData && localData.details) {
-            let dbData = await fetchAdminDataFromCloud();
+            let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
             let existing = dbData[ipoId] || {};
             const d = localData.details;
             existing = {
@@ -2391,14 +2522,16 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
                 }
             }
             dbData[ipoId] = existing;
-            await saveAdminDataToCloud(dbData);
+            await saveAdminDataToCloud(dbData, {
+                upsertMeta: { action: 'upsert', ipoId, ipoData: existing }
+            });
             populatedIpo = existing;
         } else {
             // Cloud Sync માટે પહેલા Worker અથવા Local ટોકન ચકાસો (જેથી ટોકન વગર JSONBin માં અધૂરો રેકોર્ડ ન બને)
             await ensureSyncTransport();
 
             setStatus('⏳ IPO લિંક ક્લાઉડ પર સેવ થઈ રહી છે...', '#0284c7');
-            let dbData = await fetchAdminDataFromCloud();
+            let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
             let existing = dbData[ipoId] || {};
             existing.id = ipoId;
             existing.name = companyName || existing.name || 'New IPO';
@@ -2415,10 +2548,13 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
             existing.manualLockAll = Boolean(document.getElementById('lock_manual_all')?.checked);
             existing.registrarUrl = currentAllotmentLink;
             dbData[ipoId] = existing;
-            await saveAdminDataToCloud(dbData);
+            await saveAdminDataToCloud(dbData, {
+                upsertMeta: { action: 'upsert', ipoId, ipoData: existing }
+            });
 
             const syncResult = await runUnifiedCloudSync({
                 ipoId,
+                chittorgarhUrl: rawVal,
                 syncMode: 'single',
                 onStatus: (msg) => setStatus(msg, '#0284c7')
             });
@@ -2430,16 +2566,14 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
         updateLotCalculations();
         await loadAdminDashboard();
 
-        const hasCoreData = Boolean(
-            populatedIpo &&
-            ((populatedIpo.openDate && populatedIpo.openDate !== 'N/A') ||
-             (populatedIpo.priceBand && populatedIpo.priceBand !== '₹-') ||
-             (populatedIpo.totalSize && populatedIpo.totalSize !== 'N/A'))
-        );
+        const hasCoreData = hasCoreIpoData(populatedIpo);
 
         if (hasCoreData) {
             setStatus('✅ Chittorgarh પરથી તમામ ડેટા સફળતાપૂર્વક ફોર્મમાં ભરાઈ ગયો!', '#166534');
             alert(`🎉 Chittorgarh પરથી તમામ વિગતો સફળતાપૂર્વક ફોર્મમાં ભરાઈ ગઈ છે!\n\n✓ Name: ${populatedIpo.name}\n✓ Open Date: ${formatDateReadable(populatedIpo.openDate)}\n✓ Close Date: ${formatDateReadable(populatedIpo.closeDate)}\n✓ Price Band: ${populatedIpo.priceBand || '₹-'}\n✓ Lot Size: ${populatedIpo.lotSize || '-'}\n✓ Registrar: ${populatedIpo.regName || populatedIpo.registrarUrl || '-'}\n\nહવે તમે ફોર્મ ચકાસીને "Save & Publish" કરી શકો છો.`);
+        } else if (!populatedIpo) {
+            setStatus(`⚠️ Cloud Sync પૂર્ણ થયું, પરંતુ IPO "${ipoId}" ક્લાઉડ રેકોર્ડમાં મળ્યો નથી.`, '#dc2626');
+            alert(`⚠️ Cloud Sync રન પૂર્ણ થયું, પરંતુ આ IPO (${ipoId}) ક્લાઉડ ડેટાબેઝમાં મળ્યો નથી.\n\nકૃપા કરીને Cloudflare Worker કોડ અપડેટ કરેલો છે કે નહીં અને ઇન્ટરનેટ કનેક્શન ચકાસીને ફરી પ્રયાસ કરો.`);
         } else {
             setStatus('⚠️ Sync પૂર્ણ થયું, પણ Chittorgarh પર હજુ તારીખ/પ્રાઈસ (TBE) ઉપલબ્ધ નથી અથવા URL ખોટી છે.', '#b45309');
             alert('⚠️ Cloud Sync સફળતાપૂર્વક પૂર્ણ થયું, પરંતુ આ IPO ની Chittorgarh લિંક પર હજુ તારીખો અને પ્રાઈસ બેન્ડ અપલોડ થયા નથી (અથવા URL ચકાસો).');
@@ -2459,18 +2593,25 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
 // સિંગલ IPO માટે તાત્કાલિક ૧-ક્લિક ઓન-ધ-સ્પોટ સિંક
 // ==========================================
 window.syncSingleIpo = async function(ipoId) {
-    let dbData = await fetchAdminDataFromCloud();
+    let dbData = await fetchAdminDataFromCloud({ strictCloud: true }).catch(() => fetchAdminDataFromCloud());
     let ipo = dbData[ipoId];
     if (!ipo) {
-        // Fallback: જો લોકલસ્ટોરેજમાં હોય તો ક્લાઉડ પર પણ સેવ કરી લો
+        // Fallback: જો લોકલસ્ટોરેજમાં હોય તો ક્લાઉડ પર સુરક્ષિત રીતે upsert કરી લો
         try {
             const local = JSON.parse(localStorage.getItem('live_ipo_master_cloud_data') || '{}');
             if (local[ipoId]) {
+                let strictDb = await fetchAdminDataFromCloud({ strictCloud: true });
                 ipo = local[ipoId];
-                dbData[ipoId] = ipo;
-                await saveAdminDataToCloud(dbData);
+                strictDb[ipoId] = ipo;
+                dbData = strictDb;
+                await saveAdminDataToCloud(dbData, {
+                    upsertMeta: { action: 'upsert', ipoId, ipoData: ipo }
+                });
             }
-        } catch (_) {}
+        } catch (pushErr) {
+            alert(`❌ ક્લાઉડ સિંક પહેલા રેકોર્ડ સેવ થઈ શક્યો નથી:\n${pushErr.message}`);
+            return;
+        }
     }
     if (!ipo) {
         alert("⚠️ આ IPO નો રેકોર્ડ મળ્યો નથી.");
@@ -2504,6 +2645,7 @@ window.syncSingleIpo = async function(ipoId) {
 
         const syncResult = await runUnifiedCloudSync({
             ipoId,
+            chittorgarhUrl: key,
             syncMode: 'single',
             onStatus: (msg) => {
                 setBadge(`${msg} — ${ipo.name}`);
@@ -2517,16 +2659,14 @@ window.syncSingleIpo = async function(ipoId) {
         await loadAdminDashboard();
 
         const updatedIpo = syncResult.ipo;
-        const hasCoreData = Boolean(
-            updatedIpo &&
-            ((updatedIpo.openDate && updatedIpo.openDate !== 'N/A') ||
-             (updatedIpo.priceBand && updatedIpo.priceBand !== '₹-') ||
-             (updatedIpo.totalSize && updatedIpo.totalSize !== 'N/A'))
-        );
+        const hasCoreData = hasCoreIpoData(updatedIpo);
 
         if (hasCoreData) {
             setBadge('✅ Synced Successfully!', '#dcfce7', '#166534');
             alert(`🎉 IPO "${updatedIpo.name}" નો તમામ ડેટા Chittorgarh પરથી સફળતાપૂર્વક અપડેટ થઈ ગયો છે!\n\n✓ Open Date: ${formatDateReadable(updatedIpo.openDate)}\n✓ Close Date: ${formatDateReadable(updatedIpo.closeDate)}\n✓ Price Band: ${updatedIpo.priceBand || '₹-'}\n✓ Lot Size: ${updatedIpo.lotSize || '-'}\n✓ Registrar: ${updatedIpo.regName || updatedIpo.registrarUrl || '-'}\n✓ Financials & Valuations Synced!`);
+        } else if (!updatedIpo) {
+            setBadge('⚠️ Sync Done (Record Missing in Cloud)', '#fee2e2', '#991b1b');
+            alert(`⚠️ IPO "${ipo.name}" (${ipoId}) માટે Cloud Sync પૂર્ણ થયું, પરંતુ ક્લાઉડ ડેટાબેઝમાં રેકોર્ડ મળ્યો નથી. કૃપા કરીને Cloudflare Worker અને JSONBin કનેક્શન ચકાસો.`);
         } else {
             setBadge('⚠️ Sync Done (Dates Pending on Source)', '#fef3c7', '#92400e');
             alert(`⚠️ IPO "${ipo.name}" માટે Cloud Sync પૂર્ણ થયું, પરંતુ Chittorgarh પેજ પર હજુ તારીખો કે પ્રાઈસ બેન્ડ જાહેર થયા નથી (અથવા URL ચકાસો).`);

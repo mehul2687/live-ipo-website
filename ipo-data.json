@@ -4220,22 +4220,22 @@
       {
         "cat": "NII",
         "off": 432000,
-        "app": 1524000
+        "app": 1592800
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 288000,
-        "app": 1077600
+        "app": 1122400
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 144000,
-        "app": 446400
+        "app": 470400
       },
       {
         "cat": "Retail",
         "off": 1011200,
-        "app": 5075200
+        "app": 5222400
       },
       {
         "cat": "Employee",
@@ -4558,22 +4558,22 @@
       {
         "cat": "NII",
         "off": 1091547,
-        "app": 30965040
+        "app": 33939309
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 727698,
-        "app": 18695430
+        "app": 20830584
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 363849,
-        "app": 12269610
+        "app": 13108725
       },
       {
         "cat": "Retail",
         "off": 2546943,
-        "app": 47874969
+        "app": 50348988
       },
       {
         "cat": "Employee",
@@ -4732,22 +4732,22 @@
       {
         "cat": "NII",
         "off": 4060800,
-        "app": 16599600
+        "app": 18852750
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2707200,
-        "app": 8729775
+        "app": 10036800
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1353600,
-        "app": 7869825
+        "app": 8815950
       },
       {
         "cat": "Retail",
         "off": 9454500,
-        "app": 44577000
+        "app": 49026375
       },
       {
         "cat": "Employee",
@@ -5215,17 +5215,17 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50.00%",
-        "shares": "3,59,79,729"
+        "percentage": "28.57%",
+        "shares": "1,43,91,892"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15.00%",
+        "percentage": "21.43%",
         "shares": "1,07,93,919"
       },
       {
         "category": "Retail",
-        "percentage": "35.00%",
+        "percentage": "50.00%",
         "shares": "2,51,85,811"
       }
     ],
@@ -5238,7 +5238,7 @@
       {
         "cat": "NII",
         "off": 10793919,
-        "app": 152145
+        "app": 159705
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -5248,17 +5248,17 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 3597973,
-        "app": 96930
+        "app": 104490
       },
       {
         "cat": "Retail",
         "off": 25185811,
-        "app": 1604070
+        "app": 1685205
       },
       {
         "cat": "Employee",
         "off": 123762,
-        "app": 32130
+        "app": 35100
       },
       {
         "cat": "Shareholder",

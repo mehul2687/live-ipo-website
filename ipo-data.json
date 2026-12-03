@@ -6036,7 +6036,127 @@
     "about": "Incorporated in February 2009, TMC Transformers (India) Limited is an Indian manufacturer of power and distribution transformers. The company designs, manufactures, and supplies transformers across various voltage categories to industries such as railways, renewable energy, metro rail, power utilities, industrial sectors, and electricity distribution companies.  Its product portfolio includes oil-filled transformers up to 160 MVA / 220 kV, dry-type transformers up to 20 MVA / 36 kV, and compact substations up to 3 MVA / 36 kV.  The company follows an integrated manufacturing model supported by in-house design, engineering, testing, and certification facilities. It is the only transformer manufacturer in India certified by RDSO for all transformer classes required for 2×25 kV traction substations. It is also among only two Indian manufacturers approved to manufacture 100 MVA / 220 kV Scott-connected traction transformers for Indian Railways. The company has also reported strong revenue growth and healthy gross profit margins compared with industry peers.",
     "manualBasicInfo": true,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-03T02:30:05.629Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "lastUpdated": "2026-12-03T02:30:23.217Z",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-04",
+    "closeDate": "2026-12-08",
+    "allotmentDate": "2026-12-09",
+    "listingDate": "2026-12-11",
+    "priceBand": "611 to 642",
+    "cutOff": 642,
+    "lotRaw": 23,
+    "lotSize": "23 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "85,66,978 shares (agg. up to ₹550.00 Cr)",
+    "freshIssue": "85,66,978 shares (agg. up to ₹550.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "94.52",
+        "rev": "248.00",
+        "exp": "-",
+        "prf": "15.10"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "172.12",
+        "rev": "273.16",
+        "exp": "-",
+        "prf": "46.65"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "395.20",
+        "rev": "419.65",
+        "exp": "-",
+        "prf": "95.71"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "496.81",
+        "rev": "151.59",
+        "exp": "-",
+        "prf": "-6.36"
+      }
+    },
+    "valuation": {
+      "ronw": "62.28%",
+      "patMargin": "22.94%",
+      "ebitdaMargin": "31.89%",
+      "nav": "26.27",
+      "eps": "-ve",
+      "pe": "-ve"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "75%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "10%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "tmctransformers.ipo@in.mpms.m"
   }
 }

@@ -6366,14 +6366,65 @@
   "H647": {
     "id": "H647",
     "name": "https://www.chittorgarh.com/ipo/shreyas-fabtech-ipo/2466/",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/shreyas-fabtech-ipo/2466/",
-    "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/shreyas-fabtech-logo.png",
+    "type": "Mainboard",
     "about": "Incorporated in 2022, Shreyas Fabtech is an engineering company that manufactures precision-engineered metal components across industrial and infrastructure applications. Its product offerings include Hot Dip Galvanized components, Sub-assemblies components, Aluminium Extrusion Parts, Structural Fabrication parts, Deep Draw Components for Pneumatic Actuators and Panel Mounting Bracket. It also supplies fabricated parts and press parts like Telecommunication parts, diesel engine parts, diesel engine brackets, Weighbridges, etc. Its products cater to various industries, such as telecommunications, diesel engines, and infrastructure.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T02:47:32.590Z",
-    "manualLockAll": false,
+    "priceBand": "66 to 70",
+    "cutOff": 70,
+    "lotRaw": 2000,
+    "lotSize": "2000 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "57,72,000 shares (agg. up to ₹40.40 Cr)",
+    "freshIssue": "54,82,000 shares (agg. up to ₹38.37 Cr)",
+    "ofs": "N/A",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-07",
+    "closeDate": "2026-12-09",
+    "allotmentDate": "2026-12-10",
+    "listingDate": "2026-12-14",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/shreyas-fabtech-ipo/2466/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "shreyasfabtech.smeipo@linkintime.co.in",
+    "valuation": {
+      "eps": "4.90",
+      "pe": "-",
+      "ronw": "40.60%",
+      "nav": "26.13",
+      "ebitdaMargin": "28.52%",
+      "patMargin": "20.20%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "49.8%",
+        "shares": "27,30,000"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.1%",
+        "shares": "8,28,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.1%",
+        "shares": "19,24,000"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -6411,18 +6462,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-07",
-    "closeDate": "2026-12-09",
-    "allotmentDate": "2026-12-10",
-    "listingDate": "2026-12-14",
-    "priceBand": "66 to 70",
-    "cutOff": 70,
-    "lotRaw": 2000,
-    "lotSize": "2000 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "57,72,000 shares (agg. up to ₹40.40 Cr)",
-    "freshIssue": "54,82,000 shares (agg. up to ₹38.37 Cr)",
-    "listingAt": "NSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -6467,34 +6523,15 @@
         "prf": "2.46"
       }
     },
-    "valuation": {
-      "ronw": "40.60%",
-      "patMargin": "20.20%",
-      "ebitdaMargin": "28.52%",
-      "nav": "26.13",
-      "eps": "4.90"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "49.80%",
-        "shares": "27,30,000"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15.10%",
-        "shares": "8,28,000"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35.10%",
-        "shares": "19,24,000"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "shreyasfabtech.smeipo@linkintime.co.in"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-03T02:49:11.689Z"
   }
 }

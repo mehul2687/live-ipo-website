@@ -3644,6 +3644,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "crystalcrop.ipo@in.mpms.mufg.com",
+    "lastUpdated": "2026-12-02T16:42:16.164Z",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -3653,8 +3654,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:16.164Z"
+    "manualLockAll": false
   },
   "WRD524": {
     "id": "WRD524",
@@ -3812,6 +3812,7 @@
     "regWeb": "maashitla.com",
     "regMobile": "011-45121795",
     "regEmail": "ipo@maashitla.com",
+    "lastUpdated": "2026-12-02T16:42:17.074Z",
     "about": "",
     "bseCode": "",
     "listingPriceBse": null,
@@ -3823,8 +3824,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:17.074Z"
+    "manualLockAll": false
   },
   "MCD464": {
     "id": "MCD464",
@@ -3984,6 +3984,7 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "mahanadi.ipo@kfintech.com",
+    "lastUpdated": "2026-12-02T16:42:16.171Z",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -3993,8 +3994,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:16.171Z"
+    "manualLockAll": false
   },
   "SSG668": {
     "id": "SSG668",
@@ -4148,11 +4148,12 @@
     "regWeb": "masserv.com",
     "regMobile": "011-2638728182",
     "regEmail": "ipo@masserv.com",
-    "bseCode": "",
     "nseCode": "SHREESIDHI",
     "isinCode": "INE1NVJ01026",
     "mcScId": "SSG03",
     "listingPriceNse": 141,
+    "lastUpdated": "2026-12-02T16:42:17.661Z",
+    "bseCode": "",
     "listingPriceBse": null,
     "estPrice": "",
     "bookProfit": "",
@@ -4163,8 +4164,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:17.661Z"
+    "manualLockAll": false
   },
   "AJP633": {
     "id": "AJP633",
@@ -4318,6 +4318,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
+    "lastUpdated": "2026-12-02T16:42:16.547Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4333,8 +4334,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:16.547Z"
+    "manualLockAll": false
   },
   "FFH959": {
     "id": "FFH959",
@@ -4491,6 +4491,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
+    "lastUpdated": "2026-12-02T16:42:23.576Z",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -4503,8 +4504,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:23.576Z"
+    "manualLockAll": false
   },
   "MRD855": {
     "id": "MRD855",
@@ -4658,6 +4658,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
+    "lastUpdated": "2026-12-02T16:42:18.028Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4673,8 +4674,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:18.028Z"
+    "manualLockAll": false
   },
   "ME(788": {
     "id": "ME(788",
@@ -4828,6 +4828,7 @@
         "prf": "-"
       }
     },
+    "lastUpdated": "2026-12-02T16:42:18.026Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4843,8 +4844,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:18.026Z"
+    "manualLockAll": false
   },
   "ATI446": {
     "id": "ATI446",
@@ -4995,6 +4995,7 @@
         "prf": "3.18"
       }
     },
+    "lastUpdated": "2026-12-02T16:42:18.527Z",
     "about": "",
     "bseCode": "",
     "nseCode": "",
@@ -5012,8 +5013,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:18.527Z"
+    "manualLockAll": false
   },
   "IPO327": {
     "id": "IPO327",
@@ -5166,6 +5166,7 @@
         "prf": "0.71"
       }
     },
+    "lastUpdated": "2026-12-02T16:42:18.024Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5182,8 +5183,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:18.024Z"
+    "manualLockAll": false
   },
   "IPO156": {
     "id": "IPO156",
@@ -5336,6 +5336,7 @@
         "prf": "16.61"
       }
     },
+    "lastUpdated": "2026-12-02T16:42:23.959Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5352,8 +5353,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:23.959Z"
+    "manualLockAll": false
   },
   "IPO970": {
     "id": "IPO970",
@@ -5504,6 +5504,7 @@
       }
     },
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-02T16:42:24.096Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5520,8 +5521,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-02T16:42:24.096Z"
+    "manualLockAll": false
   },
   "SBT992": {
     "id": "SBT992",
@@ -5690,5 +5690,17 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "EED468": {
+    "id": "EED468",
+    "name": "Encube Ethicals IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/encube-ethicals-ipo/3211/",
+    "type": "Mainboard",
+    "logo": "https://www.encubeethicals.com/assets/icons/Asset%208-8.png",
+    "about": "Encube has been a key player in the domain of topical products since 1998. With 2 globally-recognised sites that manufacture products that includes one of India’s most recognised topical antibacterial brands with over fifty years of market presence, our track record is a clear representation of consistency and excellence.",
+    "manualBasicInfo": true,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-03T02:18:01.725Z"
   }
 }

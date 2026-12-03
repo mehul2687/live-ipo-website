@@ -6198,14 +6198,62 @@
   "GVF520": {
     "id": "GVF520",
     "name": "Gujarat Victory Forging IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/gujarat-victory-forging-ipo/2975/",
-    "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/gvfl-logo.png",
+    "type": "Mainboard",
     "about": "Incorporated in September 1990, Gujarat Victory Forgings Limited manufactures non-ferrous metal products through the processing and recycling of metal scrap.  The company's product portfolio includes high-purity copper cathodes (99.96%- 99.99% copper) and copper-related products, such as tubes, pipes, ingots, busbars, rods, and master alloys (copper arsenic, phosphorus, nickel, chromium zirconium, and silicon alloys). These products are used in various industries, including power infrastructure, electric vehicles, construction, renewable energy, and storage.  The company has three manufacturing units, out of which one is located in Panchmahals, Gujarat, and the other two are situated in Vadodara, Gujurat.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T02:33:29.246Z",
-    "manualLockAll": false,
+    "priceBand": "142 to 152",
+    "cutOff": 152,
+    "lotRaw": 98,
+    "lotSize": "98 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "1,85,00,000 shares (agg. up to ₹281.20 Cr)",
+    "freshIssue": "65,00,000 shares (agg. up to ₹98.80 Cr)",
+    "ofs": "1,20,00,000 shares of ₹10 (agg. up to ₹182.40 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-07",
+    "closeDate": "2026-12-09",
+    "allotmentDate": "2026-12-10",
+    "listingDate": "2026-12-14",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/gujarat-victory-forging-ipo/2975/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "gvfl.ipo@kfintech.com",
+    "valuation": {
+      "eps": "8.23",
+      "pe": "-",
+      "ronw": "37.19%",
+      "nav": "19.90",
+      "ebitdaMargin": "6.77%",
+      "patMargin": "6.11%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -6243,19 +6291,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-07",
-    "closeDate": "2026-12-09",
-    "allotmentDate": "2026-12-10",
-    "listingDate": "2026-12-14",
-    "priceBand": "142 to 152",
-    "cutOff": 152,
-    "lotRaw": 98,
-    "lotSize": "98 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "1,85,00,000 shares (agg. up to ₹281.20 Cr)",
-    "freshIssue": "65,00,000 shares (agg. up to ₹98.80 Cr)",
-    "ofs": "1,20,00,000 shares of ₹10 (agg. up to ₹182.40 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -6300,31 +6352,15 @@
         "prf": "15.22"
       }
     },
-    "valuation": {
-      "ronw": "37.19%",
-      "patMargin": "6.11%",
-      "ebitdaMargin": "6.77%",
-      "nav": "19.90",
-      "eps": "8.23"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "KFIN",
-    "regName": "Kfin Technologies Private Limited",
-    "regWeb": "kfintech.com",
-    "regMobile": "040-79615565",
-    "regEmail": "gvfl.ipo@kfintech.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-03T02:34:10.045Z"
   }
 }

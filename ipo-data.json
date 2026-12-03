@@ -5699,8 +5699,129 @@
     "logo": "https://www.encubeethicals.com/assets/icons/Asset%208-8.png",
     "about": "Encube has been a key player in the domain of topical products since 1998. With 2 globally-recognised sites that manufacture products that includes one of India’s most recognised topical antibacterial brands with over fifty years of market presence, our track record is a clear representation of consistency and excellence.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-03T02:18:16.595Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-03T02:18:01.725Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-03",
+    "closeDate": "2026-12-07",
+    "allotmentDate": "2026-12-08",
+    "listingDate": "2026-12-10",
+    "priceBand": "625 to 657",
+    "cutOff": 657,
+    "lotRaw": 22,
+    "lotSize": "22 Shares",
+    "faceValue": "₹1 per share",
+    "totalSize": "4,30,86,594 shares (agg. up to ₹2,830.79 Cr)",
+    "ofs": "4,30,86,594 shares of ₹1 (agg. up to ₹2,830.79 Cr)",
+    "listingAt": "BSE, NSE",
+    "empDiscount": "₹59.00",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 70
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "1,871.80",
+        "rev": "1,098.20",
+        "exp": "-",
+        "prf": "156.10"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "2,300.10",
+        "rev": "1,369.00",
+        "exp": "-",
+        "prf": "249.60"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "2,792.10",
+        "rev": "1,911.80",
+        "exp": "-",
+        "prf": "436.70"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "3,107.90",
+        "rev": "1,091.90",
+        "exp": "-",
+        "prf": "280.30"
+      }
+    },
+    "valuation": {
+      "ronw": "25.21%",
+      "patMargin": "23.62%",
+      "ebitdaMargin": "35.88%",
+      "nav": "64.29",
+      "eps": "18.38",
+      "pe": "35.75"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "encubeethicals.ipo@in.mpms.mufg.com"
   }
 }

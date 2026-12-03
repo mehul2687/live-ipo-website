@@ -3644,7 +3644,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "crystalcrop.ipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-03T04:01:06.438Z",
+    "lastUpdated": "2026-12-03T04:16:06.328Z",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -3812,7 +3812,7 @@
     "regWeb": "maashitla.com",
     "regMobile": "011-45121795",
     "regEmail": "ipo@maashitla.com",
-    "lastUpdated": "2026-12-03T04:01:06.905Z",
+    "lastUpdated": "2026-12-03T04:16:06.904Z",
     "about": "",
     "bseCode": "",
     "listingPriceBse": null,
@@ -3984,7 +3984,7 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "mahanadi.ipo@kfintech.com",
-    "lastUpdated": "2026-12-03T04:01:06.453Z",
+    "lastUpdated": "2026-12-03T04:16:06.335Z",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -4152,7 +4152,7 @@
     "isinCode": "INE1NVJ01026",
     "mcScId": "SSG03",
     "listingPriceNse": 141,
-    "lastUpdated": "2026-12-03T04:01:06.896Z",
+    "lastUpdated": "2026-12-03T04:16:06.728Z",
     "bseCode": "",
     "listingPriceBse": null,
     "estPrice": "",
@@ -4239,7 +4239,7 @@
       {
         "cat": "Retail",
         "off": 1011200,
-        "app": 7814400
+        "app": 7822400
       },
       {
         "cat": "Employee",
@@ -4318,7 +4318,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-03T04:01:06.448Z",
+    "lastUpdated": "2026-12-03T04:16:06.785Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4491,10 +4491,10 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-03T04:01:07.797Z",
+    "lastUpdated": "2026-12-03T04:16:08.579Z",
     "mcScId": "FFH",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
+    "listingPriceNse": 192,
+    "listingPriceBse": 192.15,
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -4564,7 +4564,7 @@
       {
         "cat": "NII",
         "off": 1091547,
-        "app": 66567093
+        "app": 66590235
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4574,12 +4574,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 363849,
-        "app": 24664935
+        "app": 24688077
       },
       {
         "cat": "Retail",
         "off": 2546943,
-        "app": 80449335
+        "app": 80555649
       },
       {
         "cat": "Employee",
@@ -4658,7 +4658,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-03T04:01:07.197Z",
+    "lastUpdated": "2026-12-03T04:16:07.215Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4739,7 +4739,7 @@
       {
         "cat": "NII",
         "off": 4060800,
-        "app": 53411175
+        "app": 53417475
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -4749,12 +4749,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1353600,
-        "app": 23896575
+        "app": 23902875
       },
       {
         "cat": "Retail",
         "off": 9454500,
-        "app": 99061425
+        "app": 99189225
       },
       {
         "cat": "Employee",
@@ -4828,7 +4828,7 @@
         "prf": "-"
       }
     },
-    "lastUpdated": "2026-12-03T04:01:07.192Z",
+    "lastUpdated": "2026-12-03T04:16:07.213Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4995,7 +4995,7 @@
         "prf": "3.18"
       }
     },
-    "lastUpdated": "2026-12-03T04:01:07.259Z",
+    "lastUpdated": "2026-12-03T04:16:07.281Z",
     "about": "",
     "bseCode": "",
     "nseCode": "",
@@ -5166,7 +5166,7 @@
         "prf": "0.71"
       }
     },
-    "lastUpdated": "2026-12-03T04:01:07.190Z",
+    "lastUpdated": "2026-12-03T04:16:07.211Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5262,7 +5262,7 @@
       {
         "cat": "Retail",
         "off": 25185811,
-        "app": 2580120
+        "app": 2582685
       },
       {
         "cat": "Employee",
@@ -5336,7 +5336,7 @@
         "prf": "16.61"
       }
     },
-    "lastUpdated": "2026-12-03T04:01:08.060Z",
+    "lastUpdated": "2026-12-03T04:16:08.917Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5504,7 +5504,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.049Z",
+    "lastUpdated": "2026-12-03T04:16:08.879Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5672,7 +5672,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.485Z",
+    "lastUpdated": "2026-12-03T04:16:08.904Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5840,7 +5840,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.035Z",
+    "lastUpdated": "2026-12-03T04:16:08.859Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6008,7 +6008,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.066Z",
+    "lastUpdated": "2026-12-03T04:16:08.897Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6176,7 +6176,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.752Z",
+    "lastUpdated": "2026-12-03T04:16:09.225Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6344,7 +6344,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.779Z",
+    "lastUpdated": "2026-12-03T04:16:09.250Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6515,7 +6515,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.746Z",
+    "lastUpdated": "2026-12-03T04:16:09.269Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6542,7 +6542,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.785Z",
+    "lastUpdated": "2026-12-03T04:16:09.349Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6712,7 +6712,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:01:08.766Z",
+    "lastUpdated": "2026-12-03T04:16:09.233Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {

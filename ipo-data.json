@@ -6542,8 +6542,130 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-03T02:55:22.271Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-03T02:55:04.242Z"
+    "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-07",
+    "closeDate": "2026-12-09",
+    "allotmentDate": "2026-12-10",
+    "listingDate": "2026-12-14",
+    "priceBand": "81",
+    "cutOff": 81,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "65,10,400 shares (agg. up to ₹52.73 Cr)",
+    "freshIssue": "61,76,000 shares (agg. up to ₹50.03 Cr)",
+    "listingAt": "NSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "86.59",
+        "rev": "86.90",
+        "exp": "-",
+        "prf": "2.67"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "90.39",
+        "rev": "92.37",
+        "exp": "-",
+        "prf": "8.07"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "132.33",
+        "rev": "96.87",
+        "exp": "-",
+        "prf": "11.41"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "113.91",
+        "rev": "31.76",
+        "exp": "-",
+        "prf": "3.11"
+      }
+    },
+    "valuation": {
+      "ronw": "27.13%",
+      "patMargin": "11.82%",
+      "ebitdaMargin": "22.80%",
+      "nav": "27.02",
+      "eps": "2.82",
+      "pe": "28.72"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "50.00%",
+        "shares": "30,88,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50.00%",
+        "shares": "30,88,000"
+      }
+    ],
+    "registrarId": "INTEGRATED",
+    "regName": "Integrated Registry Management Services (P) Limited",
+    "regWeb": "integratedregistry.in",
+    "regMobile": "044-28140801/28140803",
+    "regEmail": "smeipo@integratedindia.in"
   }
 }

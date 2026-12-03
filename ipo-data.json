@@ -6362,5 +6362,17 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "H647": {
+    "id": "H647",
+    "name": "https://www.chittorgarh.com/ipo/shreyas-fabtech-ipo/2466/",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/shreyas-fabtech-ipo/2466/",
+    "type": "Mainboard",
+    "logo": "https://www.chittorgarh.net/images/ipo/shreyas-fabtech-logo.png",
+    "about": "Incorporated in 2022, Shreyas Fabtech is an engineering company that manufactures precision-engineered metal components across industrial and infrastructure applications. Its product offerings include Hot Dip Galvanized components, Sub-assemblies components, Aluminium Extrusion Parts, Structural Fabrication parts, Deep Draw Components for Pneumatic Actuators and Panel Mounting Bracket. It also supplies fabricated parts and press parts like Telecommunication parts, diesel engine parts, diesel engine brackets, Weighbridges, etc. Its products cater to various industries, such as telecommunications, diesel engines, and infrastructure.",
+    "manualBasicInfo": true,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-03T02:47:14.119Z"
   }
 }

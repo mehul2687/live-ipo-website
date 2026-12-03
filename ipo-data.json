@@ -4,7 +4,6 @@
     "name": "Moneyview IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/moneyview-ipo-logo.jpg",
     "type": "Mainboard",
-    "about": "Moneyview IPO is a book build issue of ₹1,091.68 crores. The issue is a combination of fresh issue of 22.06 crore shares aggregating to ₹750.00 crores and offer for sale of 10.05 crore shares aggregating to ₹341.68 crores.\n\nMoneyview IPO bidding started from Sep 24, 2026 and ended on Sep 28, 2026. The allotment for Moneyview IPO was finalized on Sep 29, 2026. The shares got listed on NSE and BSE on Oct 1, 2026.\n\nMoneyview IPO is set final issue price at ₹34 per share. The lot size for an application is 441 shares. The minimum amount of investment required by an individual investor (retail) is ₹14,994 (441 shares) (based on upper price).",
     "priceBand": "32 to 34",
     "cutOff": 34,
     "lotRaw": 441,
@@ -23,14 +22,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo_subscription/moneyview-ipo/2936/",
     "isAllotmentOut": true,
     "registrarUrl": "https://kosmic.kfintech.com/ipostatus/",
-    "valuation": {
-      "eps": "₹15.00",
-      "pe": "35.00x",
-      "ronw": "20.00%",
-      "nav": "₹50.00",
-      "ebitdaMargin": "15.00%",
-      "patMargin": "8.00%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -82,6 +73,21 @@
         "app": 0
       }
     ],
+    "bseCode": "544953",
+    "nseCode": "MONEYVIEW",
+    "isinCode": "INE0PTN01011",
+    "listingPriceBse": 55.61,
+    "listingPriceNse": 55,
+    "mcScId": "ML17",
+    "about": "Moneyview IPO is a book build issue of ₹1,091.68 crores. The issue is a combination of fresh issue of 22.06 crore shares aggregating to ₹750.00 crores and offer for sale of 10.05 crore shares aggregating to ₹341.68 crores.\n\nMoneyview IPO bidding started from Sep 24, 2026 and ended on Sep 28, 2026. The allotment for Moneyview IPO was finalized on Sep 29, 2026. The shares got listed on NSE and BSE on Oct 1, 2026.\n\nMoneyview IPO is set final issue price at ₹34 per share. The lot size for an application is 441 shares. The minimum amount of investment required by an individual investor (retail) is ₹14,994 (441 shares) (based on upper price).",
+    "valuation": {
+      "eps": "₹15.00",
+      "pe": "35.00x",
+      "ronw": "20.00%",
+      "nav": "₹50.00",
+      "ebitdaMargin": "15.00%",
+      "patMargin": "8.00%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -143,12 +149,6 @@
         "prf": "67.15"
       }
     },
-    "bseCode": "544953",
-    "nseCode": "MONEYVIEW",
-    "isinCode": "INE0PTN01011",
-    "listingPriceBse": 55.61,
-    "listingPriceNse": 55,
-    "mcScId": "ML17",
     "estPrice": "",
     "bookProfit": ""
   },
@@ -6537,14 +6537,64 @@
   "YPD461": {
     "id": "YPD461",
     "name": "Yogiraj Powertech IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/yogiraj-powertech-ipo/2996/",
-    "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
+    "type": "SME",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T02:55:22.271Z",
-    "manualLockAll": false,
+    "priceBand": "81",
+    "cutOff": 81,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "65,10,400 shares (agg. up to ₹52.73 Cr)",
+    "freshIssue": "61,76,000 shares (agg. up to ₹50.03 Cr)",
+    "ofs": "N/A",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-07",
+    "closeDate": "2026-12-09",
+    "allotmentDate": "2026-12-10",
+    "listingDate": "2026-12-14",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/yogiraj-powertech-ipo/2996/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
+    "registrarId": "INTEGRATED",
+    "regName": "Integrated Registry Management Services (P) Limited",
+    "regWeb": "integratedregistry.in",
+    "regMobile": "044-28140801/28140803",
+    "regEmail": "smeipo@integratedindia.in",
+    "valuation": {
+      "eps": "2.82",
+      "pe": "28.72",
+      "ronw": "27.13%",
+      "nav": "27.02",
+      "ebitdaMargin": "22.80%",
+      "patMargin": "11.82%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "50%",
+        "shares": "30,88,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50%",
+        "shares": "30,88,000"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -6582,18 +6632,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-07",
-    "closeDate": "2026-12-09",
-    "allotmentDate": "2026-12-10",
-    "listingDate": "2026-12-14",
-    "priceBand": "81",
-    "cutOff": 81,
-    "lotRaw": 1600,
-    "lotSize": "1600 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "65,10,400 shares (agg. up to ₹52.73 Cr)",
-    "freshIssue": "61,76,000 shares (agg. up to ₹50.03 Cr)",
-    "listingAt": "NSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -6638,34 +6693,15 @@
         "prf": "3.11"
       }
     },
-    "valuation": {
-      "ronw": "27.13%",
-      "patMargin": "11.82%",
-      "ebitdaMargin": "22.80%",
-      "nav": "27.02",
-      "eps": "2.82",
-      "pe": "28.72"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "0%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "50.00%",
-        "shares": "30,88,000"
-      },
-      {
-        "category": "Retail",
-        "percentage": "50.00%",
-        "shares": "30,88,000"
-      }
-    ],
-    "registrarId": "INTEGRATED",
-    "regName": "Integrated Registry Management Services (P) Limited",
-    "regWeb": "integratedregistry.in",
-    "regMobile": "044-28140801/28140803",
-    "regEmail": "smeipo@integratedindia.in"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-03T02:55:50.157Z"
   }
 }

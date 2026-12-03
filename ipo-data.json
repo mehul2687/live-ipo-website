@@ -4526,7 +4526,7 @@
     "closeDate": "2026-12-03",
     "allotmentDate": "2026-12-04",
     "listingDate": "2026-12-08",
-    "gmp": "31",
+    "gmp": "38",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/matangi-rubber-ipo/3136/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -4658,7 +4658,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-02T16:42:18.028Z",
+    "lastUpdated": "2026-12-03T03:37:33.260Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6707,65 +6707,13 @@
   "CID802": {
     "id": "CID802",
     "name": "Cloud Interiors IPO Details",
-    "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
-    "type": "SME",
-    "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
-    "priceBand": "64 to 66",
-    "cutOff": 66,
-    "lotRaw": 2000,
-    "lotSize": "2000 Shares",
-    "faceValue": "₹5 per share",
-    "empDiscount": "Nil",
-    "totalSize": "65,20,000 shares (agg. up to ₹43.03 Cr)",
-    "freshIssue": "51,94,000 shares (agg. up to ₹34.28 Cr)",
-    "ofs": "10,00,000 shares of ₹5 (agg. up to ₹6.60 Cr)",
-    "listingAt": "BSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "openDate": "2026-12-07",
-    "closeDate": "2026-12-09",
-    "allotmentDate": "2026-12-10",
-    "listingDate": "2026-12-14",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/cloud-interiors-ipo/3146/",
-    "isAllotmentOut": false,
+    "type": "SME",
+    "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
+    "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-03T03:07:18.658Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "4.51",
-      "pe": "14.63",
-      "ronw": "52.59%",
-      "nav": "5.71",
-      "ebitdaMargin": "18.96%",
-      "patMargin": "10.01%"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "1%",
-        "shares": "62,000"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "24.99%",
-        "shares": "15,48,000"
-      },
-      {
-        "category": "Retail",
-        "percentage": "74.01%",
-        "shares": "45,84,000"
-      }
-    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -6803,23 +6751,19 @@
         "app": 0
       }
     ],
-    "subApps": [
-      {
-        "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "Retail",
-        "off": 0,
-        "app": 0
-      }
-    ],
+    "openDate": "2026-12-07",
+    "closeDate": "2026-12-09",
+    "allotmentDate": "2026-12-10",
+    "listingDate": "2026-12-14",
+    "priceBand": "64 to 66",
+    "cutOff": 66,
+    "lotRaw": 2000,
+    "lotSize": "2000 Shares",
+    "faceValue": "₹5 per share",
+    "totalSize": "65,20,000 shares (agg. up to ₹43.03 Cr)",
+    "freshIssue": "51,94,000 shares (agg. up to ₹34.28 Cr)",
+    "ofs": "10,00,000 shares of ₹5 (agg. up to ₹6.60 Cr)",
+    "listingAt": "BSE",
     "customLots": [
       {
         "app": "Retail Min",
@@ -6864,7 +6808,64 @@
         "prf": "-"
       }
     },
-    "manualBasicInfo": true,
+    "valuation": {
+      "eps": "4.51",
+      "pe": "14.63",
+      "ronw": "52.59%",
+      "nav": "5.71",
+      "ebitdaMargin": "18.96%",
+      "patMargin": "10.01%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1%",
+        "shares": "62,000"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "24.99%",
+        "shares": "15,48,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "74.01%",
+        "shares": "45,84,000"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "empDiscount": "Nil",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "isAllotmentOut": false,
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -6872,7 +6873,6 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-03T03:07:18.658Z"
+    "manualLockAll": false
   }
 }

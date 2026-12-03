@@ -6378,11 +6378,20 @@
     "totalSize": "57,72,000 shares (agg. up to ₹40.40 Cr)",
     "freshIssue": "54,82,000 shares (agg. up to ₹38.37 Cr)",
     "ofs": "N/A",
-    "listingAt": "NSE SME",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
     "openDate": "2026-12-07",
     "closeDate": "2026-12-09",
     "allotmentDate": "2026-12-10",
     "listingDate": "2026-12-14",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shreyas-fabtech-ipo/2466/",
     "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
@@ -6402,17 +6411,17 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "49.80%",
+        "percentage": "49.8%",
         "shares": "27,30,000"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15.10%",
+        "percentage": "15.1%",
         "shares": "8,28,000"
       },
       {
         "category": "Retail",
-        "percentage": "35.10%",
+        "percentage": "35.1%",
         "shares": "19,24,000"
       }
     ],
@@ -6515,16 +6524,6 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T02:50:03.779Z",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -6532,6 +6531,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-03T02:50:21.863Z"
   }
 }

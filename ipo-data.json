@@ -6203,8 +6203,128 @@
     "logo": "https://www.chittorgarh.net/images/ipo/gvfl-logo.png",
     "about": "Incorporated in September 1990, Gujarat Victory Forgings Limited manufactures non-ferrous metal products through the processing and recycling of metal scrap.  The company's product portfolio includes high-purity copper cathodes (99.96%- 99.99% copper) and copper-related products, such as tubes, pipes, ingots, busbars, rods, and master alloys (copper arsenic, phosphorus, nickel, chromium zirconium, and silicon alloys). These products are used in various industries, including power infrastructure, electric vehicles, construction, renewable energy, and storage.  The company has three manufacturing units, out of which one is located in Panchmahals, Gujarat, and the other two are situated in Vadodara, Gujurat.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-03T02:33:29.246Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-03T02:33:06.815Z"
+    "registrarUrl": "https://ipostatus.kfintech.com/",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-07",
+    "closeDate": "2026-12-09",
+    "allotmentDate": "2026-12-10",
+    "listingDate": "2026-12-14",
+    "priceBand": "142 to 152",
+    "cutOff": 152,
+    "lotRaw": 98,
+    "lotSize": "98 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "1,85,00,000 shares (agg. up to ₹281.20 Cr)",
+    "freshIssue": "65,00,000 shares (agg. up to ₹98.80 Cr)",
+    "ofs": "1,20,00,000 shares of ₹10 (agg. up to ₹182.40 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "181.27",
+        "rev": "515.46",
+        "exp": "-",
+        "prf": "9.31"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "251.36",
+        "rev": "614.11",
+        "exp": "-",
+        "prf": "20.38"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "322.31",
+        "rev": "834.10",
+        "exp": "-",
+        "prf": "49.92"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "326.12",
+        "rev": "287.82",
+        "exp": "-",
+        "prf": "15.22"
+      }
+    },
+    "valuation": {
+      "ronw": "37.19%",
+      "patMargin": "6.11%",
+      "ebitdaMargin": "6.77%",
+      "nav": "19.90",
+      "eps": "8.23"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "gvfl.ipo@kfintech.com"
   }
 }

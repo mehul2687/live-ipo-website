@@ -6378,7 +6378,7 @@
     "totalSize": "57,72,000 shares (agg. up to ₹40.40 Cr)",
     "freshIssue": "54,82,000 shares (agg. up to ₹38.37 Cr)",
     "ofs": "N/A",
-    "listingAt": "NSE",
+    "listingAt": "NSE SME",
     "openDate": "2026-12-07",
     "closeDate": "2026-12-09",
     "allotmentDate": "2026-12-10",
@@ -6402,17 +6402,17 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "49.8%",
+        "percentage": "49.80%",
         "shares": "27,30,000"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15.1%",
+        "percentage": "15.10%",
         "shares": "8,28,000"
       },
       {
         "category": "Retail",
-        "percentage": "35.1%",
+        "percentage": "35.10%",
         "shares": "19,24,000"
       }
     ],
@@ -6515,7 +6515,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T02:49:41.131Z",
+    "lastUpdated": "2026-12-03T02:50:03.779Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

@@ -5862,14 +5862,62 @@
   "TTD920": {
     "id": "TTD920",
     "name": "Travelstack Tech IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/travelstack-tech-ipo/2811/",
-    "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/travelplus-ipo-logo.jpg",
+    "type": "Mainboard",
     "about": "Travelstack Tech Ltd is a technology-driven company focused on developing digital solutions for the travel and tourism industry. The company aims to streamline and modernize travel management operations through innovative, scalable, user-friendly technology platforms that help travel businesses operate more efficiently.  The company offers software products and technology-enabled services that facilitate booking management, travel inventory distribution, and customer engagement. Its solutions help travel agencies, tour operators, and corporate travel enterprises optimize operations, improve service delivery, and enhance the overall travel experience.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T02:23:56.653Z",
-    "manualLockAll": false,
+    "priceBand": "166 to 175",
+    "cutOff": 175,
+    "lotRaw": 85,
+    "lotSize": "85 Shares",
+    "faceValue": "₹1 per share",
+    "empDiscount": "Nil",
+    "totalSize": "3,78,65,807 shares (agg. up to ₹662.65 Cr)",
+    "freshIssue": "1,14,28,571 shares (agg. up to ₹200.00 Cr)",
+    "ofs": "2,64,37,236 shares of ₹1 (agg. up to ₹462.65 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-04",
+    "closeDate": "2026-12-08",
+    "allotmentDate": "2026-12-09",
+    "listingDate": "2026-12-11",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/travelstack-tech-ipo/2811/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "travelstacktech.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "0.75",
+      "pe": "233.33",
+      "ronw": "26.63%",
+      "nav": "13.16",
+      "ebitdaMargin": "3.19%",
+      "patMargin": "4.46%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "75%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "10%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -5907,19 +5955,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-04",
-    "closeDate": "2026-12-08",
-    "allotmentDate": "2026-12-09",
-    "listingDate": "2026-12-11",
-    "priceBand": "166 to 175",
-    "cutOff": 175,
-    "lotRaw": 85,
-    "lotSize": "85 Shares",
-    "faceValue": "₹1 per share",
-    "totalSize": "3,78,65,807 shares (agg. up to ₹662.65 Cr)",
-    "freshIssue": "1,14,28,571 shares (agg. up to ₹200.00 Cr)",
-    "ofs": "2,64,37,236 shares of ₹1 (agg. up to ₹462.65 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -5964,32 +6016,15 @@
         "prf": "2.97"
       }
     },
-    "valuation": {
-      "ronw": "26.63%",
-      "patMargin": "4.46%",
-      "ebitdaMargin": "3.19%",
-      "nav": "13.16",
-      "eps": "0.75",
-      "pe": "233.33"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "75%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "10%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "travelstacktech.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-03T02:24:52.941Z"
   }
 }

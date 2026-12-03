@@ -4358,7 +4358,7 @@
     "listingDate": "2026-12-03",
     "gmp": "4",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/foodlink-fb-ipo/2493/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "valuation": {
       "eps": "-ve",
@@ -4491,7 +4491,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-02T16:42:23.576Z",
+    "lastUpdated": "2026-12-03T02:41:56.614Z",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,

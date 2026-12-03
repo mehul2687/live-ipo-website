@@ -310,7 +310,6 @@
     "name": "Fusion CX IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/fusion-cx-ipo-logo.png",
     "type": "SME",
-    "about": "Fusion CX IPO is a book build issue of ₹702.00 crores. The issue is a combination of fresh issue of 1.73 crore shares aggregating to ₹500.00 crores and offer for sale of 69.90 lakh shares aggregating to ₹202.00 crores. Fusion CX IPO bidding opened for subscription on Oct 14, 2026 and will close on Oct 16, 2026. The allotment for the Fusion CX IPO is expected to be finalized on Oct 19, 2026. Fusion CX IPO will list on NSE and BSE with a tentative listing date fixed as Oct 22, 2026.\n\nFusion CX IPO is set issue price band at ₹275 to ₹289 per share. The lot size for an application is 51 shares. The minimum amount of investment required by an individual investor (retail) is ₹14,739 (51 shares) (based on upper price).",
     "priceBand": "275 to 289",
     "cutOff": 289,
     "lotRaw": 51,
@@ -329,14 +328,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/fusion-cx-ipo/2455/",
     "isAllotmentOut": true,
     "registrarUrl": "https://linkintime.co.in/initial_offer/default.aspx",
-    "valuation": {
-      "eps": "₹15.00",
-      "pe": "35.00x",
-      "ronw": "20.00%",
-      "nav": "₹50.00",
-      "ebitdaMargin": "15.00%",
-      "patMargin": "8.00%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -388,6 +379,21 @@
         "app": 0
       }
     ],
+    "bseCode": "544995",
+    "nseCode": "FUSIONCX",
+    "isinCode": "INE0N2201019",
+    "listingPriceBse": 292,
+    "listingPriceNse": 305,
+    "mcScId": "FCL01",
+    "about": "Fusion CX IPO is a book build issue of ₹702.00 crores. The issue is a combination of fresh issue of 1.73 crore shares aggregating to ₹500.00 crores and offer for sale of 69.90 lakh shares aggregating to ₹202.00 crores. Fusion CX IPO bidding opened for subscription on Oct 14, 2026 and will close on Oct 16, 2026. The allotment for the Fusion CX IPO is expected to be finalized on Oct 19, 2026. Fusion CX IPO will list on NSE and BSE with a tentative listing date fixed as Oct 22, 2026.\n\nFusion CX IPO is set issue price band at ₹275 to ₹289 per share. The lot size for an application is 51 shares. The minimum amount of investment required by an individual investor (retail) is ₹14,739 (51 shares) (based on upper price).",
+    "valuation": {
+      "eps": "₹15.00",
+      "pe": "35.00x",
+      "ronw": "20.00%",
+      "nav": "₹50.00",
+      "ebitdaMargin": "15.00%",
+      "patMargin": "8.00%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -449,12 +455,6 @@
         "prf": "55.70"
       }
     },
-    "bseCode": "544995",
-    "nseCode": "FUSIONCX",
-    "isinCode": "INE0N2201019",
-    "listingPriceBse": 292,
-    "listingPriceNse": 305,
-    "mcScId": "FCL01",
     "estPrice": "",
     "bookProfit": ""
   },
@@ -3812,7 +3812,7 @@
     "regWeb": "maashitla.com",
     "regMobile": "011-45121795",
     "regEmail": "ipo@maashitla.com",
-    "lastUpdated": "2026-12-03T04:16:06.904Z",
+    "lastUpdated": "2026-12-03T18:42:50.670Z",
     "about": "",
     "bseCode": "",
     "listingPriceBse": null,
@@ -3984,7 +3984,7 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "mahanadi.ipo@kfintech.com",
-    "lastUpdated": "2026-12-03T04:16:06.335Z",
+    "lastUpdated": "2026-12-03T18:42:49.400Z",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -4152,7 +4152,7 @@
     "isinCode": "INE1NVJ01026",
     "mcScId": "SSG03",
     "listingPriceNse": 141,
-    "lastUpdated": "2026-12-03T04:16:06.728Z",
+    "lastUpdated": "2026-12-03T18:42:49.921Z",
     "bseCode": "",
     "listingPriceBse": null,
     "estPrice": "",
@@ -4219,27 +4219,27 @@
       {
         "cat": "QIB",
         "off": 566400,
-        "app": 6598400
+        "app": 11980800
       },
       {
         "cat": "NII",
         "off": 432000,
-        "app": 2561600
+        "app": 17386400
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 288000,
-        "app": 1809600
+        "app": 13386400
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 144000,
-        "app": 752000
+        "app": 4000000
       },
       {
         "cat": "Retail",
         "off": 1011200,
-        "app": 7822400
+        "app": 28033600
       },
       {
         "cat": "Employee",
@@ -4318,7 +4318,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-03T04:16:06.785Z",
+    "lastUpdated": "2026-12-03T18:42:49.384Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4491,7 +4491,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-03T04:16:08.579Z",
+    "lastUpdated": "2026-12-03T18:42:49.293Z",
     "mcScId": "FFH",
     "listingPriceNse": 192,
     "listingPriceBse": 192.15,
@@ -4559,27 +4559,27 @@
       {
         "cat": "QIB",
         "off": 1455401,
-        "app": 15444414
+        "app": 241869396
       },
       {
         "cat": "NII",
         "off": 1091547,
-        "app": 66590235
+        "app": 575413389
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 727698,
-        "app": 41902158
+        "app": 434717163
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 363849,
-        "app": 24688077
+        "app": 140696226
       },
       {
         "cat": "Retail",
         "off": 2546943,
-        "app": 80555649
+        "app": 294500481
       },
       {
         "cat": "Employee",
@@ -4658,7 +4658,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-03T04:16:07.215Z",
+    "lastUpdated": "2026-12-03T18:42:51.003Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4734,27 +4734,27 @@
       {
         "cat": "QIB",
         "off": 5394600,
-        "app": 4151700
+        "app": 4874625
       },
       {
         "cat": "NII",
         "off": 4060800,
-        "app": 53417475
+        "app": 283235625
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2707200,
-        "app": 29514600
+        "app": 177269175
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1353600,
-        "app": 23902875
+        "app": 105966450
       },
       {
         "cat": "Retail",
         "off": 9454500,
-        "app": 99189225
+        "app": 302073075
       },
       {
         "cat": "Employee",
@@ -4828,7 +4828,7 @@
         "prf": "-"
       }
     },
-    "lastUpdated": "2026-12-03T04:16:07.213Z",
+    "lastUpdated": "2026-12-03T18:42:50.965Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4995,11 +4995,11 @@
         "prf": "3.18"
       }
     },
-    "lastUpdated": "2026-12-03T04:16:07.281Z",
+    "lastUpdated": "2026-12-03T18:42:51.824Z",
     "about": "",
     "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
+    "nseCode": "AIRPRO",
+    "isinCode": "INE2DGI01010",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -5071,28 +5071,28 @@
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 532800,
+        "app": 556800
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 432000,
+        "app": 3411200
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 288000,
+        "app": 2948800
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 144000,
+        "app": 462400
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 956800,
+        "app": 1622400
       },
       {
         "cat": "Employee",
@@ -5166,7 +5166,7 @@
         "prf": "0.71"
       }
     },
-    "lastUpdated": "2026-12-03T04:16:07.211Z",
+    "lastUpdated": "2026-12-03T18:42:50.982Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5247,27 +5247,27 @@
       {
         "cat": "NII",
         "off": 10793919,
-        "app": 316305
+        "app": 840105
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 7195946,
-        "app": 122715
+        "app": 371520
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 3597973,
-        "app": 193590
+        "app": 468585
       },
       {
         "cat": "Retail",
         "off": 25185811,
-        "app": 2582685
+        "app": 4367520
       },
       {
         "cat": "Employee",
         "off": 123762,
-        "app": 59130
+        "app": 130275
       },
       {
         "cat": "Shareholder",
@@ -5336,7 +5336,7 @@
         "prf": "16.61"
       }
     },
-    "lastUpdated": "2026-12-03T04:16:08.917Z",
+    "lastUpdated": "2026-12-03T18:42:50.968Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5504,7 +5504,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:08.879Z",
+    "lastUpdated": "2026-12-03T18:42:52.541Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5566,11 +5566,13 @@
       },
       {
         "category": "NII (HNI)",
-        "percentage": "50%"
+        "percentage": "49.83%",
+        "shares": "6,86,400"
       },
       {
         "category": "Retail",
-        "percentage": "50%"
+        "percentage": "50.17%",
+        "shares": "6,91,200"
       }
     ],
     "subShares": [
@@ -5658,21 +5660,21 @@
       },
       "fy26": {
         "yr": "FY-2026",
-        "ast": "-",
-        "rev": "-",
+        "ast": "13.68",
+        "rev": "14.17",
         "exp": "-",
-        "prf": "-"
+        "prf": "2.80"
       },
       "jun26": {
-        "yr": "30 Jun 2026",
-        "ast": "-",
-        "rev": "-",
+        "yr": "30 Sep 2026",
+        "ast": "22.97",
+        "rev": "8.24",
         "exp": "-",
-        "prf": "-"
+        "prf": "2.01"
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:08.904Z",
+    "lastUpdated": "2026-12-03T18:42:52.163Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5730,47 +5732,50 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "50.00%",
+        "shares": "2,14,76,408"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.00%",
+        "shares": "64,42,922"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "35.00%",
+        "shares": "1,50,33,485"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 8590565,
+        "app": 1993244
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 6442922,
+        "app": 12086778
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 4295281,
+        "app": 7722198
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 2147641,
+        "app": 4364580
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 15033485,
+        "app": 8972238
       },
       {
         "cat": "Employee",
-        "off": 0,
-        "app": 0
+        "off": 133779,
+        "app": 91080
       },
       {
         "cat": "Shareholder",
@@ -5840,7 +5845,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:08.859Z",
+    "lastUpdated": "2026-12-03T18:42:52.172Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6008,7 +6013,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:08.897Z",
+    "lastUpdated": "2026-12-03T18:42:52.714Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6176,7 +6181,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:09.225Z",
+    "lastUpdated": "2026-12-03T18:42:52.093Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6344,7 +6349,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:09.250Z",
+    "lastUpdated": "2026-12-03T18:42:53.035Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6515,7 +6520,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:09.269Z",
+    "lastUpdated": "2026-12-03T18:42:53.571Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6542,7 +6547,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:09.349Z",
+    "lastUpdated": "2026-12-03T18:42:53.064Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6712,7 +6717,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-03T04:16:09.233Z",
+    "lastUpdated": "2026-12-03T18:42:52.977Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -6784,28 +6789,28 @@
         "ast": "21.21",
         "rev": "28.28",
         "exp": "-",
-        "prf": "10.88"
+        "prf": "1.09"
       },
       "fy25": {
         "yr": "FY-2025",
         "ast": "31.38",
         "rev": "33.00",
         "exp": "-",
-        "prf": "33.02"
+        "prf": "3.30"
       },
       "fy26": {
         "yr": "FY-2026",
-        "ast": "56.20",
-        "rev": "42.93",
+        "ast": "63.62",
+        "rev": "51.19",
         "exp": "-",
-        "prf": "7.53"
+        "prf": "8.49"
       },
       "jun26": {
         "yr": "30 Jun 2026",
-        "ast": "-",
-        "rev": "-",
+        "ast": "68.86",
+        "rev": "13.37",
         "exp": "-",
-        "prf": "-"
+        "prf": "2.28"
       }
     },
     "valuation": {

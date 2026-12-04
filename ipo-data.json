@@ -783,7 +783,6 @@
     "name": "Shellz India IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/shellz-india-logo.png",
     "type": "SME",
-    "about": "Incorporated in May 2012, Shellz India Limited is engaged in the manufacturing and marketing of confectionery products and the manufacturing and supply of food and bakery ingredients. Its product portfolio comprises over 300 SKUs across multiple categories, catering to consumers in urban, semi-urban and rural markets.The Company markets its consumer products under two brands, Hugs and Tosca. The Hugs portfolio includes baked treats, choco delights, jellies, and panned and sugar confectionery, primarily positioned at mass-market price points, with most products priced at ₹10 or below. The Tosca brand focuses on the mass-premium segment through differentiated product formats and packaging, with an emphasis on e-commerce and quick-commerce channels. Its portfolio also includes Tosca Oat Choco, an oat and cereal-based bar developed as an alternative to traditional confectionery products.",
     "priceBand": "170 to 179",
     "cutOff": 179,
     "lotRaw": 800,
@@ -801,14 +800,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shellz-india-ipo/2966/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/ipo_status.html",
-    "valuation": {
-      "eps": "13.52",
-      "pe": "13.24",
-      "ronw": "22.68%",
-      "nav": "67.63",
-      "ebitdaMargin": "15.65%",
-      "patMargin": "6.94%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -860,6 +851,20 @@
         "app": 0
       }
     ],
+    "manualLots": true,
+    "bseCode": "544998",
+    "isinCode": "INE0Z7301016",
+    "listingPriceBse": 179,
+    "mcScId": "SIL37",
+    "about": "Incorporated in May 2012, Shellz India Limited is engaged in the manufacturing and marketing of confectionery products and the manufacturing and supply of food and bakery ingredients. Its product portfolio comprises over 300 SKUs across multiple categories, catering to consumers in urban, semi-urban and rural markets.The Company markets its consumer products under two brands, Hugs and Tosca. The Hugs portfolio includes baked treats, choco delights, jellies, and panned and sugar confectionery, primarily positioned at mass-market price points, with most products priced at ₹10 or below. The Tosca brand focuses on the mass-premium segment through differentiated product formats and packaging, with an emphasis on e-commerce and quick-commerce channels. Its portfolio also includes Tosca Oat Choco, an oat and cereal-based bar developed as an alternative to traditional confectionery products.",
+    "valuation": {
+      "eps": "13.52",
+      "pe": "13.24",
+      "ronw": "22.68%",
+      "nav": "67.63",
+      "ebitdaMargin": "15.65%",
+      "patMargin": "6.94%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -921,11 +926,6 @@
         "prf": "4.08"
       }
     },
-    "manualLots": true,
-    "bseCode": "544998",
-    "isinCode": "INE0Z7301016",
-    "listingPriceBse": 179,
-    "mcScId": "SIL37",
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -4152,7 +4152,7 @@
     "isinCode": "INE1NVJ01026",
     "mcScId": "SSG03",
     "listingPriceNse": 141,
-    "lastUpdated": "2026-12-04T09:53:50.547Z",
+    "lastUpdated": "2026-12-04T18:53:48.564Z",
     "bseCode": "",
     "listingPriceBse": null,
     "estPrice": "",
@@ -4318,7 +4318,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-04T09:53:49.822Z",
+    "lastUpdated": "2026-12-04T18:53:47.557Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4491,7 +4491,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-04T09:53:50.542Z",
+    "lastUpdated": "2026-12-04T18:53:48.213Z",
     "mcScId": "FFH",
     "listingPriceNse": 192,
     "listingPriceBse": 192.15,
@@ -4658,7 +4658,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-04T09:53:52.117Z",
+    "lastUpdated": "2026-12-04T18:53:47.549Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4734,27 +4734,27 @@
       {
         "cat": "QIB",
         "off": 5394600,
-        "app": 509343300
+        "app": 718961175
       },
       {
         "cat": "NII",
         "off": 4060800,
-        "app": 1049429925
+        "app": 1099286325
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2707200,
-        "app": 716630625
+        "app": 742932225
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1353600,
-        "app": 332799300
+        "app": 356354100
       },
       {
         "cat": "Retail",
         "off": 9454500,
-        "app": 723116700
+        "app": 825810525
       },
       {
         "cat": "Employee",
@@ -4828,7 +4828,7 @@
         "prf": "-"
       }
     },
-    "lastUpdated": "2026-12-04T09:53:51.229Z",
+    "lastUpdated": "2026-12-04T18:53:47.837Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4999,7 +4999,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:52.518Z",
+    "lastUpdated": "2026-12-04T18:53:49.985Z",
     "mcScId": "ATI04",
     "listingPriceNse": 99.9,
     "bseCode": "",
@@ -5078,22 +5078,22 @@
       {
         "cat": "NII",
         "off": 432000,
-        "app": 3723200
+        "app": 3923200
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 288000,
-        "app": 3195200
+        "app": 3385600
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 144000,
-        "app": 528000
+        "app": 537600
       },
       {
         "cat": "Retail",
         "off": 956800,
-        "app": 2236800
+        "app": 2432000
       },
       {
         "cat": "Employee",
@@ -5167,7 +5167,7 @@
         "prf": "0.71"
       }
     },
-    "lastUpdated": "2026-12-04T09:53:51.211Z",
+    "lastUpdated": "2026-12-04T18:53:49.501Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5248,27 +5248,27 @@
       {
         "cat": "NII",
         "off": 10793919,
-        "app": 3367305
+        "app": 3533760
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 7195946,
-        "app": 2361015
+        "app": 2427435
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 3597973,
-        "app": 1006290
+        "app": 1106325
       },
       {
         "cat": "Retail",
         "off": 25185811,
-        "app": 6778620
+        "app": 7450785
       },
       {
         "cat": "Employee",
         "off": 123762,
-        "app": 218025
+        "app": 232335
       },
       {
         "cat": "Shareholder",
@@ -5337,7 +5337,7 @@
         "prf": "16.61"
       }
     },
-    "lastUpdated": "2026-12-04T09:53:51.168Z",
+    "lastUpdated": "2026-12-04T18:53:48.841Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5413,27 +5413,27 @@
       {
         "cat": "QIB",
         "off": 7056676,
-        "app": 0
+        "app": 434
       },
       {
         "cat": "NII",
         "off": 3528338,
-        "app": 202244
+        "app": 253704
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2352226,
-        "app": 109151
+        "app": 119877
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1176112,
-        "app": 93093
+        "app": 133827
       },
       {
         "cat": "Retail",
         "off": 2352225,
-        "app": 658719
+        "app": 755594
       },
       {
         "cat": "Employee",
@@ -5508,7 +5508,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:52.843Z",
+    "lastUpdated": "2026-12-04T18:53:49.551Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5588,7 +5588,7 @@
       {
         "cat": "NII",
         "off": 686400,
-        "app": 10800
+        "app": 84000
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -5603,7 +5603,7 @@
       {
         "cat": "Retail",
         "off": 691200,
-        "app": 201600
+        "app": 266400
       },
       {
         "cat": "Employee",
@@ -5678,7 +5678,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:53.516Z",
+    "lastUpdated": "2026-12-04T18:53:48.826Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5754,32 +5754,32 @@
       {
         "cat": "QIB",
         "off": 8590565,
-        "app": 11131362
+        "app": 12682758
       },
       {
         "cat": "NII",
         "off": 6442922,
-        "app": 30411370
+        "app": 36575924
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 4295281,
-        "app": 19652270
+        "app": 23998766
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 2147641,
-        "app": 10759100
+        "app": 12577158
       },
       {
         "cat": "Retail",
         "off": 15033485,
-        "app": 19100554
+        "app": 21402040
       },
       {
         "cat": "Employee",
         "off": 133779,
-        "app": 188166
+        "app": 199738
       },
       {
         "cat": "Shareholder",
@@ -5849,7 +5849,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:52.849Z",
+    "lastUpdated": "2026-12-04T18:53:50.249Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5925,27 +5925,27 @@
       {
         "cat": "QIB",
         "off": 11359743,
-        "app": 1562895
+        "app": 2771085
       },
       {
         "cat": "NII",
         "off": 5679871,
-        "app": 11135
+        "app": 29835
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 3786581,
-        "app": 0
+        "app": 17510
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1893290,
-        "app": 11135
+        "app": 12325
       },
       {
         "cat": "Retail",
         "off": 3786581,
-        "app": 305320
+        "app": 344930
       },
       {
         "cat": "Employee",
@@ -6020,7 +6020,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:53.529Z",
+    "lastUpdated": "2026-12-04T18:53:50.247Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6101,27 +6101,27 @@
       {
         "cat": "NII",
         "off": 1280373,
-        "app": 104351
+        "app": 143060
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 853582,
-        "app": 55545
+        "app": 77510
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 426791,
-        "app": 48806
+        "app": 65550
       },
       {
         "cat": "Retail",
         "off": 853582,
-        "app": 456458
+        "app": 526907
       },
       {
         "cat": "Employee",
         "off": 34423,
-        "app": 28152
+        "app": 33281
       },
       {
         "cat": "Shareholder",
@@ -6191,7 +6191,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:52.798Z",
+    "lastUpdated": "2026-12-04T18:53:50.237Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6359,7 +6359,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:53.844Z",
+    "lastUpdated": "2026-12-04T18:53:51.122Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6530,7 +6530,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:54.178Z",
+    "lastUpdated": "2026-12-04T18:53:51.083Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6557,7 +6557,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:54.566Z",
+    "lastUpdated": "2026-12-04T18:53:52.044Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6727,7 +6727,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-04T09:53:54.582Z",
+    "lastUpdated": "2026-12-04T18:53:52.144Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {

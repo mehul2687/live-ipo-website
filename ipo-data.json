@@ -4188,7 +4188,7 @@
     "listingDate": "2026-12-08",
     "gmp": "22",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/a-j-packaging-ipo/2978/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "valuation": {
       "eps": "13.28",
@@ -4318,7 +4318,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-06T00:52:04.134Z",
+    "lastUpdated": "2026-12-06T02:45:07.812Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

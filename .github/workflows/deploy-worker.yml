@@ -33,6 +33,18 @@ jobs:
       - name: Verify Cloudflare Worker syntax
         run: node --check cloudflare-worker.js
 
+      - name: Enforce single-worker lock (liveipo-sync only)
+        run: |
+          if ! grep -Eq '^[[:space:]]*name[[:space:]]*=[[:space:]]*"liveipo-sync"[[:space:]]*$' wrangler.toml; then
+            echo "❌ Blocked: wrangler.toml must target ONLY 'liveipo-sync'."
+            exit 1
+          fi
+          if ! grep -Eq '^[[:space:]]*main[[:space:]]*=[[:space:]]*"cloudflare-worker\.js"[[:space:]]*$' wrangler.toml; then
+            echo "❌ Blocked: wrangler.toml main entry must be 'cloudflare-worker.js'."
+            exit 1
+          fi
+          echo "✅ Verified single-worker lock: only liveipo-sync will be updated."
+
       - name: Check Cloudflare secrets configured
         id: secrets_check
         env:
@@ -53,4 +65,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: 'npm'
-          command: deploy
+          command: deploy --name liveipo-sync

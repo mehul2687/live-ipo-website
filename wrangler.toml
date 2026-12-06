@@ -1,0 +1,8 @@
+name = "liveipo-sync"
+main = "cloudflare-worker.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+keep_vars = true
+
+[triggers]
+crons = ["*/5 4-12 * * MON-FRI"]

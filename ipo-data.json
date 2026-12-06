@@ -1259,7 +1259,6 @@
     "name": "EAAA India Alternatives IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/edelweiss-alternatives-corporate-logo.png",
     "type": "Mainboard",
-    "about": "Incorporated on May 14, 2008, EAAA India Alternatives Limited is an alternative investment management platform focused on India’s real assets and private credit markets. It manages investment funds and provides alternative investment solutions to domestic and global institutional investors, high-net-worth individuals (“HNIs”), ultra-high-net-worth individuals (“UHNIs”) and family offices.The Company operates primarily through two business verticals: Real Assets and Private Credit, along with portfolio management services and other investment solutions. Its Real Assets vertical invests in infrastructure, commercial real estate, perpetual capital and energy transition opportunities through equity, quasi-equity and debt instruments. Its Private Credit vertical provides financing solutions across performing credit, special situations, real estate credit and investment-grade credit. The Company also offers co-investment opportunities through portfolio management services.",
     "priceBand": "1585 to 1665",
     "cutOff": 1665,
     "lotRaw": 9,
@@ -1278,14 +1277,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/eaaa-india-alternatives-ipo/2061/",
     "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "valuation": {
-      "eps": "49.93",
-      "pe": "33.35",
-      "ronw": "25.97%",
-      "nav": "163.69",
-      "ebitdaMargin": "-",
-      "patMargin": "27.52%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -1337,6 +1328,21 @@
         "app": 0
       }
     ],
+    "bseCode": "545008",
+    "nseCode": "EDELALTS",
+    "isinCode": "INE528L01027",
+    "listingPriceBse": 1673,
+    "listingPriceNse": 1675.5,
+    "mcScId": "EIA",
+    "about": "Incorporated on May 14, 2008, EAAA India Alternatives Limited is an alternative investment management platform focused on India’s real assets and private credit markets. It manages investment funds and provides alternative investment solutions to domestic and global institutional investors, high-net-worth individuals (“HNIs”), ultra-high-net-worth individuals (“UHNIs”) and family offices.The Company operates primarily through two business verticals: Real Assets and Private Credit, along with portfolio management services and other investment solutions. Its Real Assets vertical invests in infrastructure, commercial real estate, perpetual capital and energy transition opportunities through equity, quasi-equity and debt instruments. Its Private Credit vertical provides financing solutions across performing credit, special situations, real estate credit and investment-grade credit. The Company also offers co-investment opportunities through portfolio management services.",
+    "valuation": {
+      "eps": "49.93",
+      "pe": "33.35",
+      "ronw": "25.97%",
+      "nav": "163.69",
+      "ebitdaMargin": "-",
+      "patMargin": "27.52%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -1398,12 +1404,6 @@
         "prf": "80.71"
       }
     },
-    "bseCode": "545008",
-    "nseCode": "EDELALTS",
-    "isinCode": "INE528L01027",
-    "listingPriceBse": 1673,
-    "listingPriceNse": 1675.5,
-    "mcScId": "EIA",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -1737,7 +1737,6 @@
     "name": "Wiscon Industries IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/wiscon_logo.jpg",
     "type": "Mainboard",
-    "about": "Incorporated in September 2022, Wiscon Industries Limited is a Delhi-based company engaged in the trading and supply of consumer electronic products across India.\n\nThe company offers a broad range of products, including LED TVs, air coolers, washing machines, and air conditioners under its flagship \"Wiscon\" brand.\n\nIt also sells electric scooters sourced from third-party brands.\n\nWiscon serves both business customers (B2B) and individual consumers (B2C). Its products are distributed through an offline dealer and distributor network as well as its own online platform, allowing the company to reach customers across the country. Sales operations are managed by a dedicated team working from the company's registered office.",
     "priceBand": "194 to 204",
     "cutOff": 204,
     "lotRaw": 600,
@@ -1755,14 +1754,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/wiscon-industries-ipo/3202/",
     "isAllotmentOut": true,
     "registrarUrl": "https://maashitla.com/allotment-status/public-issues",
-    "valuation": {
-      "eps": "15.78",
-      "pe": "12.93",
-      "ronw": "66.67%",
-      "nav": "19.53",
-      "ebitdaMargin": "14.27%",
-      "patMargin": "10.36%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -1814,6 +1805,19 @@
         "app": 0
       }
     ],
+    "bseCode": "545010",
+    "isinCode": "INE0NZ501012",
+    "listingPriceBse": 204,
+    "mcScId": "WIL02",
+    "about": "Incorporated in September 2022, Wiscon Industries Limited is a Delhi-based company engaged in the trading and supply of consumer electronic products across India.\n\nThe company offers a broad range of products, including LED TVs, air coolers, washing machines, and air conditioners under its flagship \"Wiscon\" brand.\n\nIt also sells electric scooters sourced from third-party brands.\n\nWiscon serves both business customers (B2B) and individual consumers (B2C). Its products are distributed through an offline dealer and distributor network as well as its own online platform, allowing the company to reach customers across the country. Sales operations are managed by a dedicated team working from the company's registered office.",
+    "valuation": {
+      "eps": "15.78",
+      "pe": "12.93",
+      "ronw": "66.67%",
+      "nav": "19.53",
+      "ebitdaMargin": "14.27%",
+      "patMargin": "10.36%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -1875,10 +1879,6 @@
         "prf": "7.89"
       }
     },
-    "bseCode": "545010",
-    "isinCode": "INE0NZ501012",
-    "listingPriceBse": 204,
-    "mcScId": "WIL02",
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -7061,14 +7061,62 @@
   "MHI965": {
     "id": "MHI965",
     "name": "Mehta Hitech Industries IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/mehta-hitech-ipo/2833/",
-    "type": "Mainboard",
     "logo": "https://mehtaindia.com/wp-content/uploads/2025/07/Mehta_india.png",
+    "type": "Mainboard",
     "about": "Established in 2000, Mehta Hitech Industries Limited, formerly known as Mehta Cad Cam Systems Pvt. Ltd., has been a manufacturer of CNC Routers, CO2 Machines, Fiber Laser Machines, and Digital Printing Machines. With over 25 years of industry expertise, we have expanded our reach globally, serving clients with a growing international footprint. Headquartered in Ahmedabad, Gujarat, India, our state-of-the-art facilities are a testament to our dedication to innovation and quality.  As an ISO 9001:2005 certified company, we are committed to the highest standards of quality and operational excellence. At Mehta Hitech Industries, we do more than just manufacturing cutting-edge machines. We pioneer new applications, educate our customers, and provide complete solutions to drive business growth. Our comprehensive product range includes CO2 Laser Machines, Fiber Laser Machines, CNC Routers, and Digital Printers, all built with high-quality components sourced from globally renowned brands.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-06T04:22:00.358Z",
-    "manualLockAll": false,
+    "priceBand": "225 to 240",
+    "cutOff": 240,
+    "lotRaw": 60,
+    "lotSize": "60 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "63,96,000 shares (agg. up to ₹153.50 Cr)",
+    "freshIssue": "63,96,000 shares (agg. up to ₹153.50 Cr)",
+    "ofs": "N/A",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-08",
+    "closeDate": "2026-12-10",
+    "allotmentDate": "2026-12-11",
+    "listingDate": "2026-12-15",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/mehta-hitech-ipo/2833/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "mehta.ipo@kfintech.com",
+    "valuation": {
+      "eps": "7.18",
+      "pe": "33.43",
+      "ronw": "17.36%",
+      "nav": "39.07",
+      "ebitdaMargin": "6.04%",
+      "patMargin": "3.64%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -7106,18 +7154,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-08",
-    "closeDate": "2026-12-10",
-    "allotmentDate": "2026-12-11",
-    "listingDate": "2026-12-15",
-    "priceBand": "225 to 240",
-    "cutOff": 240,
-    "lotRaw": 60,
-    "lotSize": "60 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "63,96,000 shares (agg. up to ₹153.50 Cr)",
-    "freshIssue": "63,96,000 shares (agg. up to ₹153.50 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -7162,32 +7215,15 @@
         "prf": "4.32"
       }
     },
-    "valuation": {
-      "ronw": "17.36%",
-      "patMargin": "3.64%",
-      "ebitdaMargin": "6.04%",
-      "nav": "39.07",
-      "eps": "7.18",
-      "pe": "33.43"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "KFIN",
-    "regName": "Kfin Technologies Private Limited",
-    "regWeb": "kfintech.com",
-    "regMobile": "040-79615565",
-    "regEmail": "mehta.ipo@kfintech.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-06T04:22:16.243Z"
   }
 }

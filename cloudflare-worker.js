@@ -413,6 +413,29 @@ async function fetchRegistrarCompanies(regId) {
   return [];
 }
 
+function parseShareCount(raw) {
+  const txt = String(raw ?? "").trim();
+  if (!txt || /non[-\s]*allot|not\s*allot|^nil$|^na$/i.test(txt)) return 0;
+  const n = parseInt(txt.replace(/,/g, ""), 10);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+function noRecordAllotmentResult(holderName = "") {
+  return {
+    status: "NO_RECORD",
+    sharesAllotted: 0,
+    sharesApplied: 0,
+    ...(holderName ? { holderName } : {}),
+    resultText: "No Record Found (Not Applied)"
+  };
+}
+
+function extractAppliedSharesFromText(cleanText, excludedMatchStr = "") {
+  const safeText = excludedMatchStr ? String(cleanText || "").replace(excludedMatchStr, " ") : String(cleanText || "");
+  const m = safeText.match(/(?:Shares\s*Applied|Applied\s*Shares|No\.?\s*of\s*Shares\s*Applied|Shares\s*Bid|Applied)\D{0,25}(\d[\d,]*)/i);
+  return m ? (parseInt(m[1].replace(/,/g, ""), 10) || 0) : 0;
+}
+
 function summarizeBidRows(rows, mapRow) {
   let totalAllotted = 0;
   let totalApplied = 0;
@@ -420,14 +443,18 @@ function summarizeBidRows(rows, mapRow) {
   const bidParts = [];
 
   rows.forEach((rec, idx) => {
-    const mapped = mapRow(rec);
-    const allotted = parseInt(String(mapped.allotted ?? "0").replace(/,/g, ""), 10) || 0;
-    const applied = parseInt(String(mapped.applied ?? "0").replace(/,/g, ""), 10) || 0;
+    const mapped = mapRow(rec) || {};
+    const allotted = parseShareCount(mapped.allotted);
+    const applied = parseShareCount(mapped.applied);
     if (!holderName && mapped.name) holderName = String(mapped.name).trim();
     totalAllotted += allotted;
     totalApplied += applied;
     if (rows.length > 1) {
-      bidParts.push(allotted > 0 ? `Bid ${idx + 1}: ${allotted} shares allotted` : `Bid ${idx + 1}: No shares`);
+      if (allotted > 0) {
+        bidParts.push(`Bid ${idx + 1}: ${allotted} shares allotted${applied > 0 ? ` (Applied: ${applied})` : ""}`);
+      } else {
+        bidParts.push(`Bid ${idx + 1}: Not Allotted${applied > 0 ? ` (Applied: ${applied})` : ""}`);
+      }
     }
   });
 
@@ -437,7 +464,9 @@ function summarizeBidRows(rows, mapRow) {
       sharesAllotted: totalAllotted,
       sharesApplied: totalApplied,
       holderName,
-      resultText: rows.length > 1 ? bidParts.join(" | ") : `Bid 1: ${totalAllotted} shares allotted`
+      resultText: rows.length > 1
+        ? bidParts.join(" | ")
+        : `Allotted: ${totalAllotted} shares${totalApplied > 0 ? ` (Applied: ${totalApplied})` : ""}`
     };
   }
   return {
@@ -445,7 +474,9 @@ function summarizeBidRows(rows, mapRow) {
     sharesAllotted: 0,
     sharesApplied: totalApplied,
     holderName,
-    resultText: totalApplied > 0 ? `Applied (${totalApplied}) — No shares allotted` : "Bid 1: No shares allotted"
+    resultText: rows.length > 1
+      ? bidParts.join(" | ")
+      : (totalApplied > 0 ? `Not Allotted (Applied: ${totalApplied} shares)` : "Not Allotted")
   };
 }
 
@@ -483,13 +514,6 @@ function extractSetCookieHeader(headers) {
   return extractSetCookieList(headers).map(c => c.split(";")[0].trim()).filter(Boolean).join("; ");
 }
 
-function parseBigshareShareValue(raw) {
-  const txt = String(raw ?? "").trim();
-  if (!txt || /non[-\s]*allot|not\s*allot|^nil$|^na$/i.test(txt)) return 0;
-  const n = parseInt(txt.replace(/,/g, ""), 10);
-  return Number.isFinite(n) && n > 0 ? n : 0;
-}
-
 function parseBigshareAllotmentResponse(d) {
   if (!d || typeof d !== "object") {
     throw new Error("Empty Bigshare response");
@@ -513,12 +537,7 @@ function parseBigshareAllotmentResponse(d) {
     /no\s*data\s*found|no\s*record/i.test(msgStr);
 
   if (isExplicitNotFound) {
-    return {
-      status: "NO_RECORD",
-      sharesAllotted: 0,
-      sharesApplied: 0,
-      resultText: "No Record Found (Not Applied)"
-    };
+    return noRecordAllotmentResult();
   }
 
   if (/please\s*enter\s*valid/i.test(dpidStr)) {
@@ -543,47 +562,11 @@ function parseBigshareAllotmentResponse(d) {
   }
 
   const records = rawRecords.length > 0 ? rawRecords : [d];
-  let totalAllotted = 0;
-  let totalApplied = 0;
-  let holderName = d.Name || "";
-  const bidParts = [];
-
-  records.forEach((rec, idx) => {
-    if (!holderName && rec.Name) holderName = rec.Name;
-    const alloted = parseBigshareShareValue(rec.ALLOTED ?? rec.Alloted ?? rec.allotted);
-    const applied = parseInt(String(rec.APPLIED ?? rec.Applied ?? rec.applied ?? "0").replace(/,/g, ""), 10) || 0;
-    totalAllotted += alloted;
-    totalApplied += applied;
-    if (records.length > 1) {
-      if (alloted > 0) {
-        bidParts.push(`Bid ${idx + 1}: ${alloted} shares allotted`);
-      } else {
-        bidParts.push(applied > 0 ? `Bid ${idx + 1}: Not Allotted (Applied: ${applied})` : `Bid ${idx + 1}: Not Allotted`);
-      }
-    }
-  });
-
-  if (totalAllotted > 0) {
-    return {
-      status: "ALLOTTED",
-      sharesAllotted: totalAllotted,
-      sharesApplied: totalApplied,
-      holderName,
-      resultText: records.length > 1
-        ? bidParts.join(" | ")
-        : `Allotted: ${totalAllotted} shares${totalApplied > 0 ? ` (Applied: ${totalApplied})` : ""}`
-    };
-  }
-
-  return {
-    status: "NO_SHARES",
-    sharesAllotted: 0,
-    sharesApplied: totalApplied,
-    holderName,
-    resultText: records.length > 1
-      ? bidParts.join(" | ")
-      : (totalApplied > 0 ? `Not Allotted (Applied: ${totalApplied} shares)` : "Not Allotted")
-  };
+  return summarizeBidRows(records, rec => ({
+    allotted: rec.ALLOTED ?? rec.Alloted ?? rec.allotted,
+    applied: rec.APPLIED ?? rec.Applied ?? rec.applied,
+    name: rec.Name || d.Name || ""
+  }));
 }
 
 async function queryRegistrarSinglePan(regId, companyItem, pan) {
@@ -646,47 +629,14 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
 
     const tables = xml.match(/<Table>[\s\S]*?<\/Table>/gi) || [];
     if (tables.length === 0) {
-      return {
-        status: "NO_RECORD",
-        sharesAllotted: 0,
-        resultText: "Bid 1: NO RECORD FOUND"
-      };
+      return noRecordAllotmentResult();
     }
 
-    let totalAllotted = 0;
-    let totalApplied = 0;
-    let holderName = "";
-    const bidParts = [];
-
-    tables.forEach((tbl, idx) => {
-      const allot = parseInt(extractXmlTag(tbl, "ALLOT").replace(/,/g, ""), 10) || 0;
-      const shares = parseInt(extractXmlTag(tbl, "SHARES").replace(/,/g, ""), 10) || 0;
-      const n = extractXmlTag(tbl, "NAME1");
-      if (!holderName && n) holderName = n;
-      totalAllotted += allot;
-      totalApplied += shares;
-      if (tables.length > 1) {
-        bidParts.push(allot > 0 ? `Bid ${idx + 1}: ${allot} shares allotted` : `Bid ${idx + 1}: No shares`);
-      }
-    });
-
-    if (totalAllotted > 0) {
-      return {
-        status: "ALLOTTED",
-        sharesAllotted: totalAllotted,
-        sharesApplied: totalApplied,
-        holderName,
-        resultText: tables.length > 1 ? bidParts.join(" | ") : `Bid 1: ${totalAllotted} shares allotted`
-      };
-    }
-
-    return {
-      status: "NO_SHARES",
-      sharesAllotted: 0,
-      sharesApplied: totalApplied,
-      holderName,
-      resultText: totalApplied > 0 ? `Applied (${totalApplied}) — No shares allotted` : "Bid 1: No shares allotted"
-    };
+    return summarizeBidRows(tables, tbl => ({
+      allotted: extractXmlTag(tbl, "ALLOT"),
+      applied: extractXmlTag(tbl, "SHARES"),
+      name: extractXmlTag(tbl, "NAME1")
+    }));
   }
 
   // 3. MAASHITLA SECURITIES
@@ -704,51 +654,32 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
         }
       });
       if (res.status === 404) {
-        return { status: "NO_RECORD", sharesAllotted: 0, resultText: "Bid 1: NO RECORD FOUND" };
+        return noRecordAllotmentResult();
       }
       if (!res.ok) throw new Error(`Maashitla AWS API HTTP ${res.status}`);
       const data = await res.json().catch(() => null);
       if (!data || data.name == null) {
-        return { status: "NO_RECORD", sharesAllotted: 0, resultText: "Bid 1: NO RECORD FOUND" };
+        return noRecordAllotmentResult();
       }
-      const allotted = parseInt(String(data.shares_allotted ?? "0").replace(/,/g, ""), 10) || 0;
-      const applied = parseInt(String(data.shares_applied ?? "0").replace(/,/g, ""), 10) || 0;
-      if (allotted > 0) {
-        return { status: "ALLOTTED", sharesAllotted: allotted, sharesApplied: applied, holderName: data.name || "", resultText: `Bid 1: ${allotted} shares allotted` };
-      }
-      return { status: "NO_SHARES", sharesAllotted: 0, sharesApplied: applied, holderName: data.name || "", resultText: applied > 0 ? `Applied (${applied}) — No shares allotted` : "Bid 1: No shares allotted" };
+      return summarizeBidRows([data], d => ({
+        allotted: d?.shares_allotted ?? 0,
+        applied: d?.shares_applied ?? 0,
+        name: d?.name ?? ""
+      }));
     }
 
     const queryUrl = `https://api.maashitla.com/api/public-issue/search?company_name=${encodeURIComponent(codeStr)}&pan=${encodeURIComponent(pan)}`;
     const res = await fetch(queryUrl, { headers: DEFAULT_HEADERS });
     if (res.status === 404) {
-      return {
-        status: "NO_RECORD",
-        sharesAllotted: 0,
-        resultText: "Bid 1: NO RECORD FOUND"
-      };
+      return noRecordAllotmentResult();
     }
     if (!res.ok) throw new Error(`Maashitla API HTTP ${res.status}`);
     const data = await res.json();
-    const allotted = parseInt(String(data?.shares_allotted ?? "0").replace(/,/g, ""), 10) || 0;
-    const applied = parseInt(String(data?.shares_applied ?? "0").replace(/,/g, ""), 10) || 0;
-
-    if (allotted > 0) {
-      return {
-        status: "ALLOTTED",
-        sharesAllotted: allotted,
-        sharesApplied: applied,
-        holderName: data?.name || "",
-        resultText: `Bid 1: ${allotted} shares allotted`
-      };
-    }
-    return {
-      status: "NO_SHARES",
-      sharesAllotted: 0,
-      sharesApplied: applied,
-      holderName: data?.name || "",
-      resultText: applied > 0 ? `Applied (${applied}) — No shares allotted` : "Bid 1: No shares allotted"
-    };
+    return summarizeBidRows([data], d => ({
+      allotted: d?.shares_allotted ?? 0,
+      applied: d?.shares_applied ?? 0,
+      name: d?.name ?? ""
+    }));
   }
 
   // 4. SKYLINE FINANCIAL SERVICES
@@ -792,28 +723,14 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
     const cleanText = decodeHtmlEntities(html2);
 
     if (/no record found|could not find any application|not found/i.test(cleanText)) {
-      return {
-        status: "NO_RECORD",
-        sharesAllotted: 0,
-        resultText: "Bid 1: NO RECORD FOUND"
-      };
+      return noRecordAllotmentResult();
     }
 
     const allottedMatch = cleanText.match(/(?:Shares\s*Allotted|Allotted\s*Shares|Allotted)\s*[:\-]?\s*(\d[\d,]*)/i);
     if (allottedMatch) {
       const shares = parseInt(allottedMatch[1].replace(/,/g, ""), 10) || 0;
-      if (shares > 0) {
-        return {
-          status: "ALLOTTED",
-          sharesAllotted: shares,
-          resultText: `Bid 1: ${shares} shares allotted`
-        };
-      }
-      return {
-        status: "NO_SHARES",
-        sharesAllotted: 0,
-        resultText: "Bid 1: No shares allotted"
-      };
+      const applied = extractAppliedSharesFromText(cleanText, allottedMatch[0]);
+      return summarizeBidRows([{ allotted: shares, applied }], r => r);
     }
 
     return {
@@ -841,11 +758,7 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
     if (json && json.status === "success") {
       const details = json.applicantDetails;
       if (!details || (Array.isArray(details) && details.length === 0)) {
-        return {
-          status: "NO_RECORD",
-          sharesAllotted: 0,
-          resultText: "Bid 1: NO RECORD FOUND"
-        };
+        return noRecordAllotmentResult();
       }
       const rows = Array.isArray(details) ? details : [details];
       return summarizeBidRows(rows, d => ({
@@ -857,19 +770,13 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
 
     const flatText = decodeHtmlEntities(json ? JSON.stringify(json) : text);
     if (/no record|not found|invalid/i.test(flatText) && !/(?:allotted|shared_allotted)\D{0,15}[1-9]/i.test(flatText)) {
-      return {
-        status: "NO_RECORD",
-        sharesAllotted: 0,
-        resultText: "Bid 1: NO RECORD FOUND"
-      };
+      return noRecordAllotmentResult();
     }
     const sharesMatch = flatText.match(/(?:shared_allotted|shares_allotted|allotted|allot_shares|alloted)\D{0,15}(\d[\d,]*)/i);
     if (sharesMatch) {
       const shares = parseInt(sharesMatch[1].replace(/,/g, ""), 10) || 0;
-      if (shares > 0) {
-        return { status: "ALLOTTED", sharesAllotted: shares, resultText: `Bid 1: ${shares} shares allotted` };
-      }
-      return { status: "NO_SHARES", sharesAllotted: 0, resultText: "Bid 1: No shares allotted" };
+      const applied = extractAppliedSharesFromText(flatText, sharesMatch[0]);
+      return summarizeBidRows([{ allotted: shares, applied }], r => r);
     }
     return { status: "PORTAL_CHECK_REQUIRED", sharesAllotted: 0, resultText: "Check directly on Satellite portal" };
   }
@@ -888,57 +795,21 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
     });
 
     if (res.status === 404) {
-      return {
-        status: "NO_RECORD",
-        sharesAllotted: 0,
-        resultText: "Bid 1: NO RECORD FOUND"
-      };
+      return noRecordAllotmentResult();
     }
 
     if (!res.ok) throw new Error(`KFintech API HTTP ${res.status}`);
     const json = await res.json();
     const rows = Array.isArray(json?.data) ? json.data : [];
     if (rows.length === 0) {
-      return {
-        status: "NO_RECORD",
-        sharesAllotted: 0,
-        resultText: "Bid 1: NO RECORD FOUND"
-      };
+      return noRecordAllotmentResult();
     }
 
-    let totalAllotted = 0;
-    let totalApplied = 0;
-    let holderName = "";
-    const bidParts = [];
-
-    rows.forEach((rec, idx) => {
-      const allot = parseInt(String(rec.All_Shares || "0").replace(/,/g, ""), 10) || 0;
-      const app = parseInt(String(rec.App_Shares || "0").replace(/,/g, ""), 10) || 0;
-      if (!holderName && rec.Name) holderName = String(rec.Name).trim();
-      totalAllotted += allot;
-      totalApplied += app;
-      if (rows.length > 1) {
-        bidParts.push(allot > 0 ? `Bid ${idx + 1}: ${allot} shares allotted` : `Bid ${idx + 1}: No shares`);
-      }
-    });
-
-    if (totalAllotted > 0) {
-      return {
-        status: "ALLOTTED",
-        sharesAllotted: totalAllotted,
-        sharesApplied: totalApplied,
-        holderName,
-        resultText: rows.length > 1 ? bidParts.join(" | ") : `Bid 1: ${totalAllotted} shares allotted`
-      };
-    }
-
-    return {
-      status: "NO_SHARES",
-      sharesAllotted: 0,
-      sharesApplied: totalApplied,
-      holderName,
-      resultText: totalApplied > 0 ? `Applied (${totalApplied}) — No shares allotted` : "Bid 1: No shares allotted"
-    };
+    return summarizeBidRows(rows, rec => ({
+      allotted: rec?.All_Shares ?? 0,
+      applied: rec?.App_Shares ?? 0,
+      name: rec?.Name ?? ""
+    }));
   }
 
   // 7. PURVA SHAREGISTRY (purvashare.com — Django CSRF + PRG Cookie Flow, No Captcha)
@@ -1018,37 +889,20 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
     const combinedText = `${notifText} ${cleanMainText}`.trim();
 
     if (/no record found|record not found|please re-check/i.test(combinedText)) {
-      return {
-        status: "NO_RECORD",
-        sharesAllotted: 0,
-        resultText: "Bid 1: NO RECORD FOUND"
-      };
+      return noRecordAllotmentResult();
     }
 
     if (/no shares? allotted|not allotted/i.test(combinedText)) {
-      return {
-        status: "NO_SHARES",
-        sharesAllotted: 0,
-        resultText: "Bid 1: No shares allotted"
-      };
+      const applied = extractAppliedSharesFromText(combinedText);
+      return summarizeBidRows([{ allotted: 0, applied }], r => r);
     }
 
     const allottedMatch = combinedText.match(/(?:Shares\s*Allotted|Allotted\s*Shares|Allotment\s*Status\s*[:\-]?|Allotted)\D{0,25}(\d[\d,]*)/i)
       || combinedText.match(/(\d[\d,]*)\s*shares?\s*allotted/i);
     if (allottedMatch) {
       const shares = parseInt(allottedMatch[1].replace(/,/g, ""), 10) || 0;
-      if (shares > 0) {
-        return {
-          status: "ALLOTTED",
-          sharesAllotted: shares,
-          resultText: `Bid 1: ${shares} shares allotted`
-        };
-      }
-      return {
-        status: "NO_SHARES",
-        sharesAllotted: 0,
-        resultText: "Bid 1: No shares allotted"
-      };
+      const applied = extractAppliedSharesFromText(combinedText, allottedMatch[0]);
+      return summarizeBidRows([{ allotted: shares, applied }], r => r);
     }
 
     return {
@@ -1079,7 +933,7 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
     if (!data?.success) throw new Error(data?.error || "Abhipra API error");
     const rows = Array.isArray(data.records) ? data.records : [];
     if (!data.found || rows.length === 0) {
-      return { status: "NO_RECORD", sharesAllotted: 0, resultText: "Bid 1: NO RECORD FOUND" };
+      return noRecordAllotmentResult();
     }
     return summarizeBidRows(rows, rec => ({
       allotted: rec?.sharesAllotted ?? 0,
@@ -1108,7 +962,7 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
     const data = await res.json();
     const rows = Array.isArray(data?.message) ? data.message : [];
     if (String(data?.status) !== "true" || rows.length === 0) {
-      return { status: "NO_RECORD", sharesAllotted: 0, resultText: "Bid 1: NO RECORD FOUND" };
+      return noRecordAllotmentResult();
     }
     return summarizeBidRows(rows, rec => ({
       allotted: rec?.allottedShares ?? 0,
@@ -1148,22 +1002,13 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
     const cleanText = decodeHtmlEntities(resultHtml);
 
     if (/pan\s*no\.?\s*entered\s*by\s*you\s*is\s*not\s*correct|no\s*record|not\s*found|invalid\s*pan|please\s*check\s*the\s*pan/i.test(cleanText)) {
-      return { status: "NO_RECORD", sharesAllotted: 0, resultText: "Bid 1: NO RECORD FOUND" };
+      return noRecordAllotmentResult();
     }
     const allottedMatch = cleanText.match(/(?:Shares\s*Allotted|Allotted\s*Shares|No\.?\s*of\s*Shares\s*Allotted|Alloted)\D{0,30}(\d[\d,]*)/i);
     if (allottedMatch) {
       const shares = parseInt(allottedMatch[1].replace(/,/g, ""), 10) || 0;
-      const appliedMatch = cleanText.match(/(?:Shares\s*Applied|Applied\s*Shares)\D{0,30}(\d[\d,]*)/i);
-      const applied = appliedMatch ? parseInt(appliedMatch[1].replace(/,/g, ""), 10) || 0 : 0;
-      if (shares > 0) {
-        return { status: "ALLOTTED", sharesAllotted: shares, sharesApplied: applied, resultText: `Bid 1: ${shares} shares allotted` };
-      }
-      return {
-        status: "NO_SHARES",
-        sharesAllotted: 0,
-        sharesApplied: applied,
-        resultText: applied > 0 ? `Applied (${applied}) — No shares allotted` : "Bid 1: No shares allotted"
-      };
+      const applied = extractAppliedSharesFromText(cleanText, allottedMatch[0]);
+      return summarizeBidRows([{ allotted: shares, applied }], r => r);
     }
     return { status: "PORTAL_CHECK_REQUIRED", sharesAllotted: 0, resultText: "Check directly on MAS Services portal" };
   }

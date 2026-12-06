@@ -987,7 +987,8 @@
                     `🔗 Registrar link is not linked to an auto-checkable RTA for this IPO. Click <strong>📋 Copy PAN</strong> and open the portal directly:`,
                     portalUrl
                 );
-                tableRowsData = accountsToCheck.map(acc => ({
+                tableRowsData = accountsToCheck.map((acc, idx) => ({
+                    orderIndex: idx,
                     id: acc.id,
                     name: acc.name,
                     pan: acc.pan,
@@ -1003,7 +1004,8 @@
             }
 
             // Initialize rows as pending
-            tableRowsData = accountsToCheck.map(acc => ({
+            tableRowsData = accountsToCheck.map((acc, idx) => ({
+                orderIndex: idx,
                 id: acc.id,
                 name: acc.name,
                 pan: acc.pan,
@@ -1067,11 +1069,12 @@
             }
 
             const interDelayMs = regId === "BIGSHARE" ? 350 : 200;
+            const checkQueue = [...tableRowsData];
 
-            // Sequential check one by one
-            for (let i = 0; i < tableRowsData.length; i++) {
+            // Sequential check one by one (snapshot queue prevents skipping when tableRowsData re-sorts live)
+            for (let i = 0; i < checkQueue.length; i++) {
                 if (currentToken !== checkRunToken) return;
-                const item = tableRowsData[i];
+                const item = checkQueue[i];
                 item.status = "checking";
                 item.resultText = "Querying registrar...";
                 renderTableRows();
@@ -1083,13 +1086,38 @@
                 renderTableRows();
                 updateSummaryCounters();
 
-                if (i < tableRowsData.length - 1) {
+                if (i < checkQueue.length - 1) {
                     await new Promise(r => setTimeout(r, interDelayMs));
                 }
             }
 
             if (spinner) spinner.style.display = "none";
             if (recheckBtn) recheckBtn.disabled = false;
+        }
+
+        function formatUnifiedClientResult(status, data) {
+            const rawText = String((data && data.resultText) || "").trim();
+            const allotted = Number((data && data.sharesAllotted) || 0);
+            const applied = Number((data && data.sharesApplied) || 0);
+            if (status === "ALLOTTED") {
+                if (rawText && /Bid\s+\d+:|\bAllotted:/i.test(rawText) && (!applied || /\bApplied:/i.test(rawText))) {
+                    return rawText;
+                }
+                if (rawText && /Bid\s+\d+:.*\|/i.test(rawText)) return rawText;
+                return allotted > 0
+                    ? `Allotted: ${allotted} shares${applied > 0 ? ` (Applied: ${applied})` : ""}`
+                    : (rawText || "Allotted");
+            }
+            if (status === "NO_SHARES") {
+                if (rawText && /Bid\s+\d+:.*\|/i.test(rawText)) return rawText;
+                return applied > 0
+                    ? `Not Allotted (Applied: ${applied} shares)`
+                    : "Not Allotted";
+            }
+            if (status === "NO_RECORD") {
+                return "No Record Found (Not Applied)";
+            }
+            return rawText;
         }
 
         // Real Live Registrar Lookup (Zero Fake/Mock Fallbacks)
@@ -1124,19 +1152,19 @@
                     if (data.status === "ALLOTTED") {
                         item.status = "allotted";
                         item.sharesCount = data.sharesAllotted || 0;
-                        item.resultText = data.resultText || `Allotted: ${item.sharesCount} shares`;
+                        item.resultText = formatUnifiedClientResult("ALLOTTED", data);
                         return;
                     }
                     if (data.status === "NO_SHARES") {
                         item.status = "no_shares";
                         item.sharesCount = 0;
-                        item.resultText = data.resultText || "Not Allotted";
+                        item.resultText = formatUnifiedClientResult("NO_SHARES", data);
                         return;
                     }
                     if (data.status === "NO_RECORD") {
                         item.status = "no_record";
                         item.sharesCount = 0;
-                        item.resultText = data.resultText || "No Record Found (Not Applied)";
+                        item.resultText = formatUnifiedClientResult("NO_RECORD", data);
                         return;
                     }
                     if (data.status === "IPO_ARCHIVED") {
@@ -1170,11 +1198,22 @@
             }
         }
 
+        function getAllotmentStatusRank(status) {
+            if (status === "allotted") return 0;   // 1. Allotted (Green) on Top
+            if (status === "no_shares") return 1;  // 2. Not Allotted (Applied, Red) Next
+            if (status === "checking") return 2;
+            if (status === "pending") return 3;
+            if (status === "captcha_required" || status === "manual_pending") return 4;
+            if (status === "error" || status === "archived") return 5;
+            if (status === "no_record") return 6;  // 3. No Record Found (Not Applied) Last
+            return 5;
+        }
+
         function sortAllottedToTop() {
             tableRowsData.sort((a, b) => {
-                if (a.status === "allotted" && b.status !== "allotted") return -1;
-                if (b.status === "allotted" && a.status !== "allotted") return 1;
-                return 0;
+                const rankDiff = getAllotmentStatusRank(a.status) - getAllotmentStatusRank(b.status);
+                if (rankDiff !== 0) return rankDiff;
+                return (a.orderIndex ?? 0) - (b.orderIndex ?? 0);
             });
         }
 

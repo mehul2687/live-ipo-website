@@ -595,69 +595,133 @@ export async function checkSinglePanOnRegistrar(registrarId, companyCode, pan, o
             txtcsdl: "",
             txtDPID: "",
             txtClId: "",
-            ddlType: "1",
+            ddlType: "0",
             lang: "en"
         }, {
             headers: {
                 ...httpHeaders,
                 "Content-Type": "application/json; charset=utf-8",
+                "Origin": "https://ipo.bigshareonline.com",
                 "Referer": "https://ipo.bigshareonline.com/IPO_Status.html",
                 "X-Requested-With": "XMLHttpRequest"
             },
-            timeout: 8000
+            timeout: 8000,
+            validateStatus: s => (s >= 200 && s < 300) || s === 429 || s === 503
         });
 
+        if (res.status === 429 || res.status === 503) {
+            const waitSec = parseInt(res.headers["retry-after"] || "5", 10) || 5;
+            const err = new Error(`Bigshare rate limited (HTTP ${res.status})`);
+            err.rateLimited = true;
+            err.retryAfter = Math.min(Math.max(waitSec, 2), 15);
+            throw err;
+        }
+
         const d = res.data?.d;
-        if (d) {
-            if (d.Status === "FOUND") {
-                const records = Array.isArray(d.Records) && d.Records.length > 0 ? d.Records : [d];
-                let totalAllotted = 0;
-                let totalApplied = 0;
-                const bidParts = [];
-                records.forEach((rec, idx) => {
-                    const alloted = parseInt(String(rec.ALLOTED || rec.Alloted || "0").replace(/,/g, ""), 10) || 0;
-                    const applied = parseInt(String(rec.APPLIED || rec.Applied || "0").replace(/,/g, ""), 10) || 0;
-                    totalAllotted += alloted;
-                    totalApplied += applied;
-                    if (records.length > 1) {
-                        bidParts.push(alloted > 0 ? `Bid ${idx + 1}: ${alloted} shares allotted` : `Bid ${idx + 1}: No shares`);
-                    }
-                });
-                if (totalAllotted > 0) {
-                    return {
-                        status: "ALLOTTED",
-                        registrarId: regId,
-                        resolvedCode,
-                        resolvedName,
-                        sharesAllotted: totalAllotted,
-                        sharesApplied: totalApplied,
-                        holderName: d.Name || "",
-                        resultText: records.length > 1 ? bidParts.join(" | ") : `Bid 1: ${totalAllotted} shares allotted`,
-                        isWinner: true
-                    };
-                }
-                return {
-                    status: "NO_SHARES",
-                    registrarId: regId,
-                    resolvedCode,
-                    resolvedName,
-                    sharesAllotted: 0,
-                    sharesApplied: totalApplied,
-                    holderName: d.Name || "",
-                    resultText: totalApplied > 0 ? `Applied (${totalApplied}) — No shares allotted` : "Bid 1: No shares allotted",
-                    isWinner: false
-                };
-            }
+        if (!d || typeof d !== "object") {
+            throw new Error("Empty Bigshare response");
+        }
+
+        const statusUpper = String(d.Status || "").trim().toUpperCase();
+        const dpidStr = String(d.DPID || "").trim();
+        const msgStr = String(d.Message || "").trim();
+
+        if (statusUpper === "RATELIMIT" || statusUpper === "WARMING") {
+            const err = new Error(msgStr || `Bigshare busy (${statusUpper})`);
+            err.rateLimited = true;
+            err.retryAfter = statusUpper === "RATELIMIT" ? 6 : 4;
+            throw err;
+        }
+
+        const isExplicitNotFound =
+            statusUpper === "NOTFOUND" ||
+            statusUpper === "NOT FOUND" ||
+            /no\s*data\s*found/i.test(dpidStr) ||
+            /no\s*data\s*found|no\s*record/i.test(msgStr);
+
+        if (isExplicitNotFound) {
             return {
                 status: "NO_RECORD",
                 registrarId: regId,
                 resolvedCode,
                 resolvedName,
                 sharesAllotted: 0,
-                resultText: "Bid 1: NO RECORD FOUND",
+                sharesApplied: 0,
+                resultText: "No Record Found (Not Applied)",
                 isWinner: false
             };
         }
+
+        if (/please\s*enter\s*valid/i.test(dpidStr)) {
+            throw new Error(dpidStr);
+        }
+
+        const rawRecords = Array.isArray(d.Records) && d.Records.length > 0 ? d.Records : [];
+        const hasAppFields = Boolean(
+            String(d.APPLICATION_NO || "").trim() ||
+            String(d.APPLIED ?? d.Applied ?? "").trim() ||
+            String(d.ALLOTED ?? d.Alloted ?? "").trim()
+        );
+        const isOk =
+            statusUpper === "OK" ||
+            statusUpper === "FOUND" ||
+            Number(d.MatchCount) > 0 ||
+            rawRecords.length > 0 ||
+            hasAppFields;
+
+        if (!isOk) {
+            throw new Error(msgStr || dpidStr || `Unexpected Bigshare status: ${statusUpper || "UNKNOWN"}`);
+        }
+
+        const records = rawRecords.length > 0 ? rawRecords : [d];
+        let totalAllotted = 0;
+        let totalApplied = 0;
+        let holderName = d.Name || "";
+        const bidParts = [];
+        records.forEach((rec, idx) => {
+            if (!holderName && rec.Name) holderName = rec.Name;
+            const rawAllot = String(rec.ALLOTED ?? rec.Alloted ?? rec.allotted ?? "").trim();
+            const isNonAllot = !rawAllot || /non[-\s]*allot|not\s*allot|^nil$|^na$/i.test(rawAllot);
+            const alloted = isNonAllot ? 0 : (parseInt(rawAllot.replace(/,/g, ""), 10) || 0);
+            const applied = parseInt(String(rec.APPLIED ?? rec.Applied ?? rec.applied ?? "0").replace(/,/g, ""), 10) || 0;
+            totalAllotted += alloted;
+            totalApplied += applied;
+            if (records.length > 1) {
+                if (alloted > 0) {
+                    bidParts.push(`Bid ${idx + 1}: ${alloted} shares allotted`);
+                } else {
+                    bidParts.push(applied > 0 ? `Bid ${idx + 1}: Not Allotted (Applied: ${applied})` : `Bid ${idx + 1}: Not Allotted`);
+                }
+            }
+        });
+        if (totalAllotted > 0) {
+            return {
+                status: "ALLOTTED",
+                registrarId: regId,
+                resolvedCode,
+                resolvedName,
+                sharesAllotted: totalAllotted,
+                sharesApplied: totalApplied,
+                holderName,
+                resultText: records.length > 1
+                    ? bidParts.join(" | ")
+                    : `Allotted: ${totalAllotted} shares${totalApplied > 0 ? ` (Applied: ${totalApplied})` : ""}`,
+                isWinner: true
+            };
+        }
+        return {
+            status: "NO_SHARES",
+            registrarId: regId,
+            resolvedCode,
+            resolvedName,
+            sharesAllotted: 0,
+            sharesApplied: totalApplied,
+            holderName,
+            resultText: records.length > 1
+                ? bidParts.join(" | ")
+                : (totalApplied > 0 ? `Not Allotted (Applied: ${totalApplied} shares)` : "Not Allotted"),
+            isWinner: false
+        };
     }
 
     // ------------------------------------------------------
@@ -1232,8 +1296,15 @@ export function startServer() {
                     res.writeHead(200, { "Content-Type": "application/json" });
                     res.end(JSON.stringify({ ok: true, success: true, ...answer }));
                 } catch (err) {
-                    res.writeHead(500, { "Content-Type": "application/json" });
-                    res.end(JSON.stringify({ ok: false, success: false, error: err.message }));
+                    const httpStatus = err && err.rateLimited ? 429 : 500;
+                    res.writeHead(httpStatus, { "Content-Type": "application/json" });
+                    res.end(JSON.stringify({
+                        ok: false,
+                        success: false,
+                        rateLimited: Boolean(err && err.rateLimited),
+                        retryAfter: (err && err.retryAfter) || 0,
+                        error: err.message
+                    }));
                 }
             });
             return;

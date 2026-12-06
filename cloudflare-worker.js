@@ -483,6 +483,109 @@ function extractSetCookieHeader(headers) {
   return extractSetCookieList(headers).map(c => c.split(";")[0].trim()).filter(Boolean).join("; ");
 }
 
+function parseBigshareShareValue(raw) {
+  const txt = String(raw ?? "").trim();
+  if (!txt || /non[-\s]*allot|not\s*allot|^nil$|^na$/i.test(txt)) return 0;
+  const n = parseInt(txt.replace(/,/g, ""), 10);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+function parseBigshareAllotmentResponse(d) {
+  if (!d || typeof d !== "object") {
+    throw new Error("Empty Bigshare response");
+  }
+
+  const statusUpper = String(d.Status || "").trim().toUpperCase();
+  const dpidStr = String(d.DPID || "").trim();
+  const msgStr = String(d.Message || "").trim();
+
+  if (statusUpper === "RATELIMIT" || statusUpper === "WARMING") {
+    const err = new Error(msgStr || `Bigshare busy (${statusUpper})`);
+    err.rateLimited = true;
+    err.retryAfter = statusUpper === "RATELIMIT" ? 6 : 4;
+    throw err;
+  }
+
+  const isExplicitNotFound =
+    statusUpper === "NOTFOUND" ||
+    statusUpper === "NOT FOUND" ||
+    /no\s*data\s*found/i.test(dpidStr) ||
+    /no\s*data\s*found|no\s*record/i.test(msgStr);
+
+  if (isExplicitNotFound) {
+    return {
+      status: "NO_RECORD",
+      sharesAllotted: 0,
+      sharesApplied: 0,
+      resultText: "No Record Found (Not Applied)"
+    };
+  }
+
+  if (/please\s*enter\s*valid/i.test(dpidStr)) {
+    throw new Error(dpidStr);
+  }
+
+  const rawRecords = Array.isArray(d.Records) && d.Records.length > 0 ? d.Records : [];
+  const hasAppFields = Boolean(
+    String(d.APPLICATION_NO || "").trim() ||
+    String(d.APPLIED ?? d.Applied ?? "").trim() ||
+    String(d.ALLOTED ?? d.Alloted ?? "").trim()
+  );
+  const isOk =
+    statusUpper === "OK" ||
+    statusUpper === "FOUND" ||
+    Number(d.MatchCount) > 0 ||
+    rawRecords.length > 0 ||
+    hasAppFields;
+
+  if (!isOk) {
+    throw new Error(msgStr || dpidStr || `Unexpected Bigshare status: ${statusUpper || "UNKNOWN"}`);
+  }
+
+  const records = rawRecords.length > 0 ? rawRecords : [d];
+  let totalAllotted = 0;
+  let totalApplied = 0;
+  let holderName = d.Name || "";
+  const bidParts = [];
+
+  records.forEach((rec, idx) => {
+    if (!holderName && rec.Name) holderName = rec.Name;
+    const alloted = parseBigshareShareValue(rec.ALLOTED ?? rec.Alloted ?? rec.allotted);
+    const applied = parseInt(String(rec.APPLIED ?? rec.Applied ?? rec.applied ?? "0").replace(/,/g, ""), 10) || 0;
+    totalAllotted += alloted;
+    totalApplied += applied;
+    if (records.length > 1) {
+      if (alloted > 0) {
+        bidParts.push(`Bid ${idx + 1}: ${alloted} shares allotted`);
+      } else {
+        bidParts.push(applied > 0 ? `Bid ${idx + 1}: Not Allotted (Applied: ${applied})` : `Bid ${idx + 1}: Not Allotted`);
+      }
+    }
+  });
+
+  if (totalAllotted > 0) {
+    return {
+      status: "ALLOTTED",
+      sharesAllotted: totalAllotted,
+      sharesApplied: totalApplied,
+      holderName,
+      resultText: records.length > 1
+        ? bidParts.join(" | ")
+        : `Allotted: ${totalAllotted} shares${totalApplied > 0 ? ` (Applied: ${totalApplied})` : ""}`
+    };
+  }
+
+  return {
+    status: "NO_SHARES",
+    sharesAllotted: 0,
+    sharesApplied: totalApplied,
+    holderName,
+    resultText: records.length > 1
+      ? bidParts.join(" | ")
+      : (totalApplied > 0 ? `Not Allotted (Applied: ${totalApplied} shares)` : "Not Allotted")
+  };
+}
+
 async function queryRegistrarSinglePan(regId, companyItem, pan) {
   // 1. BIGSHARE
   if (regId === "BIGSHARE") {
@@ -491,6 +594,7 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
       headers: {
         ...DEFAULT_HEADERS,
         "Content-Type": "application/json; charset=utf-8",
+        "Origin": "https://ipo.bigshareonline.com",
         "Referer": "https://ipo.bigshareonline.com/IPO_Status.html",
         "X-Requested-With": "XMLHttpRequest"
       },
@@ -502,54 +606,20 @@ async function queryRegistrarSinglePan(regId, companyItem, pan) {
         txtcsdl: "",
         txtDPID: "",
         txtClId: "",
-        ddlType: "1",
+        ddlType: "0",
         lang: "en"
       })
     });
+    if (res.status === 429 || res.status === 503) {
+      const waitSec = parseInt(res.headers.get("Retry-After") || "5", 10) || 5;
+      const err = new Error(`Bigshare rate limited (HTTP ${res.status})`);
+      err.rateLimited = true;
+      err.retryAfter = Math.min(Math.max(waitSec, 2), 15);
+      throw err;
+    }
     if (!res.ok) throw new Error(`Bigshare API HTTP ${res.status}`);
     const json = await res.json();
-    const d = json?.d;
-    if (!d) throw new Error("Empty Bigshare response");
-
-    if (d.Status === "FOUND") {
-      const records = Array.isArray(d.Records) && d.Records.length > 0 ? d.Records : [d];
-      let totalAllotted = 0;
-      let totalApplied = 0;
-      const bidParts = [];
-
-      records.forEach((rec, idx) => {
-        const alloted = parseInt(String(rec.ALLOTED || rec.Alloted || "0").replace(/,/g, ""), 10) || 0;
-        const applied = parseInt(String(rec.APPLIED || rec.Applied || "0").replace(/,/g, ""), 10) || 0;
-        totalAllotted += alloted;
-        totalApplied += applied;
-        if (records.length > 1) {
-          bidParts.push(alloted > 0 ? `Bid ${idx + 1}: ${alloted} shares allotted` : `Bid ${idx + 1}: No shares`);
-        }
-      });
-
-      if (totalAllotted > 0) {
-        return {
-          status: "ALLOTTED",
-          sharesAllotted: totalAllotted,
-          sharesApplied: totalApplied,
-          holderName: d.Name || "",
-          resultText: records.length > 1 ? bidParts.join(" | ") : `Bid 1: ${totalAllotted} shares allotted`
-        };
-      }
-      return {
-        status: "NO_SHARES",
-        sharesAllotted: 0,
-        sharesApplied: totalApplied,
-        holderName: d.Name || "",
-        resultText: totalApplied > 0 ? `Applied (${totalApplied}) — No shares allotted` : "Bid 1: No shares allotted"
-      };
-    }
-
-    return {
-      status: "NO_RECORD",
-      sharesAllotted: 0,
-      resultText: "Bid 1: NO RECORD FOUND"
-    };
+    return parseBigshareAllotmentResponse(json?.d);
   }
 
   // 2. MUFG INTIME (Link Intime)
@@ -1812,6 +1882,7 @@ export default {
         smartSchedule: "Mon-Fri 09:30-17:30 IST (5m) + 30m GitHub Sync",
         kfinAuto: true,
         purvaAuto: true,
+        bigshareV2: true,
         maashitlaV2: true,
         abhipraAuto: true,
         accurateAuto: true,
@@ -2067,11 +2138,14 @@ export default {
           ...answer
         }, 200, origin);
       } catch (err) {
+        const httpStatus = err && err.rateLimited ? 429 : 502;
         return jsonResponse({
           ok: false,
           registrarId: regId,
+          rateLimited: Boolean(err && err.rateLimited),
+          retryAfter: (err && err.retryAfter) || 0,
           error: err.message || "Registrar lookup failed"
-        }, 502, origin);
+        }, httpStatus, origin);
       }
     }
 

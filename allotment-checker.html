@@ -841,6 +841,8 @@
 
             let companies = null;
             let workerOutdated = false;
+            let workerMissingBigshareV2 = false;
+            let usedLocalBackend = false;
 
             // Try local backend first if localhost
             if (isLocalHostEnv()) {
@@ -851,7 +853,10 @@
                     clearTimeout(tid);
                     if (r.ok) {
                         const j = await r.json();
-                        if (j.ok && Array.isArray(j.companies)) companies = j.companies;
+                        if (j.ok && Array.isArray(j.companies)) {
+                            companies = j.companies;
+                            usedLocalBackend = true;
+                        }
                     }
                 } catch (_) {}
             }
@@ -859,15 +864,24 @@
             // Try Cloudflare Worker
             if (!companies) {
                 try {
-                    const r = await fetch(`${ALLOTMENT_WORKER_BASE}/allotment-companies?registrar=${encodeURIComponent(regId)}&url=${encodeURIComponent(ipo.registrarUrl || "")}`);
-                    if (r.status === 404) {
+                    const [compRes, healthRes] = await Promise.all([
+                        fetch(`${ALLOTMENT_WORKER_BASE}/allotment-companies?registrar=${encodeURIComponent(regId)}&url=${encodeURIComponent(ipo.registrarUrl || "")}`),
+                        regId === "BIGSHARE" ? fetch(`${ALLOTMENT_WORKER_BASE}/health?_t=${Date.now()}`, { cache: "no-store" }).catch(() => null) : Promise.resolve(null)
+                    ]);
+                    if (compRes.status === 404) {
                         workerOutdated = true;
-                    } else if (r.ok) {
-                        const j = await r.json();
+                    } else if (compRes.ok) {
+                        const j = await compRes.json();
                         if (j.ok && j.autoSupported === false) {
                             workerOutdated = true;
                         } else if (j.ok && Array.isArray(j.companies)) {
                             companies = j.companies;
+                        }
+                    }
+                    if (regId === "BIGSHARE" && healthRes && healthRes.ok) {
+                        const hj = await healthRes.json().catch(() => null);
+                        if (hj && hj.ok && !hj.bigshareV2) {
+                            workerMissingBigshareV2 = true;
                         }
                     }
                 } catch (_) {}
@@ -877,7 +891,7 @@
                 return { autoSupported: false, workerOutdated: true };
             }
             if (!companies || companies.length === 0) {
-                return { autoSupported: true, companies: [] };
+                return { autoSupported: true, companies: [], workerMissingBigshareV2: !usedLocalBackend && workerMissingBigshareV2 };
             }
 
             // Match company name in client as well
@@ -885,7 +899,8 @@
             return {
                 autoSupported: true,
                 companies,
-                matched
+                matched,
+                workerMissingBigshareV2: !usedLocalBackend && workerMissingBigshareV2
             };
         }
 
@@ -1036,12 +1051,22 @@
             } else if (resolveInfo.matched) {
                 resolvedCompanyCode = resolveInfo.matched.code;
                 resolvedCompanyName = resolveInfo.matched.name;
-                setNoticeBanner(
-                    "info",
-                    `⚡ Connected to <strong>${escapeHtml(ipo.registrarName)}</strong> — Matched: <strong>${escapeHtml(resolvedCompanyName)}</strong>`,
-                    ""
-                );
+                if (resolveInfo.workerMissingBigshareV2) {
+                    setNoticeBanner(
+                        "warn",
+                        `⚠️ <strong>Bigshare API Update Required in Cloudflare Worker:</strong> Live check running via old Worker — please paste &amp; deploy the latest <code>cloudflare-worker.js</code> in Cloudflare Dashboard so applied PANs don't show "NO RECORD FOUND".`,
+                        portalUrl
+                    );
+                } else {
+                    setNoticeBanner(
+                        "info",
+                        `⚡ Connected to <strong>${escapeHtml(ipo.registrarName)}</strong> — Matched: <strong>${escapeHtml(resolvedCompanyName)}</strong>`,
+                        ""
+                    );
+                }
             }
+
+            const interDelayMs = regId === "BIGSHARE" ? 350 : 200;
 
             // Sequential check one by one
             for (let i = 0; i < tableRowsData.length; i++) {
@@ -1051,7 +1076,7 @@
                 item.resultText = "Querying registrar...";
                 renderTableRows();
 
-                await queryRegistrarForAccount(item, ipo);
+                await queryRegistrarForAccount(item, ipo, 0, currentToken);
                 if (currentToken !== checkRunToken) return;
 
                 sortAllottedToTop();
@@ -1059,7 +1084,7 @@
                 updateSummaryCounters();
 
                 if (i < tableRowsData.length - 1) {
-                    await new Promise(r => setTimeout(r, 200));
+                    await new Promise(r => setTimeout(r, interDelayMs));
                 }
             }
 
@@ -1068,7 +1093,7 @@
         }
 
         // Real Live Registrar Lookup (Zero Fake/Mock Fallbacks)
-        async function queryRegistrarForAccount(item, ipo) {
+        async function queryRegistrarForAccount(item, ipo, attempt = 0, runToken = checkRunToken) {
             const payload = {
                 registrarId: ipo.registrarId || "",
                 registrarUrl: ipo.registrarUrl || ipo.allotmentUrl || "",
@@ -1080,6 +1105,16 @@
             try {
                 const data = await resolveBackendPost(payload);
 
+                if (data && data.rateLimited && attempt < 1) {
+                    const waitMs = Math.min(Math.max(Number(data.retryAfter || 4), 2), 8) * 1000;
+                    item.status = "checking";
+                    item.resultText = `Registrar busy — retrying in ${Math.round(waitMs / 1000)}s...`;
+                    renderTableRows();
+                    await new Promise(r => setTimeout(r, waitMs));
+                    if (runToken !== checkRunToken) return;
+                    return queryRegistrarForAccount(item, ipo, attempt + 1, runToken);
+                }
+
                 if (data && data.ok) {
                     if (data.resolvedCode && !resolvedCompanyCode) {
                         resolvedCompanyCode = data.resolvedCode;
@@ -1089,19 +1124,19 @@
                     if (data.status === "ALLOTTED") {
                         item.status = "allotted";
                         item.sharesCount = data.sharesAllotted || 0;
-                        item.resultText = data.resultText || `Bid 1: ${item.sharesCount} shares allotted`;
+                        item.resultText = data.resultText || `Allotted: ${item.sharesCount} shares`;
                         return;
                     }
                     if (data.status === "NO_SHARES") {
                         item.status = "no_shares";
                         item.sharesCount = 0;
-                        item.resultText = data.resultText || "No shares allotted";
+                        item.resultText = data.resultText || "Not Allotted";
                         return;
                     }
                     if (data.status === "NO_RECORD") {
                         item.status = "no_record";
                         item.sharesCount = 0;
-                        item.resultText = data.resultText || "Bid 1: NO RECORD FOUND";
+                        item.resultText = data.resultText || "No Record Found (Not Applied)";
                         return;
                     }
                     if (data.status === "IPO_ARCHIVED") {
@@ -1180,11 +1215,15 @@
 
                 let allotmentHtml = "";
                 if (item.status === "checking") {
-                    allotmentHtml = `<span class="row-spinner">◌</span> <span style="font-size: 13px; color: #2563eb; font-weight: 600; margin-left: 6px;">Checking registrar...</span>`;
+                    allotmentHtml = `<span class="row-spinner">◌</span> <span style="font-size: 13px; color: #2563eb; font-weight: 600; margin-left: 6px;">${escapeHtml(item.resultText || "Checking registrar...")}</span>`;
                 } else if (item.status === "pending") {
                     allotmentHtml = `<span style="font-size: 13px; color: #94a3b8;">Queued...</span>`;
                 } else if (item.status === "allotted") {
-                    allotmentHtml = `🎉 <strong>${escapeHtml(item.resultText)}</strong>`;
+                    allotmentHtml = `🎉 <strong style="color: #15803d;">${escapeHtml(item.resultText)}</strong>`;
+                } else if (item.status === "no_shares") {
+                    allotmentHtml = `<span style="color: #b91c1c; font-weight: 600;">❌ ${escapeHtml(item.resultText)}</span>`;
+                } else if (item.status === "no_record") {
+                    allotmentHtml = `<span style="color: #64748b;">⚪ ${escapeHtml(item.resultText)}</span>`;
                 } else if (item.status === "captcha_required" || item.status === "manual_pending") {
                     allotmentHtml = `<span style="font-size: 12.5px; color: #92400e; font-weight: 600;">${escapeHtml(item.resultText)}</span>`;
                 } else {

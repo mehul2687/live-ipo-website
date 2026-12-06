@@ -623,7 +623,6 @@
     "name": "Paras Healthcare IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/paras-healthcare-logo.jpeg",
     "type": "Mainboard",
-    "about": "Paras Healthcare IPO is a book build issue of ₹1,450.00 crores. The issue is a combination of fresh issue of 72.15 lakh shares aggregating to ₹500.00 crores and offer for sale of 1.37 crore shares aggregating to ₹950.00 crores.\n\nParas Healthcare IPO opens for subscription on Oct 21, 2026 and closes on Oct 23, 2026. The allotment for the Paras Healthcare IPO is expected to be finalized on Oct 26, 2026. Paras Healthcare IPO will list on NSE and BSE with a tentative listing date fixed as Oct 28, 2026.\n\nParas Healthcare IPO is set issue price band at ₹660 to ₹693 per share. The lot size for an application is 21 shares. The minimum amount of investment required by an individual investor (retail) is ₹14,553 (21 shares) (based on upper price).",
     "priceBand": "660 to 693",
     "cutOff": 693,
     "lotRaw": 21,
@@ -640,14 +639,6 @@
     "listingDate": "2026-10-28",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/paras-healthcare-ipo/2256/",
     "isAllotmentOut": true,
-    "valuation": {
-      "eps": "18.37",
-      "pe": "37.72",
-      "ronw": "12.98%",
-      "nav": "39.11",
-      "ebitdaMargin": "20.60%",
-      "patMargin": "2.69%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -699,6 +690,21 @@
         "app": 0
       }
     ],
+    "bseCode": "545005",
+    "nseCode": "PARASHLTH",
+    "isinCode": "INE661T01029",
+    "listingPriceBse": 720,
+    "listingPriceNse": 720,
+    "mcScId": "PHL01",
+    "about": "Paras Healthcare IPO is a book build issue of ₹1,450.00 crores. The issue is a combination of fresh issue of 72.15 lakh shares aggregating to ₹500.00 crores and offer for sale of 1.37 crore shares aggregating to ₹950.00 crores.\n\nParas Healthcare IPO opens for subscription on Oct 21, 2026 and closes on Oct 23, 2026. The allotment for the Paras Healthcare IPO is expected to be finalized on Oct 26, 2026. Paras Healthcare IPO will list on NSE and BSE with a tentative listing date fixed as Oct 28, 2026.\n\nParas Healthcare IPO is set issue price band at ₹660 to ₹693 per share. The lot size for an application is 21 shares. The minimum amount of investment required by an individual investor (retail) is ₹14,553 (21 shares) (based on upper price).",
+    "valuation": {
+      "eps": "18.37",
+      "pe": "37.72",
+      "ronw": "12.98%",
+      "nav": "39.11",
+      "ebitdaMargin": "20.60%",
+      "patMargin": "2.69%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -760,12 +766,6 @@
         "prf": "49.68"
       }
     },
-    "bseCode": "545005",
-    "nseCode": "PARASHLTH",
-    "isinCode": "INE661T01029",
-    "listingPriceBse": 720,
-    "listingPriceNse": 720,
-    "mcScId": "PHL01",
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -6898,8 +6898,129 @@
     "logo": "In the early 1980s, the manufacturing of rear axles and rock shafts primarily relied on hardening and tempering processes. While standard at the time, these methods were costly and often left components vulnerable to performance issues and fatigue failures. Similarly, bull gears, the largest gear in a tractor, subjected to extreme torques were manufactured through carburising of alloy steel, a process that was both expensive and less productive compared to induction-hardened bull gears made from cost effective plain carbon steel.",
     "about": "In the early 1980s, the manufacturing of rear axles and rock shafts primarily relied on hardening and tempering processes. While standard at the time, these methods were costly and often left components vulnerable to performance issues and fatigue failures. Similarly, bull gears, the largest gear in a tractor, subjected to extreme torques were manufactured through carburising of alloy steel, a process that was both expensive and less productive compared to induction-hardened bull gears made from cost effective plain carbon steel.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-06T04:17:16.599Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-06T04:16:59.245Z"
+    "registrarUrl": "https://ipostatus.kfintech.com/",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-08",
+    "closeDate": "2026-12-10",
+    "allotmentDate": "2026-12-11",
+    "listingDate": "2026-12-15",
+    "priceBand": "211 to 222",
+    "cutOff": 222,
+    "lotRaw": 67,
+    "lotSize": "67 Shares",
+    "faceValue": "₹2 per share",
+    "totalSize": "4,39,18,918 shares (agg. up to ₹975.00 Cr)",
+    "freshIssue": "3,60,36,036 shares (agg. up to ₹800.00 Cr)",
+    "ofs": "78,82,882 shares of ₹2 (agg. up to ₹175.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "521.61",
+        "rev": "535.99",
+        "exp": "-",
+        "prf": "6.72"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "617.67",
+        "rev": "546.89",
+        "exp": "-",
+        "prf": "22.06"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "787.87",
+        "rev": "734.14",
+        "exp": "-",
+        "prf": "33.51"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "821.78",
+        "rev": "231.19",
+        "exp": "-",
+        "prf": "16.60"
+      }
+    },
+    "valuation": {
+      "ronw": "20.91%",
+      "patMargin": "4.60%",
+      "ebitdaMargin": "19.09%",
+      "nav": "17.80",
+      "eps": "5.27",
+      "pe": "42.13"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "milestone.ipo@kfintech.com"
   }
 }

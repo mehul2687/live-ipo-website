@@ -463,7 +463,6 @@
     "name": "Jio Platforms IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/jio-platform-logo.png",
     "type": "Mainboard",
-    "about": "te",
     "priceBand": "1065 to 1119",
     "cutOff": 1119,
     "lotRaw": 12,
@@ -482,14 +481,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/jio-platforms-ipo/3152/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
-    "valuation": {
-      "eps": "33.72",
-      "pe": "33.19",
-      "ronw": "9.42%",
-      "nav": "373.66",
-      "ebitdaMargin": "51.91%",
-      "patMargin": "20.46%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -541,6 +532,21 @@
         "app": 169467900
       }
     ],
+    "bseCode": "545004",
+    "nseCode": "JPL",
+    "isinCode": "INE0BJO01010",
+    "listingPriceBse": 1358,
+    "listingPriceNse": 1358,
+    "mcScId": "JPL",
+    "about": "te",
+    "valuation": {
+      "eps": "33.72",
+      "pe": "33.19",
+      "ronw": "9.42%",
+      "nav": "373.66",
+      "ebitdaMargin": "51.91%",
+      "patMargin": "20.46%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -602,12 +608,6 @@
         "prf": "7,764.10"
       }
     },
-    "bseCode": "545004",
-    "nseCode": "JPL",
-    "isinCode": "INE0BJO01010",
-    "listingPriceBse": 1358,
-    "listingPriceNse": 1358,
-    "mcScId": "JPL",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -1579,7 +1579,6 @@
     "name": "Core4 Engineers IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/core4-engineers-logo.jpg",
     "type": "SME",
-    "about": "Incorporated in June 2014, Core4 Engineers Limited is an Engineering, Procurement, Construction and Commissioning (“EPCC”) company providing integrated infrastructure solutions across railway infrastructure, power transmission and distribution, and water and wastewater treatment. The Company offers end-to-end project execution capabilities covering design, engineering, procurement, construction, installation, testing, commissioning and operations and maintenance.The Company operates through five business segments: railway electrification and infrastructure, Extra High Tension (“EHT”) transmission and distribution systems, water and wastewater treatment EPCC, automation and Supervisory Control and Data Acquisition (“SCADA”) systems, and supply of High-Tension (“HT”) and Low-Tension (“LT”) distribution panels and related services.",
     "priceBand": "88 to 93",
     "cutOff": 93,
     "lotRaw": 1200,
@@ -1597,14 +1596,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/core4-engineers-ipo/2969/",
     "isAllotmentOut": true,
     "registrarUrl": "https://www.purvashare.com/investor-service/ipo-query",
-    "valuation": {
-      "eps": "11.93",
-      "pe": "7.8",
-      "ronw": "39.81%",
-      "nav": "21.01",
-      "ebitdaMargin": "20.04%",
-      "patMargin": "13.54%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -1656,6 +1647,21 @@
         "app": 0
       }
     ],
+    "manualIssueInfo": true,
+    "manualLots": true,
+    "bseCode": "545007",
+    "isinCode": "INE1RY601016",
+    "listingPriceBse": 74.4,
+    "mcScId": "CEL05",
+    "about": "Incorporated in June 2014, Core4 Engineers Limited is an Engineering, Procurement, Construction and Commissioning (“EPCC”) company providing integrated infrastructure solutions across railway infrastructure, power transmission and distribution, and water and wastewater treatment. The Company offers end-to-end project execution capabilities covering design, engineering, procurement, construction, installation, testing, commissioning and operations and maintenance.The Company operates through five business segments: railway electrification and infrastructure, Extra High Tension (“EHT”) transmission and distribution systems, water and wastewater treatment EPCC, automation and Supervisory Control and Data Acquisition (“SCADA”) systems, and supply of High-Tension (“HT”) and Low-Tension (“LT”) distribution panels and related services.",
+    "valuation": {
+      "eps": "11.93",
+      "pe": "7.8",
+      "ronw": "39.81%",
+      "nav": "21.01",
+      "ebitdaMargin": "20.04%",
+      "patMargin": "13.54%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -1717,12 +1723,6 @@
         "prf": "6.17"
       }
     },
-    "manualIssueInfo": true,
-    "manualLots": true,
-    "bseCode": "545007",
-    "isinCode": "INE1RY601016",
-    "listingPriceBse": 74.4,
-    "mcScId": "CEL05",
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -6893,14 +6893,62 @@
   "MGD820": {
     "id": "MGD820",
     "name": "Milestone Gears IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/milestone-gears-ipo/2799/",
-    "type": "Mainboard",
     "logo": "In the early 1980s, the manufacturing of rear axles and rock shafts primarily relied on hardening and tempering processes. While standard at the time, these methods were costly and often left components vulnerable to performance issues and fatigue failures. Similarly, bull gears, the largest gear in a tractor, subjected to extreme torques were manufactured through carburising of alloy steel, a process that was both expensive and less productive compared to induction-hardened bull gears made from cost effective plain carbon steel.",
+    "type": "Mainboard",
     "about": "In the early 1980s, the manufacturing of rear axles and rock shafts primarily relied on hardening and tempering processes. While standard at the time, these methods were costly and often left components vulnerable to performance issues and fatigue failures. Similarly, bull gears, the largest gear in a tractor, subjected to extreme torques were manufactured through carburising of alloy steel, a process that was both expensive and less productive compared to induction-hardened bull gears made from cost effective plain carbon steel.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-06T04:17:16.599Z",
-    "manualLockAll": false,
+    "priceBand": "211 to 222",
+    "cutOff": 222,
+    "lotRaw": 67,
+    "lotSize": "67 Shares",
+    "faceValue": "₹2 per share",
+    "empDiscount": "Nil",
+    "totalSize": "4,39,18,918 shares (agg. up to ₹975.00 Cr)",
+    "freshIssue": "3,60,36,036 shares (agg. up to ₹800.00 Cr)",
+    "ofs": "78,82,882 shares of ₹2 (agg. up to ₹175.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-08",
+    "closeDate": "2026-12-10",
+    "allotmentDate": "2026-12-11",
+    "listingDate": "2026-12-15",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/milestone-gears-ipo/2799/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "milestone.ipo@kfintech.com",
+    "valuation": {
+      "eps": "5.27",
+      "pe": "42.13",
+      "ronw": "20.91%",
+      "nav": "17.80",
+      "ebitdaMargin": "19.09%",
+      "patMargin": "4.60%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -6938,19 +6986,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-08",
-    "closeDate": "2026-12-10",
-    "allotmentDate": "2026-12-11",
-    "listingDate": "2026-12-15",
-    "priceBand": "211 to 222",
-    "cutOff": 222,
-    "lotRaw": 67,
-    "lotSize": "67 Shares",
-    "faceValue": "₹2 per share",
-    "totalSize": "4,39,18,918 shares (agg. up to ₹975.00 Cr)",
-    "freshIssue": "3,60,36,036 shares (agg. up to ₹800.00 Cr)",
-    "ofs": "78,82,882 shares of ₹2 (agg. up to ₹175.00 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -6995,32 +7047,15 @@
         "prf": "16.60"
       }
     },
-    "valuation": {
-      "ronw": "20.91%",
-      "patMargin": "4.60%",
-      "ebitdaMargin": "19.09%",
-      "nav": "17.80",
-      "eps": "5.27",
-      "pe": "42.13"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "KFIN",
-    "regName": "Kfin Technologies Private Limited",
-    "regWeb": "kfintech.com",
-    "regMobile": "040-79615565",
-    "regEmail": "milestone.ipo@kfintech.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-06T04:17:40.586Z"
   }
 }

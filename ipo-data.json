@@ -1419,7 +1419,6 @@
     "name": "SFC Environmental Technologies IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/sfc-environmental-technologies-limited_logo.png",
     "type": "Mainboard",
-    "about": "Incorporated in March 2005, SFC Environmental Technologies Limited is an environmental technology company engaged in providing technology, design, engineering, manufacturing, supply, installation and commissioning solutions for wastewater treatment (“WWT”), wastewater recycling and reuse (“WRR”), and solid waste treatment (“SWT”). The Company’s wastewater treatment business is primarily based on its proprietary C-Tech technology, an advanced sequencing batch reactor (“SBR”) process used in sewage treatment plants and industrial effluent treatment. Its solutions include technology packages, equipment, automation systems, installation, commissioning and related services. As of July 31, 2026, the Company had commissioned 728 wastewater treatment installations and its technologies facilitated the treatment of 17,511.11 million litres of wastewater per day. It has also expanded into wastewater recycling and reuse through ultrafiltration (“UF”), closed circuit reverse osmosis (“CCRO”) and membrane bioreactor (“MBR”) technologies, supported by an exclusive supply arrangement with DuPont for selected products in India.",
     "priceBand": "313 to 330",
     "cutOff": 330,
     "lotRaw": 45,
@@ -1438,14 +1437,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/sfc-environmental-technologies-ipo/2070/",
     "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "valuation": {
-      "eps": "17.15",
-      "pe": "540.98",
-      "ronw": "21.25%",
-      "nav": "86.09",
-      "ebitdaMargin": "29.34%",
-      "patMargin": "19.94%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -1497,6 +1488,21 @@
         "app": 0
       }
     ],
+    "bseCode": "545009",
+    "nseCode": "SFCTECH",
+    "isinCode": "INE0PKN01028",
+    "listingPriceBse": 354.05,
+    "listingPriceNse": 355.1,
+    "mcScId": "SETL",
+    "about": "Incorporated in March 2005, SFC Environmental Technologies Limited is an environmental technology company engaged in providing technology, design, engineering, manufacturing, supply, installation and commissioning solutions for wastewater treatment (“WWT”), wastewater recycling and reuse (“WRR”), and solid waste treatment (“SWT”). The Company’s wastewater treatment business is primarily based on its proprietary C-Tech technology, an advanced sequencing batch reactor (“SBR”) process used in sewage treatment plants and industrial effluent treatment. Its solutions include technology packages, equipment, automation systems, installation, commissioning and related services. As of July 31, 2026, the Company had commissioned 728 wastewater treatment installations and its technologies facilitated the treatment of 17,511.11 million litres of wastewater per day. It has also expanded into wastewater recycling and reuse through ultrafiltration (“UF”), closed circuit reverse osmosis (“CCRO”) and membrane bioreactor (“MBR”) technologies, supported by an exclusive supply arrangement with DuPont for selected products in India.",
+    "valuation": {
+      "eps": "17.15",
+      "pe": "540.98",
+      "ronw": "21.25%",
+      "nav": "86.09",
+      "ebitdaMargin": "29.34%",
+      "patMargin": "19.94%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -1558,12 +1564,6 @@
         "prf": "1.48"
       }
     },
-    "bseCode": "545009",
-    "nseCode": "SFCTECH",
-    "isinCode": "INE0PKN01028",
-    "listingPriceBse": 354.05,
-    "listingPriceNse": 355.1,
-    "mcScId": "SETL",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -7074,19 +7074,10 @@
     "freshIssue": "63,96,000 shares (agg. up to ₹153.50 Cr)",
     "ofs": "N/A",
     "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-08",
     "closeDate": "2026-12-10",
     "allotmentDate": "2026-12-11",
     "listingDate": "2026-12-15",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/mehta-hitech-ipo/2833/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
@@ -7216,6 +7207,16 @@
       }
     },
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T02:02:57.397Z",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -7223,7 +7224,18 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
+    "manualLockAll": false
+  },
+  "VFD280": {
+    "id": "VFD280",
+    "name": "Veritas Finance IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/veritas-finance-ipo/2006/",
+    "type": "Mainboard",
+    "logo": "https://www.veritasfin.in/image/logo/logo.png",
+    "about": "Veritas Finance Limited (formerly known as Veritas Finance Private Limited) is focused on meeting the financial needs of the micro, small and medium enterprises (MSME) in India, which has remained largely underserved despite several initiatives. A company run by professionals with rich experience in financial services industry, aims to make availing credit easy to this segment and make a positive impact on the lives of millions of Indians engaged in informal activities who actually build the nation. ",
+    "manualBasicInfo": true,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-07T02:02:57.397Z"
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-07T02:11:37.779Z"
   }
 }

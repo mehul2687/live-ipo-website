@@ -4851,7 +4851,6 @@
     "name": "Airpro Technology India IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/airpro-ipo-logo.png",
     "type": "SME",
-    "about": "Incorporated on February 17, 2014, Airpro Technology India Limited is a technology-driven company engaged in the design, assembly, distribution and servicing of wired and wireless networking products and solutions. The Company operates as a brand owner, providing networking solutions for enterprises and institutions to establish and manage reliable, scalable and cost-effective connectivity infrastructure. The Company offers a range of networking products, including wireless access points, WLAN controllers, Ethernet switches, gateways, outdoor wireless solutions, 4G/5G Customer Premises Equipment (CPE) and industrial Power over Ethernet (PoE) switches. Its products cater to different deployment environments, including enterprise networks, campuses, industrial facilities and locations requiring wireless broadband connectivity.",
     "priceBand": "99",
     "cutOff": 99,
     "lotRaw": 1200,
@@ -4876,14 +4875,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "airprotechnology.smeipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "5.09",
-      "pe": "19.45",
-      "ronw": "47.13%",
-      "nav": "13.47",
-      "ebitdaMargin": "24.06%",
-      "patMargin": "15.56%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -4937,6 +4928,19 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T08:50:08.289Z",
+    "mcScId": "ATI04",
+    "listingPriceNse": 99.9,
+    "about": "Incorporated on February 17, 2014, Airpro Technology India Limited is a technology-driven company engaged in the design, assembly, distribution and servicing of wired and wireless networking products and solutions. The Company operates as a brand owner, providing networking solutions for enterprises and institutions to establish and manage reliable, scalable and cost-effective connectivity infrastructure. The Company offers a range of networking products, including wireless access points, WLAN controllers, Ethernet switches, gateways, outdoor wireless solutions, 4G/5G Customer Premises Equipment (CPE) and industrial Power over Ethernet (PoE) switches. Its products cater to different deployment environments, including enterprise networks, campuses, industrial facilities and locations requiring wireless broadband connectivity.",
+    "valuation": {
+      "eps": "5.09",
+      "pe": "19.45",
+      "ronw": "47.13%",
+      "nav": "13.47",
+      "ebitdaMargin": "24.06%",
+      "patMargin": "15.56%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -4998,10 +5002,6 @@
         "prf": "3.18"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T08:50:08.289Z",
-    "mcScId": "ATI04",
-    "listingPriceNse": 99.9,
     "bseCode": "",
     "listingPriceBse": null,
     "gmp": "",
@@ -8253,8 +8253,128 @@
     "logo": "Social Worth Technologies IPO Details",
     "about": "Incorporated in October 2015, Social Worth Technologies Limited (operating under the Fibe brand) is a technology-driven digital lending platform focused on providing consumer financing solutions to India's aspirational middle-income population. The company offers a diversified portfolio of personal loans (PL) and purpose-driven financing (PDF) solutions across education, healthcare, insurance, travel, rooftop solar, e-commerce, and other consumption categories through a fully digital lending platform.  Fibe leverages artificial intelligence (AI), machine learning (ML), and data science across customer onboarding, underwriting, risk management, fraud detection, operations, and collections to deliver fast, paperless credit solutions. The company has built a nationwide merchant network of over 10,387 touchpoints, enabling embedded financing at the point of purchase while maintaining a technology-led, asset-light operating model. As of March 31, 2026, the company had Assets Under Management (AUM) of ₹8,602.74 crore and ranked among India's top five digital consumer lenders by AUM.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T14:58:50.271Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-07T14:58:27.843Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-10",
+    "closeDate": "2026-12-14",
+    "allotmentDate": "2026-12-15",
+    "listingDate": "2026-12-17",
+    "priceBand": "170 to 179",
+    "cutOff": 179,
+    "lotRaw": 83,
+    "lotSize": "83 Shares",
+    "faceValue": "₹5 per share",
+    "totalSize": "7,92,63,290 shares (agg. up to ₹1,418.81 Cr)",
+    "freshIssue": "4,19,22,890 shares (agg. up to ₹750.42 Cr)",
+    "ofs": "3,73,40,400 shares of ₹5 (agg. up to ₹668.39 Cr)",
+    "listingAt": "BSE, NSE",
+    "empDiscount": "₹17.00",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "2,625.77",
+        "rev": "780.09",
+        "exp": "-",
+        "prf": "101.25"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "3,769.36",
+        "rev": "1,224.86",
+        "exp": "-",
+        "prf": "113.73"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "6,080.74",
+        "rev": "1,601.47",
+        "exp": "-",
+        "prf": "257.47"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "7,189.54",
+        "rev": "1,116.34",
+        "exp": "-",
+        "prf": "224.59"
+      }
+    },
+    "valuation": {
+      "ronw": "14.95%",
+      "nav": "68.00",
+      "eps": "11.82",
+      "pe": "15.14"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "fibe.ipo@in.mpms.mufg.com"
   }
 }

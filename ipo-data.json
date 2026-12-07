@@ -4001,7 +4001,6 @@
     "name": "Shree Siddhivinayak Greentech Industries IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/shree-siddhivinayak-greentech-industries-ltdlogo.png",
     "type": "SME",
-    "about": "Incorporated in June 2022, Shree Siddhivinayak Greentech Industries Limited is an integrated agro-processing company engaged in the manufacturing of Jaggery Powder, Khandsari Sugar, jaggery-based value-added food products, and sugarcane by-products. The company also operates a Cane Seed nursery, enabling backward integration in sugarcane cultivation. It serves both B2B customers through jaggery powder, Khandsari sugar, and by-products, and B2C customers through its \"Feel Guddy\" branded jaggery-based premix products, including Jaggery Tea, Jaggery Coffee, Instant Rice Kheer, Jaggery Laddoo, and Jaggery Lapsi.  The company follows an integrated sugarcane processing model, utilizing sugarcane to manufacture primary products while efficiently monetizing by-products such as bagasse, molasses, press mud, and ash. With backward integration into sugarcane seed cultivation, captive processing facilities, and a focus on sustainable and zero-waste manufacturing, the company has established a diversified product portfolio catering to both industrial and retail markets.",
     "priceBand": "130 to 142",
     "cutOff": 142,
     "lotRaw": 1000,
@@ -4020,14 +4019,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shree-siddhivinayak-greentech-industries-ipo/3195/",
     "isAllotmentOut": true,
     "registrarUrl": "https://www.masserv.com/opt.asp",
-    "valuation": {
-      "eps": "5.48",
-      "pe": "25.91",
-      "ronw": "46.24%",
-      "nav": "20.47",
-      "ebitdaMargin": "27.19%",
-      "patMargin": "15.40%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -4082,6 +4073,25 @@
         "app": 0
       }
     ],
+    "registrarId": "MAS",
+    "regName": "Mas Services Limited",
+    "regWeb": "masserv.com",
+    "regMobile": "011-2638728182",
+    "regEmail": "ipo@masserv.com",
+    "nseCode": "SHREESIDHI",
+    "isinCode": "INE1NVJ01026",
+    "mcScId": "SSG03",
+    "listingPriceNse": 141,
+    "lastUpdated": "2026-12-07T08:50:07.571Z",
+    "about": "Incorporated in June 2022, Shree Siddhivinayak Greentech Industries Limited is an integrated agro-processing company engaged in the manufacturing of Jaggery Powder, Khandsari Sugar, jaggery-based value-added food products, and sugarcane by-products. The company also operates a Cane Seed nursery, enabling backward integration in sugarcane cultivation. It serves both B2B customers through jaggery powder, Khandsari sugar, and by-products, and B2C customers through its \"Feel Guddy\" branded jaggery-based premix products, including Jaggery Tea, Jaggery Coffee, Instant Rice Kheer, Jaggery Laddoo, and Jaggery Lapsi.  The company follows an integrated sugarcane processing model, utilizing sugarcane to manufacture primary products while efficiently monetizing by-products such as bagasse, molasses, press mud, and ash. With backward integration into sugarcane seed cultivation, captive processing facilities, and a focus on sustainable and zero-waste manufacturing, the company has established a diversified product portfolio catering to both industrial and retail markets.",
+    "valuation": {
+      "eps": "5.48",
+      "pe": "25.91",
+      "ronw": "46.24%",
+      "nav": "20.47",
+      "ebitdaMargin": "27.19%",
+      "patMargin": "15.40%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -4143,16 +4153,6 @@
         "prf": "-"
       }
     },
-    "registrarId": "MAS",
-    "regName": "Mas Services Limited",
-    "regWeb": "masserv.com",
-    "regMobile": "011-2638728182",
-    "regEmail": "ipo@masserv.com",
-    "nseCode": "SHREESIDHI",
-    "isinCode": "INE1NVJ01026",
-    "mcScId": "SSG03",
-    "listingPriceNse": 141,
-    "lastUpdated": "2026-12-07T08:50:07.571Z",
     "bseCode": "",
     "listingPriceBse": null,
     "estPrice": "",
@@ -4341,7 +4341,6 @@
     "name": "Foodlink F&B Holdings (India) IPO Details",
     "logo": "https://www.foodlink.global/images/foodlink_logo.png",
     "type": "Mainboard",
-    "about": "Incorporated in 2003, Foodlink F&B Holdings (India) Ltd. is a food and beverage services company engaged in providing premium catering services and operating casual dining restaurants and cloud kitchens. Headquartered in Mumbai, Foodlink caters to weddings, social celebrations, corporate events and other large-scale gatherings. Its restaurant portfolio includes brands such as China Bistro, India Bistro, Glocal and Art of Dum. The company also operates through its international subsidiary in the UAE, expanding its presence in the global food and hospitality industry.",
     "priceBand": "181 to 191",
     "cutOff": 191,
     "lotRaw": 78,
@@ -4360,14 +4359,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/foodlink-fb-ipo/2493/",
     "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "valuation": {
-      "eps": "-ve",
-      "pe": "-ve",
-      "ronw": "17.35%",
-      "nav": "44.00",
-      "ebitdaMargin": "13.82%",
-      "patMargin": "5.09%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -4422,6 +4413,27 @@
         "app": 0
       }
     ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "foodlink.ipo@in.mpms.mufg.com",
+    "bseCode": "545033",
+    "nseCode": "FOODLINK",
+    "isinCode": "INE0PJD01021",
+    "lastUpdated": "2026-12-07T08:50:07.161Z",
+    "mcScId": "FFH",
+    "listingPriceNse": 192,
+    "listingPriceBse": 192.15,
+    "about": "Incorporated in 2003, Foodlink F&B Holdings (India) Ltd. is a food and beverage services company engaged in providing premium catering services and operating casual dining restaurants and cloud kitchens. Headquartered in Mumbai, Foodlink caters to weddings, social celebrations, corporate events and other large-scale gatherings. Its restaurant portfolio includes brands such as China Bistro, India Bistro, Glocal and Art of Dum. The company also operates through its international subsidiary in the UAE, expanding its presence in the global food and hospitality industry.",
+    "valuation": {
+      "eps": "-ve",
+      "pe": "-ve",
+      "ronw": "17.35%",
+      "nav": "44.00",
+      "ebitdaMargin": "13.82%",
+      "patMargin": "5.09%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -4483,18 +4495,6 @@
         "prf": "-16.15"
       }
     },
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "foodlink.ipo@in.mpms.mufg.com",
-    "bseCode": "545033",
-    "nseCode": "FOODLINK",
-    "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-07T08:50:07.161Z",
-    "mcScId": "FFH",
-    "listingPriceNse": 192,
-    "listingPriceBse": 192.15,
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -8080,14 +8080,62 @@
   "OSD754": {
     "id": "OSD754",
     "name": "Oravel Stays IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/oyo-ipo/2843/",
-    "type": "Mainboard",
     "logo": "https://www.prismlife.com/img/PrismMainLogo.webp",
+    "type": "Mainboard",
     "about": "Incorporated in 2012, Oravel Stays Limited, popularly known as OYO, is a multinational hospitality company that operates a technology-driven platform connecting property owners with travelers seeking affordable and quality accommodation.  The company partners with hotels, homes, resorts, and other hospitality establishments, enabling them to leverage OYO's technology, brand recognition, and operational expertise to improve occupancy, revenue, and customer experience.  OYO provides a comprehensive suite of technology and operational solutions to its partner properties, including dynamic pricing, revenue management, booking distribution, property management, customer support, and performance analytics. Through its digital platform, travelers can easily discover, compare, and book accommodations while benefiting from standardized services, competitive pricing, and a seamless end-to-end booking experience.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T14:57:10.374Z",
-    "manualLockAll": false,
+    "priceBand": "12 to 13",
+    "cutOff": 13,
+    "lotRaw": 1153,
+    "lotSize": "1153 Shares",
+    "faceValue": "₹1 per share",
+    "empDiscount": "₹1.00",
+    "totalSize": "2,57,69,87,179 shares (agg. up to ₹3,350.00 Cr)",
+    "freshIssue": "2,57,69,87,179 shares (agg. up to ₹3,350.00 Cr)",
+    "ofs": "N/A",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-11",
+    "closeDate": "2026-12-15",
+    "allotmentDate": "2026-12-16",
+    "listingDate": "2026-12-18",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/oyo-ipo/2843/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "oravelstays.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "0.80",
+      "pe": "16.25",
+      "ronw": "15.17%",
+      "nav": "4.51",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "75%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "10%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -8125,19 +8173,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-11",
-    "closeDate": "2026-12-15",
-    "allotmentDate": "2026-12-16",
-    "listingDate": "2026-12-18",
-    "priceBand": "12 to 13",
-    "cutOff": 13,
-    "lotRaw": 1153,
-    "lotSize": "1153 Shares",
-    "faceValue": "₹1 per share",
-    "totalSize": "2,57,69,87,179 shares (agg. up to ₹3,350.00 Cr)",
-    "freshIssue": "2,57,69,87,179 shares (agg. up to ₹3,350.00 Cr)",
-    "listingAt": "BSE, NSE",
-    "empDiscount": "₹1.00",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -8182,30 +8234,15 @@
         "prf": "353.02"
       }
     },
-    "valuation": {
-      "ronw": "15.17%",
-      "nav": "4.51",
-      "eps": "0.80",
-      "pe": "16.25"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "75%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "10%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "oravelstays.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-07T14:57:59.410Z"
   }
 }

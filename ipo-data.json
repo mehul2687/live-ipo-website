@@ -7570,8 +7570,131 @@
     "logo": "https://motheragrifood.com/wp-content/uploads/2024/08/main-logo.png",
     "about": "We at MOTHER AGRI FOOD LIMITED truly believe in customer satisfaction and believe that success of any organization customer are responsible. We have very experience worker and staff which help us to maintain quality of the product and also help as to export the product to the customer in committed time.We believe in making strong relationship with our customer.  We have latest communication system which help us to give regular updates to our customers. Each and every product before exporting to the customer goes for quality check at different parameters so that the customer get best quality product. MOTHER AGRI FOOD LIMITED knows their responsibility to the customer.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T02:16:28.793Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-07T02:16:10.742Z"
+    "registrarUrl": "https://www.purvashare.com/investor-service/ipo-query",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-08",
+    "closeDate": "2026-12-10",
+    "allotmentDate": "2026-12-11",
+    "listingDate": "2026-12-15",
+    "priceBand": "40 to 42",
+    "cutOff": 42,
+    "lotRaw": 3000,
+    "lotSize": "3000 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "63,27,000 shares (agg. up to ₹26.57 Cr)",
+    "freshIssue": "60,09,000 shares (agg. up to ₹25.24 Cr)",
+    "listingAt": "BSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 3
+      },
+      {
+        "app": "Big HNI",
+        "lot": 8
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "24.32",
+        "rev": "87.81",
+        "exp": "-",
+        "prf": "4.51"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "30.37",
+        "rev": "127.68",
+        "exp": "-",
+        "prf": "5.87"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "42.14",
+        "rev": "154.23",
+        "exp": "-",
+        "prf": "7.11"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "61.25",
+        "rev": "47.61",
+        "exp": "-",
+        "prf": "2.23"
+      }
+    },
+    "valuation": {
+      "ronw": "30.19%",
+      "patMargin": "4.61%",
+      "ebitdaMargin": "7.21%",
+      "nav": "15.99",
+      "eps": "4.24",
+      "pe": "9.91"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "49.58%",
+        "shares": "29,79,000"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.28%",
+        "shares": "9,18,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.15%",
+        "shares": "21,12,000"
+      }
+    ],
+    "registrarId": "PURVA",
+    "regName": "Purva Sharegistry (India) Private Limited",
+    "regWeb": "purvashare.com",
+    "regMobile": "022-41343255",
+    "regEmail": "newissue@purvashare.com"
   }
 }

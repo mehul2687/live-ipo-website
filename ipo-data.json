@@ -2211,7 +2211,6 @@
     "name": "Antala Industries IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/antala-industries-ltd-logo.png",
     "type": "SME",
-    "about": "Incorporated in August 2024, Antala Industries Limited is engaged in the manufacturing, processing, printing, laminating and supply of industrial and commercial packaging products. The Company specializes in BOPP bags, BOPP printing rolls, BOPP lamination rolls, PP woven bags and PP woven lamination rolls, serving customers across industries such as food processing, fertilizers, chemicals, cement and seeds. The Company operates an integrated manufacturing facility in Rajkot, Gujarat, with capabilities including extrusion, coating and lamination, rotogravure printing, stitching and finishing.",
     "priceBand": "63 to 67",
     "cutOff": 67,
     "lotRaw": 2000,
@@ -2229,14 +2228,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/antala-industries-ipo/3221/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "valuation": {
-      "eps": "3.48",
-      "pe": "19.25",
-      "ronw": "24.88%",
-      "nav": "20.67",
-      "ebitdaMargin": "12.97%",
-      "patMargin": "8.91%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -2288,6 +2279,22 @@
         "app": 0
       }
     ],
+    "manualDates": true,
+    "manualIssueInfo": true,
+    "manualLots": true,
+    "bseCode": "545024",
+    "isinCode": "INE15Z101013",
+    "mcScId": "AIL13",
+    "listingPriceBse": 52.8,
+    "about": "Incorporated in August 2024, Antala Industries Limited is engaged in the manufacturing, processing, printing, laminating and supply of industrial and commercial packaging products. The Company specializes in BOPP bags, BOPP printing rolls, BOPP lamination rolls, PP woven bags and PP woven lamination rolls, serving customers across industries such as food processing, fertilizers, chemicals, cement and seeds. The Company operates an integrated manufacturing facility in Rajkot, Gujarat, with capabilities including extrusion, coating and lamination, rotogravure printing, stitching and finishing.",
+    "valuation": {
+      "eps": "3.48",
+      "pe": "19.25",
+      "ronw": "24.88%",
+      "nav": "20.67",
+      "ebitdaMargin": "12.97%",
+      "patMargin": "8.91%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -2349,13 +2356,6 @@
         "prf": "4.19"
       }
     },
-    "manualDates": true,
-    "manualIssueInfo": true,
-    "manualLots": true,
-    "bseCode": "545024",
-    "isinCode": "INE15Z101013",
-    "mcScId": "AIL13",
-    "listingPriceBse": 52.8,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -3006,7 +3006,6 @@
     "name": "Vectras Enprocon IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/vectras-enprocon-logo.png",
     "type": "SME",
-    "about": "Vectras is a fastest growing Engineering, Procurement And Construction(EPC) Company, renowned for delivering innovative, high-quality, and technologically advanced solutions. Vectras was formally established in 2021, marking a strategic evolution in our commitment to engineering excellence. With a strong legacy, we have successfully executed number of projects across India, serving esteemed clients across industries such as Oil & Gas, Infrastructure, Energy, Power etc.",
     "priceBand": "99 to 105",
     "cutOff": 105,
     "lotRaw": 200,
@@ -3024,14 +3023,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/vectras-enprocon-ipo/2740/",
     "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "valuation": {
-      "eps": "9.55",
-      "pe": "10.99",
-      "ronw": "51.39%",
-      "nav": "25.17",
-      "ebitdaMargin": "20.04%",
-      "patMargin": "12.88%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -3083,6 +3074,21 @@
         "app": 0
       }
     ],
+    "manualDates": true,
+    "manualLots": true,
+    "bseCode": "545020",
+    "isinCode": "INE1FD201014",
+    "listingPriceBse": 106,
+    "mcScId": "VEL03",
+    "about": "Vectras is a fastest growing Engineering, Procurement And Construction(EPC) Company, renowned for delivering innovative, high-quality, and technologically advanced solutions. Vectras was formally established in 2021, marking a strategic evolution in our commitment to engineering excellence. With a strong legacy, we have successfully executed number of projects across India, serving esteemed clients across industries such as Oil & Gas, Infrastructure, Energy, Power etc.",
+    "valuation": {
+      "eps": "9.55",
+      "pe": "10.99",
+      "ronw": "51.39%",
+      "nav": "25.17",
+      "ebitdaMargin": "20.04%",
+      "patMargin": "12.88%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -3144,12 +3150,6 @@
         "prf": "9.10"
       }
     },
-    "manualDates": true,
-    "manualLots": true,
-    "bseCode": "545020",
-    "isinCode": "INE1FD201014",
-    "listingPriceBse": 106,
-    "mcScId": "VEL03",
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -7565,14 +7565,65 @@
   "MAF718": {
     "id": "MAF718",
     "name": "Mother Agri Food IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/mother-agri-food-ipo/2814/",
-    "type": "Mainboard",
     "logo": "https://motheragrifood.com/wp-content/uploads/2024/08/main-logo.png",
+    "type": "Mainboard",
     "about": "We at MOTHER AGRI FOOD LIMITED truly believe in customer satisfaction and believe that success of any organization customer are responsible. We have very experience worker and staff which help us to maintain quality of the product and also help as to export the product to the customer in committed time.We believe in making strong relationship with our customer.  We have latest communication system which help us to give regular updates to our customers. Each and every product before exporting to the customer goes for quality check at different parameters so that the customer get best quality product. MOTHER AGRI FOOD LIMITED knows their responsibility to the customer.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:16:28.793Z",
-    "manualLockAll": false,
+    "priceBand": "40 to 42",
+    "cutOff": 42,
+    "lotRaw": 3000,
+    "lotSize": "3000 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "63,27,000 shares (agg. up to ₹26.57 Cr)",
+    "freshIssue": "60,09,000 shares (agg. up to ₹25.24 Cr)",
+    "ofs": "N/A",
+    "listingAt": "BSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-08",
+    "closeDate": "2026-12-10",
+    "allotmentDate": "2026-12-11",
+    "listingDate": "2026-12-15",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/mother-agri-food-ipo/2814/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://www.purvashare.com/investor-service/ipo-query",
+    "registrarId": "PURVA",
+    "regName": "Purva Sharegistry (India) Private Limited",
+    "regWeb": "purvashare.com",
+    "regMobile": "022-41343255",
+    "regEmail": "newissue@purvashare.com",
+    "valuation": {
+      "eps": "4.24",
+      "pe": "9.91",
+      "ronw": "30.19%",
+      "nav": "15.99",
+      "ebitdaMargin": "7.21%",
+      "patMargin": "4.61%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "49.58%",
+        "shares": "29,79,000"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.28%",
+        "shares": "9,18,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.15%",
+        "shares": "21,12,000"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -7610,18 +7661,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-08",
-    "closeDate": "2026-12-10",
-    "allotmentDate": "2026-12-11",
-    "listingDate": "2026-12-15",
-    "priceBand": "40 to 42",
-    "cutOff": 42,
-    "lotRaw": 3000,
-    "lotSize": "3000 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "63,27,000 shares (agg. up to ₹26.57 Cr)",
-    "freshIssue": "60,09,000 shares (agg. up to ₹25.24 Cr)",
-    "listingAt": "BSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -7666,35 +7722,15 @@
         "prf": "2.23"
       }
     },
-    "valuation": {
-      "ronw": "30.19%",
-      "patMargin": "4.61%",
-      "ebitdaMargin": "7.21%",
-      "nav": "15.99",
-      "eps": "4.24",
-      "pe": "9.91"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "49.58%",
-        "shares": "29,79,000"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15.28%",
-        "shares": "9,18,000"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35.15%",
-        "shares": "21,12,000"
-      }
-    ],
-    "registrarId": "PURVA",
-    "regName": "Purva Sharegistry (India) Private Limited",
-    "regWeb": "purvashare.com",
-    "regMobile": "022-41343255",
-    "regEmail": "newissue@purvashare.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-07T02:17:03.724Z"
   }
 }

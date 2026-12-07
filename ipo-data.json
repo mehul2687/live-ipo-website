@@ -2053,7 +2053,6 @@
     "name": "Carver Roboweld IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/carver-roboweld-ltd-logo.png",
     "type": "SME",
-    "about": "Incorporated in August 2009, Carver Roboweld Limited is engaged in the manufacturing of welding consumables, including Metal Cored Wires, Welding Rods and Gauging Electrodes, along with the supply of welding spare parts and accessories. The Company has also expanded its offerings to provide value-added engineering solutions to the forging industry, including forging die regeneration and welding robot rental services.",
     "priceBand": "76 to 80",
     "cutOff": 80,
     "lotRaw": 600,
@@ -2072,14 +2071,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/carver-roboweld-ipo/3239/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "valuation": {
-      "eps": "4.56",
-      "pe": "17.54",
-      "ronw": "8.48%",
-      "nav": "18.42",
-      "ebitdaMargin": "36.90%",
-      "patMargin": "19.37%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -2131,6 +2122,19 @@
         "app": 0
       }
     ],
+    "bseCode": "545015",
+    "isinCode": "INE1FY301017",
+    "listingPriceBse": 90,
+    "mcScId": "CRL03",
+    "about": "Incorporated in August 2009, Carver Roboweld Limited is engaged in the manufacturing of welding consumables, including Metal Cored Wires, Welding Rods and Gauging Electrodes, along with the supply of welding spare parts and accessories. The Company has also expanded its offerings to provide value-added engineering solutions to the forging industry, including forging die regeneration and welding robot rental services.",
+    "valuation": {
+      "eps": "4.56",
+      "pe": "17.54",
+      "ronw": "8.48%",
+      "nav": "18.42",
+      "ebitdaMargin": "36.90%",
+      "patMargin": "19.37%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -2192,10 +2196,6 @@
         "prf": "1.49"
       }
     },
-    "bseCode": "545015",
-    "isinCode": "INE1FY301017",
-    "listingPriceBse": 90,
-    "mcScId": "CRL03",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -7402,8 +7402,127 @@
     "logo": "https://assets.incred.com/holding-website/logo/InCred.svg",
     "about": "InCred Holdings Limited (“InCred Holdings” / “IHL”) was incorporated on 3rd January, 2011 under the Companies Act, 1956 and holds a certificate of registration under Securities and Exchange Board of India (Merchant Bankers) Regulations, 1992, to act as a Merchant Banker bearing registration no. INM000011880, and also acts as an investment manager to certain alternative investment funds registered with SEBI under the Securities and Exchange Board of India (Alternative Investment Funds) Regulations, 2012.  InCred Holdings is engaged in the fee-based business, including syndication for third parties and investment management activities. The primary business objectives of InCred Holdings encompass the following activities:",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T02:14:20.914Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-07T02:14:02.577Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-09",
+    "closeDate": "2026-12-11",
+    "allotmentDate": "2026-12-14",
+    "listingDate": "2026-12-16",
+    "priceBand": "123 to 130",
+    "cutOff": 130,
+    "lotRaw": 115,
+    "lotSize": "115 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "11,49,26,870 shares (agg. up to ₹1,494.05 Cr)",
+    "freshIssue": "5,76,92,307 shares (agg. up to ₹750.00 Cr)",
+    "ofs": "5,72,34,563 shares of ₹10 (agg. up to ₹744.05 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 67
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "8,767.62",
+        "rev": "1,296.13",
+        "exp": "-",
+        "prf": "309.04"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "12,500.53",
+        "rev": "1,893.77",
+        "exp": "-",
+        "prf": "373.15"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "15,720.14",
+        "rev": "2,572.72",
+        "exp": "-",
+        "prf": "415.73"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "19,272.55",
+        "rev": "1,612.99",
+        "exp": "-",
+        "prf": "320.50"
+      }
+    },
+    "valuation": {
+      "ronw": "10.20%",
+      "nav": "66.30",
+      "eps": "8.80",
+      "pe": "14.77"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "incredholdings.ipo@in.mpms.mufg.com"
   }
 }

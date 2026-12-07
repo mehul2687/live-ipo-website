@@ -1099,7 +1099,6 @@
     "name": "BLS Polymers IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/bls-polymers-logo.png",
     "type": "Mainboard",
-    "about": "BLS Polymers Limited is a specialist manufacturer of polymer compounds with a storied history of more than two decades. We are a manufacturer of multiple grades of custom formulated polymer compounds, catering to diversified critical industries such as telecommunication, power, railways, water, oil and gas distribution, among others. These polymer compounds are used as an essential raw material for sheathing, jacketing and insulation of wires and cables used in power, telecommunication and railway industries as well as coating of underground oil, gas and water pipelines, in order to provide a protective infrastructure from corrosion and external environmental factors. Our product portfolio is well diversified to offer varied solutions in the wire and cables and infrastructure industry, and included products such as, polyethylene compounds (“HDPE”), medium-density polyethylene compounds (“MDPE”) and linear low-density polyethylene compounds (“LLDPE”), cross-linked polyethylene compounds (“XLPE”), halogen free flame retardant compounds (“HFFR”), polyvinyl chloride compounds (“PVC”), cable filling compounds (“CFC”) and adhesive coating compounds. HDPE, MDPE and LLDPE compounds are used in the wire and cable industry which offer insulation, sheathing and jacketing based on the indicative requirement of the customer. While, XLPE, HFFR, PVC and CFC compounds add qualities such as strength, high voltage insulation and resistance, fire resistance and moisture resistance, as per the application of the end use product.",
     "priceBand": "142 to 150",
     "cutOff": 150,
     "lotRaw": 100,
@@ -1118,14 +1117,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/bls-polymers-ipo/2559/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
-    "valuation": {
-      "eps": "3.41",
-      "pe": "43.99",
-      "ronw": "28.45%",
-      "nav": "21.08",
-      "ebitdaMargin": "13.33%",
-      "patMargin": "7.73%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -1177,6 +1168,21 @@
         "app": 0
       }
     ],
+    "bseCode": "545011",
+    "nseCode": "BLSPOLY",
+    "isinCode": "INE0ZCQ01019",
+    "listingPriceBse": 244.1,
+    "listingPriceNse": 248,
+    "mcScId": "BPL13",
+    "about": "BLS Polymers Limited is a specialist manufacturer of polymer compounds with a storied history of more than two decades. We are a manufacturer of multiple grades of custom formulated polymer compounds, catering to diversified critical industries such as telecommunication, power, railways, water, oil and gas distribution, among others. These polymer compounds are used as an essential raw material for sheathing, jacketing and insulation of wires and cables used in power, telecommunication and railway industries as well as coating of underground oil, gas and water pipelines, in order to provide a protective infrastructure from corrosion and external environmental factors. Our product portfolio is well diversified to offer varied solutions in the wire and cables and infrastructure industry, and included products such as, polyethylene compounds (“HDPE”), medium-density polyethylene compounds (“MDPE”) and linear low-density polyethylene compounds (“LLDPE”), cross-linked polyethylene compounds (“XLPE”), halogen free flame retardant compounds (“HFFR”), polyvinyl chloride compounds (“PVC”), cable filling compounds (“CFC”) and adhesive coating compounds. HDPE, MDPE and LLDPE compounds are used in the wire and cable industry which offer insulation, sheathing and jacketing based on the indicative requirement of the customer. While, XLPE, HFFR, PVC and CFC compounds add qualities such as strength, high voltage insulation and resistance, fire resistance and moisture resistance, as per the application of the end use product.",
+    "valuation": {
+      "eps": "3.41",
+      "pe": "43.99",
+      "ronw": "28.45%",
+      "nav": "21.08",
+      "ebitdaMargin": "13.33%",
+      "patMargin": "7.73%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -1238,12 +1244,6 @@
         "prf": "10.23"
       }
     },
-    "bseCode": "545011",
-    "nseCode": "BLSPOLY",
-    "isinCode": "INE0ZCQ01019",
-    "listingPriceBse": 244.1,
-    "listingPriceNse": 248,
-    "mcScId": "BPL13",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -2369,7 +2369,6 @@
     "name": "M.K.Sons Fine Jewels IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/mk-sons-fine-jewels-logo.png",
     "type": "Mainboard",
-    "about": "Incorporated in 2012, M. K. Sons Fine Jewels Ltd. is engaged in the retail sale of gold, diamond, and CZ jewellery through its showroom network across Mumbai and Ahmedabad.\n\nThe company offers rings, necklaces, bangles, earrings, bracelets, Mangalsutras, solitaires, bridal jewellery, and customised jewellery under multiple collections such as Pavitra, Rivaaz, Sitaare, NAQSH, Sunhere, and One & Only.\n\nThe company operates 5 retail showrooms across Maharashtra and Gujarat in high-footfall locations including Bandra, Andheri, Zaveri Bazaar, C.G. Road, and Sindhu Bhavan Road.\n\nIts business model focuses on retail jewellery sales, customer-centric collections, customised jewellery offerings, and diversified designs across multiple price points. The company procures finished jewellery from third-party vendors across Western India.",
     "priceBand": "153 to 162",
     "cutOff": 162,
     "lotRaw": 91,
@@ -2388,14 +2387,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/mksons-fine-jewels-ipo/3100/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "valuation": {
-      "eps": "10.06",
-      "pe": "16.1",
-      "ronw": "30.83%",
-      "nav": "39.36",
-      "ebitdaMargin": "15.39%",
-      "patMargin": "9.61%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -2447,6 +2438,21 @@
         "app": 0
       }
     ],
+    "bseCode": "545017",
+    "nseCode": "MKJEWELS",
+    "isinCode": "INE2IXO01012",
+    "listingPriceBse": 171.6,
+    "listingPriceNse": 171,
+    "mcScId": "SFJ",
+    "about": "Incorporated in 2012, M. K. Sons Fine Jewels Ltd. is engaged in the retail sale of gold, diamond, and CZ jewellery through its showroom network across Mumbai and Ahmedabad.\n\nThe company offers rings, necklaces, bangles, earrings, bracelets, Mangalsutras, solitaires, bridal jewellery, and customised jewellery under multiple collections such as Pavitra, Rivaaz, Sitaare, NAQSH, Sunhere, and One & Only.\n\nThe company operates 5 retail showrooms across Maharashtra and Gujarat in high-footfall locations including Bandra, Andheri, Zaveri Bazaar, C.G. Road, and Sindhu Bhavan Road.\n\nIts business model focuses on retail jewellery sales, customer-centric collections, customised jewellery offerings, and diversified designs across multiple price points. The company procures finished jewellery from third-party vendors across Western India.",
+    "valuation": {
+      "eps": "10.06",
+      "pe": "16.1",
+      "ronw": "30.83%",
+      "nav": "39.36",
+      "ebitdaMargin": "15.39%",
+      "patMargin": "9.61%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -2508,12 +2514,6 @@
         "prf": "15.02"
       }
     },
-    "bseCode": "545017",
-    "nseCode": "MKJEWELS",
-    "isinCode": "INE2IXO01012",
-    "listingPriceBse": 171.6,
-    "listingPriceNse": 171,
-    "mcScId": "SFJ",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -7229,14 +7229,62 @@
   "VFD280": {
     "id": "VFD280",
     "name": "Veritas Finance IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/veritas-finance-ipo/2006/",
-    "type": "Mainboard",
     "logo": "https://www.veritasfin.in/image/logo/logo.png",
+    "type": "Mainboard",
     "about": "Veritas Finance Limited (formerly known as Veritas Finance Private Limited) is focused on meeting the financial needs of the micro, small and medium enterprises (MSME) in India, which has remained largely underserved despite several initiatives. A company run by professionals with rich experience in financial services industry, aims to make availing credit easy to this segment and make a positive impact on the lives of millions of Indians engaged in informal activities who actually build the nation. ",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:11:54.462Z",
-    "manualLockAll": false,
+    "priceBand": "333 to 351",
+    "cutOff": 351,
+    "lotRaw": 42,
+    "lotSize": "42 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "3,37,19,991 shares (agg. up to ₹1,183.57 Cr)",
+    "freshIssue": "2,56,41,025 shares (agg. up to ₹900.00 Cr)",
+    "ofs": "80,78,966 shares of ₹10 (agg. up to ₹283.57 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-09",
+    "closeDate": "2026-12-11",
+    "allotmentDate": "2026-12-14",
+    "listingDate": "2026-12-16",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/veritas-finance-ipo/2006/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "veritas.ipo@kfintech.com",
+    "valuation": {
+      "eps": "26.66",
+      "pe": "13.17",
+      "ronw": "11.25%",
+      "nav": "238.24",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -7274,19 +7322,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-09",
-    "closeDate": "2026-12-11",
-    "allotmentDate": "2026-12-14",
-    "listingDate": "2026-12-16",
-    "priceBand": "333 to 351",
-    "cutOff": 351,
-    "lotRaw": 42,
-    "lotSize": "42 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "3,37,19,991 shares (agg. up to ₹1,183.57 Cr)",
-    "freshIssue": "2,56,41,025 shares (agg. up to ₹900.00 Cr)",
-    "ofs": "80,78,966 shares of ₹10 (agg. up to ₹283.57 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -7331,30 +7383,15 @@
         "prf": "245.05"
       }
     },
-    "valuation": {
-      "ronw": "11.25%",
-      "nav": "238.24",
-      "eps": "26.66",
-      "pe": "13.17"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "KFIN",
-    "regName": "Kfin Technologies Private Limited",
-    "regWeb": "kfintech.com",
-    "regMobile": "040-79615565",
-    "regEmail": "veritas.ipo@kfintech.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-07T02:12:56.144Z"
   }
 }

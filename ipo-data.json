@@ -7742,7 +7742,129 @@
     "about": " SOBO Films' storytelling philosophy aligns with its metaphorical branding. Much like brewing a powerful elixir from raw ingredients, the company transforms diverse narratives into culturally resonant tales. It is led by a vision for producing inspiring content, questioning tradition, and exploring new frontiers, each receiving record ratings. Through this approach, SOBO Films bridges entertainment with a purpose, creating narratives that are both engaging, entertaining, and meaningful.",
     "manualBasicInfo": true,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-07T02:18:10.869Z"
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "lastUpdated": "2026-12-07T02:18:29.946Z",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-09",
+    "closeDate": "2026-12-11",
+    "allotmentDate": "2026-12-14",
+    "listingDate": "2026-12-16",
+    "priceBand": "81",
+    "cutOff": 81,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "34,32,000 shares (agg. up to ₹27.80 Cr)",
+    "freshIssue": "32,57,600 shares (agg. up to ₹26.39 Cr)",
+    "listingAt": "BSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "-",
+        "rev": "-",
+        "exp": "-",
+        "prf": "-"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "30.26",
+        "rev": "68.83",
+        "exp": "-",
+        "prf": "4.27"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "37.19",
+        "rev": "22.35",
+        "exp": "-",
+        "prf": "2.00"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "-",
+        "rev": "-",
+        "exp": "-",
+        "prf": "-"
+      }
+    },
+    "valuation": {
+      "ronw": "30.58%",
+      "patMargin": "6.25%",
+      "ebitdaMargin": "9.97%",
+      "nav": "17.98",
+      "eps": "4.99",
+      "pe": "16.23"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "49.90%",
+        "shares": "16,25,600"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50.10%",
+        "shares": "16,32,000"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com"
   }
 }

@@ -8421,8 +8421,128 @@
     "logo": "https://www.chittorgarh.net/images/ipo/lalbaba-engineering-logo.png",
     "about": "Lalbaba Engineering Limited is an engineering solutions provider with capabilities across forging, fabrication, seamless tubes, railway products, and railway services. Established in 2006 and built on the legacy of the Lalbaba Group, the Company serves a diverse range of industries including railways, automotive, oil & gas, power, steel, and defence.  In forging and fabrication, we supply a comprehensive range of RDSO-approved components that form the backbone of railway braking and safety systems.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T15:05:49.074Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-07T15:05:29.400Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-10",
+    "closeDate": "2026-12-14",
+    "allotmentDate": "2026-12-15",
+    "listingDate": "2026-12-17",
+    "priceBand": "400 to 422",
+    "cutOff": 422,
+    "lotRaw": 35,
+    "lotSize": "35 Shares",
+    "faceValue": "₹5 per share",
+    "totalSize": "2,29,14,687 shares (agg. up to ₹967.00 Cr)",
+    "freshIssue": "1,61,13,744 shares (agg. up to ₹680.00 Cr)",
+    "ofs": "68,00,943 shares of ₹5 (agg. up to ₹287.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "435.66",
+        "rev": "600.44",
+        "exp": "-",
+        "prf": "26.61"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "586.96",
+        "rev": "773.45",
+        "exp": "-",
+        "prf": "42.44"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "771.54",
+        "rev": "1,097.95",
+        "exp": "-",
+        "prf": "71.36"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "732.42",
+        "rev": "221.51",
+        "exp": "-",
+        "prf": "14.69"
+      }
+    },
+    "valuation": {
+      "ronw": "28.07%",
+      "patMargin": "6.50%",
+      "ebitdaMargin": "13.75%",
+      "nav": "23.67",
+      "eps": "6.97"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "lalbabaengineering.ipo@in.mpms.mufg.com"
   }
 }

@@ -4171,7 +4171,6 @@
     "name": "A J Packaging IPO Details",
     "logo": "https://ajpack.net/wp-content/uploads/2026/05/AJ-Logo.png",
     "type": "SME",
-    "about": "A J packaging specializes in manufacturing a diverse range of metal tin cans in multiple shapes such as oval, rectangular, and round, with capacities ranging from 50 grams to 500 grams and 50 ml to 5000 ml. The company offers an extensive product portfolio that includes printed, lacquered, embossed, uniquely shaped, and fully customizable metal cans. These products are designed to meet the packaging requirements of various solid, powdered, and liquid goods.  With manufacturing facilities strategically located in Hyderabad (Telangana), Ghaziabad (Uttar Pradesh), and Khandala (Maharashtra), it efficiently serves leading FMCG brands and the paint industry across both domestic and international markets.",
     "priceBand": "175 to 180",
     "cutOff": 180,
     "lotRaw": 800,
@@ -4190,14 +4189,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/a-j-packaging-ipo/2978/",
     "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "valuation": {
-      "eps": "13.28",
-      "pe": "13.55",
-      "ronw": "13.71%",
-      "nav": "50.58",
-      "ebitdaMargin": "11.07%",
-      "patMargin": "2.65%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -4252,6 +4243,21 @@
         "app": 0
       }
     ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
+    "lastUpdated": "2026-12-07T08:50:07.454Z",
+    "about": "A J packaging specializes in manufacturing a diverse range of metal tin cans in multiple shapes such as oval, rectangular, and round, with capacities ranging from 50 grams to 500 grams and 50 ml to 5000 ml. The company offers an extensive product portfolio that includes printed, lacquered, embossed, uniquely shaped, and fully customizable metal cans. These products are designed to meet the packaging requirements of various solid, powdered, and liquid goods.  With manufacturing facilities strategically located in Hyderabad (Telangana), Ghaziabad (Uttar Pradesh), and Khandala (Maharashtra), it efficiently serves leading FMCG brands and the paint industry across both domestic and international markets.",
+    "valuation": {
+      "eps": "13.28",
+      "pe": "13.55",
+      "ronw": "13.71%",
+      "nav": "50.58",
+      "ebitdaMargin": "11.07%",
+      "patMargin": "2.65%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -4313,12 +4319,6 @@
         "prf": "3.49"
       }
     },
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-07T08:50:07.454Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4511,7 +4511,6 @@
     "name": "Matangi Rubber IPO Details",
     "logo": "https://matangirubber.com/wp-content/themes/matangi/assets/img/logo.png",
     "type": "Mainboard",
-    "about": "Incorporated on June 23, 2004 , Matangi Rubber Limited is engaged in the manufacturing of tyres, tyre flaps, tyre tubes and rubber compounds. It primarily caters to the two-wheeler and three-wheeler tyre segments, while its tyre flaps and tubes are used in commercial vehicles such as trucks, buses and heavy utility vehicles. The Company operates through three business models: manufacturing and selling, contract manufacturing and job work services. Under its manufacturing and selling model, it manufactures and sells tyre tubes under its own brand. Its contract manufacturing activities primarily involve producing customised tyre flaps bearing clients’ logos, while its job work services involve processing raw materials supplied by customers into tyres, tyre flaps and tubes in return for conversion charges. The Company also manufactures rubber compounds used in the production of other rubber products.",
     "priceBand": "163 to 172",
     "cutOff": 172,
     "lotRaw": 87,
@@ -4530,14 +4529,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/matangi-rubber-ipo/3136/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "valuation": {
-      "eps": "8.97",
-      "pe": "19.18",
-      "ronw": "20.98%",
-      "nav": "60.65",
-      "ebitdaMargin": "27.02%",
-      "patMargin": "16.89%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -4592,6 +4583,21 @@
         "app": 0
       }
     ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "lastUpdated": "2026-12-07T08:50:07.167Z",
+    "about": "Incorporated on June 23, 2004 , Matangi Rubber Limited is engaged in the manufacturing of tyres, tyre flaps, tyre tubes and rubber compounds. It primarily caters to the two-wheeler and three-wheeler tyre segments, while its tyre flaps and tubes are used in commercial vehicles such as trucks, buses and heavy utility vehicles. The Company operates through three business models: manufacturing and selling, contract manufacturing and job work services. Under its manufacturing and selling model, it manufactures and sells tyre tubes under its own brand. Its contract manufacturing activities primarily involve producing customised tyre flaps bearing clients’ logos, while its job work services involve processing raw materials supplied by customers into tyres, tyre flaps and tubes in return for conversion charges. The Company also manufactures rubber compounds used in the production of other rubber products.",
+    "valuation": {
+      "eps": "8.97",
+      "pe": "19.18",
+      "ronw": "20.98%",
+      "nav": "60.65",
+      "ebitdaMargin": "27.02%",
+      "patMargin": "16.89%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -4653,12 +4659,6 @@
         "prf": "6.42"
       }
     },
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-07T08:50:07.167Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8248,14 +8248,62 @@
   "SWT785": {
     "id": "SWT785",
     "name": "Social Worth Technologies IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/social-worth-technologies-ipo/3164/",
-    "type": "Mainboard",
     "logo": "Social Worth Technologies IPO Details",
+    "type": "Mainboard",
     "about": "Incorporated in October 2015, Social Worth Technologies Limited (operating under the Fibe brand) is a technology-driven digital lending platform focused on providing consumer financing solutions to India's aspirational middle-income population. The company offers a diversified portfolio of personal loans (PL) and purpose-driven financing (PDF) solutions across education, healthcare, insurance, travel, rooftop solar, e-commerce, and other consumption categories through a fully digital lending platform.  Fibe leverages artificial intelligence (AI), machine learning (ML), and data science across customer onboarding, underwriting, risk management, fraud detection, operations, and collections to deliver fast, paperless credit solutions. The company has built a nationwide merchant network of over 10,387 touchpoints, enabling embedded financing at the point of purchase while maintaining a technology-led, asset-light operating model. As of March 31, 2026, the company had Assets Under Management (AUM) of ₹8,602.74 crore and ranked among India's top five digital consumer lenders by AUM.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T14:58:50.271Z",
-    "manualLockAll": false,
+    "priceBand": "170 to 179",
+    "cutOff": 179,
+    "lotRaw": 83,
+    "lotSize": "83 Shares",
+    "faceValue": "₹5 per share",
+    "empDiscount": "₹17.00",
+    "totalSize": "7,92,63,290 shares (agg. up to ₹1,418.81 Cr)",
+    "freshIssue": "4,19,22,890 shares (agg. up to ₹750.42 Cr)",
+    "ofs": "3,73,40,400 shares of ₹5 (agg. up to ₹668.39 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-10",
+    "closeDate": "2026-12-14",
+    "allotmentDate": "2026-12-15",
+    "listingDate": "2026-12-17",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/social-worth-technologies-ipo/3164/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "fibe.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "11.82",
+      "pe": "15.14",
+      "ronw": "14.95%",
+      "nav": "68.00",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -8293,20 +8341,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-10",
-    "closeDate": "2026-12-14",
-    "allotmentDate": "2026-12-15",
-    "listingDate": "2026-12-17",
-    "priceBand": "170 to 179",
-    "cutOff": 179,
-    "lotRaw": 83,
-    "lotSize": "83 Shares",
-    "faceValue": "₹5 per share",
-    "totalSize": "7,92,63,290 shares (agg. up to ₹1,418.81 Cr)",
-    "freshIssue": "4,19,22,890 shares (agg. up to ₹750.42 Cr)",
-    "ofs": "3,73,40,400 shares of ₹5 (agg. up to ₹668.39 Cr)",
-    "listingAt": "BSE, NSE",
-    "empDiscount": "₹17.00",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -8351,30 +8402,15 @@
         "prf": "224.59"
       }
     },
-    "valuation": {
-      "ronw": "14.95%",
-      "nav": "68.00",
-      "eps": "11.82",
-      "pe": "15.14"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "fibe.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-07T15:05:00.333Z"
   }
 }

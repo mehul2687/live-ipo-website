@@ -4681,7 +4681,6 @@
     "name": "Monomark Engineering (India) IPO Details",
     "logo": "https://www.monomark.co.in/wp-content/uploads/2022/01/mono-mark-engineering-blue-e1642414907724.png",
     "type": "Mainboard",
-    "about": "The Company was incorporated in Chittorgarh as “Monomark Engineering (India) Private Limited” a private limited company under the Companies Act, 1956, pursuant to a certificate of incorporation dated September 29, 2005, issued by Registrar of Companies, Jaipur, Rajasthan. Thereafter, our Company was converted from a private limited company to a public limited company under the provisions of the Companies Act, 2013, pursuant to a resolution passed in the extraordinary general meeting of our Shareholders held on September 06, 2025. Accordingly, upon conversion the name of our Company was changed to “Monomark Engineering (India) Limited” by deletion of the word ‘Private’. A fresh certificate of incorporation consequent upon conversion of our Company from private limited company to public limited company dated September 15, 2025, was issued by Central Processing Centre bearing Corporate Identification Number “U29221RJ2005PLC021373”. Further the CIN of our Company is changed to “U33200RJ2005PLC021373” by ROC vide letter dated March 24, 2026.",
     "priceBand": "60 to 65",
     "cutOff": 65,
     "lotRaw": 225,
@@ -4705,14 +4704,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "1.26",
-      "pe": "51.59",
-      "ronw": "22.19%",
-      "nav": "16.91",
-      "ebitdaMargin": "8.67%",
-      "patMargin": "4.61%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -4767,6 +4758,16 @@
         "app": 0
       }
     ],
+    "lastUpdated": "2026-12-07T08:50:07.163Z",
+    "about": "The Company was incorporated in Chittorgarh as “Monomark Engineering (India) Private Limited” a private limited company under the Companies Act, 1956, pursuant to a certificate of incorporation dated September 29, 2005, issued by Registrar of Companies, Jaipur, Rajasthan. Thereafter, our Company was converted from a private limited company to a public limited company under the provisions of the Companies Act, 2013, pursuant to a resolution passed in the extraordinary general meeting of our Shareholders held on September 06, 2025. Accordingly, upon conversion the name of our Company was changed to “Monomark Engineering (India) Limited” by deletion of the word ‘Private’. A fresh certificate of incorporation consequent upon conversion of our Company from private limited company to public limited company dated September 15, 2025, was issued by Central Processing Centre bearing Corporate Identification Number “U29221RJ2005PLC021373”. Further the CIN of our Company is changed to “U33200RJ2005PLC021373” by ROC vide letter dated March 24, 2026.",
+    "valuation": {
+      "eps": "1.26",
+      "pe": "51.59",
+      "ronw": "22.19%",
+      "nav": "16.91",
+      "ebitdaMargin": "8.67%",
+      "patMargin": "4.61%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -4828,7 +4829,6 @@
         "prf": "-"
       }
     },
-    "lastUpdated": "2026-12-07T08:50:07.163Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5191,7 +5191,6 @@
     "name": "Swara Baby Products IPO Details",
     "logo": "https://www.swarababy.com/wp-content/uploads/2026/08/site-footer-swara-baby-group-logo-1.png",
     "type": "Mainboard",
-    "about": "Swara Baby Products Limited is one of India’s largest independent contract manufacturers in the hygiene products sector. Through an integrated manufacturing platform spanning baby care, adult care and feminine hygiene, the Group partners with domestic and international brands while continuing to strengthen its manufacturing capabilities through technology, innovation and operational excellence.",
     "priceBand": "105 to 111",
     "cutOff": 111,
     "lotRaw": 135,
@@ -5214,14 +5213,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "swarababy.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "2.30",
-      "pe": "48.26",
-      "ronw": "17.28%",
-      "nav": "22.65",
-      "ebitdaMargin": "15.90%",
-      "patMargin": "8.21%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -5276,6 +5267,16 @@
         "app": 0
       }
     ],
+    "lastUpdated": "2026-12-07T08:50:07.923Z",
+    "about": "Swara Baby Products Limited is one of India’s largest independent contract manufacturers in the hygiene products sector. Through an integrated manufacturing platform spanning baby care, adult care and feminine hygiene, the Group partners with domestic and international brands while continuing to strengthen its manufacturing capabilities through technology, innovation and operational excellence.",
+    "valuation": {
+      "eps": "2.30",
+      "pe": "48.26",
+      "ronw": "17.28%",
+      "nav": "22.65",
+      "ebitdaMargin": "15.90%",
+      "patMargin": "8.21%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -5337,7 +5338,6 @@
         "prf": "16.61"
       }
     },
-    "lastUpdated": "2026-12-07T08:50:07.923Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8416,14 +8416,62 @@
   "LED605": {
     "id": "LED605",
     "name": "Lalbaba Engineering IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/lalbaba-engineering-ipo/2660/",
-    "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/lalbaba-engineering-logo.png",
+    "type": "Mainboard",
     "about": "Lalbaba Engineering Limited is an engineering solutions provider with capabilities across forging, fabrication, seamless tubes, railway products, and railway services. Established in 2006 and built on the legacy of the Lalbaba Group, the Company serves a diverse range of industries including railways, automotive, oil & gas, power, steel, and defence.  In forging and fabrication, we supply a comprehensive range of RDSO-approved components that form the backbone of railway braking and safety systems.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T15:05:49.074Z",
-    "manualLockAll": false,
+    "priceBand": "400 to 422",
+    "cutOff": 422,
+    "lotRaw": 35,
+    "lotSize": "35 Shares",
+    "faceValue": "₹5 per share",
+    "empDiscount": "Nil",
+    "totalSize": "2,29,14,687 shares (agg. up to ₹967.00 Cr)",
+    "freshIssue": "1,61,13,744 shares (agg. up to ₹680.00 Cr)",
+    "ofs": "68,00,943 shares of ₹5 (agg. up to ₹287.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-10",
+    "closeDate": "2026-12-14",
+    "allotmentDate": "2026-12-15",
+    "listingDate": "2026-12-17",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/lalbaba-engineering-ipo/2660/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "lalbabaengineering.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "6.97",
+      "pe": "-",
+      "ronw": "28.07%",
+      "nav": "23.67",
+      "ebitdaMargin": "13.75%",
+      "patMargin": "6.50%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -8461,19 +8509,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-10",
-    "closeDate": "2026-12-14",
-    "allotmentDate": "2026-12-15",
-    "listingDate": "2026-12-17",
-    "priceBand": "400 to 422",
-    "cutOff": 422,
-    "lotRaw": 35,
-    "lotSize": "35 Shares",
-    "faceValue": "₹5 per share",
-    "totalSize": "2,29,14,687 shares (agg. up to ₹967.00 Cr)",
-    "freshIssue": "1,61,13,744 shares (agg. up to ₹680.00 Cr)",
-    "ofs": "68,00,943 shares of ₹5 (agg. up to ₹287.00 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -8518,31 +8570,15 @@
         "prf": "14.69"
       }
     },
-    "valuation": {
-      "ronw": "28.07%",
-      "patMargin": "6.50%",
-      "ebitdaMargin": "13.75%",
-      "nav": "23.67",
-      "eps": "6.97"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "lalbabaengineering.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-07T15:06:16.296Z"
   }
 }

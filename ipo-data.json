@@ -3164,7 +3164,6 @@
     "name": "Vedant Poly Fabs IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/vedant-poly-fabs-logo.png",
     "type": "SME",
-    "about": "test",
     "priceBand": "88 to 94",
     "cutOff": 94,
     "lotRaw": 200,
@@ -3183,14 +3182,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/vedant-poly-fabs-ipo/3143/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "valuation": {
-      "eps": "6.90",
-      "pe": "13.62",
-      "ronw": "25.95%",
-      "nav": "28.70",
-      "ebitdaMargin": "16.50%",
-      "patMargin": "9.52%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -3242,6 +3233,19 @@
         "app": 0
       }
     ],
+    "nseCode": "VPFL",
+    "isinCode": "INE2RWX01016",
+    "listingPriceNse": 94,
+    "mcScId": "VPFL76704",
+    "about": "test",
+    "valuation": {
+      "eps": "6.90",
+      "pe": "13.62",
+      "ronw": "25.95%",
+      "nav": "28.70",
+      "ebitdaMargin": "16.50%",
+      "patMargin": "9.52%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -3303,10 +3307,6 @@
         "prf": "3.48"
       }
     },
-    "nseCode": "VPFL",
-    "isinCode": "INE2RWX01016",
-    "listingPriceNse": 94,
-    "mcScId": "VPFL76704",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -7911,8 +7911,131 @@
     "logo": "https://adityaco.in/wp-content/uploads/2025/07/logp.png",
     "about": "  Our Company is engaged in the business of designing, developing and manufacturing a diverse range of contemporary and lightweight gold jewellery on a Business-to-Business (“B2B”) model. We offer our products across multiple gold purity variants in 14 Carat, 18 Carat, 20 Carat and 22 Carat, catering to the diverse preferences and price points of our B2B clientele. Our product portfolio comprises a wide range of intricately crafted gold jewellery, including rings, earrings, pendants, necklaces, bracelets, and other jewellery suitable for daily wear, festive occasions and bridal collections. We also manufacture jewellery studded with cubic zirconia (“CZ”), colored stones and other decorative embellishments, based on customer specifications and prevailing market trends. Our product portfolio has been built around a vision of offering high-quality, design-differentiated jewellery across multiple categories. As on the date of this Draft Red Herring Prospectus, our catalogue comprises over 28,000 designs, refreshed periodically to align with evolving market trends and seasonal demand cycles.We focus on manufacturing jewellery that combines contemporary aesthetics with quality craftsmanship, enabling our customers to cater to a broad spectrum of end consumers across different price points and occasions. ",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T02:22:06.295Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-07T02:21:47.391Z"
+    "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-09",
+    "closeDate": "2026-12-11",
+    "allotmentDate": "2026-12-14",
+    "listingDate": "2026-12-16",
+    "priceBand": "101 to 106",
+    "cutOff": 106,
+    "lotRaw": 1200,
+    "lotSize": "1200 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "51,96,000 shares (agg. up to ₹55.08 Cr)",
+    "freshIssue": "49,32,000 shares (agg. up to ₹52.28 Cr)",
+    "listingAt": "NSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 3
+      },
+      {
+        "app": "Big HNI",
+        "lot": 8
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "12.15",
+        "rev": "58.00",
+        "exp": "-",
+        "prf": "2.53"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "32.71",
+        "rev": "70.57",
+        "exp": "-",
+        "prf": "8.00"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "67.87",
+        "rev": "156.61",
+        "exp": "-",
+        "prf": "12.66"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "83.26",
+        "rev": "101.80",
+        "exp": "-",
+        "prf": "8.61"
+      }
+    },
+    "valuation": {
+      "ronw": "41.89%",
+      "patMargin": "8.09%",
+      "ebitdaMargin": "11.67%",
+      "nav": "23.66",
+      "eps": "9.58",
+      "pe": "11.06"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "20.00%",
+        "shares": "9,86,400"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "24.04%",
+        "shares": "11,85,600"
+      },
+      {
+        "category": "Retail",
+        "percentage": "55.96%",
+        "shares": "27,60,000"
+      }
+    ],
+    "registrarId": "INTEGRATED",
+    "regName": "Integrated Registry Management Services (P) Limited",
+    "regWeb": "integratedregistry.in",
+    "regMobile": "044-28140801/28140803",
+    "regEmail": "giri@integratedindia.in"
   }
 }

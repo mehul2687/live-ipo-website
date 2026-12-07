@@ -3491,7 +3491,6 @@
     "name": "Crystal Crop Protection IPO Details",
     "logo": "https://www.crystalcropprotection.com/images/logos/logo.png",
     "type": "Mainboard",
-    "about": " Crystal Crop Protection Limited  Established in 1994, we are a crop solutions company with agrochemicals and seeds at the core of our offerings. Our diversified portfolio includes (i) products for crop protection such as herbicides, fungicides, insecticides and natural crop solutions such as bio-stimulants, bio-protectants, plant growth regulators, liquid fertilizers and micro nutrients; and (ii) seeds such as for field crops, vegetable crops and flowers. Our offerings are customized for Indian farmers through research and development (“R&D”) including by collaborations with various multinational companies, delivering relevant solutions that aim to enhance farm economics, yield, productivity and profitability. We operate on a fully integrated model, that integrates robust synthesis R&D in crop protection products and natural crop solutions as well as robust seeds breeding program, with backward-integrated technology enabled manufacturing and pan-India distribution, with a farmer-centric approach.  We have dedicated and strategic focus on R&D, which we consider integral to our ability to offer quality crop protection products and natural crop solutions and seeds for various crops. Our R&D teams focus on (i) developing novel formulations, based on our analysis of existing gaps in the industry and prevailing needs of our customers; and (ii) extensive breeding programs, leading to creation of renowned brands for our business verticals. Our robust seeds breeding programs, anchored by an extensive germplasm bank, using conventional and modern tools, deliver seeds which are locally adapted, high yielding, stress tolerant hybrids and varieties. Over the years, we have established ourselves as a progressive force in the Indian seed industry, actively engaging in strategic collaborations and technology partnerships to drive innovation and sustainable growth. We have signed several key agreements aimed at enhancing crop performance, farmer profitability and industry advancement.",
     "priceBand": "259 to 272",
     "cutOff": 272,
     "lotRaw": 55,
@@ -3516,14 +3515,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/crystal-crop-protection-ipo/2813/",
     "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "valuation": {
-      "eps": "33.29",
-      "pe": "8.17",
-      "ronw": "7.46%",
-      "nav": "125.53",
-      "ebitdaMargin": "11.72%",
-      "patMargin": "4.33%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -3578,6 +3569,21 @@
         "app": 0
       }
     ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "crystalcrop.ipo@in.mpms.mufg.com",
+    "lastUpdated": "2026-12-03T04:16:06.328Z",
+    "about": " Crystal Crop Protection Limited  Established in 1994, we are a crop solutions company with agrochemicals and seeds at the core of our offerings. Our diversified portfolio includes (i) products for crop protection such as herbicides, fungicides, insecticides and natural crop solutions such as bio-stimulants, bio-protectants, plant growth regulators, liquid fertilizers and micro nutrients; and (ii) seeds such as for field crops, vegetable crops and flowers. Our offerings are customized for Indian farmers through research and development (“R&D”) including by collaborations with various multinational companies, delivering relevant solutions that aim to enhance farm economics, yield, productivity and profitability. We operate on a fully integrated model, that integrates robust synthesis R&D in crop protection products and natural crop solutions as well as robust seeds breeding program, with backward-integrated technology enabled manufacturing and pan-India distribution, with a farmer-centric approach.  We have dedicated and strategic focus on R&D, which we consider integral to our ability to offer quality crop protection products and natural crop solutions and seeds for various crops. Our R&D teams focus on (i) developing novel formulations, based on our analysis of existing gaps in the industry and prevailing needs of our customers; and (ii) extensive breeding programs, leading to creation of renowned brands for our business verticals. Our robust seeds breeding programs, anchored by an extensive germplasm bank, using conventional and modern tools, deliver seeds which are locally adapted, high yielding, stress tolerant hybrids and varieties. Over the years, we have established ourselves as a progressive force in the Indian seed industry, actively engaging in strategic collaborations and technology partnerships to drive innovation and sustainable growth. We have signed several key agreements aimed at enhancing crop performance, farmer profitability and industry advancement.",
+    "valuation": {
+      "eps": "33.29",
+      "pe": "8.17",
+      "ronw": "7.46%",
+      "nav": "125.53",
+      "ebitdaMargin": "11.72%",
+      "patMargin": "4.33%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -3639,12 +3645,6 @@
         "prf": "135.78"
       }
     },
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "crystalcrop.ipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-03T04:16:06.328Z",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -3831,7 +3831,6 @@
     "name": "Mahanadi Coalfields IPO Details",
     "logo": "https://sharmajobs.com/wp-content/uploads/2018/09/MCL-300x170.jpg",
     "type": "Mainboard",
-    "about": "Incorporated in April 1992, Mahanadi Coalfields Limited is India’s largest coal producer in terms of production, primarily engaged in the mining and production of non-coking coal. The Company operates mainly in the Talcher and Ib Valley coalfields in Odisha and produces various grades of coal, including washed and beneficiated coal, catering primarily to the power sector as well as industries such as cement, sponge iron, steel, aluminium and paper.  The Company is a wholly owned subsidiary of Coal India Limited and was established to enhance coal production and meet India’s growing energy requirements. Its operations include a network of opencast and underground mines, supported by coal handling plants, rapid loading systems, silos and coal evacuation infrastructure. As of June 30, 2026, the Company operated 17 mines, including 14 opencast mines and three underground mines.",
     "priceBand": "129 to 136",
     "cutOff": 136,
     "lotRaw": 110,
@@ -3856,14 +3855,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/mahanadi-coalfields-ipo/3247/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
-    "valuation": {
-      "eps": "14.50",
-      "pe": "9.22",
-      "ronw": "53.87%",
-      "nav": "32.29",
-      "ebitdaMargin": "47.45%",
-      "patMargin": "31.56%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -3918,6 +3909,21 @@
         "app": 37388230
       }
     ],
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "mahanadi.ipo@kfintech.com",
+    "lastUpdated": "2026-12-04T09:53:50.497Z",
+    "about": "Incorporated in April 1992, Mahanadi Coalfields Limited is India’s largest coal producer in terms of production, primarily engaged in the mining and production of non-coking coal. The Company operates mainly in the Talcher and Ib Valley coalfields in Odisha and produces various grades of coal, including washed and beneficiated coal, catering primarily to the power sector as well as industries such as cement, sponge iron, steel, aluminium and paper.  The Company is a wholly owned subsidiary of Coal India Limited and was established to enhance coal production and meet India’s growing energy requirements. Its operations include a network of opencast and underground mines, supported by coal handling plants, rapid loading systems, silos and coal evacuation infrastructure. As of June 30, 2026, the Company operated 17 mines, including 14 opencast mines and three underground mines.",
+    "valuation": {
+      "eps": "14.50",
+      "pe": "9.22",
+      "ronw": "53.87%",
+      "nav": "32.29",
+      "ebitdaMargin": "47.45%",
+      "patMargin": "31.56%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -3979,12 +3985,6 @@
         "prf": "4,880.66"
       }
     },
-    "registrarId": "KFIN",
-    "regName": "Kfin Technologies Private Limited",
-    "regWeb": "kfintech.com",
-    "regMobile": "040-79615565",
-    "regEmail": "mahanadi.ipo@kfintech.com",
-    "lastUpdated": "2026-12-04T09:53:50.497Z",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -7906,14 +7906,65 @@
   "ACO353": {
     "id": "ACO353",
     "name": "Aditya Creative Ornaments IPO Details",
-    "chittorgarhKey": "/aditya-creative-ornaments-ipo/3237/",
-    "type": "SME",
     "logo": "https://adityaco.in/wp-content/uploads/2025/07/logp.png",
+    "type": "SME",
     "about": "  Our Company is engaged in the business of designing, developing and manufacturing a diverse range of contemporary and lightweight gold jewellery on a Business-to-Business (“B2B”) model. We offer our products across multiple gold purity variants in 14 Carat, 18 Carat, 20 Carat and 22 Carat, catering to the diverse preferences and price points of our B2B clientele. Our product portfolio comprises a wide range of intricately crafted gold jewellery, including rings, earrings, pendants, necklaces, bracelets, and other jewellery suitable for daily wear, festive occasions and bridal collections. We also manufacture jewellery studded with cubic zirconia (“CZ”), colored stones and other decorative embellishments, based on customer specifications and prevailing market trends. Our product portfolio has been built around a vision of offering high-quality, design-differentiated jewellery across multiple categories. As on the date of this Draft Red Herring Prospectus, our catalogue comprises over 28,000 designs, refreshed periodically to align with evolving market trends and seasonal demand cycles.We focus on manufacturing jewellery that combines contemporary aesthetics with quality craftsmanship, enabling our customers to cater to a broad spectrum of end consumers across different price points and occasions. ",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:22:06.295Z",
-    "manualLockAll": false,
+    "priceBand": "101 to 106",
+    "cutOff": 106,
+    "lotRaw": 1200,
+    "lotSize": "1200 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "51,96,000 shares (agg. up to ₹55.08 Cr)",
+    "freshIssue": "49,32,000 shares (agg. up to ₹52.28 Cr)",
+    "ofs": "N/A",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-09",
+    "closeDate": "2026-12-11",
+    "allotmentDate": "2026-12-14",
+    "listingDate": "2026-12-16",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "/aditya-creative-ornaments-ipo/3237/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
+    "registrarId": "INTEGRATED",
+    "regName": "Integrated Registry Management Services (P) Limited",
+    "regWeb": "integratedregistry.in",
+    "regMobile": "044-28140801/28140803",
+    "regEmail": "giri@integratedindia.in",
+    "valuation": {
+      "eps": "9.58",
+      "pe": "11.06",
+      "ronw": "41.89%",
+      "nav": "23.66",
+      "ebitdaMargin": "11.67%",
+      "patMargin": "8.09%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "20%",
+        "shares": "9,86,400"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "24.04%",
+        "shares": "11,85,600"
+      },
+      {
+        "category": "Retail",
+        "percentage": "55.96%",
+        "shares": "27,60,000"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -7951,18 +8002,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-09",
-    "closeDate": "2026-12-11",
-    "allotmentDate": "2026-12-14",
-    "listingDate": "2026-12-16",
-    "priceBand": "101 to 106",
-    "cutOff": 106,
-    "lotRaw": 1200,
-    "lotSize": "1200 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "51,96,000 shares (agg. up to ₹55.08 Cr)",
-    "freshIssue": "49,32,000 shares (agg. up to ₹52.28 Cr)",
-    "listingAt": "NSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -8007,35 +8063,15 @@
         "prf": "8.61"
       }
     },
-    "valuation": {
-      "ronw": "41.89%",
-      "patMargin": "8.09%",
-      "ebitdaMargin": "11.67%",
-      "nav": "23.66",
-      "eps": "9.58",
-      "pe": "11.06"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "20.00%",
-        "shares": "9,86,400"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "24.04%",
-        "shares": "11,85,600"
-      },
-      {
-        "category": "Retail",
-        "percentage": "55.96%",
-        "shares": "27,60,000"
-      }
-    ],
-    "registrarId": "INTEGRATED",
-    "regName": "Integrated Registry Management Services (P) Limited",
-    "regWeb": "integratedregistry.in",
-    "regMobile": "044-28140801/28140803",
-    "regEmail": "giri@integratedindia.in"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-07T02:22:42.227Z"
   }
 }

@@ -4152,7 +4152,7 @@
     "isinCode": "INE1NVJ01026",
     "mcScId": "SSG03",
     "listingPriceNse": 141,
-    "lastUpdated": "2026-12-07T00:03:37.166Z",
+    "lastUpdated": "2026-12-07T08:50:07.571Z",
     "bseCode": "",
     "listingPriceBse": null,
     "estPrice": "",
@@ -4318,7 +4318,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-07T00:03:36.697Z",
+    "lastUpdated": "2026-12-07T08:50:07.454Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4491,7 +4491,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-07T00:03:36.152Z",
+    "lastUpdated": "2026-12-07T08:50:07.161Z",
     "mcScId": "FFH",
     "listingPriceNse": 192,
     "listingPriceBse": 192.15,
@@ -4542,17 +4542,17 @@
       {
         "category": "QIB",
         "percentage": "50.00%",
-        "shares": "36,38,491"
+        "shares": "36,38,485"
       },
       {
         "category": "NII (HNI)",
         "percentage": "15.00%",
-        "shares": "10,91,547"
+        "shares": "10,91,550"
       },
       {
         "category": "Retail",
         "percentage": "35.00%",
-        "shares": "25,46,943"
+        "shares": "25,46,946"
       }
     ],
     "subShares": [
@@ -4658,7 +4658,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-07T00:03:36.161Z",
+    "lastUpdated": "2026-12-07T08:50:07.167Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4828,7 +4828,7 @@
         "prf": "-"
       }
     },
-    "lastUpdated": "2026-12-07T00:03:36.157Z",
+    "lastUpdated": "2026-12-07T08:50:07.163Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -4999,7 +4999,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:37.804Z",
+    "lastUpdated": "2026-12-07T08:50:08.289Z",
     "mcScId": "ATI04",
     "listingPriceNse": 99.9,
     "bseCode": "",
@@ -5073,27 +5073,27 @@
       {
         "cat": "QIB",
         "off": 532800,
-        "app": 556800
+        "app": 910400
       },
       {
         "cat": "NII",
         "off": 432000,
-        "app": 3923200
+        "app": 5884800
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 288000,
-        "app": 3385600
+        "app": 4897600
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 144000,
-        "app": 537600
+        "app": 987200
       },
       {
         "cat": "Retail",
         "off": 956800,
-        "app": 2432000
+        "app": 5945600
       },
       {
         "cat": "Employee",
@@ -5167,7 +5167,7 @@
         "prf": "0.71"
       }
     },
-    "lastUpdated": "2026-12-07T00:03:37.449Z",
+    "lastUpdated": "2026-12-07T08:50:07.921Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5198,9 +5198,9 @@
     "lotSize": "135 Shares",
     "faceValue": "₹2 per share",
     "empDiscount": "₹10.00",
-    "totalSize": "7,20,72,072 shares (agg. up to ₹799.88 Cr)",
-    "freshIssue": "4,50,45,045 shares (agg. up to ₹499.88 Cr)",
-    "ofs": "2,70,27,027 shares of ₹2 (agg. up to ₹300.00 Cr)",
+    "totalSize": "5,69,20,004 shares (agg. up to ₹631.69 Cr)",
+    "freshIssue": "4,05,51,691 shares (agg. up to ₹450.00 Cr)",
+    "ofs": "1,63,68,313 shares of ₹2 (agg. up to ₹181.69 Cr)",
     "listingAt": "BSE, NSE",
     "openDate": "2026-12-02",
     "closeDate": "2026-12-04",
@@ -5226,17 +5226,17 @@
       {
         "category": "QIB",
         "percentage": "50.00%",
-        "shares": "3,59,79,729"
+        "shares": "2,83,98,120"
       },
       {
         "category": "NII (HNI)",
         "percentage": "15.00%",
-        "shares": "1,07,93,919"
+        "shares": "85,19,437"
       },
       {
         "category": "Retail",
         "percentage": "35.00%",
-        "shares": "2,51,85,811"
+        "shares": "1,98,78,685"
       }
     ],
     "subShares": [
@@ -5337,7 +5337,7 @@
         "prf": "16.61"
       }
     },
-    "lastUpdated": "2026-12-07T00:03:37.452Z",
+    "lastUpdated": "2026-12-07T08:50:07.923Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5413,27 +5413,27 @@
       {
         "cat": "QIB",
         "off": 7056676,
-        "app": 434
+        "app": 23684
       },
       {
         "cat": "NII",
         "off": 3528338,
-        "app": 253704
+        "app": 769699
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2352226,
-        "app": 119877
+        "app": 429753
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1176112,
-        "app": 133827
+        "app": 339946
       },
       {
         "cat": "Retail",
         "off": 2352225,
-        "app": 755594
+        "app": 1583480
       },
       {
         "cat": "Employee",
@@ -5508,7 +5508,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:37.511Z",
+    "lastUpdated": "2026-12-07T08:50:07.917Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5588,7 +5588,7 @@
       {
         "cat": "NII",
         "off": 686400,
-        "app": 84000
+        "app": 33600
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -5603,7 +5603,7 @@
       {
         "cat": "Retail",
         "off": 691200,
-        "app": 266400
+        "app": 448800
       },
       {
         "cat": "Employee",
@@ -5678,7 +5678,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:38.166Z",
+    "lastUpdated": "2026-12-07T08:50:07.915Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5754,32 +5754,32 @@
       {
         "cat": "QIB",
         "off": 8590565,
-        "app": 12682758
+        "app": 270007628
       },
       {
         "cat": "NII",
         "off": 6442922,
-        "app": 36575924
+        "app": 348296102
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 4295281,
-        "app": 23998766
+        "app": 274878296
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 2147641,
-        "app": 12577158
+        "app": 73417806
       },
       {
         "cat": "Retail",
         "off": 15033485,
-        "app": 21402040
+        "app": 91040268
       },
       {
         "cat": "Employee",
         "off": 133779,
-        "app": 199738
+        "app": 649066
       },
       {
         "cat": "Shareholder",
@@ -5849,7 +5849,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:23:15.948Z",
+    "lastUpdated": "2026-12-07T08:50:08.556Z",
     "gmp": "220",
     "bseCode": "",
     "nseCode": "",
@@ -5930,22 +5930,22 @@
       {
         "cat": "NII",
         "off": 5679871,
-        "app": 29835
+        "app": 83300
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 3786581,
-        "app": 17510
+        "app": 23290
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1893290,
-        "app": 12325
+        "app": 60010
       },
       {
         "cat": "Retail",
         "off": 3786581,
-        "app": 344930
+        "app": 791010
       },
       {
         "cat": "Employee",
@@ -6020,7 +6020,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:38.913Z",
+    "lastUpdated": "2026-12-07T08:50:08.554Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6101,27 +6101,27 @@
       {
         "cat": "NII",
         "off": 1280373,
-        "app": 143060
+        "app": 603750
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 853582,
-        "app": 77510
+        "app": 344908
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 426791,
-        "app": 65550
+        "app": 258842
       },
       {
         "cat": "Retail",
         "off": 853582,
-        "app": 526907
+        "app": 1374250
       },
       {
         "cat": "Employee",
         "off": 34423,
-        "app": 33281
+        "app": 51497
       },
       {
         "cat": "Shareholder",
@@ -6191,7 +6191,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:23:32.580Z",
+    "lastUpdated": "2026-12-07T08:50:08.552Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6240,7 +6240,7 @@
     "regEmail": "gvfl.ipo@kfintech.com",
     "valuation": {
       "eps": "8.23",
-      "pe": "-",
+      "pe": "18.47",
       "ronw": "37.19%",
       "nav": "19.90",
       "ebitdaMargin": "6.77%",
@@ -6249,42 +6249,45 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "50.00%",
+        "shares": "92,50,000"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.00%",
+        "shares": "27,75,000"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "35.00%",
+        "shares": "64,75,000"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 3700000,
+        "app": 2631496
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 2775000,
+        "app": 777042
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 1850000,
+        "app": 272146
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 925000,
+        "app": 504896
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 6475000,
+        "app": 2358370
       },
       {
         "cat": "Employee",
@@ -6359,7 +6362,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:38.469Z",
+    "lastUpdated": "2026-12-07T08:50:08.551Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6434,28 +6437,28 @@
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 1092000,
+        "app": 3844000
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 828000,
+        "app": 3020000
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 552000,
+        "app": 3008000
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 276000,
+        "app": 12000
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 1924000,
+        "app": 140000
       },
       {
         "cat": "Employee",
@@ -6530,7 +6533,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:38.484Z",
+    "lastUpdated": "2026-12-07T08:50:08.549Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6557,7 +6560,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:39.386Z",
+    "lastUpdated": "2026-12-07T08:50:08.907Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6567,8 +6570,8 @@
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 3088000,
+        "app": 6400
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -6582,8 +6585,8 @@
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 3088000,
+        "app": 176000
       },
       {
         "cat": "Employee",
@@ -6727,33 +6730,33 @@
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:39.505Z",
+    "lastUpdated": "2026-12-07T08:50:09.005Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 62000,
+        "app": 604000
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 1548000,
+        "app": 7344000
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 1032000,
+        "app": 6260000
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 516000,
+        "app": 1084000
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 4584000,
+        "app": 112000
       },
       {
         "cat": "Employee",
@@ -7039,7 +7042,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T00:03:39.407Z",
+    "lastUpdated": "2026-12-07T08:50:08.915Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7207,7 +7210,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:02:57.397Z",
+    "lastUpdated": "2026-12-07T08:50:08.841Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7375,7 +7378,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:12:56.144Z",
+    "lastUpdated": "2026-12-07T08:50:08.853Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7543,7 +7546,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:14:43.436Z",
+    "lastUpdated": "2026-12-07T08:50:09.240Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7577,7 +7580,7 @@
     "totalSize": "63,27,000 shares (agg. up to ₹26.57 Cr)",
     "freshIssue": "60,09,000 shares (agg. up to ₹25.24 Cr)",
     "ofs": "N/A",
-    "listingAt": "BSE",
+    "listingAt": "BSE SME",
     "openDate": "2026-12-08",
     "closeDate": "2026-12-10",
     "allotmentDate": "2026-12-11",
@@ -7714,7 +7717,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:19:32.704Z",
+    "lastUpdated": "2026-12-07T08:50:09.258Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7748,7 +7751,7 @@
     "totalSize": "34,32,000 shares (agg. up to ₹27.80 Cr)",
     "freshIssue": "32,57,600 shares (agg. up to ₹26.39 Cr)",
     "ofs": "N/A",
-    "listingAt": "BSE",
+    "listingAt": "BSE SME",
     "openDate": "2026-12-09",
     "closeDate": "2026-12-11",
     "allotmentDate": "2026-12-14",
@@ -7776,12 +7779,12 @@
       },
       {
         "category": "NII (HNI)",
-        "percentage": "49.9%",
+        "percentage": "49.90%",
         "shares": "16,25,600"
       },
       {
         "category": "Retail",
-        "percentage": "50.1%",
+        "percentage": "50.10%",
         "shares": "16,32,000"
       }
     ],
@@ -7884,7 +7887,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:18:46.945Z",
+    "lastUpdated": "2026-12-07T08:50:09.686Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7918,7 +7921,7 @@
     "totalSize": "51,96,000 shares (agg. up to ₹55.08 Cr)",
     "freshIssue": "49,32,000 shares (agg. up to ₹52.28 Cr)",
     "ofs": "N/A",
-    "listingAt": "NSE",
+    "listingAt": "NSE SME",
     "openDate": "2026-12-09",
     "closeDate": "2026-12-11",
     "allotmentDate": "2026-12-14",
@@ -7942,7 +7945,7 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "20%",
+        "percentage": "20.00%",
         "shares": "9,86,400"
       },
       {
@@ -8055,7 +8058,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:22:42.227Z",
+    "lastUpdated": "2026-12-07T08:50:09.229Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

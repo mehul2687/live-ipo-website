@@ -2529,7 +2529,6 @@
     "name": "Johnsoncab Electricals IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/chatgpt-image-aug-10-2026-12_16_10-pm.png",
     "type": "SME",
-    "about": "Incorporated in November 2020, Johnsoncab Electricals Limited is engaged in the manufacturing of low voltage wires and cables up to 1.1 kV, catering to power infrastructure, transmission and distribution, renewable energy, railways and allied industrial applications. The company manufactures and sells its products under the brand name “JOHNSON CABLES” and caters to both private sector customers and government entities.\n\nThe company has a diversified product portfolio comprising control cables, power cables, industrial single and multicore control cables, housing and building wires, welding cables, solar/photovoltaic cables and submersible flat cables. It operates two manufacturing facilities in Mehsana, Gujarat, with a combined installed capacity of 79,950 KMS per annum as of Fiscal 2026. The manufacturing facilities are equipped with machinery for wire drawing, annealing, bunching, insulation, extrusion, testing and packaging.",
     "priceBand": "190 to 200",
     "cutOff": 200,
     "lotRaw": 600,
@@ -2548,14 +2547,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/johnsoncab-electricals-ipo/3217/",
     "isAllotmentOut": true,
     "registrarUrl": "https://maashitla.com/allotment-status/public-issues",
-    "valuation": {
-      "eps": "12.69",
-      "pe": "15.76",
-      "ronw": "42.68%",
-      "nav": "40.47",
-      "ebitdaMargin": "11.43%",
-      "patMargin": "6.38%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -2610,6 +2601,21 @@
         "app": 0
       }
     ],
+    "manualDates": true,
+    "manualLots": true,
+    "bseCode": "545021",
+    "isinCode": "INE1ZSR01011",
+    "listingPriceBse": 238.5,
+    "mcScId": "JEL",
+    "about": "Incorporated in November 2020, Johnsoncab Electricals Limited is engaged in the manufacturing of low voltage wires and cables up to 1.1 kV, catering to power infrastructure, transmission and distribution, renewable energy, railways and allied industrial applications. The company manufactures and sells its products under the brand name “JOHNSON CABLES” and caters to both private sector customers and government entities.\n\nThe company has a diversified product portfolio comprising control cables, power cables, industrial single and multicore control cables, housing and building wires, welding cables, solar/photovoltaic cables and submersible flat cables. It operates two manufacturing facilities in Mehsana, Gujarat, with a combined installed capacity of 79,950 KMS per annum as of Fiscal 2026. The manufacturing facilities are equipped with machinery for wire drawing, annealing, bunching, insulation, extrusion, testing and packaging.",
+    "valuation": {
+      "eps": "12.69",
+      "pe": "15.76",
+      "ronw": "42.68%",
+      "nav": "40.47",
+      "ebitdaMargin": "11.43%",
+      "patMargin": "6.38%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -2671,12 +2677,6 @@
         "prf": "-"
       }
     },
-    "manualDates": true,
-    "manualLots": true,
-    "bseCode": "545021",
-    "isinCode": "INE1ZSR01011",
-    "listingPriceBse": 238.5,
-    "mcScId": "JEL",
     "estPrice": "",
     "bookProfit": "",
     "manualIssueInfo": false,
@@ -2690,7 +2690,6 @@
     "name": "HGS (India) IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/hgs-logo.png",
     "type": "SME",
-    "about": "HGS (India) Limited (HGSI), incorporated in February 1986, manufactures geophones, geophone strings, seismic cables, connectors and accessories used in seismic data collection and geophysical equipment. Established in technical and financial collaboration with Geosource Inc., USA, the company operates under the “HG” brand.\nIts products are used in oil and gas exploration, mineral exploration, defence research, earthquake monitoring, vibration analysis and other geoscience applications. The company also manufactures cables and connectors for resistivity meters and radar equipment.",
     "priceBand": "114 to 120",
     "cutOff": 120,
     "lotRaw": 200,
@@ -2709,14 +2708,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/hgs-india-ipo/2981/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
-    "valuation": {
-      "eps": "12.29",
-      "pe": "9.76",
-      "ronw": "13.04%",
-      "nav": "104.63",
-      "ebitdaMargin": "37.40%",
-      "patMargin": "25.77%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -2768,6 +2759,20 @@
         "app": 0
       }
     ],
+    "manualDates": true,
+    "nseCode": "HGSINDIALT",
+    "isinCode": "INE813R01012",
+    "listingPriceNse": 160,
+    "mcScId": "HIL01",
+    "about": "HGS (India) Limited (HGSI), incorporated in February 1986, manufactures geophones, geophone strings, seismic cables, connectors and accessories used in seismic data collection and geophysical equipment. Established in technical and financial collaboration with Geosource Inc., USA, the company operates under the “HG” brand.\nIts products are used in oil and gas exploration, mineral exploration, defence research, earthquake monitoring, vibration analysis and other geoscience applications. The company also manufactures cables and connectors for resistivity meters and radar equipment.",
+    "valuation": {
+      "eps": "12.29",
+      "pe": "9.76",
+      "ronw": "13.04%",
+      "nav": "104.63",
+      "ebitdaMargin": "37.40%",
+      "patMargin": "25.77%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -2829,11 +2834,6 @@
         "prf": "-"
       }
     },
-    "manualDates": true,
-    "nseCode": "HGSINDIALT",
-    "isinCode": "INE813R01012",
-    "listingPriceNse": 160,
-    "mcScId": "HIL01",
     "estPrice": "",
     "bookProfit": "",
     "manualIssueInfo": false,
@@ -2848,7 +2848,6 @@
     "name": "Maxwell Engineering Solutions IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/maxwell-engineering-logo.png",
     "type": "SME",
-    "about": "Incorporated in September 2022, Maxwell Engineering Solutions Limited is a precision engineering company engaged in the manufacturing, trading and servicing of critical components for underwater pelletizing systems. The Company manufactures a range of components for underwater pelletizing systems, including pelletizing die plates, pelletizing blades and knives, blade holders, cutter hubs, tapped driving bushes and other spare parts. Its products cater to polymer compounding, masterbatches, engineering plastics, cable compounds, specialty polymers and plastics recycling industries. The Company also undertakes customised manufacturing based on customer specifications and offers white-label manufacturing, enabling customers to market products under their own brands. Its business operates through three segments: manufacturing, services and trading.",
     "priceBand": "150 to 158",
     "cutOff": 158,
     "lotRaw": 800,
@@ -2867,14 +2866,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/maxwell-engineering-solutions-ipo/2704/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
-    "valuation": {
-      "eps": "6.68",
-      "pe": "23.65",
-      "ronw": "47.70%",
-      "nav": "24.74",
-      "ebitdaMargin": "51.58%",
-      "patMargin": "40.28%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -2926,6 +2917,21 @@
         "app": 0
       }
     ],
+    "manualDates": true,
+    "manualLots": true,
+    "nseCode": "MAXENGS",
+    "isinCode": "INE1W3F01014",
+    "listingPriceNse": 300.2,
+    "mcScId": "MESL",
+    "about": "Incorporated in September 2022, Maxwell Engineering Solutions Limited is a precision engineering company engaged in the manufacturing, trading and servicing of critical components for underwater pelletizing systems. The Company manufactures a range of components for underwater pelletizing systems, including pelletizing die plates, pelletizing blades and knives, blade holders, cutter hubs, tapped driving bushes and other spare parts. Its products cater to polymer compounding, masterbatches, engineering plastics, cable compounds, specialty polymers and plastics recycling industries. The Company also undertakes customised manufacturing based on customer specifications and offers white-label manufacturing, enabling customers to market products under their own brands. Its business operates through three segments: manufacturing, services and trading.",
+    "valuation": {
+      "eps": "6.68",
+      "pe": "23.65",
+      "ronw": "47.70%",
+      "nav": "24.74",
+      "ebitdaMargin": "51.58%",
+      "patMargin": "40.28%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -2987,12 +2993,6 @@
         "prf": "-"
       }
     },
-    "manualDates": true,
-    "manualLots": true,
-    "nseCode": "MAXENGS",
-    "isinCode": "INE1W3F01014",
-    "listingPriceNse": 300.2,
-    "mcScId": "MESL",
     "estPrice": "",
     "bookProfit": "",
     "manualIssueInfo": false,
@@ -7736,14 +7736,64 @@
   "SFH711": {
     "id": "SFH711",
     "name": "Sobo Films Holdings IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sobo-films-holdings-ipo/2717/",
-    "type": "SME",
     "logo": "https://sobofilms.com/wp-content/uploads/2025/09/sobo_films_logo.png",
+    "type": "SME",
     "about": " SOBO Films' storytelling philosophy aligns with its metaphorical branding. Much like brewing a powerful elixir from raw ingredients, the company transforms diverse narratives into culturally resonant tales. It is led by a vision for producing inspiring content, questioning tradition, and exploring new frontiers, each receiving record ratings. Through this approach, SOBO Films bridges entertainment with a purpose, creating narratives that are both engaging, entertaining, and meaningful.",
-    "manualBasicInfo": true,
-    "manualLockAll": false,
+    "priceBand": "81",
+    "cutOff": 81,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "34,32,000 shares (agg. up to ₹27.80 Cr)",
+    "freshIssue": "32,57,600 shares (agg. up to ₹26.39 Cr)",
+    "ofs": "N/A",
+    "listingAt": "BSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-09",
+    "closeDate": "2026-12-11",
+    "allotmentDate": "2026-12-14",
+    "listingDate": "2026-12-16",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sobo-films-holdings-ipo/2717/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "lastUpdated": "2026-12-07T02:18:29.946Z",
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "valuation": {
+      "eps": "4.99",
+      "pe": "16.23",
+      "ronw": "30.58%",
+      "nav": "17.98",
+      "ebitdaMargin": "9.97%",
+      "patMargin": "6.25%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "49.9%",
+        "shares": "16,25,600"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50.1%",
+        "shares": "16,32,000"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -7781,18 +7831,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-09",
-    "closeDate": "2026-12-11",
-    "allotmentDate": "2026-12-14",
-    "listingDate": "2026-12-16",
-    "priceBand": "81",
-    "cutOff": 81,
-    "lotRaw": 1600,
-    "lotSize": "1600 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "34,32,000 shares (agg. up to ₹27.80 Cr)",
-    "freshIssue": "32,57,600 shares (agg. up to ₹26.39 Cr)",
-    "listingAt": "BSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -7837,34 +7892,15 @@
         "prf": "-"
       }
     },
-    "valuation": {
-      "ronw": "30.58%",
-      "patMargin": "6.25%",
-      "ebitdaMargin": "9.97%",
-      "nav": "17.98",
-      "eps": "4.99",
-      "pe": "16.23"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "0%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "49.90%",
-        "shares": "16,25,600"
-      },
-      {
-        "category": "Retail",
-        "percentage": "50.10%",
-        "shares": "16,32,000"
-      }
-    ],
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-07T02:18:46.945Z"
   }
 }

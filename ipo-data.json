@@ -7578,19 +7578,10 @@
     "freshIssue": "60,09,000 shares (agg. up to ₹25.24 Cr)",
     "ofs": "N/A",
     "listingAt": "BSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-08",
     "closeDate": "2026-12-10",
     "allotmentDate": "2026-12-11",
     "listingDate": "2026-12-15",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/mother-agri-food-ipo/2814/",
     "isAllotmentOut": false,
     "registrarUrl": "https://www.purvashare.com/investor-service/ipo-query",
@@ -7723,6 +7714,16 @@
       }
     },
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T02:19:32.704Z",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -7730,8 +7731,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-07T02:19:32.704Z"
+    "manualLockAll": false
   },
   "SFH711": {
     "id": "SFH711",
@@ -7902,5 +7902,17 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "ACO353": {
+    "id": "ACO353",
+    "name": "Aditya Creative Ornaments IPO Details",
+    "chittorgarhKey": "/aditya-creative-ornaments-ipo/3237/",
+    "type": "SME",
+    "logo": "https://adityaco.in/wp-content/uploads/2025/07/logp.png",
+    "about": "  Our Company is engaged in the business of designing, developing and manufacturing a diverse range of contemporary and lightweight gold jewellery on a Business-to-Business (“B2B”) model. We offer our products across multiple gold purity variants in 14 Carat, 18 Carat, 20 Carat and 22 Carat, catering to the diverse preferences and price points of our B2B clientele. Our product portfolio comprises a wide range of intricately crafted gold jewellery, including rings, earrings, pendants, necklaces, bracelets, and other jewellery suitable for daily wear, festive occasions and bridal collections. We also manufacture jewellery studded with cubic zirconia (“CZ”), colored stones and other decorative embellishments, based on customer specifications and prevailing market trends. Our product portfolio has been built around a vision of offering high-quality, design-differentiated jewellery across multiple categories. As on the date of this Draft Red Herring Prospectus, our catalogue comprises over 28,000 designs, refreshed periodically to align with evolving market trends and seasonal demand cycles.We focus on manufacturing jewellery that combines contemporary aesthetics with quality craftsmanship, enabling our customers to cater to a broad spectrum of end consumers across different price points and occasions. ",
+    "manualBasicInfo": true,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-07T02:21:47.391Z"
   }
 }

@@ -3683,14 +3683,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/watrana-rentals-ipo/2503/",
     "isAllotmentOut": true,
     "registrarUrl": "https://maashitla.com/allotment-status/public-issues",
-    "valuation": {
-      "eps": "18.80",
-      "pe": "13.03",
-      "ronw": "29.13%",
-      "nav": "85.47",
-      "ebitdaMargin": "30.76%",
-      "patMargin": "13.80%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -3745,6 +3737,21 @@
         "app": 0
       }
     ],
+    "manualLots": true,
+    "registrarId": "MAASHITLA",
+    "regName": "Maashitla Securities Private Limited",
+    "regWeb": "maashitla.com",
+    "regMobile": "011-45121795",
+    "regEmail": "ipo@maashitla.com",
+    "lastUpdated": "2026-12-04T09:53:50.887Z",
+    "valuation": {
+      "eps": "18.80",
+      "pe": "13.03",
+      "ronw": "29.13%",
+      "nav": "85.47",
+      "ebitdaMargin": "30.76%",
+      "patMargin": "13.80%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -3806,13 +3813,6 @@
         "prf": "7.68"
       }
     },
-    "manualLots": true,
-    "registrarId": "MAASHITLA",
-    "regName": "Maashitla Securities Private Limited",
-    "regWeb": "maashitla.com",
-    "regMobile": "011-45121795",
-    "regEmail": "ipo@maashitla.com",
-    "lastUpdated": "2026-12-04T09:53:50.887Z",
     "about": "",
     "bseCode": "",
     "listingPriceBse": null,
@@ -6192,13 +6192,13 @@
     },
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-07T11:40:52.296Z",
+    "gmp": "32",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
-    "gmp": "32",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -8085,8 +8085,127 @@
     "logo": "https://www.prismlife.com/img/PrismMainLogo.webp",
     "about": "Incorporated in 2012, Oravel Stays Limited, popularly known as OYO, is a multinational hospitality company that operates a technology-driven platform connecting property owners with travelers seeking affordable and quality accommodation.  The company partners with hotels, homes, resorts, and other hospitality establishments, enabling them to leverage OYO's technology, brand recognition, and operational expertise to improve occupancy, revenue, and customer experience.  OYO provides a comprehensive suite of technology and operational solutions to its partner properties, including dynamic pricing, revenue management, booking distribution, property management, customer support, and performance analytics. Through its digital platform, travelers can easily discover, compare, and book accommodations while benefiting from standardized services, competitive pricing, and a seamless end-to-end booking experience.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-07T14:57:10.374Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-07T14:56:48.577Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-11",
+    "closeDate": "2026-12-15",
+    "allotmentDate": "2026-12-16",
+    "listingDate": "2026-12-18",
+    "priceBand": "12 to 13",
+    "cutOff": 13,
+    "lotRaw": 1153,
+    "lotSize": "1153 Shares",
+    "faceValue": "₹1 per share",
+    "totalSize": "2,57,69,87,179 shares (agg. up to ₹3,350.00 Cr)",
+    "freshIssue": "2,57,69,87,179 shares (agg. up to ₹3,350.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "empDiscount": "₹1.00",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 67
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "6,443.47",
+        "rev": "5,541.59",
+        "exp": "-",
+        "prf": "229.58"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "16,695.32",
+        "rev": "6,325.89",
+        "exp": "-",
+        "prf": "244.82"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "20,019.90",
+        "rev": "9,697.93",
+        "exp": "-",
+        "prf": "994.18"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "20,744.02",
+        "rev": "2,884.34",
+        "exp": "-",
+        "prf": "353.02"
+      }
+    },
+    "valuation": {
+      "ronw": "15.17%",
+      "nav": "4.51",
+      "eps": "0.80",
+      "pe": "16.25"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "75%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "10%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "oravelstays.ipo@in.mpms.mufg.com"
   }
 }

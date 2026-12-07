@@ -1895,7 +1895,6 @@
     "name": "Ajwa Projects IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/ajwa-projects-logo.png",
     "type": "SME",
-    "about": "Incorporated in 2011, Ajwa Projects is a multi-disciplinary industrial services company delivering end-to-end solutions across fabrication, erection, piping, pressure equipment, prefabricated structures, civil construction, and maintenance. The company specializes in turning project plans into real, functional industrial assets. The company manufacture technological frameworks, industrial buildings, girders, heavy modules, platforms, and crane girders that are critical for plant construction and infrastructure projects. They also fabricate specialised components such as dish ends, crowns, petals, and customised parts, including diesel engine components for railway applications that require a high degree of precision and strict compliance with industry standards.",
     "priceBand": "203 to 203",
     "cutOff": 203,
     "lotRaw": 600,
@@ -1914,14 +1913,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/ajwa-projects-ipo/2761/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
-    "valuation": {
-      "eps": "11.33",
-      "pe": "17.92",
-      "ronw": "36.15%",
-      "nav": "44.28",
-      "ebitdaMargin": "18.66%",
-      "patMargin": "11.20%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -1973,6 +1964,22 @@
         "app": 0
       }
     ],
+    "manualIssueInfo": true,
+    "manualLots": true,
+    "manualSub": true,
+    "bseCode": "545016",
+    "isinCode": "INE1NMO01017",
+    "listingPriceBse": 203,
+    "mcScId": "APL13",
+    "about": "Incorporated in 2011, Ajwa Projects is a multi-disciplinary industrial services company delivering end-to-end solutions across fabrication, erection, piping, pressure equipment, prefabricated structures, civil construction, and maintenance. The company specializes in turning project plans into real, functional industrial assets. The company manufacture technological frameworks, industrial buildings, girders, heavy modules, platforms, and crane girders that are critical for plant construction and infrastructure projects. They also fabricate specialised components such as dish ends, crowns, petals, and customised parts, including diesel engine components for railway applications that require a high degree of precision and strict compliance with industry standards.",
+    "valuation": {
+      "eps": "11.33",
+      "pe": "17.92",
+      "ronw": "36.15%",
+      "nav": "44.28",
+      "ebitdaMargin": "18.66%",
+      "patMargin": "11.20%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -2034,13 +2041,6 @@
         "prf": "1.56"
       }
     },
-    "manualIssueInfo": true,
-    "manualLots": true,
-    "manualSub": true,
-    "bseCode": "545016",
-    "isinCode": "INE1NMO01017",
-    "listingPriceBse": 203,
-    "mcScId": "APL13",
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -3322,7 +3322,6 @@
     "name": "Bombay Coated And Special Steels IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/bombay-coated-special-steels-logo.png",
     "type": "Mainboard",
-    "about": "Incorporated in December 2019, Bombay Coated and Special Steels Limited is a steel processing centre engaged in converting steel coils into value-added processed steel products for Original Equipment Manufacturers (“OEMs”) and Original Design Manufacturers (“ODMs”). The Company specialises in precision slitting, cut-to-length processing, shearing and embossing of steel coils to manufacture slit coils, embossed slit coils, blanks, embossed blanks and sheared blanks. Its products serve multiple end-use industries, including home and commercial appliances, automotive and auto components, electrical equipment, pharmaceutical cleanroom infrastructure, ventilation systems and general engineering. In addition to processing steel coils, the Company provides logistics and inventory management services and supports customers through just-in-time delivery solutions.",
     "priceBand": "78 to 82",
     "cutOff": 82,
     "lotRaw": 182,
@@ -3346,14 +3345,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/bombay-coated-and-special-steels-ipo/2671/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
-    "valuation": {
-      "eps": "9.60",
-      "pe": "8.54",
-      "ronw": "25.12%",
-      "nav": "30.41",
-      "ebitdaMargin": "6.80%",
-      "patMargin": "2.41%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -3408,6 +3399,20 @@
         "app": 0
       }
     ],
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "einward.ris@kfintech.com",
+    "about": "Incorporated in December 2019, Bombay Coated and Special Steels Limited is a steel processing centre engaged in converting steel coils into value-added processed steel products for Original Equipment Manufacturers (“OEMs”) and Original Design Manufacturers (“ODMs”). The Company specialises in precision slitting, cut-to-length processing, shearing and embossing of steel coils to manufacture slit coils, embossed slit coils, blanks, embossed blanks and sheared blanks. Its products serve multiple end-use industries, including home and commercial appliances, automotive and auto components, electrical equipment, pharmaceutical cleanroom infrastructure, ventilation systems and general engineering. In addition to processing steel coils, the Company provides logistics and inventory management services and supports customers through just-in-time delivery solutions.",
+    "valuation": {
+      "eps": "9.60",
+      "pe": "8.54",
+      "ronw": "25.12%",
+      "nav": "30.41",
+      "ebitdaMargin": "6.80%",
+      "patMargin": "2.41%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -3469,11 +3474,6 @@
         "prf": "15.08"
       }
     },
-    "registrarId": "KFIN",
-    "regName": "Kfin Technologies Private Limited",
-    "regWeb": "kfintech.com",
-    "regMobile": "040-79615565",
-    "regEmail": "einward.ris@kfintech.com",
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -7397,14 +7397,62 @@
   "IHD435": {
     "id": "IHD435",
     "name": "InCred Holdings IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/incred-holdings-ipo/2797/",
-    "type": "Mainboard",
     "logo": "https://assets.incred.com/holding-website/logo/InCred.svg",
+    "type": "Mainboard",
     "about": "InCred Holdings Limited (“InCred Holdings” / “IHL”) was incorporated on 3rd January, 2011 under the Companies Act, 1956 and holds a certificate of registration under Securities and Exchange Board of India (Merchant Bankers) Regulations, 1992, to act as a Merchant Banker bearing registration no. INM000011880, and also acts as an investment manager to certain alternative investment funds registered with SEBI under the Securities and Exchange Board of India (Alternative Investment Funds) Regulations, 2012.  InCred Holdings is engaged in the fee-based business, including syndication for third parties and investment management activities. The primary business objectives of InCred Holdings encompass the following activities:",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-07T02:14:20.914Z",
-    "manualLockAll": false,
+    "priceBand": "123 to 130",
+    "cutOff": 130,
+    "lotRaw": 115,
+    "lotSize": "115 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "11,49,26,870 shares (agg. up to ₹1,494.05 Cr)",
+    "freshIssue": "5,76,92,307 shares (agg. up to ₹750.00 Cr)",
+    "ofs": "5,72,34,563 shares of ₹10 (agg. up to ₹744.05 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-09",
+    "closeDate": "2026-12-11",
+    "allotmentDate": "2026-12-14",
+    "listingDate": "2026-12-16",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/incred-holdings-ipo/2797/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "incredholdings.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "8.80",
+      "pe": "14.77",
+      "ronw": "10.20%",
+      "nav": "66.30",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -7442,19 +7490,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-09",
-    "closeDate": "2026-12-11",
-    "allotmentDate": "2026-12-14",
-    "listingDate": "2026-12-16",
-    "priceBand": "123 to 130",
-    "cutOff": 130,
-    "lotRaw": 115,
-    "lotSize": "115 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "11,49,26,870 shares (agg. up to ₹1,494.05 Cr)",
-    "freshIssue": "5,76,92,307 shares (agg. up to ₹750.00 Cr)",
-    "ofs": "5,72,34,563 shares of ₹10 (agg. up to ₹744.05 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -7499,30 +7551,15 @@
         "prf": "320.50"
       }
     },
-    "valuation": {
-      "ronw": "10.20%",
-      "nav": "66.30",
-      "eps": "8.80",
-      "pe": "14.77"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "incredholdings.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-07T02:14:43.436Z"
   }
 }

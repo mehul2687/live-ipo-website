@@ -5206,7 +5206,7 @@
     "allotmentDate": "2026-12-07",
     "listingDate": "2026-12-09",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/swara-baby-products-ipo/3186/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-07T22:43:07.447Z",
+    "lastUpdated": "2026-12-08T02:05:20.572Z",
     "about": "Swara Baby Products Limited is one of India’s largest independent contract manufacturers in the hygiene products sector. Through an integrated manufacturing platform spanning baby care, adult care and feminine hygiene, the Group partners with domestic and international brands while continuing to strengthen its manufacturing capabilities through technology, innovation and operational excellence.",
     "valuation": {
       "eps": "2.30",

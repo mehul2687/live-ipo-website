@@ -4589,6 +4589,9 @@
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
     "lastUpdated": "2026-12-07T22:43:06.130Z",
+    "bseCode": "545038",
+    "nseCode": "MATANGI",
+    "isinCode": "INE1DHT01017",
     "about": "Incorporated on June 23, 2004 , Matangi Rubber Limited is engaged in the manufacturing of tyres, tyre flaps, tyre tubes and rubber compounds. It primarily caters to the two-wheeler and three-wheeler tyre segments, while its tyre flaps and tubes are used in commercial vehicles such as trucks, buses and heavy utility vehicles. The Company operates through three business models: manufacturing and selling, contract manufacturing and job work services. Under its manufacturing and selling model, it manufactures and sells tyre tubes under its own brand. Its contract manufacturing activities primarily involve producing customised tyre flaps bearing clients’ logos, while its job work services involve processing raw materials supplied by customers into tyres, tyre flaps and tubes in return for conversion charges. The Company also manufactures rubber compounds used in the production of other rubber products.",
     "valuation": {
       "eps": "8.97",
@@ -4659,9 +4662,6 @@
         "prf": "6.42"
       }
     },
-    "bseCode": "545038",
-    "nseCode": "MATANGI",
-    "isinCode": "INE1DHT01017",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -4697,7 +4697,7 @@
     "listingDate": "2026-12-09",
     "gmp": "20",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/monomark-engineering-ipo/2972/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "registrarId": "BIGSHARE",
     "regName": "Bigshare Services Private Limited",
@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-07T22:43:05.959Z",
+    "lastUpdated": "2026-12-08T02:05:13.818Z",
     "about": "The Company was incorporated in Chittorgarh as “Monomark Engineering (India) Private Limited” a private limited company under the Companies Act, 1956, pursuant to a certificate of incorporation dated September 29, 2005, issued by Registrar of Companies, Jaipur, Rajasthan. Thereafter, our Company was converted from a private limited company to a public limited company under the provisions of the Companies Act, 2013, pursuant to a resolution passed in the extraordinary general meeting of our Shareholders held on September 06, 2025. Accordingly, upon conversion the name of our Company was changed to “Monomark Engineering (India) Limited” by deletion of the word ‘Private’. A fresh certificate of incorporation consequent upon conversion of our Company from private limited company to public limited company dated September 15, 2025, was issued by Central Processing Centre bearing Corporate Identification Number “U29221RJ2005PLC021373”. Further the CIN of our Company is changed to “U33200RJ2005PLC021373” by ROC vide letter dated March 24, 2026.",
     "valuation": {
       "eps": "1.26",

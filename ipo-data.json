@@ -4082,7 +4082,7 @@
     "isinCode": "INE1NVJ01026",
     "mcScId": "SSG03",
     "listingPriceNse": 141,
-    "lastUpdated": "2026-12-08T04:01:06.886Z",
+    "lastUpdated": "2026-12-08T04:16:07.706Z",
     "about": "Incorporated in June 2022, Shree Siddhivinayak Greentech Industries Limited is an integrated agro-processing company engaged in the manufacturing of Jaggery Powder, Khandsari Sugar, jaggery-based value-added food products, and sugarcane by-products. The company also operates a Cane Seed nursery, enabling backward integration in sugarcane cultivation. It serves both B2B customers through jaggery powder, Khandsari sugar, and by-products, and B2C customers through its \"Feel Guddy\" branded jaggery-based premix products, including Jaggery Tea, Jaggery Coffee, Instant Rice Kheer, Jaggery Laddoo, and Jaggery Lapsi.  The company follows an integrated sugarcane processing model, utilizing sugarcane to manufacture primary products while efficiently monetizing by-products such as bagasse, molasses, press mud, and ash. With backward integration into sugarcane seed cultivation, captive processing facilities, and a focus on sustainable and zero-waste manufacturing, the company has established a diversified product portfolio catering to both industrial and retail markets.",
     "valuation": {
       "eps": "5.48",
@@ -4248,7 +4248,10 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-08T04:01:07.577Z",
+    "lastUpdated": "2026-12-08T04:16:07.579Z",
+    "nseCode": "AJPACK",
+    "isinCode": "INE0HTK01014",
+    "mcScId": "PL12",
     "about": "A J packaging specializes in manufacturing a diverse range of metal tin cans in multiple shapes such as oval, rectangular, and round, with capacities ranging from 50 grams to 500 grams and 50 ml to 5000 ml. The company offers an extensive product portfolio that includes printed, lacquered, embossed, uniquely shaped, and fully customizable metal cans. These products are designed to meet the packaging requirements of various solid, powdered, and liquid goods.  With manufacturing facilities strategically located in Hyderabad (Telangana), Ghaziabad (Uttar Pradesh), and Khandala (Maharashtra), it efficiently serves leading FMCG brands and the paint industry across both domestic and international markets.",
     "valuation": {
       "eps": "13.28",
@@ -4320,10 +4323,7 @@
       }
     },
     "bseCode": "",
-    "nseCode": "AJPACK",
-    "isinCode": "INE0HTK01014",
-    "mcScId": "PL12",
-    "listingPriceNse": null,
+    "listingPriceNse": 200,
     "listingPriceBse": null,
     "estPrice": "",
     "bookProfit": "",
@@ -4421,7 +4421,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-08T04:01:05.901Z",
+    "lastUpdated": "2026-12-08T04:16:07.172Z",
     "mcScId": "FFH",
     "listingPriceNse": 192,
     "listingPriceBse": 192.15,
@@ -4588,10 +4588,11 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-08T04:01:07.533Z",
+    "lastUpdated": "2026-12-08T04:16:08.169Z",
     "bseCode": "545038",
     "nseCode": "MATANGI",
     "isinCode": "INE1DHT01017",
+    "mcScId": "MRL01",
     "about": "Incorporated on June 23, 2004 , Matangi Rubber Limited is engaged in the manufacturing of tyres, tyre flaps, tyre tubes and rubber compounds. It primarily caters to the two-wheeler and three-wheeler tyre segments, while its tyre flaps and tubes are used in commercial vehicles such as trucks, buses and heavy utility vehicles. The Company operates through three business models: manufacturing and selling, contract manufacturing and job work services. Under its manufacturing and selling model, it manufactures and sells tyre tubes under its own brand. Its contract manufacturing activities primarily involve producing customised tyre flaps bearing clients’ logos, while its job work services involve processing raw materials supplied by customers into tyres, tyre flaps and tubes in return for conversion charges. The Company also manufactures rubber compounds used in the production of other rubber products.",
     "valuation": {
       "eps": "8.97",
@@ -4662,9 +4663,8 @@
         "prf": "6.42"
       }
     },
-    "mcScId": "MRL01",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
+    "listingPriceNse": 172,
+    "listingPriceBse": 173,
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-08T04:01:05.512Z",
+    "lastUpdated": "2026-12-08T04:16:07.170Z",
     "about": "The Company was incorporated in Chittorgarh as “Monomark Engineering (India) Private Limited” a private limited company under the Companies Act, 1956, pursuant to a certificate of incorporation dated September 29, 2005, issued by Registrar of Companies, Jaipur, Rajasthan. Thereafter, our Company was converted from a private limited company to a public limited company under the provisions of the Companies Act, 2013, pursuant to a resolution passed in the extraordinary general meeting of our Shareholders held on September 06, 2025. Accordingly, upon conversion the name of our Company was changed to “Monomark Engineering (India) Limited” by deletion of the word ‘Private’. A fresh certificate of incorporation consequent upon conversion of our Company from private limited company to public limited company dated September 15, 2025, was issued by Central Processing Centre bearing Corporate Identification Number “U29221RJ2005PLC021373”. Further the CIN of our Company is changed to “U33200RJ2005PLC021373” by ROC vide letter dated March 24, 2026.",
     "valuation": {
       "eps": "1.26",
@@ -4929,7 +4929,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:09.050Z",
+    "lastUpdated": "2026-12-08T04:16:09.615Z",
     "mcScId": "ATI04",
     "listingPriceNse": 99.9,
     "about": "Incorporated on February 17, 2014, Airpro Technology India Limited is a technology-driven company engaged in the design, assembly, distribution and servicing of wired and wireless networking products and solutions. The Company operates as a brand owner, providing networking solutions for enterprises and institutions to establish and manage reliable, scalable and cost-effective connectivity infrastructure. The Company offers a range of networking products, including wireless access points, WLAN controllers, Ethernet switches, gateways, outdoor wireless solutions, 4G/5G Customer Premises Equipment (CPE) and industrial Power over Ethernet (PoE) switches. Its products cater to different deployment environments, including enterprise networks, campuses, industrial facilities and locations requiring wireless broadband connectivity.",
@@ -5167,7 +5167,7 @@
         "prf": "0.71"
       }
     },
-    "lastUpdated": "2026-12-08T04:01:07.905Z",
+    "lastUpdated": "2026-12-08T04:16:09.067Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-08T04:01:07.840Z",
+    "lastUpdated": "2026-12-08T04:16:08.469Z",
     "about": "Swara Baby Products Limited is one of India’s largest independent contract manufacturers in the hygiene products sector. Through an integrated manufacturing platform spanning baby care, adult care and feminine hygiene, the Group partners with domestic and international brands while continuing to strengthen its manufacturing capabilities through technology, innovation and operational excellence.",
     "valuation": {
       "eps": "2.30",
@@ -5433,7 +5433,7 @@
       {
         "cat": "Retail",
         "off": 2352225,
-        "app": 1911584
+        "app": 1913196
       },
       {
         "cat": "Employee",
@@ -5508,7 +5508,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:07.936Z",
+    "lastUpdated": "2026-12-08T04:16:08.467Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5678,7 +5678,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:07.858Z",
+    "lastUpdated": "2026-12-08T04:16:08.465Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5779,7 +5779,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:09.321Z",
+    "lastUpdated": "2026-12-08T04:16:09.862Z",
     "gmp": "220",
     "about": "Encube has been a key player in the domain of topical products since 1998. With 2 globally-recognised sites that manufacture products that includes one of India’s most recognised topical antibacterial brands with over fifty years of market presence, our track record is a clear representation of consistency and excellence.",
     "valuation": {
@@ -5945,7 +5945,7 @@
       {
         "cat": "Retail",
         "off": 3786581,
-        "app": 975035
+        "app": 976395
       },
       {
         "cat": "Employee",
@@ -6020,7 +6020,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:09.331Z",
+    "lastUpdated": "2026-12-08T04:16:09.861Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6116,7 +6116,7 @@
       {
         "cat": "Retail",
         "off": 853582,
-        "app": 1731164
+        "app": 1732498
       },
       {
         "cat": "Employee",
@@ -6191,7 +6191,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:09.337Z",
+    "lastUpdated": "2026-12-08T04:16:09.865Z",
     "gmp": "32",
     "bseCode": "",
     "nseCode": "",
@@ -6287,7 +6287,7 @@
       {
         "cat": "Retail",
         "off": 6475000,
-        "app": 3440780
+        "app": 3445778
       },
       {
         "cat": "Employee",
@@ -6362,7 +6362,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:09.335Z",
+    "lastUpdated": "2026-12-08T04:16:09.847Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6458,7 +6458,7 @@
       {
         "cat": "Retail",
         "off": 1924000,
-        "app": 224000
+        "app": 228000
       },
       {
         "cat": "Employee",
@@ -6533,7 +6533,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:09.315Z",
+    "lastUpdated": "2026-12-08T04:16:10.542Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6560,7 +6560,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:09.602Z",
+    "lastUpdated": "2026-12-08T04:16:10.800Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6730,7 +6730,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:09.621Z",
+    "lastUpdated": "2026-12-08T04:16:10.801Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -6932,15 +6932,16 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "100.00%",
+        "shares": "1,31,75,673"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "0%"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "0%"
       }
     ],
     "subShares": [
@@ -7042,7 +7043,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:10.392Z",
+    "lastUpdated": "2026-12-08T04:16:11.505Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7100,15 +7101,16 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "50%"
+        "percentage": "100.00%",
+        "shares": "18,82,800"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "0%"
       },
       {
         "category": "Retail",
-        "percentage": "35%"
+        "percentage": "0%"
       }
     ],
     "subShares": [
@@ -7210,7 +7212,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:10.269Z",
+    "lastUpdated": "2026-12-08T04:16:10.817Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7378,7 +7380,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:10.256Z",
+    "lastUpdated": "2026-12-08T04:16:10.798Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7546,7 +7548,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:11.112Z",
+    "lastUpdated": "2026-12-08T04:16:11.782Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7717,7 +7719,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:10.675Z",
+    "lastUpdated": "2026-12-08T04:16:11.752Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7887,7 +7889,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:11.063Z",
+    "lastUpdated": "2026-12-08T04:16:11.733Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8058,7 +8060,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:11.074Z",
+    "lastUpdated": "2026-12-08T04:16:11.795Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8226,7 +8228,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:11.049Z",
+    "lastUpdated": "2026-12-08T04:16:11.775Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8394,7 +8396,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:12.045Z",
+    "lastUpdated": "2026-12-08T04:16:12.033Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8562,7 +8564,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:01:11.829Z",
+    "lastUpdated": "2026-12-08T04:16:12.050Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

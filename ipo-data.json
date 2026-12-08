@@ -4082,7 +4082,7 @@
     "isinCode": "INE1NVJ01026",
     "mcScId": "SSG03",
     "listingPriceNse": 141,
-    "lastUpdated": "2026-12-08T04:16:07.706Z",
+    "lastUpdated": "2026-12-08T08:06:30.028Z",
     "about": "Incorporated in June 2022, Shree Siddhivinayak Greentech Industries Limited is an integrated agro-processing company engaged in the manufacturing of Jaggery Powder, Khandsari Sugar, jaggery-based value-added food products, and sugarcane by-products. The company also operates a Cane Seed nursery, enabling backward integration in sugarcane cultivation. It serves both B2B customers through jaggery powder, Khandsari sugar, and by-products, and B2C customers through its \"Feel Guddy\" branded jaggery-based premix products, including Jaggery Tea, Jaggery Coffee, Instant Rice Kheer, Jaggery Laddoo, and Jaggery Lapsi.  The company follows an integrated sugarcane processing model, utilizing sugarcane to manufacture primary products while efficiently monetizing by-products such as bagasse, molasses, press mud, and ash. With backward integration into sugarcane seed cultivation, captive processing facilities, and a focus on sustainable and zero-waste manufacturing, the company has established a diversified product portfolio catering to both industrial and retail markets.",
     "valuation": {
       "eps": "5.48",
@@ -4248,10 +4248,11 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-08T04:16:07.579Z",
+    "lastUpdated": "2026-12-08T08:06:30.024Z",
     "nseCode": "AJPACK",
     "isinCode": "INE0HTK01014",
     "mcScId": "PL12",
+    "listingPriceNse": 200,
     "about": "A J packaging specializes in manufacturing a diverse range of metal tin cans in multiple shapes such as oval, rectangular, and round, with capacities ranging from 50 grams to 500 grams and 50 ml to 5000 ml. The company offers an extensive product portfolio that includes printed, lacquered, embossed, uniquely shaped, and fully customizable metal cans. These products are designed to meet the packaging requirements of various solid, powdered, and liquid goods.  With manufacturing facilities strategically located in Hyderabad (Telangana), Ghaziabad (Uttar Pradesh), and Khandala (Maharashtra), it efficiently serves leading FMCG brands and the paint industry across both domestic and international markets.",
     "valuation": {
       "eps": "13.28",
@@ -4323,7 +4324,6 @@
       }
     },
     "bseCode": "",
-    "listingPriceNse": 200,
     "listingPriceBse": null,
     "estPrice": "",
     "bookProfit": "",
@@ -4421,7 +4421,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-08T04:16:07.172Z",
+    "lastUpdated": "2026-12-08T08:06:29.686Z",
     "mcScId": "FFH",
     "listingPriceNse": 192,
     "listingPriceBse": 192.15,
@@ -4588,11 +4588,13 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-08T04:16:08.169Z",
+    "lastUpdated": "2026-12-08T08:06:29.801Z",
     "bseCode": "545038",
     "nseCode": "MATANGI",
     "isinCode": "INE1DHT01017",
     "mcScId": "MRL01",
+    "listingPriceNse": 172,
+    "listingPriceBse": 173,
     "about": "Incorporated on June 23, 2004 , Matangi Rubber Limited is engaged in the manufacturing of tyres, tyre flaps, tyre tubes and rubber compounds. It primarily caters to the two-wheeler and three-wheeler tyre segments, while its tyre flaps and tubes are used in commercial vehicles such as trucks, buses and heavy utility vehicles. The Company operates through three business models: manufacturing and selling, contract manufacturing and job work services. Under its manufacturing and selling model, it manufactures and sells tyre tubes under its own brand. Its contract manufacturing activities primarily involve producing customised tyre flaps bearing clients’ logos, while its job work services involve processing raw materials supplied by customers into tyres, tyre flaps and tubes in return for conversion charges. The Company also manufactures rubber compounds used in the production of other rubber products.",
     "valuation": {
       "eps": "8.97",
@@ -4663,8 +4665,6 @@
         "prf": "6.42"
       }
     },
-    "listingPriceNse": 172,
-    "listingPriceBse": 173,
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-08T04:16:07.170Z",
+    "lastUpdated": "2026-12-08T08:06:29.680Z",
     "about": "The Company was incorporated in Chittorgarh as “Monomark Engineering (India) Private Limited” a private limited company under the Companies Act, 1956, pursuant to a certificate of incorporation dated September 29, 2005, issued by Registrar of Companies, Jaipur, Rajasthan. Thereafter, our Company was converted from a private limited company to a public limited company under the provisions of the Companies Act, 2013, pursuant to a resolution passed in the extraordinary general meeting of our Shareholders held on September 06, 2025. Accordingly, upon conversion the name of our Company was changed to “Monomark Engineering (India) Limited” by deletion of the word ‘Private’. A fresh certificate of incorporation consequent upon conversion of our Company from private limited company to public limited company dated September 15, 2025, was issued by Central Processing Centre bearing Corporate Identification Number “U29221RJ2005PLC021373”. Further the CIN of our Company is changed to “U33200RJ2005PLC021373” by ROC vide letter dated March 24, 2026.",
     "valuation": {
       "eps": "1.26",
@@ -4929,7 +4929,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:09.615Z",
+    "lastUpdated": "2026-12-08T08:06:31.418Z",
     "mcScId": "ATI04",
     "listingPriceNse": 99.9,
     "about": "Incorporated on February 17, 2014, Airpro Technology India Limited is a technology-driven company engaged in the design, assembly, distribution and servicing of wired and wireless networking products and solutions. The Company operates as a brand owner, providing networking solutions for enterprises and institutions to establish and manage reliable, scalable and cost-effective connectivity infrastructure. The Company offers a range of networking products, including wireless access points, WLAN controllers, Ethernet switches, gateways, outdoor wireless solutions, 4G/5G Customer Premises Equipment (CPE) and industrial Power over Ethernet (PoE) switches. Its products cater to different deployment environments, including enterprise networks, campuses, industrial facilities and locations requiring wireless broadband connectivity.",
@@ -5167,7 +5167,7 @@
         "prf": "0.71"
       }
     },
-    "lastUpdated": "2026-12-08T04:16:09.067Z",
+    "lastUpdated": "2026-12-08T08:06:30.907Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-08T04:16:08.469Z",
+    "lastUpdated": "2026-12-08T08:06:31.119Z",
     "about": "Swara Baby Products Limited is one of India’s largest independent contract manufacturers in the hygiene products sector. Through an integrated manufacturing platform spanning baby care, adult care and feminine hygiene, the Group partners with domestic and international brands while continuing to strengthen its manufacturing capabilities through technology, innovation and operational excellence.",
     "valuation": {
       "eps": "2.30",
@@ -5413,27 +5413,27 @@
       {
         "cat": "QIB",
         "off": 7056676,
-        "app": 44795
+        "app": 871968
       },
       {
         "cat": "NII",
         "off": 3528338,
-        "app": 1045506
+        "app": 2503653
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2352226,
-        "app": 600470
+        "app": 1564694
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1176112,
-        "app": 445036
+        "app": 938959
       },
       {
         "cat": "Retail",
         "off": 2352225,
-        "app": 1913196
+        "app": 2834206
       },
       {
         "cat": "Employee",
@@ -5508,7 +5508,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:08.467Z",
+    "lastUpdated": "2026-12-08T08:06:30.305Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5588,7 +5588,7 @@
       {
         "cat": "NII",
         "off": 686400,
-        "app": 44400
+        "app": 223200
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -5603,7 +5603,7 @@
       {
         "cat": "Retail",
         "off": 691200,
-        "app": 489600
+        "app": 2030400
       },
       {
         "cat": "Employee",
@@ -5678,7 +5678,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:08.465Z",
+    "lastUpdated": "2026-12-08T08:06:30.758Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5779,7 +5779,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:09.862Z",
+    "lastUpdated": "2026-12-08T08:06:32.351Z",
     "gmp": "220",
     "about": "Encube has been a key player in the domain of topical products since 1998. With 2 globally-recognised sites that manufacture products that includes one of India’s most recognised topical antibacterial brands with over fifty years of market presence, our track record is a clear representation of consistency and excellence.",
     "valuation": {
@@ -5925,27 +5925,27 @@
       {
         "cat": "QIB",
         "off": 11359743,
-        "app": 4485365
+        "app": 6199730
       },
       {
         "cat": "NII",
         "off": 5679871,
-        "app": 112285
+        "app": 148495
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 3786581,
-        "app": 29240
+        "app": 41055
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1893290,
-        "app": 83045
+        "app": 107440
       },
       {
         "cat": "Retail",
         "off": 3786581,
-        "app": 976395
+        "app": 1461660
       },
       {
         "cat": "Employee",
@@ -6020,7 +6020,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:09.861Z",
+    "lastUpdated": "2026-12-08T08:06:32.438Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6096,32 +6096,32 @@
       {
         "cat": "QIB",
         "off": 2560746,
-        "app": 1610
+        "app": 788325
       },
       {
         "cat": "NII",
         "off": 1280373,
-        "app": 896839
+        "app": 2805333
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 853582,
-        "app": 511658
+        "app": 1934162
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 426791,
-        "app": 385181
+        "app": 871171
       },
       {
         "cat": "Retail",
         "off": 853582,
-        "app": 1732498
+        "app": 2886960
       },
       {
         "cat": "Employee",
         "off": 34423,
-        "app": 59110
+        "app": 77602
       },
       {
         "cat": "Shareholder",
@@ -6191,7 +6191,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:09.865Z",
+    "lastUpdated": "2026-12-08T08:06:32.398Z",
     "gmp": "32",
     "bseCode": "",
     "nseCode": "",
@@ -6272,22 +6272,22 @@
       {
         "cat": "NII",
         "off": 2775000,
-        "app": 2982238
+        "app": 5649210
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 1850000,
-        "app": 2105922
+        "app": 4462136
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 925000,
-        "app": 876316
+        "app": 1187074
       },
       {
         "cat": "Retail",
         "off": 6475000,
-        "app": 3445778
+        "app": 5582668
       },
       {
         "cat": "Employee",
@@ -6362,7 +6362,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:09.847Z",
+    "lastUpdated": "2026-12-08T08:06:32.234Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6443,22 +6443,22 @@
       {
         "cat": "NII",
         "off": 828000,
-        "app": 3966000
+        "app": 4052000
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 552000,
-        "app": 3726000
+        "app": 3758000
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 276000,
-        "app": 240000
+        "app": 294000
       },
       {
         "cat": "Retail",
         "off": 1924000,
-        "app": 228000
+        "app": 720000
       },
       {
         "cat": "Employee",
@@ -6533,7 +6533,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:10.542Z",
+    "lastUpdated": "2026-12-08T08:06:32.212Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6560,7 +6560,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:10.800Z",
+    "lastUpdated": "2026-12-08T08:06:33.237Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6571,7 +6571,7 @@
       {
         "cat": "NII",
         "off": 3088000,
-        "app": 16000
+        "app": 124800
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -6586,7 +6586,7 @@
       {
         "cat": "Retail",
         "off": 3088000,
-        "app": 294400
+        "app": 1395200
       },
       {
         "cat": "Employee",
@@ -6730,7 +6730,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:10.801Z",
+    "lastUpdated": "2026-12-08T08:06:33.314Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -6741,22 +6741,22 @@
       {
         "cat": "NII",
         "off": 1548000,
-        "app": 9120000
+        "app": 11050000
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 1032000,
-        "app": 8030000
+        "app": 9886000
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 516000,
-        "app": 1090000
+        "app": 1164000
       },
       {
         "cat": "Retail",
         "off": 4584000,
-        "app": 180000
+        "app": 376000
       },
       {
         "cat": "Employee",
@@ -6932,43 +6932,45 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "100.00%",
-        "shares": "1,31,75,673"
+        "percentage": "50.00%",
+        "shares": "2,19,59,460"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "0%"
+        "percentage": "15.00%",
+        "shares": "65,87,837"
       },
       {
         "category": "Retail",
-        "percentage": "0%"
+        "percentage": "35.00%",
+        "shares": "1,53,71,621"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 8783787,
+        "app": 4505750
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 6587837,
+        "app": 18827
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
+        "off": 4391892,
         "app": 0
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 2195945,
+        "app": 18827
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 15371621,
+        "app": 405082
       },
       {
         "cat": "Employee",
@@ -7043,7 +7045,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:11.505Z",
+    "lastUpdated": "2026-12-08T08:06:33.546Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7101,48 +7103,50 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "100.00%",
-        "shares": "18,82,800"
+        "percentage": "50.00%",
+        "shares": "31,38,000"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "0%"
+        "percentage": "15.00%",
+        "shares": "9,41,400"
       },
       {
         "category": "Retail",
-        "percentage": "0%"
+        "percentage": "35.00%",
+        "shares": "21,96,600"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
+        "off": 1255200,
         "app": 0
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 941400,
+        "app": 745020
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 627600,
+        "app": 457800
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 313800,
+        "app": 287220
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 2196600,
+        "app": 1569840
       },
       {
         "cat": "Employee",
-        "off": 0,
-        "app": 0
+        "off": 120000,
+        "app": 90600
       },
       {
         "cat": "Shareholder",
@@ -7212,7 +7216,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:10.817Z",
+    "lastUpdated": "2026-12-08T08:06:33.387Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7380,7 +7384,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:10.798Z",
+    "lastUpdated": "2026-12-08T08:06:33.154Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7548,7 +7552,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:11.782Z",
+    "lastUpdated": "2026-12-08T08:06:34.374Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7623,28 +7627,28 @@
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
+        "off": 1197000,
         "app": 0
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 918000,
+        "app": 81000
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 612000,
+        "app": 60000
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 306000,
+        "app": 21000
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 2112000,
+        "app": 162000
       },
       {
         "cat": "Employee",
@@ -7719,7 +7723,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:11.752Z",
+    "lastUpdated": "2026-12-08T08:06:34.482Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7889,7 +7893,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:11.733Z",
+    "lastUpdated": "2026-12-08T08:06:34.576Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8060,7 +8064,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:11.795Z",
+    "lastUpdated": "2026-12-08T08:06:34.477Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8228,7 +8232,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:11.775Z",
+    "lastUpdated": "2026-12-08T08:06:34.354Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8396,7 +8400,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:12.033Z",
+    "lastUpdated": "2026-12-08T08:06:35.480Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8564,7 +8568,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T04:16:12.050Z",
+    "lastUpdated": "2026-12-08T08:06:35.549Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

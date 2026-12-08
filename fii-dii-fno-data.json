@@ -1,20 +1,44 @@
 {
-  "updatedAt": "2026-12-07T08:50:11.847Z",
+  "updatedAt": "2026-12-08T08:06:37.107Z",
   "source": "Moneycontrol Futures & Options (Permanent Cumulative Storage)",
   "currency": "₹ in Crores",
   "summary": {
-    "latestDate": "04-12-2026",
-    "latestFutNet": "1,032.13",
-    "latestOptNet": "-6,885.41",
-    "latestTotalNet": "-5,853.28",
-    "rawLatestFutNet": 1032.13,
-    "rawLatestOptNet": -6885.41,
-    "rawLatestTotalNet": -5853.28,
-    "totalRecordedDays": 49,
-    "indexClose": "25,698.90",
-    "indexChangePer": "0.20"
+    "latestDate": "07-12-2026",
+    "latestFutNet": "32.79",
+    "latestOptNet": "-3,558.77",
+    "latestTotalNet": "-3,525.98",
+    "rawLatestFutNet": 32.79,
+    "rawLatestOptNet": -3558.77,
+    "rawLatestTotalNet": -3525.98,
+    "totalRecordedDays": 50,
+    "indexClose": "25,921.20",
+    "indexChangePer": "0.87"
   },
   "daily": [
+    {
+      "date": "07-12-2026",
+      "isoDate": "2026-12-07",
+      "year": "2026",
+      "month": "2026-12",
+      "monthName": "07 Dec",
+      "futBuy": "1,415.46",
+      "futSell": "1,382.67",
+      "futNet": "32.79",
+      "optBuy": "17,12,382.86",
+      "optSell": "17,15,941.63",
+      "optNet": "-3,558.77",
+      "totalNet": "-3,525.98",
+      "rawFutBuy": 1415.46,
+      "rawFutSell": 1382.67,
+      "rawFutNet": 32.79,
+      "rawOptBuy": 1712382.86,
+      "rawOptSell": 1715941.63,
+      "rawOptNet": -3558.77,
+      "rawTotalNet": -3525.98,
+      "indexClose": "25,921.20",
+      "indexPrevClose": "25,698.90",
+      "indexChangePer": "0.87"
+    },
     {
       "date": "04-12-2026",
       "isoDate": "2026-12-04",
@@ -1195,17 +1219,17 @@
   "monthly": [
     {
       "date": "Dec 2026",
-      "futBuy": "8,054.48",
-      "futSell": "8,385.75",
-      "futNet": "-331.27",
-      "optBuy": "80,66,354.76",
-      "optSell": "80,09,954.30",
-      "optNet": "56,400.46",
-      "totalNet": "56,069.19",
-      "rawFutNet": -331.26999999999987,
-      "rawOptNet": 56400.46,
-      "rawTotalNet": 56069.18999999999,
-      "tradingDays": 4
+      "futBuy": "9,469.94",
+      "futSell": "9,768.42",
+      "futNet": "-298.48",
+      "optBuy": "97,78,737.62",
+      "optSell": "97,25,895.93",
+      "optNet": "52,841.69",
+      "totalNet": "52,543.21",
+      "rawFutNet": -298.4799999999999,
+      "rawOptNet": 52841.689999999995,
+      "rawTotalNet": 52543.20999999999,
+      "tradingDays": 5
     },
     {
       "date": "Nov 2026",
@@ -1253,17 +1277,17 @@
   "yearly": [
     {
       "date": "FY 2026",
-      "futBuy": "2,42,801.80",
-      "futSell": "2,30,304.85",
-      "futNet": "12,496.95",
-      "optBuy": "8,25,13,007.75",
-      "optSell": "8,24,62,261.41",
-      "optNet": "50,746.34",
-      "totalNet": "63,243.29",
-      "rawFutNet": 12496.95000000001,
-      "rawOptNet": 50746.34000000004,
-      "rawTotalNet": 63243.28999999993,
-      "tradingDays": 49
+      "futBuy": "2,44,217.26",
+      "futSell": "2,31,687.52",
+      "futNet": "12,529.74",
+      "optBuy": "8,42,25,390.61",
+      "optSell": "8,41,78,203.04",
+      "optNet": "47,187.57",
+      "totalNet": "59,717.31",
+      "rawFutNet": 12529.74000000001,
+      "rawOptNet": 47187.57000000002,
+      "rawTotalNet": 59717.30999999995,
+      "tradingDays": 50
     }
   ]
 }

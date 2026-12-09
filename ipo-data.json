@@ -5021,7 +5021,6 @@
     "name": "Vishwas Refoils Consumer IPO Details",
     "logo": "https://vishwasrefoils.com/static/media/Vishwas-Refoils-LLP-Logo.48cc6568aad629503193.png",
     "type": "SME",
-    "about": "Incorporated on March 18, 2023, Vishwas Refoils & Consumer Limited, is engaged in the processing, manufacturing, and packaging of edible oils. Its product range includes refined palmolein, sunflower, groundnut, cottonseed, corn, castor, soybean, and rice bran oils, along with filtered mustard oil and mild mustard oil. The company sells these products under its own brand, “Vishwas”, in various packaging formats, including pouches, bottles, jars, and tins. It also supplies edible oils in bulk to food processing businesses that require large quantities. Its products are used by households and businesses, including bakeries, snack manufacturers, hotels, restaurants, and caterers.",
     "priceBand": "85 to 90",
     "cutOff": 90,
     "lotRaw": 1600,
@@ -5044,14 +5043,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "vishwasrefoils.smeipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "2.98",
-      "pe": "30.2",
-      "ronw": "45.91%",
-      "nav": "22.53",
-      "ebitdaMargin": "2.50%",
-      "patMargin": "1.63%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -5106,6 +5097,16 @@
         "app": 0
       }
     ],
+    "lastUpdated": "2026-12-09T02:13:36.384Z",
+    "about": "Incorporated on March 18, 2023, Vishwas Refoils & Consumer Limited, is engaged in the processing, manufacturing, and packaging of edible oils. Its product range includes refined palmolein, sunflower, groundnut, cottonseed, corn, castor, soybean, and rice bran oils, along with filtered mustard oil and mild mustard oil. The company sells these products under its own brand, “Vishwas”, in various packaging formats, including pouches, bottles, jars, and tins. It also supplies edible oils in bulk to food processing businesses that require large quantities. Its products are used by households and businesses, including bakeries, snack manufacturers, hotels, restaurants, and caterers.",
+    "valuation": {
+      "eps": "2.98",
+      "pe": "30.2",
+      "ronw": "45.91%",
+      "nav": "22.53",
+      "ebitdaMargin": "2.50%",
+      "patMargin": "1.63%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -5167,7 +5168,6 @@
         "prf": "0.71"
       }
     },
-    "lastUpdated": "2026-12-09T02:13:36.384Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5717,7 +5717,7 @@
     "allotmentDate": "2026-12-08",
     "listingDate": "2026-12-10",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/encube-ethicals-ipo/3211/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -5779,7 +5779,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-08T20:46:46.146Z",
+    "lastUpdated": "2026-12-09T02:13:47.008Z",
     "gmp": "220",
     "about": "Encube has been a key player in the domain of topical products since 1998. With 2 globally-recognised sites that manufacture products that includes one of India’s most recognised topical antibacterial brands with over fifty years of market presence, our track record is a clear representation of consistency and excellence.",
     "valuation": {

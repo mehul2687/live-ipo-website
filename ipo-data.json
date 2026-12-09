@@ -4082,7 +4082,7 @@
     "isinCode": "INE1NVJ01026",
     "mcScId": "SSG03",
     "listingPriceNse": 141,
-    "lastUpdated": "2026-12-09T04:01:10.454Z",
+    "lastUpdated": "2026-12-09T04:16:08.147Z",
     "about": "Incorporated in June 2022, Shree Siddhivinayak Greentech Industries Limited is an integrated agro-processing company engaged in the manufacturing of Jaggery Powder, Khandsari Sugar, jaggery-based value-added food products, and sugarcane by-products. The company also operates a Cane Seed nursery, enabling backward integration in sugarcane cultivation. It serves both B2B customers through jaggery powder, Khandsari sugar, and by-products, and B2C customers through its \"Feel Guddy\" branded jaggery-based premix products, including Jaggery Tea, Jaggery Coffee, Instant Rice Kheer, Jaggery Laddoo, and Jaggery Lapsi.  The company follows an integrated sugarcane processing model, utilizing sugarcane to manufacture primary products while efficiently monetizing by-products such as bagasse, molasses, press mud, and ash. With backward integration into sugarcane seed cultivation, captive processing facilities, and a focus on sustainable and zero-waste manufacturing, the company has established a diversified product portfolio catering to both industrial and retail markets.",
     "valuation": {
       "eps": "5.48",
@@ -4248,7 +4248,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-09T04:01:10.786Z",
+    "lastUpdated": "2026-12-09T04:16:08.128Z",
     "nseCode": "AJPACK",
     "isinCode": "INE0HTK01014",
     "mcScId": "PL12",
@@ -4421,7 +4421,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-09T04:01:09.228Z",
+    "lastUpdated": "2026-12-09T04:16:07.712Z",
     "mcScId": "FFH",
     "listingPriceNse": 192,
     "listingPriceBse": 192.15,
@@ -4588,7 +4588,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-09T04:01:09.673Z",
+    "lastUpdated": "2026-12-09T04:16:07.698Z",
     "bseCode": "545038",
     "nseCode": "MATANGI",
     "isinCode": "INE1DHT01017",
@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-09T04:01:11.397Z",
+    "lastUpdated": "2026-12-09T04:16:08.154Z",
     "bseCode": "545045",
     "nseCode": "MONOMARK",
     "isinCode": "INE1WHW01011",
@@ -4832,9 +4832,9 @@
         "prf": "-"
       }
     },
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
+    "mcScId": "MEI06",
+    "listingPriceNse": 77,
+    "listingPriceBse": 80.6,
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -4929,7 +4929,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:13.036Z",
+    "lastUpdated": "2026-12-09T04:16:08.914Z",
     "mcScId": "ATI04",
     "listingPriceNse": 99.9,
     "about": "Incorporated on February 17, 2014, Airpro Technology India Limited is a technology-driven company engaged in the design, assembly, distribution and servicing of wired and wireless networking products and solutions. The Company operates as a brand owner, providing networking solutions for enterprises and institutions to establish and manage reliable, scalable and cost-effective connectivity infrastructure. The Company offers a range of networking products, including wireless access points, WLAN controllers, Ethernet switches, gateways, outdoor wireless solutions, 4G/5G Customer Premises Equipment (CPE) and industrial Power over Ethernet (PoE) switches. Its products cater to different deployment environments, including enterprise networks, campuses, industrial facilities and locations requiring wireless broadband connectivity.",
@@ -5097,7 +5097,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-09T04:01:12.428Z",
+    "lastUpdated": "2026-12-09T04:16:08.427Z",
     "about": "Incorporated on March 18, 2023, Vishwas Refoils & Consumer Limited, is engaged in the processing, manufacturing, and packaging of edible oils. Its product range includes refined palmolein, sunflower, groundnut, cottonseed, corn, castor, soybean, and rice bran oils, along with filtered mustard oil and mild mustard oil. The company sells these products under its own brand, “Vishwas”, in various packaging formats, including pouches, bottles, jars, and tins. It also supplies edible oils in bulk to food processing businesses that require large quantities. Its products are used by households and businesses, including bakeries, snack manufacturers, hotels, restaurants, and caterers.",
     "valuation": {
       "eps": "2.98",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-09T04:01:14.201Z",
+    "lastUpdated": "2026-12-09T04:16:08.889Z",
     "bseCode": "545046",
     "nseCode": "SWARA",
     "isinCode": "INE1CDT01026",
@@ -5341,9 +5341,9 @@
         "prf": "16.61"
       }
     },
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
+    "mcScId": "SBP05",
+    "listingPriceNse": 112.1,
+    "listingPriceBse": 111,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -5508,7 +5508,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:12.292Z",
+    "lastUpdated": "2026-12-09T04:16:08.425Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5678,7 +5678,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:12.432Z",
+    "lastUpdated": "2026-12-09T04:16:08.426Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5779,7 +5779,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:15.249Z",
+    "lastUpdated": "2026-12-09T04:16:09.150Z",
     "gmp": "220",
     "about": "Encube has been a key player in the domain of topical products since 1998. With 2 globally-recognised sites that manufacture products that includes one of India’s most recognised topical antibacterial brands with over fifty years of market presence, our track record is a clear representation of consistency and excellence.",
     "valuation": {
@@ -6020,7 +6020,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:15.240Z",
+    "lastUpdated": "2026-12-09T04:16:09.153Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6191,7 +6191,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:15.251Z",
+    "lastUpdated": "2026-12-09T04:16:09.155Z",
     "gmp": "32",
     "bseCode": "",
     "nseCode": "",
@@ -6362,7 +6362,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:15.119Z",
+    "lastUpdated": "2026-12-09T04:16:09.149Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6458,7 +6458,7 @@
       {
         "cat": "Retail",
         "off": 1924000,
-        "app": 1004000
+        "app": 1008000
       },
       {
         "cat": "Employee",
@@ -6533,7 +6533,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:14.897Z",
+    "lastUpdated": "2026-12-09T04:16:09.151Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6560,7 +6560,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:16.155Z",
+    "lastUpdated": "2026-12-09T04:16:09.426Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6586,7 +6586,7 @@
       {
         "cat": "Retail",
         "off": 3088000,
-        "app": 2377600
+        "app": 2384000
       },
       {
         "cat": "Employee",
@@ -6730,7 +6730,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:15.905Z",
+    "lastUpdated": "2026-12-09T04:16:09.427Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -7045,7 +7045,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:16.226Z",
+    "lastUpdated": "2026-12-09T04:16:09.571Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7216,7 +7216,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:15.484Z",
+    "lastUpdated": "2026-12-09T04:16:09.425Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7385,7 +7385,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:16.190Z",
+    "lastUpdated": "2026-12-09T04:16:09.416Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7554,7 +7554,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:17.219Z",
+    "lastUpdated": "2026-12-09T04:16:09.836Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7725,7 +7725,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:17.172Z",
+    "lastUpdated": "2026-12-09T04:16:10.474Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7895,7 +7895,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:16.879Z",
+    "lastUpdated": "2026-12-09T04:16:09.804Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7953,17 +7953,17 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "13.04%",
-        "shares": "5,91,600"
+        "percentage": "20.00%",
+        "shares": "9,86,400"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "26.13%",
+        "percentage": "24.04%",
         "shares": "11,85,600"
       },
       {
         "category": "Retail",
-        "percentage": "60.83%",
+        "percentage": "55.96%",
         "shares": "27,60,000"
       }
     ],
@@ -8066,7 +8066,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:17.114Z",
+    "lastUpdated": "2026-12-09T04:16:09.797Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8234,7 +8234,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:16.972Z",
+    "lastUpdated": "2026-12-09T04:16:09.819Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8402,7 +8402,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:17.972Z",
+    "lastUpdated": "2026-12-09T04:16:10.707Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8570,7 +8570,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T04:01:18.139Z",
+    "lastUpdated": "2026-12-09T04:16:10.701Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

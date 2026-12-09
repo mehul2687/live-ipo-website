@@ -4695,7 +4695,7 @@
     "closeDate": "2026-12-04",
     "allotmentDate": "2026-12-07",
     "listingDate": "2026-12-09",
-    "gmp": "20",
+    "gmp": "10",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/monomark-engineering-ipo/2972/",
     "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -4758,7 +4758,10 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-08T20:46:42.642Z",
+    "lastUpdated": "2026-12-09T02:12:30.722Z",
+    "bseCode": "545045",
+    "nseCode": "MONOMARK",
+    "isinCode": "INE1WHW01011",
     "about": "The Company was incorporated in Chittorgarh as “Monomark Engineering (India) Private Limited” a private limited company under the Companies Act, 1956, pursuant to a certificate of incorporation dated September 29, 2005, issued by Registrar of Companies, Jaipur, Rajasthan. Thereafter, our Company was converted from a private limited company to a public limited company under the provisions of the Companies Act, 2013, pursuant to a resolution passed in the extraordinary general meeting of our Shareholders held on September 06, 2025. Accordingly, upon conversion the name of our Company was changed to “Monomark Engineering (India) Limited” by deletion of the word ‘Private’. A fresh certificate of incorporation consequent upon conversion of our Company from private limited company to public limited company dated September 15, 2025, was issued by Central Processing Centre bearing Corporate Identification Number “U29221RJ2005PLC021373”. Further the CIN of our Company is changed to “U33200RJ2005PLC021373” by ROC vide letter dated March 24, 2026.",
     "valuation": {
       "eps": "1.26",
@@ -4829,9 +4832,6 @@
         "prf": "-"
       }
     },
-    "bseCode": "545045",
-    "nseCode": "MONOMARK",
-    "isinCode": "INE1WHW01011",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -5268,6 +5268,9 @@
       }
     ],
     "lastUpdated": "2026-12-08T20:46:44.653Z",
+    "bseCode": "545046",
+    "nseCode": "SWARA",
+    "isinCode": "INE1CDT01026",
     "about": "Swara Baby Products Limited is one of India’s largest independent contract manufacturers in the hygiene products sector. Through an integrated manufacturing platform spanning baby care, adult care and feminine hygiene, the Group partners with domestic and international brands while continuing to strengthen its manufacturing capabilities through technology, innovation and operational excellence.",
     "valuation": {
       "eps": "2.30",
@@ -5338,9 +5341,6 @@
         "prf": "16.61"
       }
     },
-    "bseCode": "545046",
-    "nseCode": "SWARA",
-    "isinCode": "INE1CDT01026",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,

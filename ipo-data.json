@@ -5361,7 +5361,6 @@
     "name": "Integris Medtech IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/integris-medtech-logo.png",
     "type": "Mainboard",
-    "about": "Integris Medtech is a diversified India-based global medical products and laboratory solutions company with expertise in developing, manufacturing, commercialising and selling a broad and integrated portfolio of medical devices and solutions",
     "priceBand": "450 to 473",
     "cutOff": 473,
     "lotRaw": 31,
@@ -5384,14 +5383,6 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "integris.ipo@kfintech.com",
-    "valuation": {
-      "eps": "14.51",
-      "pe": "32.6",
-      "ronw": "7.47%",
-      "nav": "363.77",
-      "ebitdaMargin": "15.99%",
-      "patMargin": "11.31%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -5446,6 +5437,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-10T08:31:42.667Z",
+    "about": "Integris Medtech is a diversified India-based global medical products and laboratory solutions company with expertise in developing, manufacturing, commercialising and selling a broad and integrated portfolio of medical devices and solutions",
+    "valuation": {
+      "eps": "14.51",
+      "pe": "32.6",
+      "ronw": "7.47%",
+      "nav": "363.77",
+      "ebitdaMargin": "15.99%",
+      "patMargin": "11.31%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -5507,8 +5509,6 @@
         "prf": "43.90"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:42.667Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8608,7 +8608,6 @@
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-10T15:56:33.393Z",
-    "manualLockAll": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -8749,16 +8748,140 @@
         "off": 0,
         "app": 0
       }
-    ]
+    ],
+    "manualLockAll": false
   },
   "GND886": {
     "id": "GND886",
     "name": "Govindah Nutrition IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/govindah-nutrition-ipo/2744/",
-    "type": "Mainboard",
+    "type": "SME",
+    "lastUpdated": "2026-12-10T16:01:11.260Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-10T16:00:48.042Z"
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-11",
+    "closeDate": "2026-12-15",
+    "allotmentDate": "2026-12-16",
+    "listingDate": "2026-12-18",
+    "priceBand": "169 to 178",
+    "cutOff": 178,
+    "lotRaw": 800,
+    "lotSize": "800 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "40,49,600 shares (agg. up to ₹72.08 Cr)",
+    "freshIssue": "38,45,600 shares (agg. up to ₹68.45 Cr)",
+    "listingAt": "BSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 3
+      },
+      {
+        "app": "Big HNI",
+        "lot": 8
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "64.63",
+        "rev": "139.57",
+        "exp": "-",
+        "prf": "3.27"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "88.29",
+        "rev": "177.20",
+        "exp": "-",
+        "prf": "8.01"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "109.51",
+        "rev": "225.37",
+        "exp": "-",
+        "prf": "12.21"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "114.28",
+        "rev": "64.54",
+        "exp": "-",
+        "prf": "4.26"
+      }
+    },
+    "valuation": {
+      "ronw": "37.58%",
+      "patMargin": "5.44%",
+      "ebitdaMargin": "9.29%",
+      "nav": "34.20",
+      "eps": "11.14",
+      "pe": "15.98"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1.06%",
+        "shares": "40,800"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "25.09%",
+        "shares": "9,64,800"
+      },
+      {
+        "category": "Retail",
+        "percentage": "73.85%",
+        "shares": "28,40,000"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com"
   }
 }

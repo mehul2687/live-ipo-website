@@ -5889,7 +5889,7 @@
     "allotmentDate": "2026-12-09",
     "listingDate": "2026-12-11",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/travelstack-tech-ipo/2811/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -6020,7 +6020,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T04:16:10.681Z",
+    "lastUpdated": "2026-12-10T07:13:14.012Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

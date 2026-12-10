@@ -6386,7 +6386,6 @@
     "name": "Shreyas Fabtech IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/shreyas-fabtech-logo.png",
     "type": "Mainboard",
-    "about": "Incorporated in 2022, Shreyas Fabtech is an engineering company that manufactures precision-engineered metal components across industrial and infrastructure applications. Its product offerings include Hot Dip Galvanized components, Sub-assemblies components, Aluminium Extrusion Parts, Structural Fabrication parts, Deep Draw Components for Pneumatic Actuators and Panel Mounting Bracket. It also supplies fabricated parts and press parts like Telecommunication parts, diesel engine parts, diesel engine brackets, Weighbridges, etc. Its products cater to various industries, such as telecommunications, diesel engines, and infrastructure.",
     "priceBand": "66 to 70",
     "cutOff": 70,
     "lotRaw": 2000,
@@ -6409,14 +6408,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "shreyasfabtech.smeipo@linkintime.co.in",
-    "valuation": {
-      "eps": "4.90",
-      "pe": "-",
-      "ronw": "40.60%",
-      "nav": "26.13",
-      "ebitdaMargin": "28.52%",
-      "patMargin": "20.20%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -6471,6 +6462,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-10T08:31:43.696Z",
+    "about": "Incorporated in 2022, Shreyas Fabtech is an engineering company that manufactures precision-engineered metal components across industrial and infrastructure applications. Its product offerings include Hot Dip Galvanized components, Sub-assemblies components, Aluminium Extrusion Parts, Structural Fabrication parts, Deep Draw Components for Pneumatic Actuators and Panel Mounting Bracket. It also supplies fabricated parts and press parts like Telecommunication parts, diesel engine parts, diesel engine brackets, Weighbridges, etc. Its products cater to various industries, such as telecommunications, diesel engines, and infrastructure.",
+    "valuation": {
+      "eps": "4.90",
+      "pe": "-",
+      "ronw": "40.60%",
+      "nav": "26.13",
+      "ebitdaMargin": "28.52%",
+      "patMargin": "20.20%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -6532,8 +6534,6 @@
         "prf": "2.46"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:43.696Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8930,8 +8930,131 @@
     "logo": "https://www.chittorgarh.net/images/ipo/meta-techventure-logo.png",
     "about": "Meta Tech Ventures Ltd is a next-generation technology company operating in the EdTech and SaaS Tech sectors. It is a recognized Meta Tech Partner (parent company of Facebook, Instagram, and WhatsApp) and a Google RBM Partner. The company owns the brand \"Study At Home\" in the EdTech space and \"LeminAi\" in the SaaS Tech space and is actively expanding its presence in the AI technology domain.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-10T16:04:03.090Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-10T16:03:44.124Z"
+    "registrarUrl": "https://ipostatus.kfintech.com/",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "priceBand": "77",
+    "cutOff": 77,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "21,00,800 shares (agg. up to ₹16.18 Cr)",
+    "freshIssue": "15,76,000 shares (agg. up to ₹12.14 Cr)",
+    "ofs": "4,19,200 shares of ₹10 (agg. up to ₹3.23 Cr)",
+    "listingAt": "BSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "6.00",
+        "rev": "5.65",
+        "exp": "-",
+        "prf": "0.10"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "7.54",
+        "rev": "10.35",
+        "exp": "-",
+        "prf": "1.24"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "12.76",
+        "rev": "15.10",
+        "exp": "-",
+        "prf": "4.18"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "13.27",
+        "rev": "3.35",
+        "exp": "-",
+        "prf": "1.36"
+      }
+    },
+    "valuation": {
+      "ronw": "38.34%",
+      "patMargin": "27.55%",
+      "ebitdaMargin": "46.31%",
+      "nav": "17.31",
+      "eps": "6.83",
+      "pe": "11.27"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "49.96%",
+        "shares": "9,96,800"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50.04%",
+        "shares": "9,98,400"
+      }
+    ],
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "metatech.ipo@kfintech.com"
   }
 }

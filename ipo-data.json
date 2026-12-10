@@ -6060,7 +6060,7 @@
     "allotmentDate": "2026-12-09",
     "listingDate": "2026-12-11",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/tmc-transformers-india-ipo/3177/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -6191,7 +6191,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T04:16:10.659Z",
+    "lastUpdated": "2026-12-10T07:13:22.522Z",
     "gmp": "32",
     "bseCode": "",
     "nseCode": "",

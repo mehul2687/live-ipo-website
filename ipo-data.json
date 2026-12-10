@@ -6558,7 +6558,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/yogiraj-powertech-ipo/2996/",
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
-    "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-10T08:31:43.953Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
@@ -6611,6 +6610,31 @@
     "totalSize": "65,10,400 shares (agg. up to ₹52.73 Cr)",
     "freshIssue": "61,76,000 shares (agg. up to ₹50.03 Cr)",
     "listingAt": "NSE SME",
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "50.00%",
+        "shares": "30,88,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50.00%",
+        "shares": "30,88,000"
+      }
+    ],
+    "registrarId": "INTEGRATED",
+    "regName": "Integrated Registry Management Services (P) Limited",
+    "regWeb": "integratedregistry.in",
+    "regMobile": "044-28140801/28140803",
+    "regEmail": "smeipo@integratedindia.in",
+    "empDiscount": "Nil",
+    "ofs": "N/A",
+    "isAllotmentOut": false,
+    "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "customLots": [
       {
         "app": "Retail Min",
@@ -6663,30 +6687,6 @@
       "ebitdaMargin": "22.80%",
       "patMargin": "11.82%"
     },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "0%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "50.00%",
-        "shares": "30,88,000"
-      },
-      {
-        "category": "Retail",
-        "percentage": "50.00%",
-        "shares": "30,88,000"
-      }
-    ],
-    "registrarId": "INTEGRATED",
-    "regName": "Integrated Registry Management Services (P) Limited",
-    "regWeb": "integratedregistry.in",
-    "regMobile": "044-28140801/28140803",
-    "regEmail": "smeipo@integratedindia.in",
-    "empDiscount": "Nil",
-    "ofs": "N/A",
-    "isAllotmentOut": false,
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -6728,7 +6728,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/cloud-interiors-ipo/3146/",
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
-    "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-10T08:31:45.085Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -6782,6 +6781,31 @@
     "freshIssue": "51,94,000 shares (agg. up to ₹34.28 Cr)",
     "ofs": "10,00,000 shares of ₹5 (agg. up to ₹6.60 Cr)",
     "listingAt": "BSE SME",
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1.00%",
+        "shares": "62,000"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "24.99%",
+        "shares": "15,48,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "74.01%",
+        "shares": "45,84,000"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "empDiscount": "Nil",
+    "isAllotmentOut": false,
+    "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "customLots": [
       {
         "app": "Retail Min",
@@ -6834,30 +6858,6 @@
       "ebitdaMargin": "18.96%",
       "patMargin": "10.01%"
     },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "1.00%",
-        "shares": "62,000"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "24.99%",
-        "shares": "15,48,000"
-      },
-      {
-        "category": "Retail",
-        "percentage": "74.01%",
-        "shares": "45,84,000"
-      }
-    ],
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com",
-    "empDiscount": "Nil",
-    "isAllotmentOut": false,
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -8754,12 +8754,65 @@
   "GND886": {
     "id": "GND886",
     "name": "Govindah Nutrition IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/govindah-nutrition-ipo/2744/",
+    "logo": "https://dasrahealthcare.com/wp-content/uploads/2024/10/log-3.gif",
     "type": "SME",
-    "lastUpdated": "2026-12-10T16:01:11.260Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
+    "about": "Krishna Hospital, Bhilwara, is a leading multi-specialty hospital in South-East Rajasthan. It owes its present form and status to a seed planted by the eminent laparoscopic and general surgeon Dr. Kailash Kabra in 1997. Dr. Kabra developed a burning passion to provide modern and high-quality medical care to patients, a desire that was further stimulated and strengthened by the development and population explosion in Bhilwara.",
+    "priceBand": "169 to 178",
+    "cutOff": 178,
+    "lotRaw": 800,
+    "lotSize": "800 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "40,49,600 shares (agg. up to ₹72.08 Cr)",
+    "freshIssue": "38,45,600 shares (agg. up to ₹68.45 Cr)",
+    "ofs": "N/A",
+    "listingAt": "BSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-11",
+    "closeDate": "2026-12-15",
+    "allotmentDate": "2026-12-16",
+    "listingDate": "2026-12-18",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/govindah-nutrition-ipo/2744/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "valuation": {
+      "eps": "11.14",
+      "pe": "15.98",
+      "ronw": "37.58%",
+      "nav": "34.20",
+      "ebitdaMargin": "9.29%",
+      "patMargin": "5.44%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1.06%",
+        "shares": "40,800"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "25.09%",
+        "shares": "9,64,800"
+      },
+      {
+        "category": "Retail",
+        "percentage": "73.85%",
+        "shares": "28,40,000"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -8797,18 +8850,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-11",
-    "closeDate": "2026-12-15",
-    "allotmentDate": "2026-12-16",
-    "listingDate": "2026-12-18",
-    "priceBand": "169 to 178",
-    "cutOff": 178,
-    "lotRaw": 800,
-    "lotSize": "800 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "40,49,600 shares (agg. up to ₹72.08 Cr)",
-    "freshIssue": "38,45,600 shares (agg. up to ₹68.45 Cr)",
-    "listingAt": "BSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -8853,35 +8911,15 @@
         "prf": "4.26"
       }
     },
-    "valuation": {
-      "ronw": "37.58%",
-      "patMargin": "5.44%",
-      "ebitdaMargin": "9.29%",
-      "nav": "34.20",
-      "eps": "11.14",
-      "pe": "15.98"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "1.06%",
-        "shares": "40,800"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "25.09%",
-        "shares": "9,64,800"
-      },
-      {
-        "category": "Retail",
-        "percentage": "73.85%",
-        "shares": "28,40,000"
-      }
-    ],
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com"
+    "manualBasicInfo": false,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-10T16:02:32.634Z"
   }
 }

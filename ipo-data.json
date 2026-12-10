@@ -5548,7 +5548,7 @@
     "allotmentDate": "2026-12-09",
     "listingDate": "2026-12-11",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shree-balajee-tapes-packaging-ipo/3232/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://www.masserv.com/opt.asp",
     "registrarId": "MAS",
     "regName": "Mas Services Limited",
@@ -5678,7 +5678,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T04:16:09.781Z",
+    "lastUpdated": "2026-12-10T07:13:03.377Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

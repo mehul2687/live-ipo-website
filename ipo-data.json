@@ -4248,7 +4248,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-09T19:22:13.852Z",
+    "lastUpdated": "2026-12-10T04:01:13.231Z",
     "nseCode": "AJPACK",
     "isinCode": "INE0HTK01014",
     "mcScId": "PL12",
@@ -4421,7 +4421,7 @@
     "bseCode": "545033",
     "nseCode": "FOODLINK",
     "isinCode": "INE0PJD01021",
-    "lastUpdated": "2026-12-09T19:22:13.431Z",
+    "lastUpdated": "2026-12-10T04:01:12.916Z",
     "mcScId": "FFH",
     "listingPriceNse": 192,
     "listingPriceBse": 192.15,
@@ -4588,7 +4588,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-09T19:22:13.224Z",
+    "lastUpdated": "2026-12-10T04:01:12.880Z",
     "bseCode": "545038",
     "nseCode": "MATANGI",
     "isinCode": "INE1DHT01017",
@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-09T19:22:13.305Z",
+    "lastUpdated": "2026-12-10T04:01:12.853Z",
     "bseCode": "545045",
     "nseCode": "MONOMARK",
     "isinCode": "INE1WHW01011",
@@ -4929,7 +4929,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:13.788Z",
+    "lastUpdated": "2026-12-10T04:01:13.233Z",
     "mcScId": "ATI04",
     "listingPriceNse": 99.9,
     "about": "Incorporated on February 17, 2014, Airpro Technology India Limited is a technology-driven company engaged in the design, assembly, distribution and servicing of wired and wireless networking products and solutions. The Company operates as a brand owner, providing networking solutions for enterprises and institutions to establish and manage reliable, scalable and cost-effective connectivity infrastructure. The Company offers a range of networking products, including wireless access points, WLAN controllers, Ethernet switches, gateways, outdoor wireless solutions, 4G/5G Customer Premises Equipment (CPE) and industrial Power over Ethernet (PoE) switches. Its products cater to different deployment environments, including enterprise networks, campuses, industrial facilities and locations requiring wireless broadband connectivity.",
@@ -5097,7 +5097,8 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-09T19:22:15.538Z",
+    "lastUpdated": "2026-12-10T04:01:14.645Z",
+    "isinCode": "INE0Q8001010",
     "about": "Incorporated on March 18, 2023, Vishwas Refoils & Consumer Limited, is engaged in the processing, manufacturing, and packaging of edible oils. Its product range includes refined palmolein, sunflower, groundnut, cottonseed, corn, castor, soybean, and rice bran oils, along with filtered mustard oil and mild mustard oil. The company sells these products under its own brand, “Vishwas”, in various packaging formats, including pouches, bottles, jars, and tins. It also supplies edible oils in bulk to food processing businesses that require large quantities. Its products are used by households and businesses, including bakeries, snack manufacturers, hotels, restaurants, and caterers.",
     "valuation": {
       "eps": "2.98",
@@ -5168,10 +5169,9 @@
         "prf": "0.71"
       }
     },
-    "bseCode": "",
+    "bseCode": "545048",
     "nseCode": "",
-    "isinCode": "INE0Q8001010",
-    "mcScId": "",
+    "mcScId": "VRC",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-09T19:22:15.054Z",
+    "lastUpdated": "2026-12-10T04:01:13.523Z",
     "bseCode": "545046",
     "nseCode": "SWARA",
     "isinCode": "INE1CDT01026",
@@ -5508,7 +5508,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:15.091Z",
+    "lastUpdated": "2026-12-10T04:01:13.517Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5678,7 +5678,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:15.143Z",
+    "lastUpdated": "2026-12-10T04:01:13.574Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5779,8 +5779,9 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:15.498Z",
+    "lastUpdated": "2026-12-10T04:01:14.602Z",
     "gmp": "220",
+    "isinCode": "INE302V01026",
     "about": "Encube has been a key player in the domain of topical products since 1998. With 2 globally-recognised sites that manufacture products that includes one of India’s most recognised topical antibacterial brands with over fifty years of market presence, our track record is a clear representation of consistency and excellence.",
     "valuation": {
       "eps": "18.38",
@@ -5851,10 +5852,9 @@
         "prf": "280.30"
       }
     },
-    "bseCode": "",
+    "bseCode": "545047",
     "nseCode": "",
-    "isinCode": "INE302V01026",
-    "mcScId": "",
+    "mcScId": "EEL04",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "estPrice": "",
@@ -6020,7 +6020,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:16.693Z",
+    "lastUpdated": "2026-12-10T04:01:14.963Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6191,7 +6191,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:16.743Z",
+    "lastUpdated": "2026-12-10T04:01:14.966Z",
     "gmp": "32",
     "bseCode": "",
     "nseCode": "",
@@ -6362,7 +6362,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:16.632Z",
+    "lastUpdated": "2026-12-10T04:01:14.962Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6533,7 +6533,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:16.661Z",
+    "lastUpdated": "2026-12-10T04:01:14.964Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6560,7 +6560,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:16.919Z",
+    "lastUpdated": "2026-12-10T04:01:14.968Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6730,7 +6730,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "about": "Incorporated in September 2014, Cloud Interiors Limited is an interior fit-out solutions company specializing in the design, execution, and delivery of corporate and commercial interior spaces across India. The company provides end-to-end interior contracting services for offices, laboratories, hospitals, retail outlets, lounges, and other specialized environments.  The company offers comprehensive fit-out solutions including interior works, HVAC and mechanical installations, electrical systems, furniture, joinery, upholstery, and final finishing activities. It also operates an in-house manufacturing facility for customized furniture and upholstery, enabling better quality control, faster execution, and tailored client solutions.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:17.859Z",
+    "lastUpdated": "2026-12-10T04:01:15.227Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -7045,7 +7045,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:17.832Z",
+    "lastUpdated": "2026-12-10T04:01:15.237Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7216,7 +7216,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:18.081Z",
+    "lastUpdated": "2026-12-10T04:01:15.736Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7387,7 +7387,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:18.043Z",
+    "lastUpdated": "2026-12-10T04:01:15.228Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7558,7 +7558,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:18.188Z",
+    "lastUpdated": "2026-12-10T04:01:15.246Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7729,7 +7729,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:19.362Z",
+    "lastUpdated": "2026-12-10T04:01:16.001Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7899,7 +7899,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:19.526Z",
+    "lastUpdated": "2026-12-10T04:01:16.005Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7980,12 +7980,12 @@
       {
         "cat": "NII",
         "off": 1185600,
-        "app": 955200
+        "app": 691200
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 790400,
-        "app": 913200
+        "app": 649200
       },
       {
         "cat": "S-NII(₹2-10L)",
@@ -7995,7 +7995,7 @@
       {
         "cat": "Retail",
         "off": 2760000,
-        "app": 849600
+        "app": 854400
       },
       {
         "cat": "Employee",
@@ -8070,7 +8070,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:19.557Z",
+    "lastUpdated": "2026-12-10T04:01:16.035Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8238,7 +8238,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:19.379Z",
+    "lastUpdated": "2026-12-10T04:01:16.029Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8406,7 +8406,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:19.926Z",
+    "lastUpdated": "2026-12-10T04:01:15.998Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8574,7 +8574,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-09T19:22:21.064Z",
+    "lastUpdated": "2026-12-10T04:01:16.312Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

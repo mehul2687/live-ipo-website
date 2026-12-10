@@ -6044,7 +6044,6 @@
     "name": "Tmc Transformers (India) IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/tmc-transformers-india-ltd-logo.png",
     "type": "Mainboard",
-    "about": "Incorporated in February 2009, TMC Transformers (India) Limited is an Indian manufacturer of power and distribution transformers. The company designs, manufactures, and supplies transformers across various voltage categories to industries such as railways, renewable energy, metro rail, power utilities, industrial sectors, and electricity distribution companies.  Its product portfolio includes oil-filled transformers up to 160 MVA / 220 kV, dry-type transformers up to 20 MVA / 36 kV, and compact substations up to 3 MVA / 36 kV.  The company follows an integrated manufacturing model supported by in-house design, engineering, testing, and certification facilities. It is the only transformer manufacturer in India certified by RDSO for all transformer classes required for 2×25 kV traction substations. It is also among only two Indian manufacturers approved to manufacture 100 MVA / 220 kV Scott-connected traction transformers for Indian Railways. The company has also reported strong revenue growth and healthy gross profit margins compared with industry peers.",
     "priceBand": "611 to 642",
     "cutOff": 642,
     "lotRaw": 23,
@@ -6067,14 +6066,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "tmctransformers.ipo@in.mpms.m",
-    "valuation": {
-      "eps": "-ve",
-      "pe": "-ve",
-      "ronw": "62.28%",
-      "nav": "26.27",
-      "ebitdaMargin": "31.89%",
-      "patMargin": "22.94%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -6129,6 +6120,18 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-10T08:31:43.240Z",
+    "gmp": "32",
+    "about": "Incorporated in February 2009, TMC Transformers (India) Limited is an Indian manufacturer of power and distribution transformers. The company designs, manufactures, and supplies transformers across various voltage categories to industries such as railways, renewable energy, metro rail, power utilities, industrial sectors, and electricity distribution companies.  Its product portfolio includes oil-filled transformers up to 160 MVA / 220 kV, dry-type transformers up to 20 MVA / 36 kV, and compact substations up to 3 MVA / 36 kV.  The company follows an integrated manufacturing model supported by in-house design, engineering, testing, and certification facilities. It is the only transformer manufacturer in India certified by RDSO for all transformer classes required for 2×25 kV traction substations. It is also among only two Indian manufacturers approved to manufacture 100 MVA / 220 kV Scott-connected traction transformers for Indian Railways. The company has also reported strong revenue growth and healthy gross profit margins compared with industry peers.",
+    "valuation": {
+      "eps": "-ve",
+      "pe": "-ve",
+      "ronw": "62.28%",
+      "nav": "26.27",
+      "ebitdaMargin": "31.89%",
+      "patMargin": "22.94%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -6190,9 +6193,6 @@
         "prf": "-6.36"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:43.240Z",
-    "gmp": "32",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -6950,27 +6950,27 @@
       {
         "cat": "QIB",
         "off": 8783787,
-        "app": 12197350
+        "app": 25169555
       },
       {
         "cat": "NII",
         "off": 6587837,
-        "app": 808355
+        "app": 2021859
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 4391892,
-        "app": 403072
+        "app": 982555
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 2195945,
-        "app": 405283
+        "app": 1039304
       },
       {
         "cat": "Retail",
         "off": 15371621,
-        "app": 3412578
+        "app": 5287104
       },
       {
         "cat": "Employee",
@@ -7045,7 +7045,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:45.194Z",
+    "lastUpdated": "2026-12-10T11:40:51.710Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7121,32 +7121,32 @@
       {
         "cat": "QIB",
         "off": 1255200,
-        "app": 2968260
+        "app": 81761580
       },
       {
         "cat": "NII",
         "off": 941400,
-        "app": 99727200
+        "app": 214540440
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 627600,
-        "app": 76213380
+        "app": 169674000
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 313800,
-        "app": 23513820
+        "app": 44866440
       },
       {
         "cat": "Retail",
         "off": 2196600,
-        "app": 42653640
+        "app": 77771280
       },
       {
         "cat": "Employee",
         "off": 120000,
-        "app": 503040
+        "app": 647520
       },
       {
         "cat": "Shareholder",
@@ -7216,7 +7216,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:44.436Z",
+    "lastUpdated": "2026-12-10T11:55:52.105Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7292,27 +7292,27 @@
       {
         "cat": "QIB",
         "off": 6743998,
-        "app": 858984
+        "app": 6728568
       },
       {
         "cat": "NII",
         "off": 5057998,
-        "app": 165858
+        "app": 216132
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 3371999,
-        "app": 106428
+        "app": 143388
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1685999,
-        "app": 59430
+        "app": 72744
       },
       {
         "cat": "Retail",
         "off": 11801996,
-        "app": 582666
+        "app": 662928
       },
       {
         "cat": "Employee",
@@ -7387,7 +7387,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:45.108Z",
+    "lastUpdated": "2026-12-10T11:35:51.071Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7468,27 +7468,27 @@
       {
         "cat": "NII",
         "off": 17123646,
-        "app": 1413005
+        "app": 2493315
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 11415764,
-        "app": 799710
+        "app": 1656575
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 5707882,
-        "app": 613295
+        "app": 836740
       },
       {
         "cat": "Retail",
         "off": 39955174,
-        "app": 4201525
+        "app": 5008480
       },
       {
         "cat": "Employee",
         "off": 847458,
-        "app": 212520
+        "app": 253920
       },
       {
         "cat": "Shareholder",
@@ -7558,7 +7558,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:45.311Z",
+    "lastUpdated": "2026-12-10T11:35:51.030Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7634,27 +7634,27 @@
       {
         "cat": "QIB",
         "off": 1197000,
-        "app": 1560000
+        "app": 2160000
       },
       {
         "cat": "NII",
         "off": 918000,
-        "app": 2892000
+        "app": 6576000
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 612000,
-        "app": 2442000
+        "app": 5190000
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 306000,
-        "app": 450000
+        "app": 1386000
       },
       {
         "cat": "Retail",
         "off": 2112000,
-        "app": 3312000
+        "app": 7284000
       },
       {
         "cat": "Employee",
@@ -7729,7 +7729,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:46.232Z",
+    "lastUpdated": "2026-12-10T11:40:51.719Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7809,7 +7809,7 @@
       {
         "cat": "NII",
         "off": 1625600,
-        "app": 43200
+        "app": 91200
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -7824,7 +7824,7 @@
       {
         "cat": "Retail",
         "off": 1632000,
-        "app": 380800
+        "app": 681600
       },
       {
         "cat": "Employee",
@@ -7899,7 +7899,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:45.964Z",
+    "lastUpdated": "2026-12-10T11:30:52.262Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7975,27 +7975,27 @@
       {
         "cat": "QIB",
         "off": 394800,
-        "app": 328800
+        "app": 800400
       },
       {
         "cat": "NII",
         "off": 1185600,
-        "app": 890400
+        "app": 1140000
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 790400,
-        "app": 777600
+        "app": 990000
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 395200,
-        "app": 112800
+        "app": 150000
       },
       {
         "cat": "Retail",
         "off": 2760000,
-        "app": 1015200
+        "app": 1108800
       },
       {
         "cat": "Employee",
@@ -8070,7 +8070,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:46.279Z",
+    "lastUpdated": "2026-12-10T11:35:51.069Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8314,32 +8314,32 @@
       {
         "cat": "QIB",
         "off": 15651497,
-        "app": 6131044
+        "app": 16480978
       },
       {
         "cat": "NII",
         "off": 11852457,
-        "app": 57270
+        "app": 159775
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 7901638,
-        "app": 5644
+        "app": 61918
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 3950819,
-        "app": 51626
+        "app": 97857
       },
       {
         "cat": "Retail",
         "off": 27655732,
-        "app": 788251
+        "app": 1028287
       },
       {
         "cat": "Employee",
         "off": 246914,
-        "app": 142428
+        "app": 206753
       },
       {
         "cat": "Shareholder",
@@ -8409,7 +8409,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:46.287Z",
+    "lastUpdated": "2026-12-10T11:40:51.708Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8485,27 +8485,27 @@
       {
         "cat": "QIB",
         "off": 4835002,
-        "app": 1470
+        "app": 312340
       },
       {
         "cat": "NII",
         "off": 3437203,
-        "app": 1012305
+        "app": 2221065
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2291469,
-        "app": 472185
+        "app": 1233785
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1145734,
-        "app": 540120
+        "app": 987280
       },
       {
         "cat": "Retail",
         "off": 8020140,
-        "app": 2605680
+        "app": 4083310
       },
       {
         "cat": "Employee",
@@ -8580,7 +8580,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:46.969Z",
+    "lastUpdated": "2026-12-10T11:40:51.710Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8598,5 +8598,17 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "ATD288": {
+    "id": "ATD288",
+    "name": "Atomberg Technologies IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/atomberg-technologies-ipo/3227/",
+    "type": "Mainboard",
+    "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
+    "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
+    "manualBasicInfo": true,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-10T15:54:54.678Z"
   }
 }

@@ -6215,7 +6215,6 @@
     "name": "Gujarat Victory Forging IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/gvfl-logo.png",
     "type": "Mainboard",
-    "about": "Incorporated in September 1990, Gujarat Victory Forgings Limited manufactures non-ferrous metal products through the processing and recycling of metal scrap.  The company's product portfolio includes high-purity copper cathodes (99.96%- 99.99% copper) and copper-related products, such as tubes, pipes, ingots, busbars, rods, and master alloys (copper arsenic, phosphorus, nickel, chromium zirconium, and silicon alloys). These products are used in various industries, including power infrastructure, electric vehicles, construction, renewable energy, and storage.  The company has three manufacturing units, out of which one is located in Panchmahals, Gujarat, and the other two are situated in Vadodara, Gujurat.",
     "priceBand": "142 to 152",
     "cutOff": 152,
     "lotRaw": 98,
@@ -6238,14 +6237,6 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "gvfl.ipo@kfintech.com",
-    "valuation": {
-      "eps": "8.23",
-      "pe": "18.47",
-      "ronw": "37.19%",
-      "nav": "19.90",
-      "ebitdaMargin": "6.77%",
-      "patMargin": "6.11%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -6300,6 +6291,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-10T08:31:43.891Z",
+    "about": "Incorporated in September 1990, Gujarat Victory Forgings Limited manufactures non-ferrous metal products through the processing and recycling of metal scrap.  The company's product portfolio includes high-purity copper cathodes (99.96%- 99.99% copper) and copper-related products, such as tubes, pipes, ingots, busbars, rods, and master alloys (copper arsenic, phosphorus, nickel, chromium zirconium, and silicon alloys). These products are used in various industries, including power infrastructure, electric vehicles, construction, renewable energy, and storage.  The company has three manufacturing units, out of which one is located in Panchmahals, Gujarat, and the other two are situated in Vadodara, Gujurat.",
+    "valuation": {
+      "eps": "8.23",
+      "pe": "18.47",
+      "ronw": "37.19%",
+      "nav": "19.90",
+      "ebitdaMargin": "6.77%",
+      "patMargin": "6.11%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -6361,8 +6363,6 @@
         "prf": "15.22"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:43.891Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7582,7 +7582,6 @@
     "name": "Mother Agri Food IPO Details",
     "logo": "https://motheragrifood.com/wp-content/uploads/2024/08/main-logo.png",
     "type": "SME",
-    "about": "We at MOTHER AGRI FOOD LIMITED truly believe in customer satisfaction and believe that success of any organization customer are responsible. We have very experience worker and staff which help us to maintain quality of the product and also help as to export the product to the customer in committed time.We believe in making strong relationship with our customer.  We have latest communication system which help us to give regular updates to our customers. Each and every product before exporting to the customer goes for quality check at different parameters so that the customer get best quality product. MOTHER AGRI FOOD LIMITED knows their responsibility to the customer.",
     "priceBand": "40 to 42",
     "cutOff": 42,
     "lotRaw": 3000,
@@ -7605,14 +7604,6 @@
     "regWeb": "purvashare.com",
     "regMobile": "022-41343255",
     "regEmail": "newissue@purvashare.com",
-    "valuation": {
-      "eps": "4.24",
-      "pe": "9.91",
-      "ronw": "30.19%",
-      "nav": "15.99",
-      "ebitdaMargin": "7.21%",
-      "patMargin": "4.61%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -7667,6 +7658,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-10T11:40:51.719Z",
+    "about": "We at MOTHER AGRI FOOD LIMITED truly believe in customer satisfaction and believe that success of any organization customer are responsible. We have very experience worker and staff which help us to maintain quality of the product and also help as to export the product to the customer in committed time.We believe in making strong relationship with our customer.  We have latest communication system which help us to give regular updates to our customers. Each and every product before exporting to the customer goes for quality check at different parameters so that the customer get best quality product. MOTHER AGRI FOOD LIMITED knows their responsibility to the customer.",
+    "valuation": {
+      "eps": "4.24",
+      "pe": "9.91",
+      "ronw": "30.19%",
+      "nav": "15.99",
+      "ebitdaMargin": "7.21%",
+      "patMargin": "4.61%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -7728,8 +7730,6 @@
         "prf": "2.23"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:40:51.719Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8925,14 +8925,64 @@
   "MTV447": {
     "id": "MTV447",
     "name": "Meta Tech Ventures IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
-    "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/meta-techventure-logo.png",
+    "type": "Mainboard",
     "about": "Meta Tech Ventures Ltd is a next-generation technology company operating in the EdTech and SaaS Tech sectors. It is a recognized Meta Tech Partner (parent company of Facebook, Instagram, and WhatsApp) and a Google RBM Partner. The company owns the brand \"Study At Home\" in the EdTech space and \"LeminAi\" in the SaaS Tech space and is actively expanding its presence in the AI technology domain.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T16:04:03.090Z",
-    "manualLockAll": false,
+    "priceBand": "77",
+    "cutOff": 77,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "21,00,800 shares (agg. up to ₹16.18 Cr)",
+    "freshIssue": "15,76,000 shares (agg. up to ₹12.14 Cr)",
+    "ofs": "4,19,200 shares of ₹10 (agg. up to ₹3.23 Cr)",
+    "listingAt": "BSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "metatech.ipo@kfintech.com",
+    "valuation": {
+      "eps": "6.83",
+      "pe": "11.27",
+      "ronw": "38.34%",
+      "nav": "17.31",
+      "ebitdaMargin": "46.31%",
+      "patMargin": "27.55%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "49.96%",
+        "shares": "9,96,800"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50.04%",
+        "shares": "9,98,400"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -8970,19 +9020,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-15",
-    "closeDate": "2026-12-17",
-    "allotmentDate": "2026-12-18",
-    "listingDate": "2026-12-22",
-    "priceBand": "77",
-    "cutOff": 77,
-    "lotRaw": 1600,
-    "lotSize": "1600 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "21,00,800 shares (agg. up to ₹16.18 Cr)",
-    "freshIssue": "15,76,000 shares (agg. up to ₹12.14 Cr)",
-    "ofs": "4,19,200 shares of ₹10 (agg. up to ₹3.23 Cr)",
-    "listingAt": "BSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -9027,34 +9081,15 @@
         "prf": "1.36"
       }
     },
-    "valuation": {
-      "ronw": "38.34%",
-      "patMargin": "27.55%",
-      "ebitdaMargin": "46.31%",
-      "nav": "17.31",
-      "eps": "6.83",
-      "pe": "11.27"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "0%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "49.96%",
-        "shares": "9,96,800"
-      },
-      {
-        "category": "Retail",
-        "percentage": "50.04%",
-        "shares": "9,98,400"
-      }
-    ],
-    "registrarId": "KFIN",
-    "regName": "Kfin Technologies Private Limited",
-    "regWeb": "kfintech.com",
-    "regMobile": "040-79615565",
-    "regEmail": "metatech.ipo@kfintech.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-10T16:04:50.740Z"
   }
 }

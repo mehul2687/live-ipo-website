@@ -5532,7 +5532,6 @@
     "name": "Shree Balajee Tapes Packaging IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/shree-balajee-tapes-packaging-logo.jpg",
     "type": "SME",
-    "about": "Test",
     "priceBand": "114",
     "cutOff": 114,
     "lotRaw": 1200,
@@ -5555,14 +5554,6 @@
     "regWeb": "masserv.com",
     "regMobile": "011-2638728182",
     "regEmail": "info@masserv.com",
-    "valuation": {
-      "eps": "2.36",
-      "pe": "48.31",
-      "ronw": "51.57%",
-      "nav": "16.95",
-      "ebitdaMargin": "28.00%",
-      "patMargin": "19.95%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -5616,6 +5607,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-10T08:31:42.779Z",
+    "about": "Test",
+    "valuation": {
+      "eps": "2.36",
+      "pe": "48.31",
+      "ronw": "51.57%",
+      "nav": "16.95",
+      "ebitdaMargin": "28.00%",
+      "patMargin": "19.95%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -5677,8 +5679,6 @@
         "prf": "2.01"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:42.779Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -5873,7 +5873,6 @@
     "name": "Travelstack Tech IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/travelplus-ipo-logo.jpg",
     "type": "Mainboard",
-    "about": "Travelstack Tech Ltd is a technology-driven company focused on developing digital solutions for the travel and tourism industry. The company aims to streamline and modernize travel management operations through innovative, scalable, user-friendly technology platforms that help travel businesses operate more efficiently.  The company offers software products and technology-enabled services that facilitate booking management, travel inventory distribution, and customer engagement. Its solutions help travel agencies, tour operators, and corporate travel enterprises optimize operations, improve service delivery, and enhance the overall travel experience.",
     "priceBand": "166 to 175",
     "cutOff": 175,
     "lotRaw": 85,
@@ -5896,14 +5895,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "travelstacktech.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "0.75",
-      "pe": "233.33",
-      "ronw": "26.63%",
-      "nav": "13.16",
-      "ebitdaMargin": "3.19%",
-      "patMargin": "4.46%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -5958,6 +5949,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-10T08:31:44.208Z",
+    "about": "Travelstack Tech Ltd is a technology-driven company focused on developing digital solutions for the travel and tourism industry. The company aims to streamline and modernize travel management operations through innovative, scalable, user-friendly technology platforms that help travel businesses operate more efficiently.  The company offers software products and technology-enabled services that facilitate booking management, travel inventory distribution, and customer engagement. Its solutions help travel agencies, tour operators, and corporate travel enterprises optimize operations, improve service delivery, and enhance the overall travel experience.",
+    "valuation": {
+      "eps": "0.75",
+      "pe": "233.33",
+      "ronw": "26.63%",
+      "nav": "13.16",
+      "ebitdaMargin": "3.19%",
+      "patMargin": "4.46%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -6019,8 +6021,6 @@
         "prf": "2.97"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:44.208Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8607,7 +8607,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T15:55:14.100Z",
+    "lastUpdated": "2026-12-10T15:56:33.393Z",
     "manualLockAll": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
@@ -8705,11 +8705,12 @@
       }
     },
     "valuation": {
-      "ronw": "-67.05%",
-      "ebitdaMargin": "-2.87%",
-      "nav": "5.21",
       "eps": "-ve",
-      "pe": "-ve"
+      "pe": "-ve",
+      "ronw": "-67.05%",
+      "nav": "5.21",
+      "ebitdaMargin": "-2.87%",
+      "patMargin": "-"
     },
     "reservation": [
       {
@@ -8729,6 +8730,35 @@
     "regName": "MUFG Intime India Private Limited",
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
-    "regEmail": "ipo.team@in.mpms.mufg.com"
+    "regEmail": "ipo.team@in.mpms.mufg.com",
+    "empDiscount": "Nil",
+    "isAllotmentOut": false,
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ]
+  },
+  "GND886": {
+    "id": "GND886",
+    "name": "Govindah Nutrition IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/govindah-nutrition-ipo/2744/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-10T16:00:48.042Z"
   }
 }

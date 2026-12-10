@@ -8767,19 +8767,10 @@
     "freshIssue": "38,45,600 shares (agg. up to ₹68.45 Cr)",
     "ofs": "N/A",
     "listingAt": "BSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-11",
     "closeDate": "2026-12-15",
     "allotmentDate": "2026-12-16",
     "listingDate": "2026-12-18",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/govindah-nutrition-ipo/2744/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -8911,6 +8902,16 @@
         "prf": "4.26"
       }
     },
+    "lastUpdated": "2026-12-10T16:02:32.634Z",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualBasicInfo": false,
     "manualDates": false,
     "manualIssueInfo": false,
@@ -8919,7 +8920,18 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
+    "manualLockAll": false
+  },
+  "MTV447": {
+    "id": "MTV447",
+    "name": "Meta Tech Ventures IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
+    "type": "Mainboard",
+    "logo": "https://www.chittorgarh.net/images/ipo/meta-techventure-logo.png",
+    "about": "Meta Tech Ventures Ltd is a next-generation technology company operating in the EdTech and SaaS Tech sectors. It is a recognized Meta Tech Partner (parent company of Facebook, Instagram, and WhatsApp) and a Google RBM Partner. The company owns the brand \"Study At Home\" in the EdTech space and \"LeminAi\" in the SaaS Tech space and is actively expanding its presence in the AI technology domain.",
+    "manualBasicInfo": true,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-10T16:02:32.634Z"
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-10T16:03:44.124Z"
   }
 }

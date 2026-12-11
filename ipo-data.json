@@ -6401,7 +6401,7 @@
     "allotmentDate": "2026-12-10",
     "listingDate": "2026-12-14",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shreyas-fabtech-ipo/2466/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -6463,7 +6463,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T02:30:31.941Z",
+    "lastUpdated": "2026-12-11T03:37:52.367Z",
     "about": "Incorporated in 2022, Shreyas Fabtech is an engineering company that manufactures precision-engineered metal components across industrial and infrastructure applications. Its product offerings include Hot Dip Galvanized components, Sub-assemblies components, Aluminium Extrusion Parts, Structural Fabrication parts, Deep Draw Components for Pneumatic Actuators and Panel Mounting Bracket. It also supplies fabricated parts and press parts like Telecommunication parts, diesel engine parts, diesel engine brackets, Weighbridges, etc. Its products cater to various industries, such as telecommunications, diesel engines, and infrastructure.",
     "valuation": {
       "eps": "4.90",

@@ -5443,6 +5443,8 @@
     "nseCode": "INTEGRIS",
     "isinCode": "INE05GT01023",
     "mcScId": "IML03",
+    "listingPriceNse": 480,
+    "listingPriceBse": 475,
     "about": "Integris Medtech is a diversified India-based global medical products and laboratory solutions company with expertise in developing, manufacturing, commercialising and selling a broad and integrated portfolio of medical devices and solutions",
     "valuation": {
       "eps": "14.51",
@@ -5513,8 +5515,6 @@
         "prf": "43.90"
       }
     },
-    "listingPriceNse": 480,
-    "listingPriceBse": 475,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -5612,6 +5612,7 @@
     "nseCode": "SBTAPES",
     "isinCode": "INE2HP701016",
     "mcScId": "SBTPL",
+    "listingPriceNse": 114,
     "about": "Test",
     "valuation": {
       "eps": "2.36",
@@ -5683,7 +5684,6 @@
       }
     },
     "bseCode": "",
-    "listingPriceNse": 114,
     "listingPriceBse": null,
     "gmp": "",
     "estPrice": "",
@@ -5955,6 +5955,8 @@
     "nseCode": "TRAVELPLUS",
     "isinCode": "INE077301021",
     "mcScId": "TTL05",
+    "listingPriceNse": 173.9,
+    "listingPriceBse": 175.05,
     "about": "Travelstack Tech Ltd is a technology-driven company focused on developing digital solutions for the travel and tourism industry. The company aims to streamline and modernize travel management operations through innovative, scalable, user-friendly technology platforms that help travel businesses operate more efficiently.  The company offers software products and technology-enabled services that facilitate booking management, travel inventory distribution, and customer engagement. Its solutions help travel agencies, tour operators, and corporate travel enterprises optimize operations, improve service delivery, and enhance the overall travel experience.",
     "valuation": {
       "eps": "0.75",
@@ -6025,8 +6027,6 @@
         "prf": "2.97"
       }
     },
-    "listingPriceNse": 173.9,
-    "listingPriceBse": 175.05,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -6127,6 +6127,8 @@
     "nseCode": "TMCINDIA",
     "isinCode": "INE1EKW01013",
     "mcScId": "TTI02",
+    "listingPriceNse": 700,
+    "listingPriceBse": 685.1,
     "about": "Incorporated in February 2009, TMC Transformers (India) Limited is an Indian manufacturer of power and distribution transformers. The company designs, manufactures, and supplies transformers across various voltage categories to industries such as railways, renewable energy, metro rail, power utilities, industrial sectors, and electricity distribution companies.  Its product portfolio includes oil-filled transformers up to 160 MVA / 220 kV, dry-type transformers up to 20 MVA / 36 kV, and compact substations up to 3 MVA / 36 kV.  The company follows an integrated manufacturing model supported by in-house design, engineering, testing, and certification facilities. It is the only transformer manufacturer in India certified by RDSO for all transformer classes required for 2×25 kV traction substations. It is also among only two Indian manufacturers approved to manufacture 100 MVA / 220 kV Scott-connected traction transformers for Indian Railways. The company has also reported strong revenue growth and healthy gross profit margins compared with industry peers.",
     "valuation": {
       "eps": "-ve",
@@ -6197,8 +6199,6 @@
         "prf": "-6.36"
       }
     },
-    "listingPriceNse": 700,
-    "listingPriceBse": 685.1,
     "estPrice": "",
     "bookProfit": "",
     "manualDates": false,
@@ -7069,7 +7069,6 @@
     "name": "Mehta Hitech Industries IPO Details",
     "logo": "https://scontent.famd16-1.fna.fbcdn.net/v/t39.30808-1/541146166_1615712376511313_2912524841351949684_n.jpg?stp=c261.261.1034.1034a_dst-jpg_tt6&cstp=mx1034x1034&ctp=s200x200&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=wS5YwbObNukQ7kNvwGDuOSF&_nc_oc=AdpT2CguEoKV5ONf8lVfKSQ4eDTno6fSh9ngWuD6c4CozgRyrX3DbLdbKdr2pTTDeZ4&_nc_zt=24&_nc_ht=scontent.famd16-1.fna&_nc_gid=p5iw_8Klq-NvqHRjy6ikKA&_nc_ss=7b389&oh=00_AQUb0RNeDGCUYFphiXVVkfmdRjSOoncD_tqT8GmtovEgkg&oe=6B1BD422",
     "type": "Mainboard",
-    "about": "Established in 2000, Mehta Hitech Industries Limited, formerly known as Mehta Cad Cam Systems Pvt. Ltd., has been a manufacturer of CNC Routers, CO2 Machines, Fiber Laser Machines, and Digital Printing Machines. With over 25 years of industry expertise, we have expanded our reach globally, serving clients with a growing international footprint. Headquartered in Ahmedabad, Gujarat, India, our state-of-the-art facilities are a testament to our dedication to innovation and quality.  As an ISO 9001:2005 certified company, we are committed to the highest standards of quality and operational excellence. At Mehta Hitech Industries, we do more than just manufacturing cutting-edge machines. We pioneer new applications, educate our customers, and provide complete solutions to drive business growth. Our comprehensive product range includes CO2 Laser Machines, Fiber Laser Machines, CNC Routers, and Digital Printers, all built with high-quality components sourced from globally renowned brands.",
     "priceBand": "225 to 240",
     "cutOff": 240,
     "lotRaw": 60,
@@ -7085,21 +7084,13 @@
     "allotmentDate": "2026-12-11",
     "listingDate": "2026-12-15",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/mehta-hitech-ipo/2833/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
     "registrarId": "KFIN",
     "regName": "Kfin Technologies Private Limited",
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "mehta.ipo@kfintech.com",
-    "valuation": {
-      "eps": "7.18",
-      "pe": "33.43",
-      "ronw": "17.36%",
-      "nav": "39.07",
-      "ebitdaMargin": "6.04%",
-      "patMargin": "3.64%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -7154,6 +7145,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-11T15:08:30.059Z",
+    "about": "Established in 2000, Mehta Hitech Industries Limited, formerly known as Mehta Cad Cam Systems Pvt. Ltd., has been a manufacturer of CNC Routers, CO2 Machines, Fiber Laser Machines, and Digital Printing Machines. With over 25 years of industry expertise, we have expanded our reach globally, serving clients with a growing international footprint. Headquartered in Ahmedabad, Gujarat, India, our state-of-the-art facilities are a testament to our dedication to innovation and quality.  As an ISO 9001:2005 certified company, we are committed to the highest standards of quality and operational excellence. At Mehta Hitech Industries, we do more than just manufacturing cutting-edge machines. We pioneer new applications, educate our customers, and provide complete solutions to drive business growth. Our comprehensive product range includes CO2 Laser Machines, Fiber Laser Machines, CNC Routers, and Digital Printers, all built with high-quality components sourced from globally renowned brands.",
+    "valuation": {
+      "eps": "7.18",
+      "pe": "33.43",
+      "ronw": "17.36%",
+      "nav": "39.07",
+      "ebitdaMargin": "6.04%",
+      "patMargin": "3.64%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -7215,8 +7217,6 @@
         "prf": "4.32"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:15.913Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7292,27 +7292,27 @@
       {
         "cat": "QIB",
         "off": 6743998,
-        "app": 6728568
+        "app": 21122010
       },
       {
         "cat": "NII",
         "off": 5057998,
-        "app": 216132
+        "app": 2793714
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 3371999,
-        "app": 143388
+        "app": 2342928
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1685999,
-        "app": 72744
+        "app": 450786
       },
       {
         "cat": "Retail",
         "off": 11801996,
-        "app": 662928
+        "app": 2025744
       },
       {
         "cat": "Employee",
@@ -7387,7 +7387,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:15.984Z",
+    "lastUpdated": "2026-12-11T11:50:52.107Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7463,32 +7463,32 @@
       {
         "cat": "QIB",
         "off": 22502257,
-        "app": 49308435
+        "app": 293651580
       },
       {
         "cat": "NII",
         "off": 17123646,
-        "app": 2493315
+        "app": 31169255
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 11415764,
-        "app": 1656575
+        "app": 21547205
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 5707882,
-        "app": 836740
+        "app": 9622050
       },
       {
         "cat": "Retail",
         "off": 39955174,
-        "app": 5008480
+        "app": 36398075
       },
       {
         "cat": "Employee",
         "off": 847458,
-        "app": 253920
+        "app": 880555
       },
       {
         "cat": "Shareholder",
@@ -7558,7 +7558,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:16.077Z",
+    "lastUpdated": "2026-12-11T11:50:55.463Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7809,7 +7809,7 @@
       {
         "cat": "NII",
         "off": 1625600,
-        "app": 91200
+        "app": 556800
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -7824,7 +7824,7 @@
       {
         "cat": "Retail",
         "off": 1632000,
-        "app": 681600
+        "app": 4144000
       },
       {
         "cat": "Employee",
@@ -7899,7 +7899,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:17.248Z",
+    "lastUpdated": "2026-12-11T11:50:53.454Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7975,27 +7975,27 @@
       {
         "cat": "QIB",
         "off": 394800,
-        "app": 800400
+        "app": 1790400
       },
       {
         "cat": "NII",
         "off": 1185600,
-        "app": 1140000
+        "app": 1239600
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 790400,
-        "app": 990000
+        "app": 1066800
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 395200,
-        "app": 150000
+        "app": 172800
       },
       {
         "cat": "Retail",
         "off": 2760000,
-        "app": 1123200
+        "app": 1629600
       },
       {
         "cat": "Employee",
@@ -8070,7 +8070,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:17.230Z",
+    "lastUpdated": "2026-12-11T11:45:58.421Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8142,33 +8142,33 @@
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 772846153,
+        "app": 423804751
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 386423076,
+        "app": 57430930
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 257615384,
+        "app": 42450001
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 128807692,
+        "app": 14980929
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 257615384,
+        "app": 133055047
       },
       {
         "cat": "Employee",
-        "off": 0,
-        "app": 0
+        "off": 833333,
+        "app": 2779883
       },
       {
         "cat": "Shareholder",
@@ -8238,7 +8238,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:16.647Z",
+    "lastUpdated": "2026-12-11T11:50:53.454Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8314,32 +8314,32 @@
       {
         "cat": "QIB",
         "off": 15651497,
-        "app": 16480978
+        "app": 18715587
       },
       {
         "cat": "NII",
         "off": 11852457,
-        "app": 159775
+        "app": 643167
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 7901638,
-        "app": 61918
+        "app": 435335
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 3950819,
-        "app": 97857
+        "app": 207832
       },
       {
         "cat": "Retail",
         "off": 27655732,
-        "app": 1028287
+        "app": 1866172
       },
       {
         "cat": "Employee",
         "off": 246914,
-        "app": 206753
+        "app": 280872
       },
       {
         "cat": "Shareholder",
@@ -8409,7 +8409,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:16.920Z",
+    "lastUpdated": "2026-12-11T11:40:52.155Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8485,27 +8485,27 @@
       {
         "cat": "QIB",
         "off": 4835002,
-        "app": 312340
+        "app": 354690
       },
       {
         "cat": "NII",
         "off": 3437203,
-        "app": 2221065
+        "app": 9710540
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2291469,
-        "app": 1233785
+        "app": 5454785
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1145734,
-        "app": 987280
+        "app": 4255755
       },
       {
         "cat": "Retail",
         "off": 8020140,
-        "app": 4083310
+        "app": 15791440
       },
       {
         "cat": "Employee",
@@ -8580,7 +8580,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:17.120Z",
+    "lastUpdated": "2026-12-11T11:40:52.200Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8607,38 +8607,38 @@
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:17.576Z",
+    "lastUpdated": "2026-12-11T12:00:51.547Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 21301913,
+        "app": 20636666
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 15652686,
+        "app": 42906570
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 10435124,
+        "app": 22588150
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 5217562,
+        "app": 20318420
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 10435124,
+        "app": 51559274
       },
       {
         "cat": "Employee",
-        "off": 0,
-        "app": 0
+        "off": 338983,
+        "app": 357422
       },
       {
         "cat": "Shareholder",
@@ -8807,28 +8807,28 @@
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 40800,
+        "app": 117600
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 964800,
+        "app": 980000
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 643200,
+        "app": 678400
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 321600,
+        "app": 301600
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 2840000,
+        "app": 51200
       },
       {
         "cat": "Employee",
@@ -8902,7 +8902,7 @@
         "prf": "4.26"
       }
     },
-    "lastUpdated": "2026-12-11T04:16:17.957Z",
+    "lastUpdated": "2026-12-11T11:50:52.107Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

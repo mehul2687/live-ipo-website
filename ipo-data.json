@@ -4248,7 +4248,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-11T04:16:07.311Z",
+    "lastUpdated": "2026-12-11T19:18:01.899Z",
     "nseCode": "AJPACK",
     "isinCode": "INE0HTK01014",
     "mcScId": "PL12",
@@ -4588,7 +4588,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-11T04:16:07.273Z",
+    "lastUpdated": "2026-12-11T19:18:02.009Z",
     "bseCode": "545038",
     "nseCode": "MATANGI",
     "isinCode": "INE1DHT01017",
@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-11T04:16:07.336Z",
+    "lastUpdated": "2026-12-11T19:18:02.092Z",
     "bseCode": "545045",
     "nseCode": "MONOMARK",
     "isinCode": "INE1WHW01011",
@@ -5097,7 +5097,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-11T04:16:07.979Z",
+    "lastUpdated": "2026-12-11T19:18:02.193Z",
     "isinCode": "INE0Q8001010",
     "bseCode": "545048",
     "mcScId": "VRC",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-11T04:16:08.977Z",
+    "lastUpdated": "2026-12-11T19:18:01.891Z",
     "bseCode": "545046",
     "nseCode": "SWARA",
     "isinCode": "INE1CDT01026",
@@ -5387,7 +5387,7 @@
       {
         "category": "QIB",
         "percentage": "75.00%",
-        "shares": "1,76,41,691"
+        "shares": "1,76,41,692"
       },
       {
         "category": "NII (HNI)",
@@ -5438,7 +5438,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:09.609Z",
+    "lastUpdated": "2026-12-11T19:18:03.355Z",
     "bseCode": "545050",
     "nseCode": "INTEGRIS",
     "isinCode": "INE05GT01023",
@@ -5608,7 +5608,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:09.409Z",
+    "lastUpdated": "2026-12-11T19:18:03.698Z",
     "nseCode": "SBTAPES",
     "isinCode": "INE2HP701016",
     "mcScId": "SBTPL",
@@ -5779,7 +5779,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:11.803Z",
+    "lastUpdated": "2026-12-11T19:18:03.367Z",
     "gmp": "220",
     "isinCode": "INE302V01026",
     "bseCode": "545047",
@@ -5879,9 +5879,9 @@
     "lotSize": "85 Shares",
     "faceValue": "₹1 per share",
     "empDiscount": "Nil",
-    "totalSize": "3,78,65,807 shares (agg. up to ₹662.65 Cr)",
-    "freshIssue": "1,14,28,571 shares (agg. up to ₹200.00 Cr)",
-    "ofs": "2,64,37,236 shares of ₹1 (agg. up to ₹462.65 Cr)",
+    "totalSize": "3,69,35,308 shares (agg. up to ₹646.37 Cr)",
+    "freshIssue": "1,13,54,706 shares (agg. up to ₹198.71 Cr)",
+    "ofs": "2,55,80,602 shares of ₹1 (agg. up to ₹447.66 Cr)",
     "listingAt": "BSE, NSE",
     "openDate": "2026-12-04",
     "closeDate": "2026-12-08",
@@ -5899,17 +5899,17 @@
       {
         "category": "QIB",
         "percentage": "75.00%",
-        "shares": "2,83,99,356"
+        "shares": "2,77,56,880"
       },
       {
         "category": "NII (HNI)",
         "percentage": "15.00%",
-        "shares": "56,79,871"
+        "shares": "55,51,375"
       },
       {
         "category": "Retail",
         "percentage": "10.00%",
-        "shares": "37,86,581"
+        "shares": "37,00,918"
       }
     ],
     "subShares": [
@@ -5950,7 +5950,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:09.088Z",
+    "lastUpdated": "2026-12-11T19:18:03.461Z",
     "bseCode": "545051",
     "nseCode": "TRAVELPLUS",
     "isinCode": "INE077301021",
@@ -6121,7 +6121,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:13.555Z",
+    "lastUpdated": "2026-12-11T19:18:03.434Z",
     "gmp": "32",
     "bseCode": "545049",
     "nseCode": "TMCINDIA",
@@ -6292,7 +6292,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:14.576Z",
+    "lastUpdated": "2026-12-11T19:18:04.231Z",
     "about": "Incorporated in September 1990, Gujarat Victory Forgings Limited manufactures non-ferrous metal products through the processing and recycling of metal scrap.  The company's product portfolio includes high-purity copper cathodes (99.96%- 99.99% copper) and copper-related products, such as tubes, pipes, ingots, busbars, rods, and master alloys (copper arsenic, phosphorus, nickel, chromium zirconium, and silicon alloys). These products are used in various industries, including power infrastructure, electric vehicles, construction, renewable energy, and storage.  The company has three manufacturing units, out of which one is located in Panchmahals, Gujarat, and the other two are situated in Vadodara, Gujurat.",
     "valuation": {
       "eps": "8.23",
@@ -6363,9 +6363,9 @@
         "prf": "15.22"
       }
     },
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
+    "bseCode": "545052",
+    "nseCode": "GUJVICTORY",
+    "isinCode": "INE2CH301028",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -6463,7 +6463,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:12.764Z",
+    "lastUpdated": "2026-12-11T19:18:04.207Z",
     "about": "Incorporated in 2022, Shreyas Fabtech is an engineering company that manufactures precision-engineered metal components across industrial and infrastructure applications. Its product offerings include Hot Dip Galvanized components, Sub-assemblies components, Aluminium Extrusion Parts, Structural Fabrication parts, Deep Draw Components for Pneumatic Actuators and Panel Mounting Bracket. It also supplies fabricated parts and press parts like Telecommunication parts, diesel engine parts, diesel engine brackets, Weighbridges, etc. Its products cater to various industries, such as telecommunications, diesel engines, and infrastructure.",
     "valuation": {
       "eps": "4.90",
@@ -6535,8 +6535,8 @@
       }
     },
     "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
+    "nseCode": "SFABTECH",
+    "isinCode": "INE0QB701013",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -6559,7 +6559,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:14.902Z",
+    "lastUpdated": "2026-12-11T19:18:05.179Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6705,8 +6705,8 @@
       }
     ],
     "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
+    "nseCode": "YOGIRAJ",
+    "isinCode": "INE22RC01013",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -6729,7 +6729,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:12.534Z",
+    "lastUpdated": "2026-12-11T19:18:04.999Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -6875,9 +6875,9 @@
         "app": 0
       }
     ],
-    "bseCode": "",
+    "bseCode": "545053",
     "nseCode": "",
-    "isinCode": "",
+    "isinCode": "INE2P8501025",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -7045,7 +7045,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:16.316Z",
+    "lastUpdated": "2026-12-11T19:18:04.862Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7146,7 +7146,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T15:08:30.059Z",
+    "lastUpdated": "2026-12-11T19:18:05.468Z",
     "about": "Established in 2000, Mehta Hitech Industries Limited, formerly known as Mehta Cad Cam Systems Pvt. Ltd., has been a manufacturer of CNC Routers, CO2 Machines, Fiber Laser Machines, and Digital Printing Machines. With over 25 years of industry expertise, we have expanded our reach globally, serving clients with a growing international footprint. Headquartered in Ahmedabad, Gujarat, India, our state-of-the-art facilities are a testament to our dedication to innovation and quality.  As an ISO 9001:2005 certified company, we are committed to the highest standards of quality and operational excellence. At Mehta Hitech Industries, we do more than just manufacturing cutting-edge machines. We pioneer new applications, educate our customers, and provide complete solutions to drive business growth. Our comprehensive product range includes CO2 Laser Machines, Fiber Laser Machines, CNC Routers, and Digital Printers, all built with high-quality components sourced from globally renowned brands.",
     "valuation": {
       "eps": "7.18",
@@ -7387,7 +7387,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T11:50:52.107Z",
+    "lastUpdated": "2026-12-11T19:18:05.501Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7558,7 +7558,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T11:50:55.463Z",
+    "lastUpdated": "2026-12-11T19:18:05.474Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7659,7 +7659,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:15.627Z",
+    "lastUpdated": "2026-12-11T19:18:06.210Z",
     "about": "We at MOTHER AGRI FOOD LIMITED truly believe in customer satisfaction and believe that success of any organization customer are responsible. We have very experience worker and staff which help us to maintain quality of the product and also help as to export the product to the customer in committed time.We believe in making strong relationship with our customer.  We have latest communication system which help us to give regular updates to our customers. Each and every product before exporting to the customer goes for quality check at different parameters so that the customer get best quality product. MOTHER AGRI FOOD LIMITED knows their responsibility to the customer.",
     "valuation": {
       "eps": "4.24",
@@ -7899,7 +7899,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T11:50:53.454Z",
+    "lastUpdated": "2026-12-11T19:18:05.449Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7975,27 +7975,27 @@
       {
         "cat": "QIB",
         "off": 394800,
-        "app": 1790400
+        "app": 2215200
       },
       {
         "cat": "NII",
         "off": 1185600,
-        "app": 1239600
+        "app": 1646400
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 790400,
-        "app": 1066800
+        "app": 1372800
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 395200,
-        "app": 172800
+        "app": 273600
       },
       {
         "cat": "Retail",
         "off": 2760000,
-        "app": 1629600
+        "app": 2325600
       },
       {
         "cat": "Employee",
@@ -8070,7 +8070,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T11:45:58.421Z",
+    "lastUpdated": "2026-12-11T19:18:06.511Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8128,15 +8128,18 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "75%"
+        "percentage": "75.00%",
+        "shares": "1,93,21,15,384"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "15.00%",
+        "shares": "38,64,23,076"
       },
       {
         "category": "Retail",
-        "percentage": "10%"
+        "percentage": "10.00%",
+        "shares": "25,76,15,384"
       }
     ],
     "subShares": [
@@ -8238,7 +8241,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T11:50:53.454Z",
+    "lastUpdated": "2026-12-11T19:18:06.500Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8409,7 +8412,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T11:40:52.155Z",
+    "lastUpdated": "2026-12-11T19:18:06.493Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8458,7 +8461,7 @@
     "regEmail": "lalbabaengineering.ipo@in.mpms.mufg.com",
     "valuation": {
       "eps": "6.97",
-      "pe": "-",
+      "pe": "85.08",
       "ronw": "28.07%",
       "nav": "23.67",
       "ebitdaMargin": "13.75%",
@@ -8580,7 +8583,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T11:40:52.200Z",
+    "lastUpdated": "2026-12-11T19:18:06.527Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8607,7 +8610,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T12:00:51.547Z",
+    "lastUpdated": "2026-12-11T19:18:06.502Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -8714,15 +8717,18 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "75%"
+        "percentage": "72.35%",
+        "shares": "6,82,63,430"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15%"
+        "percentage": "16.59%",
+        "shares": "1,56,52,686"
       },
       {
         "category": "Retail",
-        "percentage": "10%"
+        "percentage": "11.06%",
+        "shares": "1,04,35,124"
       }
     ],
     "registrarId": "MUFG",
@@ -8902,7 +8908,7 @@
         "prf": "4.26"
       }
     },
-    "lastUpdated": "2026-12-11T11:50:52.107Z",
+    "lastUpdated": "2026-12-11T19:18:06.818Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9073,7 +9079,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T04:16:18.544Z",
+    "lastUpdated": "2026-12-11T19:18:06.807Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

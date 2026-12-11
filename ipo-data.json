@@ -6230,7 +6230,7 @@
     "allotmentDate": "2026-12-10",
     "listingDate": "2026-12-14",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/gujarat-victory-forging-ipo/2975/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
     "registrarId": "KFIN",
     "regName": "Kfin Technologies Private Limited",
@@ -6292,7 +6292,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T02:30:32.489Z",
+    "lastUpdated": "2026-12-11T03:37:44.605Z",
     "about": "Incorporated in September 1990, Gujarat Victory Forgings Limited manufactures non-ferrous metal products through the processing and recycling of metal scrap.  The company's product portfolio includes high-purity copper cathodes (99.96%- 99.99% copper) and copper-related products, such as tubes, pipes, ingots, busbars, rods, and master alloys (copper arsenic, phosphorus, nickel, chromium zirconium, and silicon alloys). These products are used in various industries, including power infrastructure, electric vehicles, construction, renewable energy, and storage.  The company has three manufacturing units, out of which one is located in Panchmahals, Gujarat, and the other two are situated in Vadodara, Gujurat.",
     "valuation": {
       "eps": "8.23",

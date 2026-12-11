@@ -6559,7 +6559,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-11T02:30:31.919Z",
+    "lastUpdated": "2026-12-11T03:37:59.810Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6633,7 +6633,7 @@
     "regEmail": "smeipo@integratedindia.in",
     "empDiscount": "Nil",
     "ofs": "N/A",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "about": "Incorporated on March 29, 2010, Yogiraj Powertech Limited is engaged in the execution of turnkey Engineering, Procurement and Commissioning (“EPC”) projects across electrical, mechanical and automation domains, with a focus on public sector infrastructure. The Company undertakes EPC projects involving the design, supply, installation, testing and commissioning of electrical power distribution systems, substations, pumping stations, water supply networks and Supervisory Control and Data Acquisition (“SCADA”)-based automation systems. Its electrical infrastructure projects include high-tension (“HT”) and low-tension (“LT”) distribution systems, transformer substations, switchgear, ring main units (“RMUs”), control panels, feeder pillars, protection and metering systems, and underground and overhead cabling works.",
     "customLots": [
       {

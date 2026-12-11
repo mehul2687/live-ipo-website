@@ -4248,7 +4248,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-10T08:31:41.774Z",
+    "lastUpdated": "2026-12-11T02:30:30.016Z",
     "nseCode": "AJPACK",
     "isinCode": "INE0HTK01014",
     "mcScId": "PL12",
@@ -4588,7 +4588,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-10T08:31:41.049Z",
+    "lastUpdated": "2026-12-11T02:30:29.242Z",
     "bseCode": "545038",
     "nseCode": "MATANGI",
     "isinCode": "INE1DHT01017",
@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-10T08:31:40.845Z",
+    "lastUpdated": "2026-12-11T02:30:29.012Z",
     "bseCode": "545045",
     "nseCode": "MONOMARK",
     "isinCode": "INE1WHW01011",
@@ -4929,7 +4929,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:41.482Z",
+    "lastUpdated": "2026-12-11T02:30:29.779Z",
     "mcScId": "ATI04",
     "listingPriceNse": 99.9,
     "about": "Incorporated on February 17, 2014, Airpro Technology India Limited is a technology-driven company engaged in the design, assembly, distribution and servicing of wired and wireless networking products and solutions. The Company operates as a brand owner, providing networking solutions for enterprises and institutions to establish and manage reliable, scalable and cost-effective connectivity infrastructure. The Company offers a range of networking products, including wireless access points, WLAN controllers, Ethernet switches, gateways, outdoor wireless solutions, 4G/5G Customer Premises Equipment (CPE) and industrial Power over Ethernet (PoE) switches. Its products cater to different deployment environments, including enterprise networks, campuses, industrial facilities and locations requiring wireless broadband connectivity.",
@@ -5097,7 +5097,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-10T08:31:43.000Z",
+    "lastUpdated": "2026-12-11T02:30:29.483Z",
     "isinCode": "INE0Q8001010",
     "bseCode": "545048",
     "mcScId": "VRC",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-10T08:31:42.826Z",
+    "lastUpdated": "2026-12-11T02:30:30.724Z",
     "bseCode": "545046",
     "nseCode": "SWARA",
     "isinCode": "INE1CDT01026",
@@ -5438,7 +5438,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:42.667Z",
+    "lastUpdated": "2026-12-11T02:30:31.306Z",
     "about": "Integris Medtech is a diversified India-based global medical products and laboratory solutions company with expertise in developing, manufacturing, commercialising and selling a broad and integrated portfolio of medical devices and solutions",
     "valuation": {
       "eps": "14.51",
@@ -5509,10 +5509,10 @@
         "prf": "43.90"
       }
     },
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
+    "bseCode": "545050",
+    "nseCode": "INTEGRIS",
+    "isinCode": "INE05GT01023",
+    "mcScId": "IML03",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -5608,7 +5608,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:42.779Z",
+    "lastUpdated": "2026-12-11T02:30:31.383Z",
     "about": "Test",
     "valuation": {
       "eps": "2.36",
@@ -5680,9 +5680,9 @@
       }
     },
     "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
+    "nseCode": "SBTAPES",
+    "isinCode": "INE2HP701016",
+    "mcScId": "SBTPL",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -5779,7 +5779,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:42.896Z",
+    "lastUpdated": "2026-12-11T02:30:30.348Z",
     "gmp": "220",
     "isinCode": "INE302V01026",
     "bseCode": "545047",
@@ -5950,7 +5950,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:44.208Z",
+    "lastUpdated": "2026-12-11T02:30:31.681Z",
     "about": "Travelstack Tech Ltd is a technology-driven company focused on developing digital solutions for the travel and tourism industry. The company aims to streamline and modernize travel management operations through innovative, scalable, user-friendly technology platforms that help travel businesses operate more efficiently.  The company offers software products and technology-enabled services that facilitate booking management, travel inventory distribution, and customer engagement. Its solutions help travel agencies, tour operators, and corporate travel enterprises optimize operations, improve service delivery, and enhance the overall travel experience.",
     "valuation": {
       "eps": "0.75",
@@ -6021,10 +6021,10 @@
         "prf": "2.97"
       }
     },
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
+    "bseCode": "545051",
+    "nseCode": "TRAVELPLUS",
+    "isinCode": "INE077301021",
+    "mcScId": "TTL05",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -6121,7 +6121,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:43.240Z",
+    "lastUpdated": "2026-12-11T02:30:33.144Z",
     "gmp": "32",
     "about": "Incorporated in February 2009, TMC Transformers (India) Limited is an Indian manufacturer of power and distribution transformers. The company designs, manufactures, and supplies transformers across various voltage categories to industries such as railways, renewable energy, metro rail, power utilities, industrial sectors, and electricity distribution companies.  Its product portfolio includes oil-filled transformers up to 160 MVA / 220 kV, dry-type transformers up to 20 MVA / 36 kV, and compact substations up to 3 MVA / 36 kV.  The company follows an integrated manufacturing model supported by in-house design, engineering, testing, and certification facilities. It is the only transformer manufacturer in India certified by RDSO for all transformer classes required for 2×25 kV traction substations. It is also among only two Indian manufacturers approved to manufacture 100 MVA / 220 kV Scott-connected traction transformers for Indian Railways. The company has also reported strong revenue growth and healthy gross profit margins compared with industry peers.",
     "valuation": {
@@ -6193,10 +6193,10 @@
         "prf": "-6.36"
       }
     },
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
+    "bseCode": "545049",
+    "nseCode": "TMCINDIA",
+    "isinCode": "INE1EKW01013",
+    "mcScId": "TTI02",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "estPrice": "",
@@ -6292,7 +6292,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:43.891Z",
+    "lastUpdated": "2026-12-11T02:30:32.489Z",
     "about": "Incorporated in September 1990, Gujarat Victory Forgings Limited manufactures non-ferrous metal products through the processing and recycling of metal scrap.  The company's product portfolio includes high-purity copper cathodes (99.96%- 99.99% copper) and copper-related products, such as tubes, pipes, ingots, busbars, rods, and master alloys (copper arsenic, phosphorus, nickel, chromium zirconium, and silicon alloys). These products are used in various industries, including power infrastructure, electric vehicles, construction, renewable energy, and storage.  The company has three manufacturing units, out of which one is located in Panchmahals, Gujarat, and the other two are situated in Vadodara, Gujurat.",
     "valuation": {
       "eps": "8.23",
@@ -6463,7 +6463,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:43.696Z",
+    "lastUpdated": "2026-12-11T02:30:31.941Z",
     "about": "Incorporated in 2022, Shreyas Fabtech is an engineering company that manufactures precision-engineered metal components across industrial and infrastructure applications. Its product offerings include Hot Dip Galvanized components, Sub-assemblies components, Aluminium Extrusion Parts, Structural Fabrication parts, Deep Draw Components for Pneumatic Actuators and Panel Mounting Bracket. It also supplies fabricated parts and press parts like Telecommunication parts, diesel engine parts, diesel engine brackets, Weighbridges, etc. Its products cater to various industries, such as telecommunications, diesel engines, and infrastructure.",
     "valuation": {
       "eps": "4.90",
@@ -6559,7 +6559,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:43.953Z",
+    "lastUpdated": "2026-12-11T02:30:31.919Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6729,7 +6729,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:45.085Z",
+    "lastUpdated": "2026-12-11T02:30:31.921Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -7045,7 +7045,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:40:51.710Z",
+    "lastUpdated": "2026-12-11T02:30:33.440Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7141,7 +7141,7 @@
       {
         "cat": "Retail",
         "off": 2196600,
-        "app": 77771280
+        "app": 77771400
       },
       {
         "cat": "Employee",
@@ -7216,7 +7216,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:55:52.105Z",
+    "lastUpdated": "2026-12-11T02:30:33.400Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7387,7 +7387,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:35:51.071Z",
+    "lastUpdated": "2026-12-11T02:30:34.138Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7558,7 +7558,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:35:51.030Z",
+    "lastUpdated": "2026-12-11T02:30:34.290Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7659,7 +7659,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:40:51.719Z",
+    "lastUpdated": "2026-12-11T02:30:33.401Z",
     "about": "We at MOTHER AGRI FOOD LIMITED truly believe in customer satisfaction and believe that success of any organization customer are responsible. We have very experience worker and staff which help us to maintain quality of the product and also help as to export the product to the customer in committed time.We believe in making strong relationship with our customer.  We have latest communication system which help us to give regular updates to our customers. Each and every product before exporting to the customer goes for quality check at different parameters so that the customer get best quality product. MOTHER AGRI FOOD LIMITED knows their responsibility to the customer.",
     "valuation": {
       "eps": "4.24",
@@ -7899,7 +7899,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:30:52.262Z",
+    "lastUpdated": "2026-12-11T02:30:35.297Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8070,7 +8070,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:35:51.069Z",
+    "lastUpdated": "2026-12-11T02:30:35.164Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8238,7 +8238,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T08:31:46.087Z",
+    "lastUpdated": "2026-12-11T02:30:35.333Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8269,8 +8269,8 @@
     "lotSize": "83 Shares",
     "faceValue": "₹5 per share",
     "empDiscount": "₹17.00",
-    "totalSize": "7,92,63,290 shares (agg. up to ₹1,418.81 Cr)",
-    "freshIssue": "4,19,22,890 shares (agg. up to ₹750.42 Cr)",
+    "totalSize": "7,92,63,290 shares (agg. up to ₹1,418.39 Cr)",
+    "freshIssue": "4,19,22,890 shares (agg. up to ₹750.00 Cr)",
     "ofs": "3,73,40,400 shares of ₹5 (agg. up to ₹668.39 Cr)",
     "listingAt": "BSE, NSE",
     "openDate": "2026-12-10",
@@ -8409,7 +8409,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:40:51.708Z",
+    "lastUpdated": "2026-12-11T02:30:35.345Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8580,7 +8580,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T11:40:51.710Z",
+    "lastUpdated": "2026-12-11T02:30:35.407Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8607,7 +8607,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-10T15:56:33.393Z",
+    "lastUpdated": "2026-12-11T02:30:36.418Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -8766,7 +8766,7 @@
     "totalSize": "40,49,600 shares (agg. up to ₹72.08 Cr)",
     "freshIssue": "38,45,600 shares (agg. up to ₹68.45 Cr)",
     "ofs": "N/A",
-    "listingAt": "BSE",
+    "listingAt": "BSE SME",
     "openDate": "2026-12-11",
     "closeDate": "2026-12-15",
     "allotmentDate": "2026-12-16",
@@ -8902,7 +8902,7 @@
         "prf": "4.26"
       }
     },
-    "lastUpdated": "2026-12-10T16:02:32.634Z",
+    "lastUpdated": "2026-12-11T02:30:36.363Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8937,20 +8937,11 @@
     "totalSize": "21,00,800 shares (agg. up to ₹16.18 Cr)",
     "freshIssue": "15,76,000 shares (agg. up to ₹12.14 Cr)",
     "ofs": "4,19,200 shares of ₹10 (agg. up to ₹3.23 Cr)",
-    "listingAt": "BSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
+    "listingAt": "BSE SME",
     "openDate": "2026-12-15",
     "closeDate": "2026-12-17",
     "allotmentDate": "2026-12-18",
     "listingDate": "2026-12-22",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
@@ -9082,6 +9073,16 @@
       }
     },
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-11T02:30:35.663Z",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -9089,7 +9090,6 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-10T16:04:50.740Z"
+    "manualLockAll": false
   }
 }

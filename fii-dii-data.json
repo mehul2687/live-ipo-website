@@ -1,18 +1,40 @@
 {
-  "updatedAt": "2026-12-09T05:29:20.020Z",
+  "updatedAt": "2026-12-11T02:30:37.606Z",
   "source": "Moneycontrol Cash Market (Permanent Cumulative Storage)",
   "currency": "₹ in Crores",
   "summary": {
-    "latestDate": "08-12-2026",
-    "latestFiiNet": "-10,230.39",
-    "latestDiiNet": "14,879.40",
-    "latestTotalNet": "4,649.01",
-    "rawLatestFiiNet": -10230.39,
-    "rawLatestDiiNet": 14879.4,
-    "rawLatestTotalNet": 4649.01,
-    "totalRecordedDays": 51
+    "latestDate": "09-12-2026",
+    "latestFiiNet": "3,412.23",
+    "latestDiiNet": "-654.44",
+    "latestTotalNet": "2,757.79",
+    "rawLatestFiiNet": 3412.23,
+    "rawLatestDiiNet": -654.44,
+    "rawLatestTotalNet": 2757.79,
+    "totalRecordedDays": 52
   },
   "daily": [
+    {
+      "date": "09-12-2026",
+      "isoDate": "2026-12-09",
+      "year": "2026",
+      "month": "2026-12",
+      "monthName": "09 Dec",
+      "fiiBuy": "21,051.96",
+      "fiiSell": "17,639.73",
+      "fiiNet": "3,412.23",
+      "diiBuy": "14,969.54",
+      "diiSell": "15,623.98",
+      "diiNet": "-654.44",
+      "totalNet": "2,757.79",
+      "rawFiiBuy": 21051.96,
+      "rawFiiSell": 17639.73,
+      "rawFiiNet": 3412.23,
+      "rawDiiBuy": 14969.54,
+      "rawDiiSell": 15623.98,
+      "rawDiiNet": -654.44,
+      "rawTotalNet": 2757.79,
+      "niftyClose": "25,963.35"
+    },
     {
       "date": "08-12-2026",
       "isoDate": "2026-12-08",
@@ -1139,17 +1161,17 @@
   "monthly": [
     {
       "date": "Dec 2026",
-      "fiiBuy": "93,425.36",
-      "fiiSell": "1,02,632.04",
-      "fiiNet": "-9,206.68",
-      "diiBuy": "1,12,643.77",
-      "diiSell": "91,509.88",
-      "diiNet": "21,133.89",
-      "totalNet": "11,927.21",
-      "rawFiiNet": -9206.68,
-      "rawDiiNet": 21133.889999999996,
-      "rawTotalNet": 11927.21,
-      "tradingDays": 6
+      "fiiBuy": "1,14,477.32",
+      "fiiSell": "1,20,271.77",
+      "fiiNet": "-5,794.45",
+      "diiBuy": "1,27,613.31",
+      "diiSell": "1,07,133.86",
+      "diiNet": "20,479.45",
+      "totalNet": "14,685.00",
+      "rawFiiNet": -5794.450000000001,
+      "rawDiiNet": 20479.449999999993,
+      "rawTotalNet": 14685.000000000002,
+      "tradingDays": 7
     },
     {
       "date": "Nov 2026",
@@ -1197,17 +1219,17 @@
   "yearly": [
     {
       "date": "FY 2026",
-      "fiiBuy": "9,23,262.40",
-      "fiiSell": "8,75,949.69",
-      "fiiNet": "47,312.71",
-      "diiBuy": "9,19,339.70",
-      "diiSell": "8,63,192.57",
-      "diiNet": "56,147.13",
-      "totalNet": "1,03,459.84",
-      "rawFiiNet": 47312.70999999997,
-      "rawDiiNet": 56147.13,
-      "rawTotalNet": 103459.83999999998,
-      "tradingDays": 51
+      "fiiBuy": "9,44,314.36",
+      "fiiSell": "8,93,589.42",
+      "fiiNet": "50,724.94",
+      "diiBuy": "9,34,309.24",
+      "diiSell": "8,78,816.55",
+      "diiNet": "55,492.69",
+      "totalNet": "1,06,217.63",
+      "rawFiiNet": 50724.93999999998,
+      "rawDiiNet": 55492.689999999995,
+      "rawTotalNet": 106217.62999999999,
+      "tradingDays": 52
     }
   ]
 }

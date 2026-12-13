@@ -4248,7 +4248,7 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "ajpackaging.smeipo@in.mpms.mufg.com",
-    "lastUpdated": "2026-12-12T10:15:57.958Z",
+    "lastUpdated": "2026-12-13T02:13:31.846Z",
     "nseCode": "AJPACK",
     "isinCode": "INE0HTK01014",
     "mcScId": "PL12",
@@ -4588,7 +4588,7 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "lastUpdated": "2026-12-12T10:15:57.325Z",
+    "lastUpdated": "2026-12-13T02:13:31.090Z",
     "bseCode": "545038",
     "nseCode": "MATANGI",
     "isinCode": "INE1DHT01017",
@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-12T10:15:57.522Z",
+    "lastUpdated": "2026-12-13T02:13:30.991Z",
     "bseCode": "545045",
     "nseCode": "MONOMARK",
     "isinCode": "INE1WHW01011",
@@ -5097,7 +5097,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-12T10:15:57.948Z",
+    "lastUpdated": "2026-12-13T02:13:32.184Z",
     "isinCode": "INE0Q8001010",
     "bseCode": "545048",
     "mcScId": "VRC",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-12T10:15:57.525Z",
+    "lastUpdated": "2026-12-13T02:13:31.328Z",
     "bseCode": "545046",
     "nseCode": "SWARA",
     "isinCode": "INE1CDT01026",
@@ -5438,7 +5438,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:15:59.264Z",
+    "lastUpdated": "2026-12-13T02:13:33.902Z",
     "bseCode": "545050",
     "nseCode": "INTEGRIS",
     "isinCode": "INE05GT01023",
@@ -5608,7 +5608,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:15:59.597Z",
+    "lastUpdated": "2026-12-13T02:13:34.476Z",
     "nseCode": "SBTAPES",
     "isinCode": "INE2HP701016",
     "mcScId": "SBTPL",
@@ -5779,7 +5779,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:15:59.189Z",
+    "lastUpdated": "2026-12-13T02:13:33.863Z",
     "gmp": "220",
     "isinCode": "INE302V01026",
     "bseCode": "545047",
@@ -5950,7 +5950,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:15:59.270Z",
+    "lastUpdated": "2026-12-13T02:13:33.851Z",
     "bseCode": "545051",
     "nseCode": "TRAVELPLUS",
     "isinCode": "INE077301021",
@@ -6121,7 +6121,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:15:58.904Z",
+    "lastUpdated": "2026-12-13T02:13:33.790Z",
     "gmp": "32",
     "bseCode": "545049",
     "nseCode": "TMCINDIA",
@@ -6292,7 +6292,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:04.509Z",
+    "lastUpdated": "2026-12-13T02:13:36.083Z",
     "bseCode": "545052",
     "nseCode": "GUJVICTORY",
     "isinCode": "INE2CH301028",
@@ -6366,7 +6366,7 @@
         "prf": "15.22"
       }
     },
-    "mcScId": "",
+    "mcScId": "GVFL",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -6463,7 +6463,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:04.332Z",
+    "lastUpdated": "2026-12-13T02:13:36.343Z",
     "nseCode": "SFABTECH",
     "isinCode": "INE0QB701013",
     "about": "Incorporated in 2022, Shreyas Fabtech is an engineering company that manufactures precision-engineered metal components across industrial and infrastructure applications. Its product offerings include Hot Dip Galvanized components, Sub-assemblies components, Aluminium Extrusion Parts, Structural Fabrication parts, Deep Draw Components for Pneumatic Actuators and Panel Mounting Bracket. It also supplies fabricated parts and press parts like Telecommunication parts, diesel engine parts, diesel engine brackets, Weighbridges, etc. Its products cater to various industries, such as telecommunications, diesel engines, and infrastructure.",
@@ -6537,7 +6537,7 @@
       }
     },
     "bseCode": "",
-    "mcScId": "",
+    "mcScId": "SFL14",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -6559,7 +6559,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:03.285Z",
+    "lastUpdated": "2026-12-13T02:13:36.595Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6707,7 +6707,7 @@
       }
     ],
     "bseCode": "",
-    "mcScId": "",
+    "mcScId": "YPL",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -6729,7 +6729,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:05.028Z",
+    "lastUpdated": "2026-12-13T02:13:36.732Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -6878,7 +6878,7 @@
       }
     ],
     "nseCode": "",
-    "mcScId": "",
+    "mcScId": "CIL13",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -7045,7 +7045,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:01.301Z",
+    "lastUpdated": "2026-12-13T02:13:35.810Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7146,7 +7146,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:05.962Z",
+    "lastUpdated": "2026-12-13T02:13:37.943Z",
     "about": "Established in 2000, Mehta Hitech Industries Limited, formerly known as Mehta Cad Cam Systems Pvt. Ltd., has been a manufacturer of CNC Routers, CO2 Machines, Fiber Laser Machines, and Digital Printing Machines. With over 25 years of industry expertise, we have expanded our reach globally, serving clients with a growing international footprint. Headquartered in Ahmedabad, Gujarat, India, our state-of-the-art facilities are a testament to our dedication to innovation and quality.  As an ISO 9001:2005 certified company, we are committed to the highest standards of quality and operational excellence. At Mehta Hitech Industries, we do more than just manufacturing cutting-edge machines. We pioneer new applications, educate our customers, and provide complete solutions to drive business growth. Our comprehensive product range includes CO2 Laser Machines, Fiber Laser Machines, CNC Routers, and Digital Printers, all built with high-quality components sourced from globally renowned brands.",
     "valuation": {
       "eps": "7.18",
@@ -7387,7 +7387,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:05.997Z",
+    "lastUpdated": "2026-12-13T02:13:37.945Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7558,7 +7558,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:06.115Z",
+    "lastUpdated": "2026-12-13T02:13:37.941Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7659,7 +7659,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:05.696Z",
+    "lastUpdated": "2026-12-13T02:13:38.302Z",
     "about": "We at MOTHER AGRI FOOD LIMITED truly believe in customer satisfaction and believe that success of any organization customer are responsible. We have very experience worker and staff which help us to maintain quality of the product and also help as to export the product to the customer in committed time.We believe in making strong relationship with our customer.  We have latest communication system which help us to give regular updates to our customers. Each and every product before exporting to the customer goes for quality check at different parameters so that the customer get best quality product. MOTHER AGRI FOOD LIMITED knows their responsibility to the customer.",
     "valuation": {
       "eps": "4.24",
@@ -7899,7 +7899,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:06.051Z",
+    "lastUpdated": "2026-12-13T02:13:37.938Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8070,7 +8070,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:07.355Z",
+    "lastUpdated": "2026-12-13T02:13:39.481Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8241,7 +8241,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:06.995Z",
+    "lastUpdated": "2026-12-13T02:13:39.451Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8412,7 +8412,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:07.176Z",
+    "lastUpdated": "2026-12-13T02:13:39.414Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8583,7 +8583,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:07.217Z",
+    "lastUpdated": "2026-12-13T02:13:38.607Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8610,7 +8610,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:07.156Z",
+    "lastUpdated": "2026-12-13T02:13:39.460Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -8908,7 +8908,7 @@
         "prf": "4.26"
       }
     },
-    "lastUpdated": "2026-12-12T10:16:08.330Z",
+    "lastUpdated": "2026-12-13T02:13:39.760Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9079,7 +9079,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-12T10:16:08.248Z",
+    "lastUpdated": "2026-12-13T02:13:40.616Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",

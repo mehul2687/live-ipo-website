@@ -6898,7 +6898,6 @@
     "name": "Milestone Gears IPO Details",
     "logo": "https://milestonegroup.co.in/wp-content/uploads/2025/10/Logo-4.png",
     "type": "Mainboard",
-    "about": "In the early 1980s, the manufacturing of rear axles and rock shafts primarily relied on hardening and tempering processes. While standard at the time, these methods were costly and often left components vulnerable to performance issues and fatigue failures. Similarly, bull gears, the largest gear in a tractor, subjected to extreme torques were manufactured through carburising of alloy steel, a process that was both expensive and less productive compared to induction-hardened bull gears made from cost effective plain carbon steel.",
     "priceBand": "211 to 222",
     "cutOff": 222,
     "lotRaw": 67,
@@ -6921,14 +6920,6 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "milestone.ipo@kfintech.com",
-    "valuation": {
-      "eps": "5.27",
-      "pe": "42.13",
-      "ronw": "20.91%",
-      "nav": "17.80",
-      "ebitdaMargin": "19.09%",
-      "patMargin": "4.60%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -6983,6 +6974,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T02:13:35.810Z",
+    "about": "In the early 1980s, the manufacturing of rear axles and rock shafts primarily relied on hardening and tempering processes. While standard at the time, these methods were costly and often left components vulnerable to performance issues and fatigue failures. Similarly, bull gears, the largest gear in a tractor, subjected to extreme torques were manufactured through carburising of alloy steel, a process that was both expensive and less productive compared to induction-hardened bull gears made from cost effective plain carbon steel.",
+    "valuation": {
+      "eps": "5.27",
+      "pe": "42.13",
+      "ronw": "20.91%",
+      "nav": "17.80",
+      "ebitdaMargin": "19.09%",
+      "patMargin": "4.60%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -7044,8 +7046,6 @@
         "prf": "16.60"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T02:13:35.810Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9106,8 +9106,129 @@
     "logo": "Sillverton Industries IPO Details",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T04:29:32.553Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-13T04:29:16.633Z"
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-16",
+    "closeDate": "2026-12-18",
+    "allotmentDate": "2026-12-21",
+    "listingDate": "2026-12-23",
+    "priceBand": "68 to 72",
+    "cutOff": 72,
+    "lotRaw": 208,
+    "lotSize": "208 Shares",
+    "faceValue": "₹5 per share",
+    "totalSize": "5,90,27,777 shares (agg. up to ₹425.00 Cr)",
+    "freshIssue": "3,55,27,777 shares (agg. up to ₹255.80 Cr)",
+    "ofs": "2,35,00,000 shares of ₹5 (agg. up to ₹169.20 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 67
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "642.42",
+        "rev": "890.09",
+        "exp": "-",
+        "prf": "88.62"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "786.08",
+        "rev": "1,008.27",
+        "exp": "-",
+        "prf": "103.81"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "1,227.00",
+        "rev": "1,048.40",
+        "exp": "-",
+        "prf": "101.57"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "1,270.90",
+        "rev": "646.36",
+        "exp": "-",
+        "prf": "75.54"
+      }
+    },
+    "valuation": {
+      "ronw": "18.92%",
+      "patMargin": "9.80%",
+      "ebitdaMargin": "16.13%",
+      "nav": "21.87",
+      "eps": "5.38",
+      "pe": "13.38"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com"
   }
 }

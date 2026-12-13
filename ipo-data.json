@@ -8265,7 +8265,6 @@
     "name": "Social Worth Technologies IPO Details",
     "logo": "https://www.fibe.in/fibe-india.svg",
     "type": "Mainboard",
-    "about": "Incorporated in October 2015, Social Worth Technologies Limited (operating under the Fibe brand) is a technology-driven digital lending platform focused on providing consumer financing solutions to India's aspirational middle-income population. The company offers a diversified portfolio of personal loans (PL) and purpose-driven financing (PDF) solutions across education, healthcare, insurance, travel, rooftop solar, e-commerce, and other consumption categories through a fully digital lending platform.  Fibe leverages artificial intelligence (AI), machine learning (ML), and data science across customer onboarding, underwriting, risk management, fraud detection, operations, and collections to deliver fast, paperless credit solutions. The company has built a nationwide merchant network of over 10,387 touchpoints, enabling embedded financing at the point of purchase while maintaining a technology-led, asset-light operating model. As of March 31, 2026, the company had Assets Under Management (AUM) of ₹8,602.74 crore and ranked among India's top five digital consumer lenders by AUM.",
     "priceBand": "170 to 179",
     "cutOff": 179,
     "lotRaw": 83,
@@ -8288,14 +8287,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "fibe.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "11.82",
-      "pe": "15.14",
-      "ronw": "14.95%",
-      "nav": "68.00",
-      "ebitdaMargin": "-",
-      "patMargin": "-"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -8350,6 +8341,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T02:13:39.414Z",
+    "about": "Incorporated in October 2015, Social Worth Technologies Limited (operating under the Fibe brand) is a technology-driven digital lending platform focused on providing consumer financing solutions to India's aspirational middle-income population. The company offers a diversified portfolio of personal loans (PL) and purpose-driven financing (PDF) solutions across education, healthcare, insurance, travel, rooftop solar, e-commerce, and other consumption categories through a fully digital lending platform.  Fibe leverages artificial intelligence (AI), machine learning (ML), and data science across customer onboarding, underwriting, risk management, fraud detection, operations, and collections to deliver fast, paperless credit solutions. The company has built a nationwide merchant network of over 10,387 touchpoints, enabling embedded financing at the point of purchase while maintaining a technology-led, asset-light operating model. As of March 31, 2026, the company had Assets Under Management (AUM) of ₹8,602.74 crore and ranked among India's top five digital consumer lenders by AUM.",
+    "valuation": {
+      "eps": "11.82",
+      "pe": "15.14",
+      "ronw": "14.95%",
+      "nav": "68.00",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -8411,8 +8413,6 @@
         "prf": "224.59"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T02:13:39.414Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8762,7 +8762,6 @@
     "name": "Govindah Nutrition IPO Details",
     "logo": "https://dasrahealthcare.com/wp-content/uploads/2024/10/log-3.gif",
     "type": "SME",
-    "about": "Krishna Hospital, Bhilwara, is a leading multi-specialty hospital in South-East Rajasthan. It owes its present form and status to a seed planted by the eminent laparoscopic and general surgeon Dr. Kailash Kabra in 1997. Dr. Kabra developed a burning passion to provide modern and high-quality medical care to patients, a desire that was further stimulated and strengthened by the development and population explosion in Bhilwara.",
     "priceBand": "169 to 178",
     "cutOff": 178,
     "lotRaw": 800,
@@ -8785,14 +8784,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "11.14",
-      "pe": "15.98",
-      "ronw": "37.58%",
-      "nav": "34.20",
-      "ebitdaMargin": "9.29%",
-      "patMargin": "5.44%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -8847,6 +8838,16 @@
         "app": 0
       }
     ],
+    "lastUpdated": "2026-12-13T02:13:39.760Z",
+    "about": "Krishna Hospital, Bhilwara, is a leading multi-specialty hospital in South-East Rajasthan. It owes its present form and status to a seed planted by the eminent laparoscopic and general surgeon Dr. Kailash Kabra in 1997. Dr. Kabra developed a burning passion to provide modern and high-quality medical care to patients, a desire that was further stimulated and strengthened by the development and population explosion in Bhilwara.",
+    "valuation": {
+      "eps": "11.14",
+      "pe": "15.98",
+      "ronw": "37.58%",
+      "nav": "34.20",
+      "ebitdaMargin": "9.29%",
+      "patMargin": "5.44%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -8908,7 +8909,6 @@
         "prf": "4.26"
       }
     },
-    "lastUpdated": "2026-12-13T02:13:39.760Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9101,13 +9101,62 @@
   "SID115": {
     "id": "SID115",
     "name": "Sillverton Industries IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
+    "logo": "https://sillvertonindustries.com/assets/images/logo.webp",
     "type": "Mainboard",
-    "logo": "Sillverton Industries IPO Details",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T04:30:08.195Z",
+    "priceBand": "68 to 72",
+    "cutOff": 72,
+    "lotRaw": 208,
+    "lotSize": "208 Shares",
+    "faceValue": "₹5 per share",
+    "empDiscount": "Nil",
+    "totalSize": "5,90,27,777 shares (agg. up to ₹425.00 Cr)",
+    "freshIssue": "3,55,27,777 shares (agg. up to ₹255.80 Cr)",
+    "ofs": "2,35,00,000 shares of ₹5 (agg. up to ₹169.20 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-16",
+    "closeDate": "2026-12-18",
+    "allotmentDate": "2026-12-21",
+    "listingDate": "2026-12-23",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "valuation": {
+      "eps": "5.38",
+      "pe": "13.38",
+      "ronw": "18.92%",
+      "nav": "21.87",
+      "ebitdaMargin": "16.13%",
+      "patMargin": "9.80%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -9145,19 +9194,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-16",
-    "closeDate": "2026-12-18",
-    "allotmentDate": "2026-12-21",
-    "listingDate": "2026-12-23",
-    "priceBand": "68 to 72",
-    "cutOff": 72,
-    "lotRaw": 208,
-    "lotSize": "208 Shares",
-    "faceValue": "₹5 per share",
-    "totalSize": "5,90,27,777 shares (agg. up to ₹425.00 Cr)",
-    "freshIssue": "3,55,27,777 shares (agg. up to ₹255.80 Cr)",
-    "ofs": "2,35,00,000 shares of ₹5 (agg. up to ₹169.20 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -9202,61 +9255,7 @@
         "prf": "75.54"
       }
     },
-    "valuation": {
-      "eps": "5.38",
-      "pe": "13.38",
-      "ronw": "18.92%",
-      "nav": "21.87",
-      "ebitdaMargin": "16.13%",
-      "patMargin": "9.80%"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com",
-    "empDiscount": "Nil",
-    "isAllotmentOut": false,
-    "subApps": [
-      {
-        "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "Retail",
-        "off": 0,
-        "app": 0
-      }
-    ],
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
+    "manualBasicInfo": false,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -9264,67 +9263,19 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-13T04:31:53.452Z"
   },
   "SMD822": {
     "id": "SMD822",
     "name": "Svatantra Microfin IPO Details",
-    "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
-    "type": "Mainboard",
-    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
-    "priceBand": "104 to 110",
-    "cutOff": 110,
-    "lotRaw": 136,
-    "lotSize": "136 Shares",
-    "faceValue": "₹10 per share",
-    "empDiscount": "₹10.00",
-    "totalSize": "19,23,82,725 shares (agg. up to ₹2,116.21 Cr)",
-    "freshIssue": "12,42,00,909 shares (agg. up to ₹1,366.21 Cr)",
-    "ofs": "6,81,81,816 shares of ₹10 (agg. up to ₹750.00 Cr)",
-    "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "openDate": "2026-12-16",
-    "closeDate": "2026-12-18",
-    "allotmentDate": "2026-12-21",
-    "listingDate": "2026-12-23",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/",
-    "isAllotmentOut": false,
+    "type": "Mainboard",
+    "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
+    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T04:31:07.825Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "svatantra.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "15.00",
-      "pe": "7.33",
-      "ronw": "15.63%",
-      "nav": "58.82",
-      "ebitdaMargin": "-",
-      "patMargin": "-"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -9362,23 +9313,20 @@
         "app": 0
       }
     ],
-    "subApps": [
-      {
-        "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "Retail",
-        "off": 0,
-        "app": 0
-      }
-    ],
+    "openDate": "2026-12-16",
+    "closeDate": "2026-12-18",
+    "allotmentDate": "2026-12-21",
+    "listingDate": "2026-12-23",
+    "priceBand": "104 to 110",
+    "cutOff": 110,
+    "lotRaw": 136,
+    "lotSize": "136 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "19,23,82,725 shares (agg. up to ₹2,116.21 Cr)",
+    "freshIssue": "12,42,00,909 shares (agg. up to ₹1,366.21 Cr)",
+    "ofs": "6,81,81,816 shares of ₹10 (agg. up to ₹750.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "empDiscount": "₹10.00",
     "customLots": [
       {
         "app": "Retail Min",
@@ -9423,7 +9371,60 @@
         "prf": "695.31"
       }
     },
-    "manualBasicInfo": true,
+    "valuation": {
+      "eps": "15.00",
+      "pe": "7.33",
+      "ronw": "15.63%",
+      "nav": "58.82",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "svatantra.ipo@in.mpms.mufg.com",
+    "isAllotmentOut": false,
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -9431,8 +9432,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-13T04:31:07.825Z"
+    "manualLockAll": false
   },
   "ACD256": {
     "id": "ACD256",
@@ -9442,8 +9442,129 @@
     "logo": "https://www.applcontainers.com/assets/images/logo.webp",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T04:31:03.595Z",
+    "lastUpdated": "2026-12-13T04:31:21.092Z",
     "manualLockAll": false,
-    "registrarUrl": ""
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-17",
+    "closeDate": "2026-12-21",
+    "allotmentDate": "2026-12-22",
+    "listingDate": "2026-12-24",
+    "priceBand": "774 to 819",
+    "cutOff": 819,
+    "lotRaw": 18,
+    "lotSize": "18 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "37,45,000 shares (agg. up to ₹306.72 Cr)",
+    "freshIssue": "12,30,000 shares (agg. up to ₹100.74 Cr)",
+    "ofs": "25,15,000 shares of ₹10 (agg. up to ₹205.98 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "96.59",
+        "rev": "244.77",
+        "exp": "-",
+        "prf": "26.19"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "135.02",
+        "rev": "328.94",
+        "exp": "-",
+        "prf": "51.92"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "134.85",
+        "rev": "121.23",
+        "exp": "-",
+        "prf": "15.74"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "153.88",
+        "rev": "28.94",
+        "exp": "-",
+        "prf": "3.33"
+      }
+    },
+    "valuation": {
+      "ronw": "16.84%",
+      "patMargin": "12.98%",
+      "ebitdaMargin": "19.37%",
+      "nav": "70.44",
+      "eps": "8.90",
+      "pe": "92.02"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com"
   }
 }

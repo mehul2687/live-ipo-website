@@ -9114,19 +9114,10 @@
     "freshIssue": "3,55,27,777 shares (agg. up to ₹255.80 Cr)",
     "ofs": "2,35,00,000 shares of ₹5 (agg. up to ₹169.20 Cr)",
     "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-16",
     "closeDate": "2026-12-18",
     "allotmentDate": "2026-12-21",
     "listingDate": "2026-12-23",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -9255,6 +9246,16 @@
         "prf": "75.54"
       }
     },
+    "lastUpdated": "2026-12-13T04:31:53.452Z",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualBasicInfo": false,
     "manualDates": false,
     "manualIssueInfo": false,
@@ -9263,8 +9264,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-13T04:31:53.452Z"
+    "manualLockAll": false
   },
   "SMD822": {
     "id": "SMD822",
@@ -9437,14 +9437,62 @@
   "ACD256": {
     "id": "ACD256",
     "name": "Appl Containers IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/appl-containers-ipo/2643/",
-    "type": "Mainboard",
     "logo": "https://www.applcontainers.com/assets/images/logo.webp",
+    "type": "Mainboard",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T04:31:21.092Z",
-    "manualLockAll": false,
+    "priceBand": "774 to 819",
+    "cutOff": 819,
+    "lotRaw": 18,
+    "lotSize": "18 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "37,45,000 shares (agg. up to ₹306.72 Cr)",
+    "freshIssue": "12,30,000 shares (agg. up to ₹100.74 Cr)",
+    "ofs": "25,15,000 shares of ₹10 (agg. up to ₹205.98 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-17",
+    "closeDate": "2026-12-21",
+    "allotmentDate": "2026-12-22",
+    "listingDate": "2026-12-24",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/appl-containers-ipo/2643/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "valuation": {
+      "eps": "8.90",
+      "pe": "92.02",
+      "ronw": "16.84%",
+      "nav": "70.44",
+      "ebitdaMargin": "19.37%",
+      "patMargin": "12.98%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -9482,19 +9530,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-17",
-    "closeDate": "2026-12-21",
-    "allotmentDate": "2026-12-22",
-    "listingDate": "2026-12-24",
-    "priceBand": "774 to 819",
-    "cutOff": 819,
-    "lotRaw": 18,
-    "lotSize": "18 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "37,45,000 shares (agg. up to ₹306.72 Cr)",
-    "freshIssue": "12,30,000 shares (agg. up to ₹100.74 Cr)",
-    "ofs": "25,15,000 shares of ₹10 (agg. up to ₹205.98 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -9539,32 +9591,15 @@
         "prf": "3.33"
       }
     },
-    "valuation": {
-      "ronw": "16.84%",
-      "patMargin": "12.98%",
-      "ebitdaMargin": "19.37%",
-      "nav": "70.44",
-      "eps": "8.90",
-      "pe": "92.02"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-13T04:32:08.328Z"
   }
 }

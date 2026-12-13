@@ -7240,7 +7240,6 @@
     "name": "Veritas Finance IPO Details",
     "logo": "https://www.veritasfin.in/image/logo/logo.png",
     "type": "Mainboard",
-    "about": "Veritas Finance Limited (formerly known as Veritas Finance Private Limited) is focused on meeting the financial needs of the micro, small and medium enterprises (MSME) in India, which has remained largely underserved despite several initiatives. A company run by professionals with rich experience in financial services industry, aims to make availing credit easy to this segment and make a positive impact on the lives of millions of Indians engaged in informal activities who actually build the nation. ",
     "priceBand": "333 to 351",
     "cutOff": 351,
     "lotRaw": 42,
@@ -7263,14 +7262,6 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "veritas.ipo@kfintech.com",
-    "valuation": {
-      "eps": "26.66",
-      "pe": "13.17",
-      "ronw": "11.25%",
-      "nav": "238.24",
-      "ebitdaMargin": "-",
-      "patMargin": "-"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -7325,6 +7316,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T02:13:37.945Z",
+    "about": "Veritas Finance Limited (formerly known as Veritas Finance Private Limited) is focused on meeting the financial needs of the micro, small and medium enterprises (MSME) in India, which has remained largely underserved despite several initiatives. A company run by professionals with rich experience in financial services industry, aims to make availing credit easy to this segment and make a positive impact on the lives of millions of Indians engaged in informal activities who actually build the nation. ",
+    "valuation": {
+      "eps": "26.66",
+      "pe": "13.17",
+      "ronw": "11.25%",
+      "nav": "238.24",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -7386,8 +7388,6 @@
         "prf": "245.05"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T02:13:37.945Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7411,7 +7411,6 @@
     "name": "InCred Holdings IPO Details",
     "logo": "https://assets.incred.com/holding-website/logo/InCred.svg",
     "type": "Mainboard",
-    "about": "InCred Holdings Limited (“InCred Holdings” / “IHL”) was incorporated on 3rd January, 2011 under the Companies Act, 1956 and holds a certificate of registration under Securities and Exchange Board of India (Merchant Bankers) Regulations, 1992, to act as a Merchant Banker bearing registration no. INM000011880, and also acts as an investment manager to certain alternative investment funds registered with SEBI under the Securities and Exchange Board of India (Alternative Investment Funds) Regulations, 2012.  InCred Holdings is engaged in the fee-based business, including syndication for third parties and investment management activities. The primary business objectives of InCred Holdings encompass the following activities:",
     "priceBand": "123 to 130",
     "cutOff": 130,
     "lotRaw": 115,
@@ -7434,14 +7433,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "incredholdings.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "8.80",
-      "pe": "14.77",
-      "ronw": "10.20%",
-      "nav": "66.30",
-      "ebitdaMargin": "-",
-      "patMargin": "-"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -7496,6 +7487,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T02:13:37.941Z",
+    "about": "InCred Holdings Limited (“InCred Holdings” / “IHL”) was incorporated on 3rd January, 2011 under the Companies Act, 1956 and holds a certificate of registration under Securities and Exchange Board of India (Merchant Bankers) Regulations, 1992, to act as a Merchant Banker bearing registration no. INM000011880, and also acts as an investment manager to certain alternative investment funds registered with SEBI under the Securities and Exchange Board of India (Alternative Investment Funds) Regulations, 2012.  InCred Holdings is engaged in the fee-based business, including syndication for third parties and investment management activities. The primary business objectives of InCred Holdings encompass the following activities:",
+    "valuation": {
+      "eps": "8.80",
+      "pe": "14.77",
+      "ronw": "10.20%",
+      "nav": "66.30",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -7557,8 +7559,6 @@
         "prf": "320.50"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T02:13:37.941Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9101,62 +9101,13 @@
   "SID115": {
     "id": "SID115",
     "name": "Sillverton Industries IPO Details",
-    "logo": "Sillverton Industries IPO Details",
-    "type": "Mainboard",
-    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
-    "priceBand": "68 to 72",
-    "cutOff": 72,
-    "lotRaw": 208,
-    "lotSize": "208 Shares",
-    "faceValue": "₹5 per share",
-    "empDiscount": "Nil",
-    "totalSize": "5,90,27,777 shares (agg. up to ₹425.00 Cr)",
-    "freshIssue": "3,55,27,777 shares (agg. up to ₹255.80 Cr)",
-    "ofs": "2,35,00,000 shares of ₹5 (agg. up to ₹169.20 Cr)",
-    "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "openDate": "2026-12-16",
-    "closeDate": "2026-12-18",
-    "allotmentDate": "2026-12-21",
-    "listingDate": "2026-12-23",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
-    "isAllotmentOut": false,
+    "type": "Mainboard",
+    "logo": "Sillverton Industries IPO Details",
+    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T04:30:08.195Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "5.38",
-      "pe": "13.38",
-      "ronw": "18.92%",
-      "nav": "21.87",
-      "ebitdaMargin": "16.13%",
-      "patMargin": "9.80%"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -9194,23 +9145,19 @@
         "app": 0
       }
     ],
-    "subApps": [
-      {
-        "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "Retail",
-        "off": 0,
-        "app": 0
-      }
-    ],
+    "openDate": "2026-12-16",
+    "closeDate": "2026-12-18",
+    "allotmentDate": "2026-12-21",
+    "listingDate": "2026-12-23",
+    "priceBand": "68 to 72",
+    "cutOff": 72,
+    "lotRaw": 208,
+    "lotSize": "208 Shares",
+    "faceValue": "₹5 per share",
+    "totalSize": "5,90,27,777 shares (agg. up to ₹425.00 Cr)",
+    "freshIssue": "3,55,27,777 shares (agg. up to ₹255.80 Cr)",
+    "ofs": "2,35,00,000 shares of ₹5 (agg. up to ₹169.20 Cr)",
+    "listingAt": "BSE, NSE",
     "customLots": [
       {
         "app": "Retail Min",
@@ -9255,7 +9202,61 @@
         "prf": "75.54"
       }
     },
-    "manualBasicInfo": true,
+    "valuation": {
+      "eps": "5.38",
+      "pe": "13.38",
+      "ronw": "18.92%",
+      "nav": "21.87",
+      "ebitdaMargin": "16.13%",
+      "patMargin": "9.80%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "empDiscount": "Nil",
+    "isAllotmentOut": false,
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -9263,8 +9264,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-13T04:30:08.195Z"
+    "manualLockAll": false
   },
   "SMD822": {
     "id": "SMD822",
@@ -9274,8 +9274,140 @@
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T04:30:04.514Z",
+    "lastUpdated": "2026-12-13T04:30:23.755Z",
     "manualLockAll": false,
-    "registrarUrl": ""
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-16",
+    "closeDate": "2026-12-18",
+    "allotmentDate": "2026-12-21",
+    "listingDate": "2026-12-23",
+    "priceBand": "104 to 110",
+    "cutOff": 110,
+    "lotRaw": 136,
+    "lotSize": "136 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "19,23,82,725 shares (agg. up to ₹2,116.21 Cr)",
+    "freshIssue": "12,42,00,909 shares (agg. up to ₹1,366.21 Cr)",
+    "ofs": "6,81,81,816 shares of ₹10 (agg. up to ₹750.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "empDiscount": "₹10.00",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 67
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "15,681.68",
+        "rev": "2,465.20",
+        "exp": "-",
+        "prf": "345.14"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "15,933.83",
+        "rev": "3,494.01",
+        "exp": "-",
+        "prf": "445.38"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "23,837.38",
+        "rev": "4,188.84",
+        "exp": "-",
+        "prf": "649.40"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "25,072.00",
+        "rev": "2,808.25",
+        "exp": "-",
+        "prf": "695.31"
+      }
+    },
+    "valuation": {
+      "ronw": "15.63%",
+      "nav": "58.82",
+      "eps": "15.00",
+      "pe": "7.33"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "svatantra.ipo@in.mpms.mufg.com"
+  },
+  "ACD256": {
+    "id": "ACD256",
+    "name": "Appl Containers IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/appl-containers-ipo/2643/",
+    "type": "Mainboard",
+    "logo": "https://www.applcontainers.com/assets/images/logo.webp",
+    "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
+    "manualBasicInfo": true,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-13T04:31:03.595Z"
   }
 }

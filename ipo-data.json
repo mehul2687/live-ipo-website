@@ -9101,13 +9101,62 @@
   "SID115": {
     "id": "SID115",
     "name": "Sillverton Industries IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
-    "type": "Mainboard",
     "logo": "Sillverton Industries IPO Details",
+    "type": "Mainboard",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T04:29:32.553Z",
+    "priceBand": "68 to 72",
+    "cutOff": 72,
+    "lotRaw": 208,
+    "lotSize": "208 Shares",
+    "faceValue": "₹5 per share",
+    "empDiscount": "Nil",
+    "totalSize": "5,90,27,777 shares (agg. up to ₹425.00 Cr)",
+    "freshIssue": "3,55,27,777 shares (agg. up to ₹255.80 Cr)",
+    "ofs": "2,35,00,000 shares of ₹5 (agg. up to ₹169.20 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-16",
+    "closeDate": "2026-12-18",
+    "allotmentDate": "2026-12-21",
+    "listingDate": "2026-12-23",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "valuation": {
+      "eps": "5.38",
+      "pe": "13.38",
+      "ronw": "18.92%",
+      "nav": "21.87",
+      "ebitdaMargin": "16.13%",
+      "patMargin": "9.80%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -9145,19 +9194,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-16",
-    "closeDate": "2026-12-18",
-    "allotmentDate": "2026-12-21",
-    "listingDate": "2026-12-23",
-    "priceBand": "68 to 72",
-    "cutOff": 72,
-    "lotRaw": 208,
-    "lotSize": "208 Shares",
-    "faceValue": "₹5 per share",
-    "totalSize": "5,90,27,777 shares (agg. up to ₹425.00 Cr)",
-    "freshIssue": "3,55,27,777 shares (agg. up to ₹255.80 Cr)",
-    "ofs": "2,35,00,000 shares of ₹5 (agg. up to ₹169.20 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -9202,34 +9255,16 @@
         "prf": "75.54"
       }
     },
-    "valuation": {
-      "ronw": "18.92%",
-      "patMargin": "9.80%",
-      "ebitdaMargin": "16.13%",
-      "nav": "21.87",
-      "eps": "5.38",
-      "pe": "13.38"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com",
-    "manualLockAll": false
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-13T04:30:08.195Z"
   },
   "SMD822": {
     "id": "SMD822",
@@ -9239,8 +9274,8 @@
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T04:30:04.514Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-13T04:30:04.514Z"
+    "registrarUrl": ""
   }
 }

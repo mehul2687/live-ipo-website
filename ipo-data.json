@@ -7753,7 +7753,6 @@
     "name": "Sobo Films Holdings IPO Details",
     "logo": "https://sobofilms.com/wp-content/uploads/2025/09/sobo_films_logo.png",
     "type": "SME",
-    "about": " SOBO Films' storytelling philosophy aligns with its metaphorical branding. Much like brewing a powerful elixir from raw ingredients, the company transforms diverse narratives into culturally resonant tales. It is led by a vision for producing inspiring content, questioning tradition, and exploring new frontiers, each receiving record ratings. Through this approach, SOBO Films bridges entertainment with a purpose, creating narratives that are both engaging, entertaining, and meaningful.",
     "priceBand": "81",
     "cutOff": 81,
     "lotRaw": 1600,
@@ -7776,14 +7775,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "4.99",
-      "pe": "16.23",
-      "ronw": "30.58%",
-      "nav": "17.98",
-      "ebitdaMargin": "9.97%",
-      "patMargin": "6.25%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -7837,6 +7828,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T02:13:37.938Z",
+    "about": " SOBO Films' storytelling philosophy aligns with its metaphorical branding. Much like brewing a powerful elixir from raw ingredients, the company transforms diverse narratives into culturally resonant tales. It is led by a vision for producing inspiring content, questioning tradition, and exploring new frontiers, each receiving record ratings. Through this approach, SOBO Films bridges entertainment with a purpose, creating narratives that are both engaging, entertaining, and meaningful.",
+    "valuation": {
+      "eps": "4.99",
+      "pe": "16.23",
+      "ronw": "30.58%",
+      "nav": "17.98",
+      "ebitdaMargin": "9.97%",
+      "patMargin": "6.25%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -7898,8 +7900,6 @@
         "prf": "-"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T02:13:37.938Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -7923,7 +7923,6 @@
     "name": "Aditya Creative Ornaments IPO Details",
     "logo": "https://adityaco.in/wp-content/uploads/2025/07/logp.png",
     "type": "SME",
-    "about": "  Our Company is engaged in the business of designing, developing and manufacturing a diverse range of contemporary and lightweight gold jewellery on a Business-to-Business (“B2B”) model. We offer our products across multiple gold purity variants in 14 Carat, 18 Carat, 20 Carat and 22 Carat, catering to the diverse preferences and price points of our B2B clientele. Our product portfolio comprises a wide range of intricately crafted gold jewellery, including rings, earrings, pendants, necklaces, bracelets, and other jewellery suitable for daily wear, festive occasions and bridal collections. We also manufacture jewellery studded with cubic zirconia (“CZ”), colored stones and other decorative embellishments, based on customer specifications and prevailing market trends. Our product portfolio has been built around a vision of offering high-quality, design-differentiated jewellery across multiple categories. As on the date of this Draft Red Herring Prospectus, our catalogue comprises over 28,000 designs, refreshed periodically to align with evolving market trends and seasonal demand cycles.We focus on manufacturing jewellery that combines contemporary aesthetics with quality craftsmanship, enabling our customers to cater to a broad spectrum of end consumers across different price points and occasions. ",
     "priceBand": "101 to 106",
     "cutOff": 106,
     "lotRaw": 1200,
@@ -7946,14 +7945,6 @@
     "regWeb": "integratedregistry.in",
     "regMobile": "044-28140801/28140803",
     "regEmail": "giri@integratedindia.in",
-    "valuation": {
-      "eps": "9.58",
-      "pe": "11.06",
-      "ronw": "41.89%",
-      "nav": "23.66",
-      "ebitdaMargin": "11.67%",
-      "patMargin": "8.09%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -8008,6 +7999,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T02:13:39.481Z",
+    "about": "  Our Company is engaged in the business of designing, developing and manufacturing a diverse range of contemporary and lightweight gold jewellery on a Business-to-Business (“B2B”) model. We offer our products across multiple gold purity variants in 14 Carat, 18 Carat, 20 Carat and 22 Carat, catering to the diverse preferences and price points of our B2B clientele. Our product portfolio comprises a wide range of intricately crafted gold jewellery, including rings, earrings, pendants, necklaces, bracelets, and other jewellery suitable for daily wear, festive occasions and bridal collections. We also manufacture jewellery studded with cubic zirconia (“CZ”), colored stones and other decorative embellishments, based on customer specifications and prevailing market trends. Our product portfolio has been built around a vision of offering high-quality, design-differentiated jewellery across multiple categories. As on the date of this Draft Red Herring Prospectus, our catalogue comprises over 28,000 designs, refreshed periodically to align with evolving market trends and seasonal demand cycles.We focus on manufacturing jewellery that combines contemporary aesthetics with quality craftsmanship, enabling our customers to cater to a broad spectrum of end consumers across different price points and occasions. ",
+    "valuation": {
+      "eps": "9.58",
+      "pe": "11.06",
+      "ronw": "41.89%",
+      "nav": "23.66",
+      "ebitdaMargin": "11.67%",
+      "patMargin": "8.09%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -8069,8 +8071,6 @@
         "prf": "8.61"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T02:13:39.481Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9107,7 +9107,6 @@
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-13T04:29:32.553Z",
-    "manualLockAll": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -9229,6 +9228,19 @@
     "regName": "Bigshare Services Private Limited",
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com"
+    "regEmail": "ipo@bigshareonline.com",
+    "manualLockAll": false
+  },
+  "SMD822": {
+    "id": "SMD822",
+    "name": "Svatantra Microfin IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/",
+    "type": "Mainboard",
+    "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
+    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
+    "manualBasicInfo": true,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-13T04:30:04.514Z"
   }
 }

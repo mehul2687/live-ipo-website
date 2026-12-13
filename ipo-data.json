@@ -8436,7 +8436,6 @@
     "name": "Lalbaba Engineering IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/lalbaba-engineering-logo.png",
     "type": "Mainboard",
-    "about": "Lalbaba Engineering Limited is an engineering solutions provider with capabilities across forging, fabrication, seamless tubes, railway products, and railway services. Established in 2006 and built on the legacy of the Lalbaba Group, the Company serves a diverse range of industries including railways, automotive, oil & gas, power, steel, and defence.  In forging and fabrication, we supply a comprehensive range of RDSO-approved components that form the backbone of railway braking and safety systems.",
     "priceBand": "400 to 422",
     "cutOff": 422,
     "lotRaw": 35,
@@ -8459,14 +8458,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "lalbabaengineering.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "6.97",
-      "pe": "85.08",
-      "ronw": "28.07%",
-      "nav": "23.67",
-      "ebitdaMargin": "13.75%",
-      "patMargin": "6.50%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -8521,6 +8512,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T02:13:38.607Z",
+    "about": "Lalbaba Engineering Limited is an engineering solutions provider with capabilities across forging, fabrication, seamless tubes, railway products, and railway services. Established in 2006 and built on the legacy of the Lalbaba Group, the Company serves a diverse range of industries including railways, automotive, oil & gas, power, steel, and defence.  In forging and fabrication, we supply a comprehensive range of RDSO-approved components that form the backbone of railway braking and safety systems.",
+    "valuation": {
+      "eps": "6.97",
+      "pe": "85.08",
+      "ronw": "28.07%",
+      "nav": "23.67",
+      "ebitdaMargin": "13.75%",
+      "patMargin": "6.50%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -8582,8 +8584,6 @@
         "prf": "14.69"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T02:13:38.607Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9269,14 +9269,62 @@
   "SMD822": {
     "id": "SMD822",
     "name": "Svatantra Microfin IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/",
-    "type": "Mainboard",
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
+    "type": "Mainboard",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-13T04:30:23.755Z",
-    "manualLockAll": false,
+    "priceBand": "104 to 110",
+    "cutOff": 110,
+    "lotRaw": 136,
+    "lotSize": "136 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "₹10.00",
+    "totalSize": "19,23,82,725 shares (agg. up to ₹2,116.21 Cr)",
+    "freshIssue": "12,42,00,909 shares (agg. up to ₹1,366.21 Cr)",
+    "ofs": "6,81,81,816 shares of ₹10 (agg. up to ₹750.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-16",
+    "closeDate": "2026-12-18",
+    "allotmentDate": "2026-12-21",
+    "listingDate": "2026-12-23",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "svatantra.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "15.00",
+      "pe": "7.33",
+      "ronw": "15.63%",
+      "nav": "58.82",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -9314,20 +9362,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-16",
-    "closeDate": "2026-12-18",
-    "allotmentDate": "2026-12-21",
-    "listingDate": "2026-12-23",
-    "priceBand": "104 to 110",
-    "cutOff": 110,
-    "lotRaw": 136,
-    "lotSize": "136 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "19,23,82,725 shares (agg. up to ₹2,116.21 Cr)",
-    "freshIssue": "12,42,00,909 shares (agg. up to ₹1,366.21 Cr)",
-    "ofs": "6,81,81,816 shares of ₹10 (agg. up to ₹750.00 Cr)",
-    "listingAt": "BSE, NSE",
-    "empDiscount": "₹10.00",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -9372,31 +9423,16 @@
         "prf": "695.31"
       }
     },
-    "valuation": {
-      "ronw": "15.63%",
-      "nav": "58.82",
-      "eps": "15.00",
-      "pe": "7.33"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "svatantra.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-13T04:31:07.825Z"
   },
   "ACD256": {
     "id": "ACD256",
@@ -9406,8 +9442,8 @@
     "logo": "https://www.applcontainers.com/assets/images/logo.webp",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-13T04:31:03.595Z",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-13T04:31:03.595Z"
+    "registrarUrl": ""
   }
 }

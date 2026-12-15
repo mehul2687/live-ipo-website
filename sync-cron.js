@@ -165,47 +165,118 @@ function getSubscriptionUrl(key) {
     return clean;
 }
 
+const MONTH_NAME_MAP = {
+    jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+    jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+};
+
+function formatUtcYmd(year, month, day) {
+    if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return null;
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    const dt = new Date(Date.UTC(year, month - 1, day));
+    if (dt.getUTCFullYear() !== year || dt.getUTCMonth() !== month - 1 || dt.getUTCDate() !== day) return null;
+    return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function resolveMonthNum(token) {
+    if (!token) return null;
+    const key = token.trim().slice(0, 3).toLowerCase();
+    return MONTH_NAME_MAP[key] || null;
+}
+
 function parseSingleDate(str) {
     if (!str) return null;
-    let clean = str.replace(/[Tt]$/, '').replace(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[,\s]*/i, '').trim();
-    const d = new Date(clean);
-    if (!isNaN(d.getTime())) {
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        return `${yyyy}-${mm}-${dd}`;
+    let clean = String(str)
+        .replace(/(\d)[Tt]\b/g, '$1')
+        .replace(/\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\b[,\s]*/gi, '')
+        .replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/gi, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    if (!clean || /^(?:tba|tbe|n\/?a|nil|-+)$/i.test(clean)) return null;
+
+    // 1. YYYY-MM-DD or YYYY/MM/DD
+    let m = clean.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+    if (m) return formatUtcYmd(parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10));
+
+    // 2. DD-MM-YYYY or DD/MM/YYYY
+    m = clean.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+    if (m) return formatUtcYmd(parseInt(m[3], 10), parseInt(m[2], 10), parseInt(m[1], 10));
+
+    // 3. DD MMM YYYY (e.g. "17 Dec, 2026" or "17-Dec-2026")
+    m = clean.match(/^(\d{1,2})[\s,-]+([A-Za-z]+)[\s,-]+(\d{4})$/);
+    if (m) {
+        const mon = resolveMonthNum(m[2]);
+        if (mon) return formatUtcYmd(parseInt(m[3], 10), mon, parseInt(m[1], 10));
+    }
+
+    // 4. MMM DD, YYYY (e.g. "Dec 24, 2026")
+    m = clean.match(/^([A-Za-z]+)[\s,-]+(\d{1,2})[\s,-]+(\d{4})$/);
+    if (m) {
+        const mon = resolveMonthNum(m[1]);
+        if (mon) return formatUtcYmd(parseInt(m[3], 10), mon, parseInt(m[2], 10));
+    }
+
+    // 5. Fallback native Date parser (only if explicit 4-digit year is present)
+    if (/\b20\d\d\b/.test(clean)) {
+        const d = new Date(clean);
+        if (!isNaN(d.getTime())) {
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
     }
     return null;
 }
 
 function parseIpoDateRange(str) {
     if (!str) return { openDate: null, closeDate: null };
-    const parts = str.split(/\s+to\s+/i);
+    const cleanedRange = String(str).replace(/\s+/g, ' ').trim();
+    let parts = cleanedRange.split(/\s+to\s+|\s+[-–—]\s+/i);
+
+    // Handle compact numeric/month ranges like "17-21 Dec, 2026"
+    if (parts.length !== 2) {
+        const compact = cleanedRange.match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2}\s+[A-Za-z]+[,\s]+20\d\d)$/);
+        if (compact) parts = [compact[1], compact[2]];
+    }
+
     if (parts.length === 2) {
-        let part1 = parts[0].trim();
-        let part2 = parts[1].trim();
+        let part1 = parts[0].replace(/\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\b[,\s]*/gi, '').trim();
+        let part2 = parts[1].replace(/\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\b[,\s]*/gi, '').trim();
 
-        // Extract 4-digit year from part2 (e.g. "2026")
-        const yearMatch = part2.match(/\b(20\d\d)\b/);
-        const year = yearMatch ? yearMatch[1] : new Date().getFullYear();
+        const hasYear1 = /\b20\d\d\b/.test(part1);
+        const yearMatch2 = part2.match(/\b(20\d\d)\b/);
+        const year2 = yearMatch2 ? parseInt(yearMatch2[1], 10) : new Date().getFullYear();
 
-        // Extract month name from part2 (e.g. "Nov")
-        const monthMatch = part2.match(/([a-zA-Z]+)/);
-        const month2 = monthMatch ? monthMatch[1] : '';
+        const monthMatch1 = part1.match(/\b([A-Za-z]{3,9})\b/);
+        const monthMatch2 = part2.match(/\b([A-Za-z]{3,9})\b/);
+        const month1 = monthMatch1 && resolveMonthNum(monthMatch1[1]) ? monthMatch1[1] : '';
+        const month2 = monthMatch2 && resolveMonthNum(monthMatch2[1]) ? monthMatch2[1] : '';
 
-        // If part1 is just a day number (e.g. "30") -> "30 Nov 2026"
-        if (/^\d+$/.test(part1)) {
-            part1 = `${part1} ${month2} ${year}`;
-        }
-        // If part1 has day and month (e.g. "30 Oct") but no year -> "30 Oct 2026"
-        else if (!/\b20\d\d\b/.test(part1)) {
-            part1 = `${part1} ${year}`;
+        // Handle "Dec 17 to 21, 2026" where month appears only on part1
+        if (!month2 && month1) {
+            part2 = `${month1} ${part2}`;
         }
 
-        return {
-            openDate: parseSingleDate(part1),
-            closeDate: parseSingleDate(part2)
-        };
+        // If part1 is just a day number (e.g. "17" in "17 to 21 Dec, 2026")
+        if (/^\d{1,2}(?:st|nd|rd|th)?$/i.test(part1)) {
+            if (!month2) return { openDate: null, closeDate: null };
+            part1 = `${part1} ${month2} ${year2}`;
+        } else if (!hasYear1) {
+            part1 = `${part1} ${year2}`;
+        }
+
+        let openDate = parseSingleDate(part1);
+        const closeDate = parseSingleDate(part2);
+
+        // Fix year rollover when part1 omitted year (e.g. "29 Dec to 2 Jan, 2027" -> 2026-12-29)
+        if (!hasYear1 && openDate && closeDate && openDate > closeDate) {
+            const shiftedYear = `${year2 - 1}-${openDate.slice(5)}`;
+            if (shiftedYear <= closeDate) openDate = shiftedYear;
+        }
+
+        return { openDate, closeDate };
     }
     return { openDate: null, closeDate: null };
 }
@@ -335,10 +406,20 @@ async function get_Chittorgarh_details_data(key) {
                     const v = cells[1];
 
                     // Open / Close Date
-                    if (k === 'ipo date') {
+                    if (['ipo date', 'issue date', 'ipo issue date', 'offer date', 'bidding date', 'bidding dates'].includes(k)) {
                         const range = parseIpoDateRange(v);
-                        if (range.openDate) dates.openDate = range.openDate;
-                        if (range.closeDate) dates.closeDate = range.closeDate;
+                        if (range.openDate && !dates.openDate) dates.openDate = range.openDate;
+                        if (range.closeDate && !dates.closeDate) dates.closeDate = range.closeDate;
+                    }
+
+                    if (['ipo open', 'ipo open date', 'issue open', 'issue open date', 'open date', 'opening date'].includes(k) && !dates.openDate) {
+                        const parsed = parseSingleDate(v);
+                        if (parsed) dates.openDate = parsed;
+                    }
+
+                    if (['ipo close', 'ipo close date', 'issue close', 'issue close date', 'close date', 'closing date'].includes(k) && !dates.closeDate) {
+                        const parsed = parseSingleDate(v);
+                        if (parsed) dates.closeDate = parsed;
                     }
 
                     // Listing Date / Listed on
@@ -472,11 +553,49 @@ async function get_Chittorgarh_details_data(key) {
             }
         });
 
+        // Fallback: Extract Open / Close Dates from Chittorgarh timeline or overview text
+        if (!dates.openDate || !dates.closeDate) {
+            const bodyText = $('body').text().replace(/\s+/g, ' ');
+            const dateTokenPattern = '(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*[,\\s]+)?(?:[A-Za-z]{3,9}\\s+\\d{1,2}|\\d{1,2}\\s+[A-Za-z]{3,9})[,\\s]+20\\d\\d';
+
+            if (!dates.openDate || !dates.closeDate) {
+                const narRe = new RegExp(`opens on\\s+(${dateTokenPattern})[\\s\\S]{0,60}?closes on\\s+(${dateTokenPattern})`, 'i');
+                const narMatch = bodyText.match(narRe);
+                if (narMatch) {
+                    if (!dates.openDate) dates.openDate = parseSingleDate(narMatch[1]);
+                    if (!dates.closeDate) dates.closeDate = parseSingleDate(narMatch[2]);
+                }
+            }
+
+            if (!dates.openDate) {
+                const openRe = new RegExp(`IPO\\s*Open(?:\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
+                const m = bodyText.match(openRe);
+                if (m) dates.openDate = parseSingleDate(m[1]);
+            }
+
+            if (!dates.closeDate) {
+                const closeRe = new RegExp(`IPO\\s*Close(?:\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
+                const m = bodyText.match(closeRe);
+                if (m) dates.closeDate = parseSingleDate(m[1]);
+            }
+
+            if (!dates.openDate || !dates.closeDate) {
+                const headerRangeRe = new RegExp(`(${dateTokenPattern})\\s*(?:to|[-–—])\\s*(${dateTokenPattern})`, 'i');
+                const hm = bodyText.match(headerRangeRe);
+                if (hm) {
+                    if (!dates.openDate) dates.openDate = parseSingleDate(hm[1]);
+                    if (!dates.closeDate) dates.closeDate = parseSingleDate(hm[2]);
+                }
+            }
+        }
+
         // If allotment date is still missing but close date exists
         if (!dates.allotmentDate && dates.closeDate) {
-            const close = new Date(dates.closeDate);
-            close.setDate(close.getDate() + 1);
-            dates.allotmentDate = close.toISOString().slice(0, 10);
+            const close = new Date(`${dates.closeDate}T00:00:00Z`);
+            if (!isNaN(close.getTime())) {
+                close.setUTCDate(close.getUTCDate() + 1);
+                dates.allotmentDate = close.toISOString().slice(0, 10);
+            }
         }
 
         // 2. Financial Information Table Scraping

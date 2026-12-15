@@ -1591,42 +1591,109 @@ function cleanChittorgarhUrl(input) {
     return { fullUrl, pathKey, id };
 }
 
+const IPO_MONTH_MAP = {
+    jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+    jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+};
+
+function formatIpoUtcYmd(year, month, day) {
+    if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return null;
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    const dt = new Date(Date.UTC(year, month - 1, day));
+    if (dt.getUTCFullYear() !== year || dt.getUTCMonth() !== month - 1 || dt.getUTCDate() !== day) return null;
+    return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function resolveIpoMonthNum(token) {
+    if (!token) return null;
+    const key = token.trim().slice(0, 3).toLowerCase();
+    return IPO_MONTH_MAP[key] || null;
+}
+
 function parseIpoDateSingle(str) {
     if (!str) return null;
-    let clean = str.replace(/[Tt]$/, '').replace(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[,\s]*/i, '').trim();
-    const d = new Date(clean);
-    if (!isNaN(d.getTime())) {
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        return `${yyyy}-${mm}-${dd}`;
+    let clean = String(str)
+        .replace(/(\d)[Tt]\b/g, '$1')
+        .replace(/\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\b[,\s]*/gi, '')
+        .replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/gi, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    if (!clean || /^(?:tba|tbe|n\/?a|nil|-+)$/i.test(clean)) return null;
+
+    let m = clean.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+    if (m) return formatIpoUtcYmd(parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10));
+
+    m = clean.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+    if (m) return formatIpoUtcYmd(parseInt(m[3], 10), parseInt(m[2], 10), parseInt(m[1], 10));
+
+    m = clean.match(/^(\d{1,2})[\s,-]+([A-Za-z]+)[\s,-]+(\d{4})$/);
+    if (m) {
+        const mon = resolveIpoMonthNum(m[2]);
+        if (mon) return formatIpoUtcYmd(parseInt(m[3], 10), mon, parseInt(m[1], 10));
+    }
+
+    m = clean.match(/^([A-Za-z]+)[\s,-]+(\d{1,2})[\s,-]+(\d{4})$/);
+    if (m) {
+        const mon = resolveIpoMonthNum(m[1]);
+        if (mon) return formatIpoUtcYmd(parseInt(m[3], 10), mon, parseInt(m[2], 10));
+    }
+
+    if (/\b20\d\d\b/.test(clean)) {
+        const d = new Date(clean);
+        if (!isNaN(d.getTime())) {
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
     }
     return null;
 }
 
 function parseIpoDateRangeStr(str) {
     if (!str) return { openDate: null, closeDate: null };
-    const parts = str.split(/\s+to\s+/i);
+    const cleanedRange = String(str).replace(/\s+/g, ' ').trim();
+    let parts = cleanedRange.split(/\s+to\s+|\s+[-–—]\s+/i);
+
+    if (parts.length !== 2) {
+        const compact = cleanedRange.match(/^(\d{1,2})\s*[-–—]\s*(\d{1,2}\s+[A-Za-z]+[,\s]+20\d\d)$/);
+        if (compact) parts = [compact[1], compact[2]];
+    }
+
     if (parts.length === 2) {
-        let part1 = parts[0].trim();
-        let part2 = parts[1].trim();
+        let part1 = parts[0].replace(/\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\b[,\s]*/gi, '').trim();
+        let part2 = parts[1].replace(/\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\b[,\s]*/gi, '').trim();
 
-        const yearMatch = part2.match(/\b(20\d\d)\b/);
-        const year = yearMatch ? yearMatch[1] : new Date().getFullYear();
+        const hasYear1 = /\b20\d\d\b/.test(part1);
+        const yearMatch2 = part2.match(/\b(20\d\d)\b/);
+        const year2 = yearMatch2 ? parseInt(yearMatch2[1], 10) : new Date().getFullYear();
 
-        const monthMatch = part2.match(/([a-zA-Z]+)/);
-        const month2 = monthMatch ? monthMatch[1] : '';
+        const monthMatch1 = part1.match(/\b([A-Za-z]{3,9})\b/);
+        const monthMatch2 = part2.match(/\b([A-Za-z]{3,9})\b/);
+        const month1 = monthMatch1 && resolveIpoMonthNum(monthMatch1[1]) ? monthMatch1[1] : '';
+        const month2 = monthMatch2 && resolveIpoMonthNum(monthMatch2[1]) ? monthMatch2[1] : '';
 
-        if (/^\d+$/.test(part1)) {
-            part1 = `${part1} ${month2} ${year}`;
-        } else if (!/\b20\d\d\b/.test(part1)) {
-            part1 = `${part1} ${year}`;
+        if (!month2 && month1) {
+            part2 = `${month1} ${part2}`;
         }
 
-        return {
-            openDate: parseIpoDateSingle(part1),
-            closeDate: parseIpoDateSingle(part2)
-        };
+        if (/^\d{1,2}(?:st|nd|rd|th)?$/i.test(part1)) {
+            if (!month2) return { openDate: null, closeDate: null };
+            part1 = `${part1} ${month2} ${year2}`;
+        } else if (!hasYear1) {
+            part1 = `${part1} ${year2}`;
+        }
+
+        let openDate = parseIpoDateSingle(part1);
+        const closeDate = parseIpoDateSingle(part2);
+
+        if (!hasYear1 && openDate && closeDate && openDate > closeDate) {
+            const shiftedYear = `${year2 - 1}-${openDate.slice(5)}`;
+            if (shiftedYear <= closeDate) openDate = shiftedYear;
+        }
+
+        return { openDate, closeDate };
     }
     return { openDate: null, closeDate: null };
 }
@@ -1668,10 +1735,20 @@ function parseChittorgarhHtml(html, pageUrl) {
                     const k = cells[0].toLowerCase();
                     const v = cells[1];
 
-                    if (k === 'ipo date') {
+                    if (['ipo date', 'issue date', 'ipo issue date', 'offer date', 'bidding date', 'bidding dates'].includes(k)) {
                         const range = parseIpoDateRangeStr(v);
-                        if (range.openDate) dates.openDate = range.openDate;
-                        if (range.closeDate) dates.closeDate = range.closeDate;
+                        if (range.openDate && !dates.openDate) dates.openDate = range.openDate;
+                        if (range.closeDate && !dates.closeDate) dates.closeDate = range.closeDate;
+                    }
+
+                    if (['ipo open', 'ipo open date', 'issue open', 'issue open date', 'open date', 'opening date'].includes(k) && !dates.openDate) {
+                        const parsed = parseIpoDateSingle(v);
+                        if (parsed) dates.openDate = parsed;
+                    }
+
+                    if (['ipo close', 'ipo close date', 'issue close', 'issue close date', 'close date', 'closing date'].includes(k) && !dates.closeDate) {
+                        const parsed = parseIpoDateSingle(v);
+                        if (parsed) dates.closeDate = parsed;
                     }
 
                     if ((k === 'listing date' || k.includes('listed on') || k === 'listing') && !dates.listingDate) {
@@ -1771,11 +1848,62 @@ function parseChittorgarhHtml(html, pageUrl) {
             });
         });
 
+        // Basis of Allotment date from FAQ or text
+        doc.querySelectorAll('p, div, td').forEach(el => {
+            if (dates.allotmentDate) return;
+            const text = (el.textContent || '').trim().replace(/\s+/g, ' ');
+            if (text.includes('Basis of Allotment') && text.includes('done on')) {
+                const match = text.match(/done on\s+([A-Za-z]+,\s+[A-Za-z]+\s+\d{1,2},\s+\d{4}|[A-Za-z]+\s+\d{1,2},\s+\d{4})/i);
+                if (match) {
+                    const parsed = parseIpoDateSingle(match[1]);
+                    if (parsed) dates.allotmentDate = parsed;
+                }
+            }
+        });
+
+        // Fallback: Extract Open / Close Dates from Chittorgarh timeline or overview text
+        if (!dates.openDate || !dates.closeDate) {
+            const normPageText = pageText.replace(/\s+/g, ' ');
+            const dateTokenPattern = '(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*[,\\s]+)?(?:[A-Za-z]{3,9}\\s+\\d{1,2}|\\d{1,2}\\s+[A-Za-z]{3,9})[,\\s]+20\\d\\d';
+
+            if (!dates.openDate || !dates.closeDate) {
+                const narRe = new RegExp(`opens on\\s+(${dateTokenPattern})[\\s\\S]{0,60}?closes on\\s+(${dateTokenPattern})`, 'i');
+                const narMatch = normPageText.match(narRe);
+                if (narMatch) {
+                    if (!dates.openDate) dates.openDate = parseIpoDateSingle(narMatch[1]);
+                    if (!dates.closeDate) dates.closeDate = parseIpoDateSingle(narMatch[2]);
+                }
+            }
+
+            if (!dates.openDate) {
+                const openRe = new RegExp(`IPO\\s*Open(?:\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
+                const m = normPageText.match(openRe);
+                if (m) dates.openDate = parseIpoDateSingle(m[1]);
+            }
+
+            if (!dates.closeDate) {
+                const closeRe = new RegExp(`IPO\\s*Close(?:\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
+                const m = normPageText.match(closeRe);
+                if (m) dates.closeDate = parseIpoDateSingle(m[1]);
+            }
+
+            if (!dates.openDate || !dates.closeDate) {
+                const headerRangeRe = new RegExp(`(${dateTokenPattern})\\s*(?:to|[-–—])\\s*(${dateTokenPattern})`, 'i');
+                const hm = normPageText.match(headerRangeRe);
+                if (hm) {
+                    if (!dates.openDate) dates.openDate = parseIpoDateSingle(hm[1]);
+                    if (!dates.closeDate) dates.closeDate = parseIpoDateSingle(hm[2]);
+                }
+            }
+        }
+
         // Derive Tentative Allotment date if missing
         if (!dates.allotmentDate && dates.closeDate) {
-            const close = new Date(dates.closeDate);
-            close.setDate(close.getDate() + 1);
-            dates.allotmentDate = close.toISOString().slice(0, 10);
+            const close = new Date(`${dates.closeDate}T00:00:00Z`);
+            if (!isNaN(close.getTime())) {
+                close.setUTCDate(close.getUTCDate() + 1);
+                dates.allotmentDate = close.toISOString().slice(0, 10);
+            }
         }
 
         // Parse Financials

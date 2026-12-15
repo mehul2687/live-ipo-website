@@ -10586,7 +10586,6 @@
     "name": "Paptech Corp IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/paptech-corp-ltd-logo.jpg",
     "type": "SME",
-    "about": "Incorporated on March 14, 2024, Paptech Corp Limited is engaged in the processing of paper reels into precision-cut sheets and the wholesale supply of paper reels and paper sheets. The Company provides customised paper and paperboard solutions based on customers’ specific requirements relating to size, grade and GSM. Its processing business involves converting paper reels into precision-cut sheets, including made-to-size products, while its wholesale trading business focuses on the supply of paper reels and paper sheets. The Company primarily serves small and medium-sized businesses that require customised sizes and order quantities that are generally not directly catered to by paper mills. Its sourcing network includes domestic paper mills and overseas suppliers, enabling it to offer different paper grades and specifications across product categories.",
     "priceBand": "95 to 100",
     "cutOff": 100,
     "lotRaw": 1200,
@@ -10597,19 +10596,10 @@
     "freshIssue": "37,92,000 shares (agg. up to ₹37.92 Cr)",
     "ofs": "N/A",
     "listingAt": "BSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-15",
     "closeDate": "2026-12-17",
     "allotmentDate": "2026-12-18",
     "listingDate": "2026-12-22",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
     "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
@@ -10618,14 +10608,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "paptechcorp.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "-",
-      "pe": "-",
-      "ronw": "-",
-      "nav": "-",
-      "ebitdaMargin": "-",
-      "patMargin": "-"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -10680,6 +10662,26 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:48:53.768Z",
+    "about": "Incorporated on March 14, 2024, Paptech Corp Limited is engaged in the processing of paper reels into precision-cut sheets and the wholesale supply of paper reels and paper sheets. The Company provides customised paper and paperboard solutions based on customers’ specific requirements relating to size, grade and GSM. Its processing business involves converting paper reels into precision-cut sheets, including made-to-size products, while its wholesale trading business focuses on the supply of paper reels and paper sheets. The Company primarily serves small and medium-sized businesses that require customised sizes and order quantities that are generally not directly catered to by paper mills. Its sourcing network includes domestic paper mills and overseas suppliers, enabling it to offer different paper grades and specifications across product categories.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "-",
+      "pe": "-",
+      "ronw": "-",
+      "nav": "-",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -10741,7 +10743,6 @@
         "prf": "-"
       }
     },
-    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -10749,16 +10750,70 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-15T15:48:53.768Z"
+    "manualLockAll": false
   },
   "ADD762": {
     "id": "ADD762",
     "name": "Alps Digital Devices IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
+    "logo": "https://www.chittorgarh.net/images/ipo/alps-digital-devices-ltd-logo.png",
     "type": "SME",
-    "lastUpdated": "2026-12-15T15:48:21.590Z",
+    "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
+    "priceBand": "112 to 118",
+    "cutOff": 118,
+    "lotRaw": 1200,
+    "lotSize": "1200 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "48,09,600 shares (agg. up to ₹56.75 Cr)",
+    "freshIssue": "45,64,800 shares (agg. up to ₹53.86 Cr)",
+    "ofs": "N/A",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus1.cameoindia.com/",
+    "registrarId": "CAMEO",
+    "regName": "Cameo Corporate Services Limited",
+    "regWeb": "cameoindia.com",
+    "regMobile": "044-28460390/28460391/28460392",
+    "regEmail": "priya@cameoindia.com",
+    "valuation": {
+      "eps": "20.91",
+      "pe": "5.64",
+      "ronw": "45.73%",
+      "nav": "27.81",
+      "ebitdaMargin": "2.00%",
+      "patMargin": "1.43%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "49.93%",
+        "shares": "22,79,200"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.06%",
+        "shares": "6,87,600"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.01%",
+        "shares": "15,98,400"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -10796,42 +10851,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-15",
-    "closeDate": "2026-12-17",
-    "allotmentDate": "2026-12-18",
-    "listingDate": "2026-12-22",
-    "priceBand": "112 to 118",
-    "cutOff": 118,
-    "lotRaw": 1200,
-    "lotSize": "1200 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "48,09,600 shares (agg. up to ₹56.75 Cr)",
-    "freshIssue": "45,64,800 shares (agg. up to ₹53.86 Cr)",
-    "listingAt": "NSE SME",
-    "reservation": [
+    "subApps": [
       {
-        "category": "QIB",
-        "percentage": "49.93%",
-        "shares": "22,79,200"
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
       },
       {
-        "category": "NII (HNI)",
-        "percentage": "15.06%",
-        "shares": "6,87,600"
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
       },
       {
-        "category": "Retail",
-        "percentage": "35.01%",
-        "shares": "15,98,400"
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
       }
     ],
-    "registrarId": "CAMEO",
-    "regName": "Cameo Corporate Services Limited",
-    "regWeb": "cameoindia.com",
-    "regMobile": "044-28460390/28460391/28460392",
-    "regEmail": "priya@cameoindia.com",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
     "customLots": [
       {
         "app": "Retail Min",
@@ -10876,13 +10912,15 @@
         "prf": "18.62"
       }
     },
-    "valuation": {
-      "ronw": "45.73%",
-      "patMargin": "1.43%",
-      "ebitdaMargin": "2.00%",
-      "nav": "27.81",
-      "eps": "20.91",
-      "pe": "5.64"
-    }
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-15T15:49:07.761Z"
   }
 }

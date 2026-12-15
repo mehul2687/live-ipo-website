@@ -10963,9 +10963,19 @@
     "name": "Alps Digital Devices IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-15T15:49:34.883Z",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": ""
+  },
+  "HID547": {
+    "id": "HID547",
+    "name": "Harit Industries IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
+    "type": "Mainboard",
     "manualBasicInfo": false,
     "manualLockAll": false,
     "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:49:34.883Z"
+    "lastUpdated": "2026-12-15T15:49:49.723Z"
   }
 }

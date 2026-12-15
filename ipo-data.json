@@ -6980,6 +6980,8 @@
     "nseCode": "MILEGEARS",
     "isinCode": "INE1V5E01021",
     "mcScId": "MGL01",
+    "listingPriceNse": 227,
+    "listingPriceBse": 227,
     "about": "In the early 1980s, the manufacturing of rear axles and rock shafts primarily relied on hardening and tempering processes. While standard at the time, these methods were costly and often left components vulnerable to performance issues and fatigue failures. Similarly, bull gears, the largest gear in a tractor, subjected to extreme torques were manufactured through carburising of alloy steel, a process that was both expensive and less productive compared to induction-hardened bull gears made from cost effective plain carbon steel.",
     "valuation": {
       "eps": "5.27",
@@ -7050,8 +7052,6 @@
         "prf": "16.60"
       }
     },
-    "listingPriceNse": 227,
-    "listingPriceBse": 227,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -7151,6 +7151,8 @@
     "nseCode": "MEHTAHITEC",
     "isinCode": "INE1FZX01016",
     "mcScId": "MHI01",
+    "listingPriceNse": 270,
+    "listingPriceBse": 270,
     "about": "Established in 2000, Mehta Hitech Industries Limited, formerly known as Mehta Cad Cam Systems Pvt. Ltd., has been a manufacturer of CNC Routers, CO2 Machines, Fiber Laser Machines, and Digital Printing Machines. With over 25 years of industry expertise, we have expanded our reach globally, serving clients with a growing international footprint. Headquartered in Ahmedabad, Gujarat, India, our state-of-the-art facilities are a testament to our dedication to innovation and quality.  As an ISO 9001:2005 certified company, we are committed to the highest standards of quality and operational excellence. At Mehta Hitech Industries, we do more than just manufacturing cutting-edge machines. We pioneer new applications, educate our customers, and provide complete solutions to drive business growth. Our comprehensive product range includes CO2 Laser Machines, Fiber Laser Machines, CNC Routers, and Digital Printers, all built with high-quality components sourced from globally renowned brands.",
     "valuation": {
       "eps": "7.18",
@@ -7221,8 +7223,6 @@
         "prf": "4.32"
       }
     },
-    "listingPriceNse": 270,
-    "listingPriceBse": 270,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -7663,6 +7663,7 @@
     "bseCode": "545054",
     "isinCode": "INE0ROK01014",
     "mcScId": "MAF01",
+    "listingPriceBse": 45,
     "about": "We at MOTHER AGRI FOOD LIMITED truly believe in customer satisfaction and believe that success of any organization customer are responsible. We have very experience worker and staff which help us to maintain quality of the product and also help as to export the product to the customer in committed time.We believe in making strong relationship with our customer.  We have latest communication system which help us to give regular updates to our customers. Each and every product before exporting to the customer goes for quality check at different parameters so that the customer get best quality product. MOTHER AGRI FOOD LIMITED knows their responsibility to the customer.",
     "valuation": {
       "eps": "4.24",
@@ -7735,7 +7736,6 @@
     },
     "nseCode": "",
     "listingPriceNse": null,
-    "listingPriceBse": 45,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -8146,32 +8146,32 @@
       {
         "cat": "QIB",
         "off": 772846153,
-        "app": 684145233
+        "app": 1320234579
       },
       {
         "cat": "NII",
         "off": 386423076,
-        "app": 170194330
+        "app": 612033154
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 257615384,
-        "app": 88989693
+        "app": 349151460
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 128807692,
-        "app": 81204637
+        "app": 262881694
       },
       {
         "cat": "Retail",
         "off": 257615384,
-        "app": 382399368
+        "app": 740992745
       },
       {
         "cat": "Employee",
         "off": 833333,
-        "app": 7123234
+        "app": 11883971
       },
       {
         "cat": "Shareholder",
@@ -8241,7 +8241,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T04:16:15.457Z",
+    "lastUpdated": "2026-12-15T11:40:51.669Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -8610,38 +8610,38 @@
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T04:16:14.865Z",
+    "lastUpdated": "2026-12-15T11:40:51.672Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
         "cat": "QIB",
         "off": 31301913,
-        "app": 33740566
+        "app": 4496150578
       },
       {
         "cat": "NII",
         "off": 15652686,
-        "app": 556537560
+        "app": 2291895356
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 10435124,
-        "app": 413585752
+        "app": 1676823188
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 5217562,
-        "app": 207418040
+        "app": 615072168
       },
       {
         "cat": "Retail",
         "off": 10435124,
-        "app": 328789536
+        "app": 861335454
       },
       {
         "cat": "Employee",
         "off": 338983,
-        "app": 2626916
+        "app": 7686874
       },
       {
         "cat": "Shareholder",
@@ -8806,27 +8806,27 @@
       {
         "cat": "QIB",
         "off": 40800,
-        "app": 117600
+        "app": 158400
       },
       {
         "cat": "NII",
         "off": 964800,
-        "app": 1296800
+        "app": 2044800
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 643200,
-        "app": 796800
+        "app": 1230400
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 321600,
-        "app": 500000
+        "app": 814400
       },
       {
         "cat": "Retail",
         "off": 2840000,
-        "app": 1112000
+        "app": 6198400
       },
       {
         "cat": "Employee",
@@ -8839,7 +8839,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-15T04:16:16.324Z",
+    "lastUpdated": "2026-12-15T11:40:51.656Z",
     "about": "Krishna Hospital, Bhilwara, is a leading multi-specialty hospital in South-East Rajasthan. It owes its present form and status to a seed planted by the eminent laparoscopic and general surgeon Dr. Kailash Kabra in 1997. Dr. Kabra developed a burning passion to provide modern and high-quality medical care to patients, a desire that was further stimulated and strengthened by the development and population explosion in Bhilwara.",
     "valuation": {
       "eps": "11.14",
@@ -8989,8 +8989,8 @@
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 996800,
+        "app": 1444800
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -9004,8 +9004,8 @@
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 998400,
+        "app": 780800
       },
       {
         "cat": "Employee",
@@ -9080,7 +9080,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T04:16:16.321Z",
+    "lastUpdated": "2026-12-15T11:40:51.679Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9602,5 +9602,15 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "HPT939": {
+    "id": "HPT939",
+    "name": "Hotel Polo Towers IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
+    "type": "Mainboard",
+    "logo": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_0,w_500,h_500,r_0,c_crop,q_80,dpr_1,f_auto,fl_progressive/w_355,h_200,f_auto,c_fit/polo-hotels-and-resorts/WhatsApp_Image_2026-05-14_at_12.12.43_PM-removebg-preview",
+    "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:17:53.105Z"
   }
 }

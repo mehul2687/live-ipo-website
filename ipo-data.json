@@ -9774,13 +9774,62 @@
   "UP179": {
     "id": "UP179",
     "name": "Ujin Pharma IPO",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
+    "logo": "https://www.chittorgarh.net/images/ipo/ujin-pharma-ltd-logo.png",
     "type": "Mainboard",
-    "logo": "https://static.wixstatic.com/media/91b506_68da7238ac4e47cf860eb0e34366cc1c~mv2.png/v1/crop/x_0,y_1870,w_5000,h_1244/fill/w_450,h_112,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/COLORSHINE%20LOGO%20(3).png",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T15:32:44.047Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
+    "priceBand": "145 to 153",
+    "cutOff": 153,
+    "lotRaw": 90,
+    "lotSize": "90 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "1,91,51,400 shares (agg. up to ₹293.02 Cr)",
+    "freshIssue": "1,18,69,100 shares (agg. up to ₹181.60 Cr)",
+    "ofs": "72,82,300 shares of ₹10 (agg. up to ₹111.42 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-17",
+    "closeDate": "2026-12-21",
+    "allotmentDate": "2026-12-22",
+    "listingDate": "2026-12-24",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "ujinpharma.ipo@kfintech.com",
+    "valuation": {
+      "eps": "16.21",
+      "pe": "9.44",
+      "ronw": "29.16%",
+      "nav": "27.42",
+      "ebitdaMargin": "3.32%",
+      "patMargin": "2.04%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -9818,17 +9867,23 @@
         "app": 0
       }
     ],
-    "allotmentDate": "2026-12-22",
-    "listingDate": "2026-12-24",
-    "priceBand": "145 to 153",
-    "cutOff": 153,
-    "lotRaw": 90,
-    "lotSize": "90 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "1,91,51,400 shares (agg. up to ₹293.02 Cr)",
-    "freshIssue": "1,18,69,100 shares (agg. up to ₹181.60 Cr)",
-    "ofs": "72,82,300 shares of ₹10 (agg. up to ₹111.42 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -9873,35 +9928,15 @@
         "prf": "27.11"
       }
     },
-    "valuation": {
-      "ronw": "29.16%",
-      "patMargin": "2.04%",
-      "ebitdaMargin": "3.32%",
-      "nav": "27.42",
-      "eps": "16.21",
-      "pe": "9.44"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "KFIN",
-    "regName": "Kfin Technologies Private Limited",
-    "regWeb": "kfintech.com",
-    "regMobile": "040-79615565",
-    "regEmail": "ujinpharma.ipo@kfintech.com",
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
     "manualLockAll": false,
-    "openDate": "2026-12-17",
-    "closeDate": "2026-12-21"
+    "lastUpdated": "2026-12-15T15:35:48.223Z"
   }
 }

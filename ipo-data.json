@@ -10973,9 +10973,19 @@
     "name": "Harit Industries IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-15T15:49:49.723Z",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": ""
+  },
+  "AAD894": {
+    "id": "AAD894",
+    "name": "Apar Advertisers IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/apar-advertisers-ipo/3196/",
+    "type": "Mainboard",
     "manualBasicInfo": false,
     "manualLockAll": false,
     "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:49:49.723Z"
+    "lastUpdated": "2026-12-15T15:49:58.614Z"
   }
 }

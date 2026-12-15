@@ -8934,7 +8934,6 @@
     "name": "Meta Tech Ventures IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/meta-techventure-logo.png",
     "type": "Mainboard",
-    "about": "Meta Tech Ventures Ltd is a next-generation technology company operating in the EdTech and SaaS Tech sectors. It is a recognized Meta Tech Partner (parent company of Facebook, Instagram, and WhatsApp) and a Google RBM Partner. The company owns the brand \"Study At Home\" in the EdTech space and \"LeminAi\" in the SaaS Tech space and is actively expanding its presence in the AI technology domain.",
     "priceBand": "77",
     "cutOff": 77,
     "lotRaw": 1600,
@@ -8957,14 +8956,6 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "metatech.ipo@kfintech.com",
-    "valuation": {
-      "eps": "6.83",
-      "pe": "11.27",
-      "ronw": "38.34%",
-      "nav": "17.31",
-      "ebitdaMargin": "46.31%",
-      "patMargin": "27.55%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -9018,6 +9009,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T11:40:51.679Z",
+    "about": "Meta Tech Ventures Ltd is a next-generation technology company operating in the EdTech and SaaS Tech sectors. It is a recognized Meta Tech Partner (parent company of Facebook, Instagram, and WhatsApp) and a Google RBM Partner. The company owns the brand \"Study At Home\" in the EdTech space and \"LeminAi\" in the SaaS Tech space and is actively expanding its presence in the AI technology domain.",
+    "valuation": {
+      "eps": "6.83",
+      "pe": "11.27",
+      "ronw": "38.34%",
+      "nav": "17.31",
+      "ebitdaMargin": "46.31%",
+      "patMargin": "27.55%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -9079,8 +9081,6 @@
         "prf": "1.36"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T11:40:51.679Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9611,9 +9611,91 @@
     "logo": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_0,w_500,h_500,r_0,c_crop,q_80,dpr_1,f_auto,fl_progressive/w_355,h_200,f_auto,c_fit/polo-hotels-and-resorts/WhatsApp_Image_2026-05-14_at_12.12.43_PM-removebg-preview",
     "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T15:19:53.615Z",
+    "lastUpdated": "2026-12-15T15:20:21.668Z",
     "manualLockAll": false,
-    "registrarUrl": ""
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "allotmentDate": "2026-12-22",
+    "listingDate": "2026-12-24",
+    "priceBand": "255 to 268",
+    "cutOff": 268,
+    "lotRaw": 55,
+    "lotSize": "55 Shares",
+    "faceValue": "₹2 per share",
+    "totalSize": "1,55,97,010 shares (agg. up to ₹418.00 Cr)",
+    "freshIssue": "93,28,358 shares (agg. up to ₹250.00 Cr)",
+    "ofs": "62,68,652 shares of ₹2 (agg. up to ₹168.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "250.47",
+        "rev": "96.77",
+        "exp": "-",
+        "prf": "12.00"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "269.38",
+        "rev": "123.62",
+        "exp": "-",
+        "prf": "22.09"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "307.23",
+        "rev": "137.14",
+        "exp": "-",
+        "prf": "21.67"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "329.49",
+        "rev": "40.39",
+        "exp": "-",
+        "prf": "9.58"
+      }
+    },
+    "valuation": {
+      "ronw": "16.61%",
+      "patMargin": "15.80%",
+      "ebitdaMargin": "42.11%",
+      "nav": "22.55",
+      "eps": "5.70",
+      "pe": "47.02"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "hotelpolo.ipo@in.mpms.mufg.com"
   },
   "UP179": {
     "id": "UP179",

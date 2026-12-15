@@ -10451,7 +10451,7 @@
     "name": "Meta Tech Ventures IPO",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
     "type": "SME",
-    "lastUpdated": "2026-12-15T15:48:30.924Z",
+    "lastUpdated": "2026-12-15T15:48:49.511Z",
     "registrarUrl": "https://ipostatus.kfintech.com/",
     "subShares": [
       {
@@ -10525,9 +10525,61 @@
     "regMobile": "040-79615565",
     "regEmail": "metatech.ipo@kfintech.com",
     "manualBasicInfo": true,
-    "manualLockAll": false,
     "logo": "https://www.chittorgarh.net/images/ipo/meta-techventure-logo.png",
-    "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses."
+    "manualLockAll": false,
+    "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses.",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "6.00",
+        "rev": "5.65",
+        "exp": "-",
+        "prf": "0.10"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "7.54",
+        "rev": "10.35",
+        "exp": "-",
+        "prf": "1.24"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "12.76",
+        "rev": "15.10",
+        "exp": "-",
+        "prf": "4.18"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "13.27",
+        "rev": "3.35",
+        "exp": "-",
+        "prf": "1.36"
+      }
+    },
+    "valuation": {
+      "ronw": "38.34%",
+      "patMargin": "27.55%",
+      "ebitdaMargin": "46.31%",
+      "nav": "17.31",
+      "eps": "6.83",
+      "pe": "11.27"
+    }
   },
   "PCD505": {
     "id": "PCD505",

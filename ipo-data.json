@@ -10280,7 +10280,6 @@
     "name": "Dasra Healthcare IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/dasra-healthcare-logo.png",
     "type": "SME",
-    "about": "Incorporated on March 27, 2024, as Dasra Healthcare Limited, the Company is engaged in providing multi-speciality healthcare services through its hospital units operating under the name “Krishna Hospital” in Bhilwara and Shahpura, Rajasthan. The Company operates a 150-bed multi-speciality hospital in Bhilwara, offering a range of inpatient, outpatient, diagnostic, surgical, imaging and emergency healthcare services. Its medical specialties include general medicine, emergency medicine, orthopaedics, gynaecology and obstetrics, paediatrics, urology, cardiology, nephrology, neurology, oncology, gastro-intestinal surgery, plastic surgery and joint replacement, among others. The hospital is equipped with advanced medical infrastructure, including a Cath Lab with Live Stent Booster, CT scan, MRI-related diagnostic facilities, echocardiography, colour Doppler, endoscopy, lithotripsy and dialysis facilities, along with SICU, MICU, CCU, NICU and PICU units. It also has an in-house oxygen plant, power backup generators and a 170 KVA rooftop solar power plant.",
     "priceBand": "184 to 194",
     "cutOff": 194,
     "lotRaw": 600,
@@ -10291,19 +10290,10 @@
     "freshIssue": "35,61,000 shares (agg. up to ₹69.08 Cr)",
     "ofs": "N/A",
     "listingAt": "NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-15",
     "closeDate": "2026-12-17",
     "allotmentDate": "2026-12-18",
     "listingDate": "2026-12-22",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/dasra-healthcare-ipo/2185/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -10312,14 +10302,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "14.90",
-      "pe": "13.02",
-      "ronw": "42.77%",
-      "nav": "46.35",
-      "ebitdaMargin": "43.05%",
-      "patMargin": "24.46%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -10374,6 +10356,26 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:44:26.916Z",
+    "about": "Incorporated on March 27, 2024, as Dasra Healthcare Limited, the Company is engaged in providing multi-speciality healthcare services through its hospital units operating under the name “Krishna Hospital” in Bhilwara and Shahpura, Rajasthan. The Company operates a 150-bed multi-speciality hospital in Bhilwara, offering a range of inpatient, outpatient, diagnostic, surgical, imaging and emergency healthcare services. Its medical specialties include general medicine, emergency medicine, orthopaedics, gynaecology and obstetrics, paediatrics, urology, cardiology, nephrology, neurology, oncology, gastro-intestinal surgery, plastic surgery and joint replacement, among others. The hospital is equipped with advanced medical infrastructure, including a Cath Lab with Live Stent Booster, CT scan, MRI-related diagnostic facilities, echocardiography, colour Doppler, endoscopy, lithotripsy and dialysis facilities, along with SICU, MICU, CCU, NICU and PICU units. It also has an in-house oxygen plant, power backup generators and a 170 KVA rooftop solar power plant.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "14.90",
+      "pe": "13.02",
+      "ronw": "42.77%",
+      "nav": "46.35",
+      "ebitdaMargin": "43.05%",
+      "patMargin": "24.46%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -10435,7 +10437,6 @@
         "prf": "8.51"
       }
     },
-    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -10443,7 +10444,16 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
+    "manualLockAll": false
+  },
+  "IPO702": {
+    "id": "IPO702",
+    "name": "New IPO",
+    "chittorgarhKey": "Meta Tech Ventures IPO",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-15T15:44:26.916Z"
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-15T15:44:36.353Z"
   }
 }

@@ -10455,5 +10455,15 @@
     "manualBasicInfo": false,
     "manualLockAll": false,
     "registrarUrl": ""
+  },
+  "PCD505": {
+    "id": "PCD505",
+    "name": "Paptech Corp IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-15T15:47:31.760Z"
   }
 }

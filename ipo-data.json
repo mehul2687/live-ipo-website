@@ -8610,7 +8610,7 @@
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-14T12:00:51.667Z",
+    "lastUpdated": "2026-12-15T02:20:37.562Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -8755,7 +8755,8 @@
         "app": 0
       }
     ],
-    "manualLockAll": false
+    "manualLockAll": false,
+    "gmp": "52"
   },
   "GND886": {
     "id": "GND886",

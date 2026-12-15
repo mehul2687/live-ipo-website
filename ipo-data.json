@@ -10448,10 +10448,10 @@
   },
   "IPO702": {
     "id": "IPO702",
-    "name": "Mainboard IPOs in India: 2026",
+    "name": "Meta Tech Ventures IPO",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
     "type": "SME",
-    "lastUpdated": "2026-12-15T15:47:35.959Z",
+    "lastUpdated": "2026-12-15T15:48:30.924Z",
     "registrarUrl": "https://ipostatus.kfintech.com/",
     "subShares": [
       {
@@ -10524,8 +10524,10 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "metatech.ipo@kfintech.com",
-    "manualBasicInfo": false,
-    "manualLockAll": false
+    "manualBasicInfo": true,
+    "manualLockAll": false,
+    "logo": "https://www.chittorgarh.net/images/ipo/meta-techventure-logo.png",
+    "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses."
   },
   "PCD505": {
     "id": "PCD505",
@@ -10533,8 +10535,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
     "type": "SME",
     "lastUpdated": "2026-12-15T15:48:03.419Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "openDate": "2026-12-15",
     "closeDate": "2026-12-17",
@@ -10569,7 +10569,9 @@
     "regName": "MUFG Intime India Private Limited",
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
-    "regEmail": "paptechcorp.ipo@in.mpms.mufg.com"
+    "regEmail": "paptechcorp.ipo@in.mpms.mufg.com",
+    "manualBasicInfo": false,
+    "manualLockAll": false
   },
   "ADD762": {
     "id": "ADD762",
@@ -10577,8 +10579,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
     "type": "SME",
     "lastUpdated": "2026-12-15T15:48:21.590Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
     "registrarUrl": "https://ipostatus1.cameoindia.com/",
     "subShares": [
       {
@@ -10629,6 +10629,30 @@
     "totalSize": "48,09,600 shares (agg. up to ₹56.75 Cr)",
     "freshIssue": "45,64,800 shares (agg. up to ₹53.86 Cr)",
     "listingAt": "NSE SME",
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "49.93%",
+        "shares": "22,79,200"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.06%",
+        "shares": "6,87,600"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.01%",
+        "shares": "15,98,400"
+      }
+    ],
+    "registrarId": "CAMEO",
+    "regName": "Cameo Corporate Services Limited",
+    "regWeb": "cameoindia.com",
+    "regMobile": "044-28460390/28460391/28460392",
+    "regEmail": "priya@cameoindia.com",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
     "customLots": [
       {
         "app": "Retail Min",
@@ -10680,28 +10704,6 @@
       "nav": "27.81",
       "eps": "20.91",
       "pe": "5.64"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "49.93%",
-        "shares": "22,79,200"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15.06%",
-        "shares": "6,87,600"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35.01%",
-        "shares": "15,98,400"
-      }
-    ],
-    "registrarId": "CAMEO",
-    "regName": "Cameo Corporate Services Limited",
-    "regWeb": "cameoindia.com",
-    "regMobile": "044-28460390/28460391/28460392",
-    "regEmail": "priya@cameoindia.com"
+    }
   }
 }

@@ -9273,7 +9273,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/",
     "type": "Mainboard",
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
-    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-15T04:16:15.814Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
@@ -9328,6 +9327,27 @@
     "ofs": "6,81,81,816 shares of ₹10 (agg. up to ₹750.00 Cr)",
     "listingAt": "BSE, NSE",
     "empDiscount": "₹10.00",
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "svatantra.ipo@in.mpms.mufg.com",
+    "isAllotmentOut": false,
+    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "customLots": [
       {
         "app": "Retail Min",
@@ -9380,26 +9400,6 @@
       "ebitdaMargin": "-",
       "patMargin": "-"
     },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "svatantra.ipo@in.mpms.mufg.com",
-    "isAllotmentOut": false,
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -9619,19 +9619,8 @@
     "freshIssue": "93,28,358 shares (agg. up to ₹250.00 Cr)",
     "ofs": "62,68,652 shares of ₹2 (agg. up to ₹168.00 Cr)",
     "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "openDate": "",
-    "closeDate": "",
     "allotmentDate": "2026-12-22",
     "listingDate": "2026-12-24",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
     "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
@@ -9761,6 +9750,18 @@
       }
     },
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:21:01.527Z",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "",
+    "closeDate": "",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -9768,8 +9769,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-15T15:21:01.527Z"
+    "manualLockAll": false
   },
   "UP179": {
     "id": "UP179",
@@ -9777,10 +9777,10 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
     "type": "Mainboard",
     "logo": "https://static.wixstatic.com/media/91b506_68da7238ac4e47cf860eb0e34366cc1c~mv2.png/v1/crop/x_0,y_1870,w_5000,h_1244/fill/w_450,h_112,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/COLORSHINE%20LOGO%20(3).png",
-    "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:21:19.945Z",
+    "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:20:16.297Z"
+    "registrarUrl": ""
   }
 }

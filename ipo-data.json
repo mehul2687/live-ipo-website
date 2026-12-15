@@ -10113,10 +10113,131 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/anjali-labtech-ipo/2786/",
     "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/anjali-labtech-logo.png",
-    "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:41:20.604Z",
+    "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:40:57.597Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-18",
+    "closeDate": "2026-12-22",
+    "allotmentDate": "2026-12-23",
+    "listingDate": "2026-12-28",
+    "priceBand": "512 to 539",
+    "cutOff": 539,
+    "lotRaw": 27,
+    "lotSize": "27 Shares",
+    "faceValue": "₹5 per share",
+    "totalSize": "2,04,08,163 shares (agg. up to ₹1,100.00 Cr)",
+    "freshIssue": "1,71,61,410 shares (agg. up to ₹925.00 Cr)",
+    "ofs": "32,46,753 shares of ₹5 (agg. up to ₹175.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 69
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "316.45",
+        "rev": "227.86",
+        "exp": "-",
+        "prf": "90.06"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "580.04",
+        "rev": "478.48",
+        "exp": "-",
+        "prf": "146.79"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "980.31",
+        "rev": "624.39",
+        "exp": "-",
+        "prf": "200.92"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "1,055.95",
+        "rev": "245.62",
+        "exp": "-",
+        "prf": "77.58"
+      }
+    },
+    "valuation": {
+      "ronw": "48.01%",
+      "patMargin": "32.18%",
+      "ebitdaMargin": "42.93%",
+      "nav": "34.60",
+      "eps": "18.57",
+      "pe": "29.03"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "anjalilabtech.ipo@in.mpms.mufg.com"
   }
 }

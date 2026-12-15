@@ -9104,7 +9104,6 @@
     "name": "Sillverton Industries IPO Details",
     "logo": "https://sillvertonindustries.com/assets/images/logo.webp",
     "type": "Mainboard",
-    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "priceBand": "68 to 72",
     "cutOff": 72,
     "lotRaw": 208,
@@ -9127,14 +9126,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "5.38",
-      "pe": "13.38",
-      "ronw": "18.92%",
-      "nav": "21.87",
-      "ebitdaMargin": "16.13%",
-      "patMargin": "9.80%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -9186,6 +9177,16 @@
         "app": 0
       }
     ],
+    "lastUpdated": "2026-12-15T04:16:16.581Z",
+    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
+    "valuation": {
+      "eps": "5.38",
+      "pe": "13.38",
+      "ronw": "18.92%",
+      "nav": "21.87",
+      "ebitdaMargin": "16.13%",
+      "patMargin": "9.80%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -9247,7 +9248,6 @@
         "prf": "75.54"
       }
     },
-    "lastUpdated": "2026-12-15T04:16:16.581Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9440,7 +9440,6 @@
     "name": "Appl Containers IPO Details",
     "logo": "https://www.applcontainers.com/assets/images/logo.webp",
     "type": "Mainboard",
-    "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "priceBand": "774 to 819",
     "cutOff": 819,
     "lotRaw": 18,
@@ -9463,14 +9462,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "8.90",
-      "pe": "92.02",
-      "ronw": "16.84%",
-      "nav": "70.44",
-      "ebitdaMargin": "19.37%",
-      "patMargin": "12.98%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -9522,6 +9513,17 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T04:16:15.789Z",
+    "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
+    "valuation": {
+      "eps": "8.90",
+      "pe": "92.02",
+      "ronw": "16.84%",
+      "nav": "70.44",
+      "ebitdaMargin": "19.37%",
+      "patMargin": "12.98%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -9583,8 +9585,6 @@
         "prf": "3.33"
       }
     },
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T04:16:15.789Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9750,7 +9750,7 @@
       }
     },
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T15:21:01.527Z",
+    "lastUpdated": "2026-12-15T15:22:37.127Z",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
@@ -9780,7 +9780,6 @@
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-15T15:21:39.583Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
-    "manualLockAll": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
     "subShares": [
       {
@@ -9900,6 +9899,7 @@
     "regName": "Kfin Technologies Private Limited",
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
-    "regEmail": "ujinpharma.ipo@kfintech.com"
+    "regEmail": "ujinpharma.ipo@kfintech.com",
+    "manualLockAll": false
   }
 }

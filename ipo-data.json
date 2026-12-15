@@ -10584,46 +10584,173 @@
   "PCD505": {
     "id": "PCD505",
     "name": "Paptech Corp IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
+    "logo": "https://www.chittorgarh.net/images/ipo/paptech-corp-ltd-logo.jpg",
     "type": "SME",
-    "lastUpdated": "2026-12-15T15:48:03.419Z",
-    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "openDate": "2026-12-15",
-    "closeDate": "2026-12-17",
-    "allotmentDate": "2026-12-18",
-    "listingDate": "2026-12-22",
+    "about": "Incorporated on March 14, 2024, Paptech Corp Limited is engaged in the processing of paper reels into precision-cut sheets and the wholesale supply of paper reels and paper sheets. The Company provides customised paper and paperboard solutions based on customers’ specific requirements relating to size, grade and GSM. Its processing business involves converting paper reels into precision-cut sheets, including made-to-size products, while its wholesale trading business focuses on the supply of paper reels and paper sheets. The Company primarily serves small and medium-sized businesses that require customised sizes and order quantities that are generally not directly catered to by paper mills. Its sourcing network includes domestic paper mills and overseas suppliers, enabling it to offer different paper grades and specifications across product categories.",
     "priceBand": "95 to 100",
     "cutOff": 100,
     "lotRaw": 1200,
     "lotSize": "1200 Shares",
     "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
     "totalSize": "39,96,000 shares (agg. up to ₹39.96 Cr)",
     "freshIssue": "37,92,000 shares (agg. up to ₹37.92 Cr)",
-    "listingAt": "BSE SME",
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "10.00%",
-        "shares": "3,79,200"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "45.00%",
-        "shares": "17,06,400"
-      },
-      {
-        "category": "Retail",
-        "percentage": "45.00%",
-        "shares": "17,06,400"
-      }
-    ],
+    "ofs": "N/A",
+    "listingAt": "BSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
+    "isAllotmentOut": false,
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "paptechcorp.ipo@in.mpms.mufg.com",
-    "manualBasicInfo": false,
-    "manualLockAll": false
+    "valuation": {
+      "eps": "-",
+      "pe": "-",
+      "ronw": "-",
+      "nav": "-",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "10%",
+        "shares": "3,79,200"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "45%",
+        "shares": "17,06,400"
+      },
+      {
+        "category": "Retail",
+        "percentage": "45%",
+        "shares": "17,06,400"
+      }
+    ],
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "-",
+        "rev": "-",
+        "exp": "-",
+        "prf": "-"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "-",
+        "rev": "-",
+        "exp": "-",
+        "prf": "-"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "-",
+        "rev": "-",
+        "exp": "-",
+        "prf": "-"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "-",
+        "rev": "-",
+        "exp": "-",
+        "prf": "-"
+      }
+    },
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-15T15:48:53.768Z"
   },
   "ADD762": {
     "id": "ADD762",

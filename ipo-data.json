@@ -10278,24 +10278,119 @@
   "DHD161": {
     "id": "DHD161",
     "name": "Dasra Healthcare IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/dasra-healthcare-ipo/2185/",
+    "logo": "https://www.chittorgarh.net/images/ipo/dasra-healthcare-logo.png",
     "type": "SME",
-    "lastUpdated": "2026-12-15T15:43:55.725Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
-    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "openDate": "2026-12-15",
-    "closeDate": "2026-12-17",
-    "allotmentDate": "2026-12-18",
-    "listingDate": "2026-12-22",
+    "about": "Incorporated on March 27, 2024, as Dasra Healthcare Limited, the Company is engaged in providing multi-speciality healthcare services through its hospital units operating under the name “Krishna Hospital” in Bhilwara and Shahpura, Rajasthan. The Company operates a 150-bed multi-speciality hospital in Bhilwara, offering a range of inpatient, outpatient, diagnostic, surgical, imaging and emergency healthcare services. Its medical specialties include general medicine, emergency medicine, orthopaedics, gynaecology and obstetrics, paediatrics, urology, cardiology, nephrology, neurology, oncology, gastro-intestinal surgery, plastic surgery and joint replacement, among others. The hospital is equipped with advanced medical infrastructure, including a Cath Lab with Live Stent Booster, CT scan, MRI-related diagnostic facilities, echocardiography, colour Doppler, endoscopy, lithotripsy and dialysis facilities, along with SICU, MICU, CCU, NICU and PICU units. It also has an in-house oxygen plant, power backup generators and a 170 KVA rooftop solar power plant.",
     "priceBand": "184 to 194",
     "cutOff": 194,
     "lotRaw": 600,
     "lotSize": "600 Shares",
     "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
     "totalSize": "37,50,000 shares (agg. up to ₹72.75 Cr)",
     "freshIssue": "35,61,000 shares (agg. up to ₹69.08 Cr)",
-    "listingAt": "NSE SME",
+    "ofs": "N/A",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/dasra-healthcare-ipo/2185/",
+    "isAllotmentOut": false,
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "valuation": {
+      "eps": "14.90",
+      "pe": "13.02",
+      "ronw": "42.77%",
+      "nav": "46.35",
+      "ebitdaMargin": "43.05%",
+      "patMargin": "24.46%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1.06%",
+        "shares": "37,800"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "26.49%",
+        "shares": "9,43,200"
+      },
+      {
+        "category": "Retail",
+        "percentage": "72.45%",
+        "shares": "25,80,000"
+      }
+    ],
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -10340,35 +10435,15 @@
         "prf": "8.51"
       }
     },
-    "valuation": {
-      "ronw": "42.77%",
-      "patMargin": "24.46%",
-      "ebitdaMargin": "43.05%",
-      "nav": "46.35",
-      "eps": "14.90",
-      "pe": "13.02"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "1.06%",
-        "shares": "37,800"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "26.49%",
-        "shares": "9,43,200"
-      },
-      {
-        "category": "Retail",
-        "percentage": "72.45%",
-        "shares": "25,80,000"
-      }
-    ],
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-15T15:44:26.916Z"
   }
 }

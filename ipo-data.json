@@ -9778,9 +9778,128 @@
     "type": "Mainboard",
     "logo": "https://static.wixstatic.com/media/91b506_68da7238ac4e47cf860eb0e34366cc1c~mv2.png/v1/crop/x_0,y_1870,w_5000,h_1244/fill/w_450,h_112,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/COLORSHINE%20LOGO%20(3).png",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T15:21:19.945Z",
+    "lastUpdated": "2026-12-15T15:21:39.583Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "manualLockAll": false,
-    "registrarUrl": ""
+    "registrarUrl": "https://ipostatus.kfintech.com/",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "allotmentDate": "2026-12-22",
+    "listingDate": "2026-12-24",
+    "priceBand": "145 to 153",
+    "cutOff": 153,
+    "lotRaw": 90,
+    "lotSize": "90 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "1,91,51,400 shares (agg. up to ₹293.02 Cr)",
+    "freshIssue": "1,18,69,100 shares (agg. up to ₹181.60 Cr)",
+    "ofs": "72,82,300 shares of ₹10 (agg. up to ₹111.42 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 15
+      },
+      {
+        "app": "Big HNI",
+        "lot": 73
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "483.50",
+        "rev": "1,497.33",
+        "exp": "-",
+        "prf": "16.01"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "616.29",
+        "rev": "1,636.06",
+        "exp": "-",
+        "prf": "14.29"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "853.41",
+        "rev": "2,211.26",
+        "exp": "-",
+        "prf": "45.16"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "1,025.96",
+        "rev": "1,188.11",
+        "exp": "-",
+        "prf": "27.11"
+      }
+    },
+    "valuation": {
+      "ronw": "29.16%",
+      "patMargin": "2.04%",
+      "ebitdaMargin": "3.32%",
+      "nav": "27.42",
+      "eps": "16.21",
+      "pe": "9.44"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "ujinpharma.ipo@kfintech.com"
   }
 }

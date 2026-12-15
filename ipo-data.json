@@ -10279,10 +10279,96 @@
     "id": "DHD161",
     "name": "Dasra Healthcare IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/dasra-healthcare-ipo/2185/",
-    "type": "Mainboard",
+    "type": "SME",
+    "lastUpdated": "2026-12-15T15:43:55.725Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:43:28.240Z"
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "priceBand": "184 to 194",
+    "cutOff": 194,
+    "lotRaw": 600,
+    "lotSize": "600 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "37,50,000 shares (agg. up to ₹72.75 Cr)",
+    "freshIssue": "35,61,000 shares (agg. up to ₹69.08 Cr)",
+    "listingAt": "NSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 3
+      },
+      {
+        "app": "Big HNI",
+        "lot": 9
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "0.05",
+        "rev": "-",
+        "exp": "-",
+        "prf": "-"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "53.27",
+        "rev": "51.13",
+        "exp": "-",
+        "prf": "11.29"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "56.52",
+        "rev": "62.39",
+        "exp": "-",
+        "prf": "15.22"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "103.15",
+        "rev": "36.03",
+        "exp": "-",
+        "prf": "8.51"
+      }
+    },
+    "valuation": {
+      "ronw": "42.77%",
+      "patMargin": "24.46%",
+      "ebitdaMargin": "43.05%",
+      "nav": "46.35",
+      "eps": "14.90",
+      "pe": "13.02"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1.06%",
+        "shares": "37,800"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "26.49%",
+        "shares": "9,43,200"
+      },
+      {
+        "category": "Retail",
+        "percentage": "72.45%",
+        "shares": "25,80,000"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com"
   }
 }

@@ -9944,7 +9944,6 @@
     "name": "Carlsberg India IPO",
     "logo": "https://carlsbergindia.com/media/4c4fa4ij/carlsberg-india_rgb.png?width=186&mode=max",
     "type": "Mainboard",
-    "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "priceBand": "404 to 425",
     "cutOff": 425,
     "lotRaw": 35,
@@ -9955,19 +9954,10 @@
     "freshIssue": "N/A",
     "ofs": "8,64,18,887 shares of ₹1 (agg. up to ₹3,672.80 Cr)",
     "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "allotmentDate": "2026-12-22",
     "listingDate": "2026-12-24",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
     "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
@@ -9976,14 +9966,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "carlsberg.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "10.64",
-      "pe": "39.94",
-      "ronw": "24.87%",
-      "nav": "37.31",
-      "ebitdaMargin": "20.90%",
-      "patMargin": "13.73%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -10035,6 +10017,26 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:39:06.376Z",
+    "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "10.64",
+      "pe": "39.94",
+      "ronw": "24.87%",
+      "nav": "37.31",
+      "ebitdaMargin": "20.90%",
+      "patMargin": "13.73%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -10096,7 +10098,6 @@
         "prf": "306.39"
       }
     },
-    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -10104,7 +10105,18 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
+    "manualLockAll": false
+  },
+  "AL798": {
+    "id": "AL798",
+    "name": "Anjali Labtech IPO",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/anjali-labtech-ipo/2786/",
+    "type": "Mainboard",
+    "logo": "https://www.chittorgarh.net/images/ipo/anjali-labtech-logo.png",
+    "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
+    "manualBasicInfo": true,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-15T15:39:06.376Z"
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-15T15:40:57.597Z"
   }
 }

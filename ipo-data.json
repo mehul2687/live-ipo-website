@@ -9776,7 +9776,6 @@
     "name": "Ujin Pharma IPO",
     "logo": "https://www.chittorgarh.net/images/ipo/ujin-pharma-ltd-logo.png",
     "type": "Mainboard",
-    "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "priceBand": "145 to 153",
     "cutOff": 153,
     "lotRaw": 90,
@@ -9787,19 +9786,10 @@
     "freshIssue": "1,18,69,100 shares (agg. up to ₹181.60 Cr)",
     "ofs": "72,82,300 shares of ₹10 (agg. up to ₹111.42 Cr)",
     "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "allotmentDate": "2026-12-22",
     "listingDate": "2026-12-24",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
@@ -9808,14 +9798,6 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "ujinpharma.ipo@kfintech.com",
-    "valuation": {
-      "eps": "16.21",
-      "pe": "9.44",
-      "ronw": "29.16%",
-      "nav": "27.42",
-      "ebitdaMargin": "3.32%",
-      "patMargin": "2.04%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -9867,6 +9849,26 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:35:48.223Z",
+    "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "16.21",
+      "pe": "9.44",
+      "ronw": "29.16%",
+      "nav": "27.42",
+      "ebitdaMargin": "3.32%",
+      "patMargin": "2.04%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -9928,7 +9930,6 @@
         "prf": "27.11"
       }
     },
-    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -9936,7 +9937,18 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
+    "manualLockAll": false
+  },
+  "CI868": {
+    "id": "CI868",
+    "name": "Carlsberg India IPO",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
+    "type": "Mainboard",
+    "logo": "https://carlsbergindia.com/media/4c4fa4ij/carlsberg-india_rgb.png?width=186&mode=max",
+    "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
+    "manualBasicInfo": true,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-15T15:35:48.223Z"
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-15T15:37:34.929Z"
   }
 }

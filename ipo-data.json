@@ -10448,12 +10448,12 @@
   },
   "IPO702": {
     "id": "IPO702",
-    "name": "New IPO",
+    "name": "Mainboard IPOs in India: 2026",
     "chittorgarhKey": "Meta Tech Ventures IPO",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-15T15:44:56.126Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:44:36.353Z"
+    "registrarUrl": ""
   }
 }

@@ -10972,20 +10972,137 @@
     "id": "HID547",
     "name": "Harit Industries IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
-    "type": "Mainboard",
-    "lastUpdated": "2026-12-15T15:49:49.723Z",
+    "type": "SME",
+    "lastUpdated": "2026-12-15T15:50:26.136Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": ""
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "openDate": "2026-12-17",
+    "closeDate": "2026-12-21",
+    "allotmentDate": "2026-12-22",
+    "listingDate": "2026-12-24",
+    "priceBand": "114 to 120",
+    "cutOff": 120,
+    "lotRaw": 1200,
+    "lotSize": "1200 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "58,33,200 shares (agg. up to ₹70.00 Cr)",
+    "freshIssue": "58,33,200 shares (agg. up to ₹70.00 Cr)",
+    "listingAt": "NSE SME",
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "25%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "74%"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "info@bigshareonline.com"
   },
   "AAD894": {
     "id": "AAD894",
     "name": "Apar Advertisers IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/apar-advertisers-ipo/3196/",
-    "type": "Mainboard",
+    "type": "SME",
+    "lastUpdated": "2026-12-15T15:50:51.719Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:49:58.614Z"
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "openDate": "2026-12-18",
+    "closeDate": "2026-12-22",
+    "allotmentDate": "2026-12-23",
+    "listingDate": "2026-12-28",
+    "priceBand": "71 to 75",
+    "cutOff": 75,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "24,99,200 shares (agg. up to ₹18.74 Cr)",
+    "freshIssue": "23,79,200 shares (agg. up to ₹17.84 Cr)",
+    "listingAt": "BSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 3
+      },
+      {
+        "app": "Big HNI",
+        "lot": 9
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "20.80",
+        "rev": "42.66",
+        "exp": "-",
+        "prf": "2.77"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "23.77",
+        "rev": "52.66",
+        "exp": "-",
+        "prf": "3.67"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "32.27",
+        "rev": "61.56",
+        "exp": "-",
+        "prf": "7.04"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "38.15",
+        "rev": "17.29",
+        "exp": "-",
+        "prf": "2.32"
+      }
+    },
+    "valuation": {
+      "ronw": "43.03%",
+      "patMargin": "11.50%",
+      "ebitdaMargin": "16.30%",
+      "nav": "23.35",
+      "eps": "9.77",
+      "pe": "7.68"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "49.76%",
+        "shares": "11,84,000"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.13%",
+        "shares": "3,60,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.10%",
+        "shares": "8,35,200"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com"
   }
 }

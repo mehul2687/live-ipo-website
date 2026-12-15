@@ -9606,25 +9606,116 @@
   "HPT939": {
     "id": "HPT939",
     "name": "Hotel Polo Towers IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
-    "type": "Mainboard",
     "logo": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_0,w_500,h_500,r_0,c_crop,q_80,dpr_1,f_auto,fl_progressive/w_355,h_200,f_auto,c_fit/polo-hotels-and-resorts/WhatsApp_Image_2026-05-14_at_12.12.43_PM-removebg-preview",
+    "type": "Mainboard",
     "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T15:20:21.668Z",
-    "manualLockAll": false,
-    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "allotmentDate": "2026-12-22",
-    "listingDate": "2026-12-24",
     "priceBand": "255 to 268",
     "cutOff": 268,
     "lotRaw": 55,
     "lotSize": "55 Shares",
     "faceValue": "₹2 per share",
+    "empDiscount": "Nil",
     "totalSize": "1,55,97,010 shares (agg. up to ₹418.00 Cr)",
     "freshIssue": "93,28,358 shares (agg. up to ₹250.00 Cr)",
     "ofs": "62,68,652 shares of ₹2 (agg. up to ₹168.00 Cr)",
     "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "",
+    "closeDate": "",
+    "allotmentDate": "2026-12-22",
+    "listingDate": "2026-12-24",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
+    "isAllotmentOut": false,
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "hotelpolo.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "5.70",
+      "pe": "47.02",
+      "ronw": "16.61%",
+      "nav": "22.55",
+      "ebitdaMargin": "42.11%",
+      "patMargin": "15.80%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -9669,33 +9760,16 @@
         "prf": "9.58"
       }
     },
-    "valuation": {
-      "ronw": "16.61%",
-      "patMargin": "15.80%",
-      "ebitdaMargin": "42.11%",
-      "nav": "22.55",
-      "eps": "5.70",
-      "pe": "47.02"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "hotelpolo.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-15T15:21:01.527Z"
   },
   "UP179": {
     "id": "UP179",

@@ -10450,20 +10450,101 @@
     "id": "IPO702",
     "name": "Mainboard IPOs in India: 2026",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
-    "type": "Mainboard",
-    "lastUpdated": "2026-12-15T15:47:16.057Z",
+    "type": "SME",
+    "lastUpdated": "2026-12-15T15:47:35.959Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": ""
+    "registrarUrl": "https://ipostatus.kfintech.com/",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 996800,
+        "app": 1444800
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 998400,
+        "app": 780800
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "priceBand": "77",
+    "cutOff": 77,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "21,00,800 shares (agg. up to ₹16.18 Cr)",
+    "freshIssue": "15,76,000 shares (agg. up to ₹12.14 Cr)",
+    "ofs": "4,19,200 shares of ₹10 (agg. up to ₹3.23 Cr)",
+    "listingAt": "BSE SME",
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "49.96%",
+        "shares": "9,96,800"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50.04%",
+        "shares": "9,98,400"
+      }
+    ],
+    "registrarId": "KFIN",
+    "regName": "Kfin Technologies Private Limited",
+    "regWeb": "kfintech.com",
+    "regMobile": "040-79615565",
+    "regEmail": "metatech.ipo@kfintech.com"
   },
   "PCD505": {
     "id": "PCD505",
     "name": "Paptech Corp IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-15T15:47:31.760Z",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": ""
+  },
+  "ADD762": {
+    "id": "ADD762",
+    "name": "Alps Digital Devices IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
+    "type": "Mainboard",
     "manualBasicInfo": false,
     "manualLockAll": false,
     "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:47:31.760Z"
+    "lastUpdated": "2026-12-15T15:47:43.543Z"
   }
 }

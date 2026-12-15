@@ -10973,7 +10973,6 @@
     "name": "Harit Industries IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/harit_industries_logo.png",
     "type": "SME",
-    "about": "Incorporated on November 1, 2019, Harit Industries Limited is engaged in the manufacturing and processing of home textile products, with a primary focus on ready-made curtains, curtain fabrics and upholstery fabrics. It operates an integrated textile manufacturing model covering design, weaving, processing and finishing, with certain weaving activities outsourced during periods of peak demand. The Company operates through three principal business divisions: fabrics for curtains and upholstery, fabric processing services and ready-made curtains. Its curtain and upholstery fabric portfolio caters to both economy and premium market segments. The ready-made curtain division covers the complete manufacturing process, including design, weaving, dyeing, stitching and finishing. The fabric processing division primarily undertakes dyeing on a job-work basis, along with weaving and embroidery services, mainly for customers in the apparel and curtain industries.",
     "priceBand": "114 to 120",
     "cutOff": 120,
     "lotRaw": 1200,
@@ -10984,19 +10983,10 @@
     "freshIssue": "58,33,200 shares (agg. up to ₹70.00 Cr)",
     "ofs": "N/A",
     "listingAt": "NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "allotmentDate": "2026-12-22",
     "listingDate": "2026-12-24",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -11005,14 +10995,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "info@bigshareonline.com",
-    "valuation": {
-      "eps": "-",
-      "pe": "-",
-      "ronw": "-",
-      "nav": "-",
-      "ebitdaMargin": "-",
-      "patMargin": "-"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -11064,6 +11046,26 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:51:01.205Z",
+    "about": "Incorporated on November 1, 2019, Harit Industries Limited is engaged in the manufacturing and processing of home textile products, with a primary focus on ready-made curtains, curtain fabrics and upholstery fabrics. It operates an integrated textile manufacturing model covering design, weaving, processing and finishing, with certain weaving activities outsourced during periods of peak demand. The Company operates through three principal business divisions: fabrics for curtains and upholstery, fabric processing services and ready-made curtains. Its curtain and upholstery fabric portfolio caters to both economy and premium market segments. The ready-made curtain division covers the complete manufacturing process, including design, weaving, dyeing, stitching and finishing. The fabric processing division primarily undertakes dyeing on a job-work basis, along with weaving and embroidery services, mainly for customers in the apparel and curtain industries.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "-",
+      "pe": "-",
+      "ronw": "-",
+      "nav": "-",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -11125,7 +11127,6 @@
         "prf": "-"
       }
     },
-    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -11133,28 +11134,53 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-15T15:51:01.205Z"
+    "manualLockAll": false
   },
   "AAD894": {
     "id": "AAD894",
     "name": "Apar Advertisers IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/apar-advertisers-ipo/3196/",
+    "logo": "https://www.chittorgarh.net/images/ipo/alps-digital-devices-ltd-logo.png",
     "type": "SME",
-    "lastUpdated": "2026-12-15T15:50:51.719Z",
-    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
-    "openDate": "2026-12-18",
-    "closeDate": "2026-12-22",
-    "allotmentDate": "2026-12-23",
-    "listingDate": "2026-12-28",
+    "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "priceBand": "71 to 75",
     "cutOff": 75,
     "lotRaw": 1600,
     "lotSize": "1600 Shares",
     "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
     "totalSize": "24,99,200 shares (agg. up to ₹18.74 Cr)",
     "freshIssue": "23,79,200 shares (agg. up to ₹17.84 Cr)",
-    "listingAt": "BSE SME",
+    "ofs": "N/A",
+    "listingAt": "BSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-18",
+    "closeDate": "2026-12-22",
+    "allotmentDate": "2026-12-23",
+    "listingDate": "2026-12-28",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/apar-advertisers-ipo/3196/",
+    "isAllotmentOut": false,
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com",
+    "valuation": {
+      "eps": "9.77",
+      "pe": "7.68",
+      "ronw": "43.03%",
+      "nav": "23.35",
+      "ebitdaMargin": "16.30%",
+      "patMargin": "11.50%"
+    },
     "reservation": [
       {
         "category": "QIB",
@@ -11168,17 +11194,64 @@
       },
       {
         "category": "Retail",
-        "percentage": "35.10%",
+        "percentage": "35.1%",
         "shares": "8,35,200"
       }
     ],
-    "registrarId": "BIGSHARE",
-    "regName": "Bigshare Services Private Limited",
-    "regWeb": "bigshareonline.com",
-    "regMobile": "8657578989/8069219065/8069219060",
-    "regEmail": "ipo@bigshareonline.com",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -11223,13 +11296,15 @@
         "prf": "2.32"
       }
     },
-    "valuation": {
-      "ronw": "43.03%",
-      "patMargin": "11.50%",
-      "ebitdaMargin": "16.30%",
-      "nav": "23.35",
-      "eps": "9.77",
-      "pe": "7.68"
-    }
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-15T15:51:22.673Z"
   }
 }

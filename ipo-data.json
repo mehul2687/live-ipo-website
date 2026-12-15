@@ -9942,14 +9942,62 @@
   "CI868": {
     "id": "CI868",
     "name": "Carlsberg India IPO",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
-    "type": "Mainboard",
     "logo": "https://carlsbergindia.com/media/4c4fa4ij/carlsberg-india_rgb.png?width=186&mode=max",
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-15T15:37:53.696Z",
+    "type": "Mainboard",
     "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
-    "manualLockAll": false,
+    "priceBand": "404 to 425",
+    "cutOff": 425,
+    "lotRaw": 35,
+    "lotSize": "35 Shares",
+    "faceValue": "₹1 per share",
+    "empDiscount": "Nil",
+    "totalSize": "8,64,18,887 shares (agg. up to ₹3,672.80 Cr)",
+    "freshIssue": "N/A",
+    "ofs": "8,64,18,887 shares of ₹1 (agg. up to ₹3,672.80 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-17",
+    "closeDate": "2026-12-21",
+    "allotmentDate": "2026-12-22",
+    "listingDate": "2026-12-24",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "carlsberg.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "10.64",
+      "pe": "39.94",
+      "ronw": "24.87%",
+      "nav": "37.31",
+      "ebitdaMargin": "20.90%",
+      "patMargin": "13.73%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -9987,18 +10035,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-17",
-    "closeDate": "2026-12-21",
-    "allotmentDate": "2026-12-22",
-    "listingDate": "2026-12-24",
-    "priceBand": "404 to 425",
-    "cutOff": 425,
-    "lotRaw": 35,
-    "lotSize": "35 Shares",
-    "faceValue": "₹1 per share",
-    "totalSize": "8,64,18,887 shares (agg. up to ₹3,672.80 Cr)",
-    "ofs": "8,64,18,887 shares of ₹1 (agg. up to ₹3,672.80 Cr)",
-    "listingAt": "BSE, NSE",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -10043,32 +10096,15 @@
         "prf": "306.39"
       }
     },
-    "valuation": {
-      "ronw": "24.87%",
-      "patMargin": "13.73%",
-      "ebitdaMargin": "20.90%",
-      "nav": "37.31",
-      "eps": "10.64",
-      "pe": "39.94"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "carlsberg.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-15T15:39:06.376Z"
   }
 }

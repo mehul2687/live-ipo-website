@@ -10963,7 +10963,7 @@
     "name": "Alps Digital Devices IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
     "type": "Mainboard",
-    "lastUpdated": "2026-12-15T15:49:34.883Z",
+    "lastUpdated": "2026-12-15T15:51:45.161Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
     "registrarUrl": ""
@@ -11141,7 +11141,6 @@
     "name": "Apar Advertisers IPO Details",
     "logo": "https://www.chittorgarh.net/images/ipo/alps-digital-devices-ltd-logo.png",
     "type": "SME",
-    "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "priceBand": "71 to 75",
     "cutOff": 75,
     "lotRaw": 1600,
@@ -11152,19 +11151,10 @@
     "freshIssue": "23,79,200 shares (agg. up to ₹17.84 Cr)",
     "ofs": "N/A",
     "listingAt": "BSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-18",
     "closeDate": "2026-12-22",
     "allotmentDate": "2026-12-23",
     "listingDate": "2026-12-28",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/apar-advertisers-ipo/3196/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -11173,14 +11163,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "9.77",
-      "pe": "7.68",
-      "ronw": "43.03%",
-      "nav": "23.35",
-      "ebitdaMargin": "16.30%",
-      "patMargin": "11.50%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -11235,6 +11217,26 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:51:22.673Z",
+    "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "9.77",
+      "pe": "7.68",
+      "ronw": "43.03%",
+      "nav": "23.35",
+      "ebitdaMargin": "16.30%",
+      "patMargin": "11.50%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -11296,7 +11298,6 @@
         "prf": "2.32"
       }
     },
-    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -11304,7 +11305,6 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-15T15:51:22.673Z"
+    "manualLockAll": false
   }
 }

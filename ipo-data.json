@@ -10452,8 +10452,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
     "type": "SME",
     "lastUpdated": "2026-12-15T15:47:35.959Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
     "subShares": [
       {
@@ -10525,26 +10523,185 @@
     "regName": "Kfin Technologies Private Limited",
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
-    "regEmail": "metatech.ipo@kfintech.com"
+    "regEmail": "metatech.ipo@kfintech.com",
+    "manualBasicInfo": false,
+    "manualLockAll": false
   },
   "PCD505": {
     "id": "PCD505",
     "name": "Paptech Corp IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
-    "type": "Mainboard",
-    "lastUpdated": "2026-12-15T15:47:31.760Z",
+    "type": "SME",
+    "lastUpdated": "2026-12-15T15:48:03.419Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": ""
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "priceBand": "95 to 100",
+    "cutOff": 100,
+    "lotRaw": 1200,
+    "lotSize": "1200 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "39,96,000 shares (agg. up to ₹39.96 Cr)",
+    "freshIssue": "37,92,000 shares (agg. up to ₹37.92 Cr)",
+    "listingAt": "BSE SME",
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "10.00%",
+        "shares": "3,79,200"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "45.00%",
+        "shares": "17,06,400"
+      },
+      {
+        "category": "Retail",
+        "percentage": "45.00%",
+        "shares": "17,06,400"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "paptechcorp.ipo@in.mpms.mufg.com"
   },
   "ADD762": {
     "id": "ADD762",
     "name": "Alps Digital Devices IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
-    "type": "Mainboard",
+    "type": "SME",
+    "lastUpdated": "2026-12-15T15:48:21.590Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-15T15:47:43.543Z"
+    "registrarUrl": "https://ipostatus1.cameoindia.com/",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 914800,
+        "app": 4114800
+      },
+      {
+        "cat": "NII",
+        "off": 687600,
+        "app": 315600
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 457200,
+        "app": 292800
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 230400,
+        "app": 22800
+      },
+      {
+        "cat": "Retail",
+        "off": 1598400,
+        "app": 146400
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-15",
+    "closeDate": "2026-12-17",
+    "allotmentDate": "2026-12-18",
+    "listingDate": "2026-12-22",
+    "priceBand": "112 to 118",
+    "cutOff": 118,
+    "lotRaw": 1200,
+    "lotSize": "1200 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "48,09,600 shares (agg. up to ₹56.75 Cr)",
+    "freshIssue": "45,64,800 shares (agg. up to ₹53.86 Cr)",
+    "listingAt": "NSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 3
+      },
+      {
+        "app": "Big HNI",
+        "lot": 8
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "74.42",
+        "rev": "587.05",
+        "exp": "-",
+        "prf": "6.59"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "104.53",
+        "rev": "684.93",
+        "exp": "-",
+        "prf": "7.77"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "107.65",
+        "rev": "1,160.76",
+        "exp": "-",
+        "prf": "16.53"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "143.13",
+        "rev": "1,010.69",
+        "exp": "-",
+        "prf": "18.62"
+      }
+    },
+    "valuation": {
+      "ronw": "45.73%",
+      "patMargin": "1.43%",
+      "ebitdaMargin": "2.00%",
+      "nav": "27.81",
+      "eps": "20.91",
+      "pe": "5.64"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "49.93%",
+        "shares": "22,79,200"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.06%",
+        "shares": "6,87,600"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.01%",
+        "shares": "15,98,400"
+      }
+    ],
+    "registrarId": "CAMEO",
+    "regName": "Cameo Corporate Services Limited",
+    "regWeb": "cameoindia.com",
+    "regMobile": "044-28460390/28460391/28460392",
+    "regEmail": "priya@cameoindia.com"
   }
 }

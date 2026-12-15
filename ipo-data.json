@@ -10451,7 +10451,6 @@
     "name": "Meta Tech Ventures IPO",
     "logo": "https://www.chittorgarh.net/images/ipo/meta-techventure-logo.png",
     "type": "SME",
-    "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses.",
     "priceBand": "77",
     "cutOff": 77,
     "lotRaw": 1600,
@@ -10462,19 +10461,10 @@
     "freshIssue": "15,76,000 shares (agg. up to ₹12.14 Cr)",
     "ofs": "4,19,200 shares of ₹10 (agg. up to ₹3.23 Cr)",
     "listingAt": "BSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-15",
     "closeDate": "2026-12-17",
     "allotmentDate": "2026-12-18",
     "listingDate": "2026-12-22",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipostatus.kfintech.com/",
@@ -10483,14 +10473,6 @@
     "regWeb": "kfintech.com",
     "regMobile": "040-79615565",
     "regEmail": "metatech.ipo@kfintech.com",
-    "valuation": {
-      "eps": "6.83",
-      "pe": "11.27",
-      "ronw": "38.34%",
-      "nav": "17.31",
-      "ebitdaMargin": "46.31%",
-      "patMargin": "27.55%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -10544,6 +10526,26 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "lastUpdated": "2026-12-15T15:49:14.839Z",
+    "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "6.83",
+      "pe": "11.27",
+      "ronw": "38.34%",
+      "nav": "17.31",
+      "ebitdaMargin": "46.31%",
+      "patMargin": "27.55%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -10605,7 +10607,6 @@
         "prf": "1.36"
       }
     },
-    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -10613,8 +10614,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-15T15:49:14.839Z"
+    "manualLockAll": false
   },
   "PCD505": {
     "id": "PCD505",
@@ -10957,5 +10957,15 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "ADD569": {
+    "id": "ADD569",
+    "name": "Alps Digital Devices IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-15T15:49:34.883Z"
   }
 }

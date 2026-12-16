@@ -4758,7 +4758,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-16T10:16:09.643Z",
+    "lastUpdated": "2026-12-16T10:31:07.727Z",
     "bseCode": "545045",
     "nseCode": "MONOMARK",
     "isinCode": "INE1WHW01011",
@@ -5097,7 +5097,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-16T10:16:10.004Z",
+    "lastUpdated": "2026-12-16T10:31:07.501Z",
     "isinCode": "INE0Q8001010",
     "bseCode": "545048",
     "mcScId": "VRC",
@@ -5267,7 +5267,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-16T10:16:09.683Z",
+    "lastUpdated": "2026-12-16T10:31:07.930Z",
     "bseCode": "545046",
     "nseCode": "SWARA",
     "isinCode": "INE1CDT01026",
@@ -5438,7 +5438,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:09.680Z",
+    "lastUpdated": "2026-12-16T10:31:07.181Z",
     "bseCode": "545050",
     "nseCode": "INTEGRIS",
     "isinCode": "INE05GT01023",
@@ -5608,7 +5608,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:10.085Z",
+    "lastUpdated": "2026-12-16T10:31:07.567Z",
     "nseCode": "SBTAPES",
     "isinCode": "INE2HP701016",
     "mcScId": "SBTPL",
@@ -5779,7 +5779,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:10.547Z",
+    "lastUpdated": "2026-12-16T10:31:09.131Z",
     "gmp": "220",
     "isinCode": "INE302V01026",
     "bseCode": "545047",
@@ -5950,7 +5950,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:10.458Z",
+    "lastUpdated": "2026-12-16T10:31:09.329Z",
     "bseCode": "545051",
     "nseCode": "TRAVELPLUS",
     "isinCode": "INE077301021",
@@ -6121,7 +6121,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:11.292Z",
+    "lastUpdated": "2026-12-16T10:31:08.215Z",
     "gmp": "32",
     "bseCode": "545049",
     "nseCode": "TMCINDIA",
@@ -6292,7 +6292,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:10.348Z",
+    "lastUpdated": "2026-12-16T10:31:08.211Z",
     "bseCode": "545052",
     "nseCode": "GUJVICTORY",
     "isinCode": "INE2CH301028",
@@ -6463,7 +6463,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:10.666Z",
+    "lastUpdated": "2026-12-16T10:31:08.710Z",
     "nseCode": "SFABTECH",
     "isinCode": "INE0QB701013",
     "mcScId": "SFL14",
@@ -6559,7 +6559,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:11.989Z",
+    "lastUpdated": "2026-12-16T10:31:09.946Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6729,7 +6729,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:11.891Z",
+    "lastUpdated": "2026-12-16T10:31:09.988Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -6975,7 +6975,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:11.695Z",
+    "lastUpdated": "2026-12-16T10:31:09.631Z",
     "bseCode": "545056",
     "nseCode": "MILEGEARS",
     "isinCode": "INE1V5E01021",
@@ -7146,7 +7146,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:11.692Z",
+    "lastUpdated": "2026-12-16T10:31:09.697Z",
     "bseCode": "545055",
     "nseCode": "MEHTAHITEC",
     "isinCode": "INE1FZX01016",
@@ -7317,7 +7317,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:11.758Z",
+    "lastUpdated": "2026-12-16T10:31:09.625Z",
     "bseCode": "545062",
     "nseCode": "VERITASFIN",
     "isinCode": "INE448U01011",
@@ -7488,7 +7488,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:13.456Z",
+    "lastUpdated": "2026-12-16T10:31:10.698Z",
     "bseCode": "545063",
     "nseCode": "INCRDFIN",
     "isinCode": "INE732W01014",
@@ -7659,7 +7659,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:12.609Z",
+    "lastUpdated": "2026-12-16T10:31:10.779Z",
     "bseCode": "545054",
     "isinCode": "INE0ROK01014",
     "mcScId": "MAF01",
@@ -7829,7 +7829,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:13.371Z",
+    "lastUpdated": "2026-12-16T10:31:10.671Z",
     "bseCode": "545064",
     "isinCode": "INE1NXX01015",
     "mcScId": "SFHL",
@@ -8000,7 +8000,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:13.290Z",
+    "lastUpdated": "2026-12-16T10:31:11.177Z",
     "nseCode": "ACOL",
     "isinCode": "INE1V0J01013",
     "about": "  Our Company is engaged in the business of designing, developing and manufacturing a diverse range of contemporary and lightweight gold jewellery on a Business-to-Business (“B2B”) model. We offer our products across multiple gold purity variants in 14 Carat, 18 Carat, 20 Carat and 22 Carat, catering to the diverse preferences and price points of our B2B clientele. Our product portfolio comprises a wide range of intricately crafted gold jewellery, including rings, earrings, pendants, necklaces, bracelets, and other jewellery suitable for daily wear, festive occasions and bridal collections. We also manufacture jewellery studded with cubic zirconia (“CZ”), colored stones and other decorative embellishments, based on customer specifications and prevailing market trends. Our product portfolio has been built around a vision of offering high-quality, design-differentiated jewellery across multiple categories. As on the date of this Draft Red Herring Prospectus, our catalogue comprises over 28,000 designs, refreshed periodically to align with evolving market trends and seasonal demand cycles.We focus on manufacturing jewellery that combines contemporary aesthetics with quality craftsmanship, enabling our customers to cater to a broad spectrum of end consumers across different price points and occasions. ",
@@ -8171,7 +8171,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:12.337Z",
+    "lastUpdated": "2026-12-16T10:31:10.348Z",
     "about": "Incorporated in 2012, Oravel Stays Limited, popularly known as OYO, is a multinational hospitality company that operates a technology-driven platform connecting property owners with travelers seeking affordable and quality accommodation.  The company partners with hotels, homes, resorts, and other hospitality establishments, enabling them to leverage OYO's technology, brand recognition, and operational expertise to improve occupancy, revenue, and customer experience.  OYO provides a comprehensive suite of technology and operational solutions to its partner properties, including dynamic pricing, revenue management, booking distribution, property management, customer support, and performance analytics. Through its digital platform, travelers can easily discover, compare, and book accommodations while benefiting from standardized services, competitive pricing, and a seamless end-to-end booking experience.",
     "valuation": {
       "eps": "0.80",
@@ -8342,7 +8342,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:13.761Z",
+    "lastUpdated": "2026-12-16T10:31:11.433Z",
     "gmp": "4",
     "about": "Incorporated in October 2015, Social Worth Technologies Limited (operating under the Fibe brand) is a technology-driven digital lending platform focused on providing consumer financing solutions to India's aspirational middle-income population. The company offers a diversified portfolio of personal loans (PL) and purpose-driven financing (PDF) solutions across education, healthcare, insurance, travel, rooftop solar, e-commerce, and other consumption categories through a fully digital lending platform.  Fibe leverages artificial intelligence (AI), machine learning (ML), and data science across customer onboarding, underwriting, risk management, fraud detection, operations, and collections to deliver fast, paperless credit solutions. The company has built a nationwide merchant network of over 10,387 touchpoints, enabling embedded financing at the point of purchase while maintaining a technology-led, asset-light operating model. As of March 31, 2026, the company had Assets Under Management (AUM) of ₹8,602.74 crore and ranked among India's top five digital consumer lenders by AUM.",
     "valuation": {
@@ -8513,7 +8513,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:13.754Z",
+    "lastUpdated": "2026-12-16T10:31:11.429Z",
     "gmp": "98",
     "about": "Lalbaba Engineering Limited is an engineering solutions provider with capabilities across forging, fabrication, seamless tubes, railway products, and railway services. Established in 2006 and built on the legacy of the Lalbaba Group, the Company serves a diverse range of industries including railways, automotive, oil & gas, power, steel, and defence.  In forging and fabrication, we supply a comprehensive range of RDSO-approved components that form the backbone of railway braking and safety systems.",
     "valuation": {
@@ -8609,7 +8609,7 @@
     "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:13.759Z",
+    "lastUpdated": "2026-12-16T10:31:11.431Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -8839,7 +8839,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-16T10:16:13.757Z",
+    "lastUpdated": "2026-12-16T10:31:11.427Z",
     "about": "Krishna Hospital, Bhilwara, is a leading multi-specialty hospital in South-East Rajasthan. It owes its present form and status to a seed planted by the eminent laparoscopic and general surgeon Dr. Kailash Kabra in 1997. Dr. Kabra developed a burning passion to provide modern and high-quality medical care to patients, a desire that was further stimulated and strengthened by the development and population explosion in Bhilwara.",
     "valuation": {
       "eps": "11.14",
@@ -8977,27 +8977,27 @@
       {
         "cat": "QIB",
         "off": 11805557,
-        "app": 8294832
+        "app": 8892000
       },
       {
         "cat": "NII",
         "off": 8854167,
-        "app": 14363856
+        "app": 14815632
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 5902778,
-        "app": 12155520
+        "app": 12524928
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 2951389,
-        "app": 2208336
+        "app": 2290704
       },
       {
         "cat": "Retail",
         "off": 20659722,
-        "app": 11834368
+        "app": 12174032
       },
       {
         "cat": "Employee",
@@ -9010,7 +9010,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-16T10:16:13.752Z",
+    "lastUpdated": "2026-12-16T10:31:11.479Z",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "valuation": {
       "eps": "5.38",
@@ -9107,7 +9107,7 @@
     "type": "Mainboard",
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:14.056Z",
+    "lastUpdated": "2026-12-16T10:31:11.770Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -9118,27 +9118,27 @@
       {
         "cat": "NII",
         "off": 28675909,
-        "app": 1253376
+        "app": 1324640
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 19117273,
-        "app": 484024
+        "app": 529856
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 9558636,
-        "app": 769352
+        "app": 794784
       },
       {
         "cat": "Retail",
         "off": 66910454,
-        "app": 7184064
+        "app": 7364400
       },
       {
         "cat": "Employee",
         "off": 1210000,
-        "app": 431528
+        "app": 440776
       },
       {
         "cat": "Shareholder",
@@ -9350,7 +9350,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:14.014Z",
+    "lastUpdated": "2026-12-16T10:31:11.767Z",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "valuation": {
       "eps": "8.90",
@@ -9516,7 +9516,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:14.038Z",
+    "lastUpdated": "2026-12-16T10:31:11.748Z",
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
@@ -9686,7 +9686,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:14.022Z",
+    "lastUpdated": "2026-12-16T10:31:11.720Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "bseCode": "",
     "nseCode": "",
@@ -9854,7 +9854,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:14.054Z",
+    "lastUpdated": "2026-12-16T10:31:11.732Z",
     "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "bseCode": "",
     "nseCode": "",
@@ -10022,7 +10022,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:14.328Z",
+    "lastUpdated": "2026-12-16T10:31:12.031Z",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "",
     "nseCode": "",
@@ -10179,7 +10179,7 @@
       {
         "cat": "Retail",
         "off": 2580000,
-        "app": 535200
+        "app": 549600
       },
       {
         "cat": "Employee",
@@ -10193,7 +10193,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:14.996Z",
+    "lastUpdated": "2026-12-16T10:31:12.033Z",
     "about": "Incorporated on March 27, 2024, as Dasra Healthcare Limited, the Company is engaged in providing multi-speciality healthcare services through its hospital units operating under the name “Krishna Hospital” in Bhilwara and Shahpura, Rajasthan. The Company operates a 150-bed multi-speciality hospital in Bhilwara, offering a range of inpatient, outpatient, diagnostic, surgical, imaging and emergency healthcare services. Its medical specialties include general medicine, emergency medicine, orthopaedics, gynaecology and obstetrics, paediatrics, urology, cardiology, nephrology, neurology, oncology, gastro-intestinal surgery, plastic surgery and joint replacement, among others. The hospital is equipped with advanced medical infrastructure, including a Cath Lab with Live Stent Booster, CT scan, MRI-related diagnostic facilities, echocardiography, colour Doppler, endoscopy, lithotripsy and dialysis facilities, along with SICU, MICU, CCU, NICU and PICU units. It also has an in-house oxygen plant, power backup generators and a 170 KVA rooftop solar power plant.",
     "bseCode": "",
     "nseCode": "",
@@ -10334,7 +10334,7 @@
       {
         "cat": "NII",
         "off": 996800,
-        "app": 3614400
+        "app": 3995200
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -10349,7 +10349,7 @@
       {
         "cat": "Retail",
         "off": 998400,
-        "app": 3184000
+        "app": 3337600
       },
       {
         "cat": "Employee",
@@ -10363,7 +10363,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:14.992Z",
+    "lastUpdated": "2026-12-16T10:31:12.037Z",
     "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses.",
     "bseCode": "",
     "nseCode": "",
@@ -10505,12 +10505,12 @@
       {
         "cat": "NII",
         "off": 1706400,
-        "app": 2512800
+        "app": 2613600
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 1137600,
-        "app": 2439600
+        "app": 2540400
       },
       {
         "cat": "S-NII(₹2-10L)",
@@ -10534,7 +10534,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:15.006Z",
+    "lastUpdated": "2026-12-16T10:31:12.035Z",
     "about": "Incorporated on March 14, 2024, Paptech Corp Limited is engaged in the processing of paper reels into precision-cut sheets and the wholesale supply of paper reels and paper sheets. The Company provides customised paper and paperboard solutions based on customers’ specific requirements relating to size, grade and GSM. Its processing business involves converting paper reels into precision-cut sheets, including made-to-size products, while its wholesale trading business focuses on the supply of paper reels and paper sheets. The Company primarily serves small and medium-sized businesses that require customised sizes and order quantities that are generally not directly catered to by paper mills. Its sourcing network includes domestic paper mills and overseas suppliers, enabling it to offer different paper grades and specifications across product categories.",
     "bseCode": "",
     "nseCode": "",
@@ -10653,8 +10653,8 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "49.93%",
-        "shares": "22,79,200"
+        "percentage": "49.92%",
+        "shares": "22,78,800"
       },
       {
         "category": "NII (HNI)",
@@ -10663,7 +10663,7 @@
       },
       {
         "category": "Retail",
-        "percentage": "35.01%",
+        "percentage": "35.02%",
         "shares": "15,98,400"
       }
     ],
@@ -10676,12 +10676,12 @@
       {
         "cat": "NII",
         "off": 687600,
-        "app": 148800
+        "app": 158400
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 457200,
-        "app": 106800
+        "app": 116400
       },
       {
         "cat": "S-NII(₹2-10L)",
@@ -10691,7 +10691,7 @@
       {
         "cat": "Retail",
         "off": 1598400,
-        "app": 468000
+        "app": 477600
       },
       {
         "cat": "Employee",
@@ -10705,7 +10705,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:15.123Z",
+    "lastUpdated": "2026-12-16T10:31:12.036Z",
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "",
     "nseCode": "",
@@ -10873,7 +10873,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:15.364Z",
+    "lastUpdated": "2026-12-16T10:31:12.277Z",
     "about": "Incorporated on November 1, 2019, Harit Industries Limited is engaged in the manufacturing and processing of home textile products, with a primary focus on ready-made curtains, curtain fabrics and upholstery fabrics. It operates an integrated textile manufacturing model covering design, weaving, processing and finishing, with certain weaving activities outsourced during periods of peak demand. The Company operates through three principal business divisions: fabrics for curtains and upholstery, fabric processing services and ready-made curtains. Its curtain and upholstery fabric portfolio caters to both economy and premium market segments. The ready-made curtain division covers the complete manufacturing process, including design, weaving, dyeing, stitching and finishing. The fabric processing division primarily undertakes dyeing on a job-work basis, along with weaving and embroidery services, mainly for customers in the apparel and curtain industries.",
     "bseCode": "",
     "nseCode": "",
@@ -11044,7 +11044,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-16T10:16:15.349Z",
+    "lastUpdated": "2026-12-16T10:31:12.270Z",
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "",
     "nseCode": "",

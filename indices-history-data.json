@@ -1,8 +1,9 @@
 {
-  "lastUpdated": "2026-12-15T03:30:32.041Z",
-  "lastUpdatedDisplay": "15 Dec 2026, 9:00 am",
-  "totalDates": 40,
+  "lastUpdated": "2026-12-16T00:11:52.003Z",
+  "lastUpdatedDisplay": "16 Dec 2026, 5:41 am",
+  "totalDates": 41,
   "dates": [
+    "16-12-2026",
     "15-12-2026",
     "14-12-2026",
     "13-12-2026",
@@ -57382,6 +57383,22 @@
         "low": 0,
         "yearHigh": 17130.6,
         "yearLow": 0,
+        "volume": 0
+      }
+    ],
+    "16-12-2026": [
+      {
+        "name": "INDIA VIX",
+        "exchange": "NSE",
+        "category": "Key Indices",
+        "close": 14.24,
+        "chg": -0.73,
+        "percentChange": -4.8764,
+        "open": 14.96,
+        "high": 15.1,
+        "low": 12.53,
+        "yearHigh": 28.9,
+        "yearLow": 8.72,
         "volume": 0
       }
     ]

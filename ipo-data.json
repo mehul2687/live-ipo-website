@@ -8280,7 +8280,7 @@
     "allotmentDate": "2026-12-15",
     "listingDate": "2026-12-17",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/social-worth-technologies-ipo/3164/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -8342,7 +8342,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-17T01:45:23.432Z",
+    "lastUpdated": "2026-12-17T02:21:11.499Z",
     "gmp": "4",
     "isinCode": "INE563X01029",
     "mcScId": "SWTL",

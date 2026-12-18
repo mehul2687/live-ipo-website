@@ -283,7 +283,10 @@ function parseIpoDateRange(str) {
 
 function parseIssueSize(val) {
     if (!val) return null;
-    let clean = val.replace(/\s+/g, ' ').trim();
+    let clean = val
+        .replace(/\s+/g, ' ')
+        .replace(/([^\s(])\(/g, '$1 (')
+        .trim();
     if (!clean || clean === '-' || clean === '[.]' || clean.toLowerCase() === 'n/a') return null;
     if (clean.toLowerCase() === 'nil') return 'Nil';
 
@@ -395,7 +398,174 @@ async function get_Chittorgarh_details_data(key) {
         // 1. Important Dates & Key Issue Details Scraping
         const dates = {};
         const issue = {};
+        let hasExplicitPriceBand = false;
+        let saleType = '';
 
+        function applyChittorgarhFact(rawKey, rawVal, rawSub = '') {
+            const k = (rawKey || '').toLowerCase().replace(/\s+/g, ' ').trim();
+            const v = (rawVal || '').replace(/\s+/g, ' ').trim();
+            const sub = (rawSub || '').replace(/\s+/g, ' ').trim();
+            if (!k || !v) return;
+
+            // Open / Close Date ranges
+            if (['ipo date', 'issue date', 'ipo issue date', 'offer date', 'bidding date', 'bidding dates'].includes(k)) {
+                const range = parseIpoDateRange(v);
+                if (range.openDate && !dates.openDate) dates.openDate = range.openDate;
+                if (range.closeDate && !dates.closeDate) dates.closeDate = range.closeDate;
+            }
+
+            if (['ipo open', 'ipo open date', 'ipo opens', 'issue open', 'issue open date', 'open date', 'opening date'].includes(k) && !dates.openDate) {
+                const parsed = parseSingleDate(v);
+                if (parsed) dates.openDate = parsed;
+            }
+
+            if (['ipo close', 'ipo close date', 'ipo closes', 'issue close', 'issue close date', 'close date', 'closing date'].includes(k) && !dates.closeDate) {
+                const parsed = parseSingleDate(v);
+                if (parsed) dates.closeDate = parsed;
+            }
+
+            // Listing Date / Listed on (exclude "listing at" exchange field)
+            if ((k === 'listing date' || k.includes('listed on') || k === 'listing' || k.startsWith('listing (')) && !dates.listingDate) {
+                const parsed = parseSingleDate(v);
+                if (parsed) dates.listingDate = parsed;
+            }
+
+            // Basis of Allotment
+            if ((k.includes('basis of allotment') || k.includes('allotment date') || k === 'allotment') && !dates.allotmentDate) {
+                const parsed = parseSingleDate(v);
+                if (parsed) dates.allotmentDate = parsed;
+            }
+
+            // Price Band / Fixed Issue Price (prefer full Price Band range over single Issue Price)
+            const isPriceBandKey = (k === 'price band');
+            const isIssuePriceKey = (k === 'issue price' || k === 'offer price');
+            if ((isPriceBandKey && !hasExplicitPriceBand) || (isIssuePriceKey && !issue.priceBand)) {
+                const nums = v.replace(/,/g, '').match(/\d+(?:\.\d+)?/g);
+                if (nums && nums.length >= 2) {
+                    issue.priceStart = nums[0];
+                    issue.priceEnd = nums[nums.length - 1];
+                    issue.cutOff = parseFloat(nums[nums.length - 1]);
+                    issue.priceBand = `${nums[0]} to ${nums[nums.length - 1]}`;
+                    if (isPriceBandKey) hasExplicitPriceBand = true;
+                } else if (nums && nums.length === 1) {
+                    issue.priceStart = nums[0];
+                    issue.priceEnd = nums[0];
+                    issue.cutOff = parseFloat(nums[0]);
+                    issue.priceBand = nums[0];
+                    if (isPriceBandKey) hasExplicitPriceBand = true;
+                }
+            }
+
+            // Lot Size
+            if ((k.includes('lot size') || k.includes('market lot') || k === 'lot') && !issue.lotRaw) {
+                const cleanV = v.replace(/,/g, '').trim();
+                const match = cleanV.match(/(\d+)\s*(?:equity\s*)?shares?/i) || cleanV.match(/\b(\d+)\b/);
+                if (match) {
+                    const parsedLot = parseInt(match[1], 10);
+                    if (parsedLot > 0) {
+                        issue.lotRaw = parsedLot;
+                        issue.lotSize = `${parsedLot} Shares`;
+                    }
+                }
+            }
+
+            // Face Value
+            if (k === 'face value' && !issue.faceValue) {
+                issue.faceValue = v.replace(/\uFFFD/g, '₹').trim();
+            }
+
+            // Employee Discount
+            if (k.includes('employee discount') && !issue.empDiscount) {
+                issue.empDiscount = v.replace(/\uFFFD/g, '₹').trim();
+            }
+
+            // Sale Type (used for OFS Nil detection on fresh-only issues)
+            if (k === 'sale type' && !saleType) {
+                saleType = v.toLowerCase();
+            }
+
+            // Total Size (combine .ipo-stat__sub shares + Cr value when split across sub/value)
+            if ((k.includes('total issue size') || k === 'issue size') && !issue.totalSize) {
+                const subSharesMatch = sub.match(/([\d,]+\s*shares?)/i);
+                const combinedVal = (subSharesMatch && /[₹]|Cr/i.test(v) && !/shares?/i.test(v))
+                    ? `${subSharesMatch[1].replace(/\s+/g, ' ').trim()} (agg. up to ${v})`
+                    : v;
+                const amt = parseIssueSize(combinedVal);
+                if (amt) issue.totalSize = amt;
+            }
+
+            // Fresh Issue
+            if (k.includes('fresh issue') && !issue.freshIssue) {
+                const amt = parseIssueSize(v);
+                if (amt) issue.freshIssue = amt;
+            }
+
+            // OFS
+            if (k.includes('offer for sale') && !issue.ofs) {
+                const amt = parseIssueSize(v);
+                if (amt) issue.ofs = amt;
+            }
+
+            // Listing At
+            if (k === 'listing at' && !issue.listingAt) {
+                issue.listingAt = v;
+            }
+
+            // BSE Script Code / NSE Symbol
+            if (k.includes('bse script code') || k.includes('bse scrip code') || k.includes('nse symbol') || k === 'nse code' || k === 'bse code') {
+                const parts = v.split('/').map(p => p.trim()).filter(Boolean);
+                for (const p of parts) {
+                    if (/^\d{6}$/.test(p) && !issue.bseCode) {
+                        issue.bseCode = p;
+                    } else if (/^[A-Z0-9&-]{2,20}$/i.test(p) && !['N/A', 'NIL', 'TBA', 'DESCRIPTION'].includes(p.toUpperCase()) && !issue.nseCode) {
+                        issue.nseCode = p.toUpperCase();
+                    }
+                }
+            }
+
+            // ISIN
+            if (k === 'isin' && !issue.isinCode) {
+                const isinMatch = v.match(/\b(IN[A-Z0-9]{10})\b/i);
+                if (isinMatch) issue.isinCode = isinMatch[1].toUpperCase();
+            }
+        }
+
+        // 1A. Redesigned Chittorgarh Card Stats & Definition Lists (.ipo-facts)
+        $('.ipo-facts .ipo-stat').each((_, el) => {
+            const label = $(el).find('.ipo-stat__label').text();
+            const val = $(el).find('.ipo-stat__value').text();
+            const sub = $(el).find('.ipo-stat__sub').text();
+            applyChittorgarhFact(label, val, sub);
+        });
+
+        $('.ipo-facts dl dt, dl.ipo-dl dt').each((_, dt) => {
+            const label = $(dt).text();
+            const val = $(dt).next('dd').text();
+            applyChittorgarhFact(label, val);
+        });
+
+        // 1B. Redesigned Chittorgarh Timeline (#tentative-schedule / .ipo-tl__item)
+        $('.ipo-tl__item').each((_, el) => {
+            const itemKey = ($(el).attr('data-key') || '').toLowerCase().trim();
+            const itemLabel = ($(el).find('.ipo-tl__label').text() || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            const timeEl = $(el).find('time').first();
+            const dtAttr = (timeEl.attr('datetime') || '').trim();
+            const dtText = (timeEl.text() || '').replace(/\s+/g, ' ').trim();
+            const parsed = parseSingleDate(dtAttr) || parseSingleDate(dtText);
+            if (!parsed) return;
+
+            if ((itemKey === 'open' || itemLabel.includes('ipo open')) && !dates.openDate) {
+                dates.openDate = parsed;
+            } else if ((itemKey === 'close' || itemLabel.includes('ipo close')) && !dates.closeDate) {
+                dates.closeDate = parsed;
+            } else if ((itemKey === 'allotment' || itemLabel.includes('allotment')) && !dates.allotmentDate) {
+                dates.allotmentDate = parsed;
+            } else if ((itemKey === 'listing' || itemLabel.includes('listing') || itemLabel.includes('listed')) && !dates.listingDate) {
+                dates.listingDate = parsed;
+            }
+        });
+
+        // 1C. Legacy & Supplemental Table Scraping
         $('table').each((_, table) => {
             let priceDetailsCols = null;
 
@@ -403,116 +573,7 @@ async function get_Chittorgarh_details_data(key) {
                 const cells = $(tr).find('th, td').map((_, c) => $(c).text().trim().replace(/\s+/g, ' ')).get();
                 if (cells.length >= 2) {
                     const k = cells[0].toLowerCase();
-                    const v = cells[1];
-
-                    // Open / Close Date
-                    if (['ipo date', 'issue date', 'ipo issue date', 'offer date', 'bidding date', 'bidding dates'].includes(k)) {
-                        const range = parseIpoDateRange(v);
-                        if (range.openDate && !dates.openDate) dates.openDate = range.openDate;
-                        if (range.closeDate && !dates.closeDate) dates.closeDate = range.closeDate;
-                    }
-
-                    if (['ipo open', 'ipo open date', 'issue open', 'issue open date', 'open date', 'opening date'].includes(k) && !dates.openDate) {
-                        const parsed = parseSingleDate(v);
-                        if (parsed) dates.openDate = parsed;
-                    }
-
-                    if (['ipo close', 'ipo close date', 'issue close', 'issue close date', 'close date', 'closing date'].includes(k) && !dates.closeDate) {
-                        const parsed = parseSingleDate(v);
-                        if (parsed) dates.closeDate = parsed;
-                    }
-
-                    // Listing Date / Listed on
-                    if ((k === 'listing date' || k.includes('listed on') || k === 'listing') && !dates.listingDate) {
-                        const parsed = parseSingleDate(v);
-                        if (parsed) dates.listingDate = parsed;
-                    }
-
-                    // Basis of Allotment in table
-                    if ((k.includes('basis of allotment') || k.includes('allotment date')) && !dates.allotmentDate) {
-                        const parsed = parseSingleDate(v);
-                        if (parsed) dates.allotmentDate = parsed;
-                    }
-
-                    // Price Band / Fixed Issue Price
-                    if ((k === 'price band' || k === 'issue price') && !issue.priceBand) {
-                        const nums = v.match(/\d+(\.\d+)?/g);
-                        if (nums && nums.length >= 2) {
-                            issue.priceStart = nums[0];
-                            issue.priceEnd = nums[nums.length - 1];
-                            issue.cutOff = parseFloat(nums[nums.length - 1]);
-                            issue.priceBand = `${nums[0]} to ${nums[nums.length - 1]}`;
-                        } else if (nums && nums.length === 1) {
-                            issue.priceStart = nums[0];
-                            issue.priceEnd = nums[0];
-                            issue.cutOff = parseFloat(nums[0]);
-                            issue.priceBand = nums[0];
-                        }
-                    }
-
-                    // Lot Size
-                    if ((k.includes('lot size') || k.includes('market lot') || k === 'lot') && !issue.lotRaw) {
-                        const cleanV = v.replace(/,/g, '').trim();
-                        const match = cleanV.match(/(\d+)\s*(?:equity\s*)?shares?/i) || cleanV.match(/\b(\d+)\b/);
-                        if (match) {
-                            const parsedLot = parseInt(match[1]);
-                            if (parsedLot > 0) {
-                                issue.lotRaw = parsedLot;
-                                issue.lotSize = `${parsedLot} Shares`;
-                            }
-                        }
-                    }
-
-                    // Face Value
-                    if (k === 'face value' && !issue.faceValue) {
-                        issue.faceValue = v;
-                    }
-
-                    // Employee Discount
-                    if (k.includes('employee discount') && !issue.empDiscount) {
-                        issue.empDiscount = v;
-                    }
-
-                    // Total Size
-                    if ((k.includes('total issue size') || k === 'issue size') && !issue.totalSize) {
-                        const amt = parseIssueSize(v);
-                        if (amt) issue.totalSize = amt;
-                    }
-
-                    // Fresh Issue
-                    if (k.includes('fresh issue') && !issue.freshIssue) {
-                        const amt = parseIssueSize(v);
-                        if (amt) issue.freshIssue = amt;
-                    }
-
-                    // OFS
-                    if (k.includes('offer for sale') && !issue.ofs) {
-                        const amt = parseIssueSize(v);
-                        if (amt) issue.ofs = amt;
-                    }
-
-                    // Listing At
-                    if (k === 'listing at' && !issue.listingAt) {
-                        issue.listingAt = v;
-                    }
-
-                    // BSE Script Code / NSE Symbol
-                    if (k.includes('bse script code') || k.includes('bse scrip code') || k.includes('nse symbol') || k === 'nse code' || k === 'bse code') {
-                        const parts = v.split('/').map(p => p.trim()).filter(Boolean);
-                        for (const p of parts) {
-                            if (/^\d{6}$/.test(p) && !issue.bseCode) {
-                                issue.bseCode = p;
-                            } else if (/^[A-Z0-9&-]{2,20}$/i.test(p) && !['N/A', 'NIL', 'TBA', 'DESCRIPTION'].includes(p.toUpperCase()) && !issue.nseCode) {
-                                issue.nseCode = p.toUpperCase();
-                            }
-                        }
-                    }
-
-                    // ISIN
-                    if (k === 'isin' && !issue.isinCode) {
-                        const isinMatch = v.match(/\b(IN[A-Z0-9]{10})\b/i);
-                        if (isinMatch) issue.isinCode = isinMatch[1].toUpperCase();
-                    }
+                    applyChittorgarhFact(cells[0], cells[1]);
 
                     // Listing Day Price Details Table (BSE / NSE / BSE SME / NSE SME)
                     if (k === 'price details') {
@@ -535,6 +596,10 @@ async function get_Chittorgarh_details_data(key) {
             });
         });
 
+        if (!issue.ofs && /fresh\s+capital\s+only/i.test(saleType)) {
+            issue.ofs = 'Nil';
+        }
+
         // Fallback ISIN scan across page text if row label differed
         if (!issue.isinCode && typeof response.data === 'string') {
             const fallbackIsin = response.data.match(/\bINE[A-Z0-9]{9}\b/);
@@ -553,13 +618,13 @@ async function get_Chittorgarh_details_data(key) {
             }
         });
 
-        // Fallback: Extract Open / Close Dates from Chittorgarh timeline or overview text
-        if (!dates.openDate || !dates.closeDate) {
+        // Fallback: Extract Open / Close / Listing Dates from Chittorgarh timeline or overview text
+        if (!dates.openDate || !dates.closeDate || !dates.listingDate) {
             const bodyText = $('body').text().replace(/\s+/g, ' ');
             const dateTokenPattern = '(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*[,\\s]+)?(?:[A-Za-z]{3,9}\\s+\\d{1,2}|\\d{1,2}\\s+[A-Za-z]{3,9})[,\\s]+20\\d\\d';
 
             if (!dates.openDate || !dates.closeDate) {
-                const narRe = new RegExp(`opens on\\s+(${dateTokenPattern})[\\s\\S]{0,60}?closes on\\s+(${dateTokenPattern})`, 'i');
+                const narRe = new RegExp(`opens?(?:\\s+for\\s+subscription)?\\s+on\\s+(${dateTokenPattern})[\\s\\S]{0,60}?closes?\\s+on\\s+(${dateTokenPattern})`, 'i');
                 const narMatch = bodyText.match(narRe);
                 if (narMatch) {
                     if (!dates.openDate) dates.openDate = parseSingleDate(narMatch[1]);
@@ -567,14 +632,20 @@ async function get_Chittorgarh_details_data(key) {
                 }
             }
 
+            if (!dates.listingDate) {
+                const listRe = new RegExp(`(?:listing date(?:\\s+fixed)?\\s+as|will list[^.]*?on)\\s+(${dateTokenPattern})`, 'i');
+                const lm = bodyText.match(listRe);
+                if (lm) dates.listingDate = parseSingleDate(lm[1]);
+            }
+
             if (!dates.openDate) {
-                const openRe = new RegExp(`IPO\\s*Open(?:\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
+                const openRe = new RegExp(`IPO\\s*Open(?:s|\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
                 const m = bodyText.match(openRe);
                 if (m) dates.openDate = parseSingleDate(m[1]);
             }
 
             if (!dates.closeDate) {
-                const closeRe = new RegExp(`IPO\\s*Close(?:\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
+                const closeRe = new RegExp(`IPO\\s*Close(?:s|\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
                 const m = bodyText.match(closeRe);
                 if (m) dates.closeDate = parseSingleDate(m[1]);
             }
@@ -1268,7 +1339,7 @@ async function syncSingleIpoRecord(ipo, istTodayStr) {
                     ipo.listingAt = detailData.issue.listingAt;
                     issueUpdated = true;
                 }
-                if (detailData.issue.empDiscount && (!ipo.empDiscount || ipo.empDiscount === 'Nil')) {
+                if (detailData.issue.empDiscount && (!ipo.empDiscount || ipo.empDiscount === 'Nil' || detailData.issue.empDiscount !== ipo.empDiscount)) {
                     ipo.empDiscount = detailData.issue.empDiscount;
                     issueUpdated = true;
                 }

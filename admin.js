@@ -1714,17 +1714,179 @@ function parseChittorgarhHtml(html, pageUrl) {
             name = doc.title.replace(/IPO\s*(Details|Review|Dates|Allotment|GMP|Price).*/i, 'IPO Details').trim();
         }
 
-        // Detect Type (Mainboard vs SME)
+        // Detect Type (Mainboard vs SME) — finalized after extracting Listing At
         let type = 'Mainboard';
         const pageText = doc.body ? doc.body.textContent || '' : '';
-        if (pageText.includes('SME IPO') || (pageUrl && pageUrl.toLowerCase().includes('sme'))) {
-            type = 'SME';
-        }
 
         const dates = {};
         const issue = {};
+        let hasExplicitPriceBand = false;
+        let saleType = '';
 
-        // Parse Main Tables
+        function normalizeAdminIssueSize(val) {
+            if (!val) return null;
+            let clean = String(val)
+                .replace(/\s+/g, ' ')
+                .replace(/([^\s(])\(/g, '$1 (')
+                .replace(/\uFFFD/g, '₹')
+                .trim();
+            if (!clean || clean === '-' || clean === '[.]' || clean.toLowerCase() === 'n/a') return null;
+            if (clean.toLowerCase() === 'nil') return 'Nil';
+            return clean;
+        }
+
+        function applyChittorgarhFact(rawKey, rawVal, rawSub = '') {
+            const k = (rawKey || '').toLowerCase().replace(/\s+/g, ' ').trim();
+            const v = (rawVal || '').replace(/\s+/g, ' ').trim();
+            const sub = (rawSub || '').replace(/\s+/g, ' ').trim();
+            if (!k || !v) return;
+
+            if (['ipo date', 'issue date', 'ipo issue date', 'offer date', 'bidding date', 'bidding dates'].includes(k)) {
+                const range = parseIpoDateRangeStr(v);
+                if (range.openDate && !dates.openDate) dates.openDate = range.openDate;
+                if (range.closeDate && !dates.closeDate) dates.closeDate = range.closeDate;
+            }
+
+            if (['ipo open', 'ipo open date', 'ipo opens', 'issue open', 'issue open date', 'open date', 'opening date'].includes(k) && !dates.openDate) {
+                const parsed = parseIpoDateSingle(v);
+                if (parsed) dates.openDate = parsed;
+            }
+
+            if (['ipo close', 'ipo close date', 'ipo closes', 'issue close', 'issue close date', 'close date', 'closing date'].includes(k) && !dates.closeDate) {
+                const parsed = parseIpoDateSingle(v);
+                if (parsed) dates.closeDate = parsed;
+            }
+
+            if ((k === 'listing date' || k.includes('listed on') || k === 'listing' || k.startsWith('listing (')) && !dates.listingDate) {
+                const parsed = parseIpoDateSingle(v);
+                if (parsed) dates.listingDate = parsed;
+            }
+
+            if ((k.includes('basis of allotment') || k.includes('allotment date') || k === 'allotment') && !dates.allotmentDate) {
+                const parsed = parseIpoDateSingle(v);
+                if (parsed) dates.allotmentDate = parsed;
+            }
+
+            const isPriceBandKey = (k === 'price band');
+            const isIssuePriceKey = (k === 'issue price' || k === 'offer price');
+            if ((isPriceBandKey && !hasExplicitPriceBand) || (isIssuePriceKey && !issue.priceBand)) {
+                const nums = v.replace(/,/g, '').match(/\d+(?:\.\d+)?/g);
+                if (nums && nums.length >= 2) {
+                    issue.priceStart = nums[0];
+                    issue.priceEnd = nums[nums.length - 1];
+                    issue.cutOff = parseFloat(nums[nums.length - 1]);
+                    issue.priceBand = `${nums[0]} to ${nums[nums.length - 1]}`;
+                    if (isPriceBandKey) hasExplicitPriceBand = true;
+                } else if (nums && nums.length === 1) {
+                    issue.priceStart = nums[0];
+                    issue.priceEnd = nums[0];
+                    issue.cutOff = parseFloat(nums[0]);
+                    issue.priceBand = nums[0];
+                    if (isPriceBandKey) hasExplicitPriceBand = true;
+                }
+            }
+
+            if ((k.includes('lot size') || k.includes('market lot') || k === 'lot') && !issue.lotRaw) {
+                const cleanV = v.replace(/,/g, '').trim();
+                const match = cleanV.match(/(\d+)\s*(?:equity\s*)?shares?/i) || cleanV.match(/\b(\d+)\b/);
+                if (match) {
+                    const parsedLot = parseInt(match[1], 10);
+                    if (parsedLot > 0) {
+                        issue.lotRaw = parsedLot;
+                        issue.lotSize = `${parsedLot} Shares`;
+                    }
+                }
+            }
+
+            if (k === 'face value' && !issue.faceValue) {
+                issue.faceValue = v.replace(/\uFFFD/g, '₹').trim();
+            }
+
+            if (k.includes('employee discount') && !issue.empDiscount) {
+                issue.empDiscount = v.replace(/\uFFFD/g, '₹').trim();
+            }
+
+            if (k === 'sale type' && !saleType) {
+                saleType = v.toLowerCase();
+            }
+
+            if ((k.includes('total issue size') || k === 'issue size') && !issue.totalSize) {
+                const subSharesMatch = sub.match(/([\d,]+\s*shares?)/i);
+                const combinedVal = (subSharesMatch && /[₹]|Cr/i.test(v) && !/shares?/i.test(v))
+                    ? `${subSharesMatch[1].replace(/\s+/g, ' ').trim()} (agg. up to ${v})`
+                    : v;
+                const amt = normalizeAdminIssueSize(combinedVal);
+                if (amt) issue.totalSize = amt;
+            }
+
+            if (k.includes('fresh issue') && !issue.freshIssue) {
+                const amt = normalizeAdminIssueSize(v);
+                if (amt) issue.freshIssue = amt;
+            }
+
+            if (k.includes('offer for sale') && !issue.ofs) {
+                const amt = normalizeAdminIssueSize(v);
+                if (amt) issue.ofs = amt;
+            }
+
+            if (k === 'listing at' && !issue.listingAt) {
+                issue.listingAt = v;
+            }
+
+            if (k.includes('bse script code') || k.includes('bse scrip code') || k.includes('nse symbol') || k === 'nse code' || k === 'bse code') {
+                const parts = v.split('/').map(p => p.trim()).filter(Boolean);
+                for (const p of parts) {
+                    if (/^\d{6}$/.test(p) && !issue.bseCode) {
+                        issue.bseCode = p;
+                    } else if (/^[A-Z0-9&-]{2,20}$/i.test(p) && !['N/A', 'NIL', 'TBA', 'DESCRIPTION'].includes(p.toUpperCase()) && !issue.nseCode) {
+                        issue.nseCode = p.toUpperCase();
+                    }
+                }
+            }
+
+            if (k === 'isin' && !issue.isinCode) {
+                const isinMatch = v.match(/\b(IN[A-Z0-9]{10})\b/i);
+                if (isinMatch) issue.isinCode = isinMatch[1].toUpperCase();
+            }
+        }
+
+        // Parse Redesigned Chittorgarh Card Stats & Definition Lists (.ipo-facts)
+        doc.querySelectorAll('.ipo-facts .ipo-stat').forEach(el => {
+            const label = el.querySelector('.ipo-stat__label')?.textContent || '';
+            const val = el.querySelector('.ipo-stat__value')?.textContent || '';
+            const sub = el.querySelector('.ipo-stat__sub')?.textContent || '';
+            applyChittorgarhFact(label, val, sub);
+        });
+
+        doc.querySelectorAll('.ipo-facts dl dt, dl.ipo-dl dt').forEach(dt => {
+            const label = dt.textContent || '';
+            const nextEl = dt.nextElementSibling;
+            const val = (nextEl && nextEl.tagName === 'DD') ? (nextEl.textContent || '') : '';
+            applyChittorgarhFact(label, val);
+        });
+
+        // Parse Redesigned Chittorgarh Timeline (#tentative-schedule / .ipo-tl__item)
+        doc.querySelectorAll('.ipo-tl__item').forEach(el => {
+            const itemKey = (el.getAttribute('data-key') || '').toLowerCase().trim();
+            const itemLabel = (el.querySelector('.ipo-tl__label')?.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            const timeEl = el.querySelector('time');
+            const dtAttr = (timeEl?.getAttribute('datetime') || '').trim();
+            const dtText = (timeEl?.textContent || '').replace(/\s+/g, ' ').trim();
+            const parsed = parseIpoDateSingle(dtAttr) || parseIpoDateSingle(dtText);
+            if (!parsed) return;
+
+            if ((itemKey === 'open' || itemLabel.includes('ipo open')) && !dates.openDate) {
+                dates.openDate = parsed;
+            } else if ((itemKey === 'close' || itemLabel.includes('ipo close')) && !dates.closeDate) {
+                dates.closeDate = parsed;
+            } else if ((itemKey === 'allotment' || itemLabel.includes('allotment')) && !dates.allotmentDate) {
+                dates.allotmentDate = parsed;
+            } else if ((itemKey === 'listing' || itemLabel.includes('listing') || itemLabel.includes('listed')) && !dates.listingDate) {
+                dates.listingDate = parsed;
+            }
+        });
+
+        // Parse Main & Legacy Tables
         const tables = doc.querySelectorAll('table');
         tables.forEach(table => {
             let priceDetailsCols = null;
@@ -1733,100 +1895,7 @@ function parseChittorgarhHtml(html, pageUrl) {
                 const cells = Array.from(tr.querySelectorAll('th, td')).map(c => c.textContent.trim().replace(/\s+/g, ' '));
                 if (cells.length >= 2) {
                     const k = cells[0].toLowerCase();
-                    const v = cells[1];
-
-                    if (['ipo date', 'issue date', 'ipo issue date', 'offer date', 'bidding date', 'bidding dates'].includes(k)) {
-                        const range = parseIpoDateRangeStr(v);
-                        if (range.openDate && !dates.openDate) dates.openDate = range.openDate;
-                        if (range.closeDate && !dates.closeDate) dates.closeDate = range.closeDate;
-                    }
-
-                    if (['ipo open', 'ipo open date', 'issue open', 'issue open date', 'open date', 'opening date'].includes(k) && !dates.openDate) {
-                        const parsed = parseIpoDateSingle(v);
-                        if (parsed) dates.openDate = parsed;
-                    }
-
-                    if (['ipo close', 'ipo close date', 'issue close', 'issue close date', 'close date', 'closing date'].includes(k) && !dates.closeDate) {
-                        const parsed = parseIpoDateSingle(v);
-                        if (parsed) dates.closeDate = parsed;
-                    }
-
-                    if ((k === 'listing date' || k.includes('listed on') || k === 'listing') && !dates.listingDate) {
-                        const parsed = parseIpoDateSingle(v);
-                        if (parsed) dates.listingDate = parsed;
-                    }
-
-                    if ((k.includes('basis of allotment') || k.includes('allotment date')) && !dates.allotmentDate) {
-                        const parsed = parseIpoDateSingle(v);
-                        if (parsed) dates.allotmentDate = parsed;
-                    }
-
-                    if ((k === 'price band' || k === 'issue price') && !issue.priceBand) {
-                        const nums = v.match(/\d+(\.\d+)?/g);
-                        if (nums && nums.length >= 2) {
-                            issue.priceStart = nums[0];
-                            issue.priceEnd = nums[nums.length - 1];
-                            issue.cutOff = parseFloat(nums[nums.length - 1]);
-                            issue.priceBand = `${nums[0]} to ${nums[nums.length - 1]}`;
-                        } else if (nums && nums.length === 1) {
-                            issue.priceStart = nums[0];
-                            issue.priceEnd = nums[0];
-                            issue.cutOff = parseFloat(nums[0]);
-                            issue.priceBand = nums[0];
-                        }
-                    }
-
-                    if ((k.includes('lot size') || k.includes('market lot') || k === 'lot') && !issue.lotRaw) {
-                        const cleanV = v.replace(/,/g, '').trim();
-                        const match = cleanV.match(/(\d+)\s*(?:equity\s*)?shares?/i) || cleanV.match(/\b(\d+)\b/);
-                        if (match) {
-                            const parsedLot = parseInt(match[1]);
-                            if (parsedLot > 0) {
-                                issue.lotRaw = parsedLot;
-                                issue.lotSize = `${parsedLot} Shares`;
-                            }
-                        }
-                    }
-
-                    if (k === 'face value' && !issue.faceValue) {
-                        issue.faceValue = v;
-                    }
-
-                    if (k.includes('employee discount') && !issue.empDiscount) {
-                        issue.empDiscount = v;
-                    }
-
-                    if ((k.includes('total issue size') || k === 'issue size') && !issue.totalSize) {
-                        issue.totalSize = v.replace(/\uFFFD/g, '₹').trim();
-                    }
-
-                    if (k.includes('fresh issue') && !issue.freshIssue) {
-                        issue.freshIssue = v.replace(/\uFFFD/g, '₹').trim();
-                    }
-
-                    if (k.includes('offer for sale') && !issue.ofs) {
-                        issue.ofs = v.replace(/\uFFFD/g, '₹').trim();
-                    }
-
-                    if (k === 'listing at' && !issue.listingAt) {
-                        issue.listingAt = v;
-                    }
-
-                    if (k.includes('bse script code') || k.includes('bse scrip code') || k.includes('nse symbol') || k === 'nse code' || k === 'bse code') {
-                        const parts = v.split('/').map(p => p.trim()).filter(Boolean);
-                        for (const p of parts) {
-                            if (/^\d{6}$/.test(p) && !issue.bseCode) {
-                                issue.bseCode = p;
-                            } else if (/^[A-Z0-9&-]{2,20}$/i.test(p) && !['N/A', 'NIL', 'TBA', 'DESCRIPTION'].includes(p.toUpperCase()) && !issue.nseCode) {
-                                issue.nseCode = p.toUpperCase();
-                            }
-                        }
-                    }
-
-                    if (k === 'isin' && !issue.isinCode) {
-                        const isinMatch = v.match(/\b(IN[A-Z0-9]{10})\b/i);
-                        if (isinMatch) issue.isinCode = isinMatch[1].toUpperCase();
-                    }
+                    applyChittorgarhFact(cells[0], cells[1]);
 
                     if (k === 'price details') {
                         priceDetailsCols = cells.slice(1).map(c => c.toUpperCase());
@@ -1848,6 +1917,14 @@ function parseChittorgarhHtml(html, pageUrl) {
             });
         });
 
+        if (!issue.ofs && /fresh\s+capital\s+only/i.test(saleType)) {
+            issue.ofs = 'Nil';
+        }
+
+        if (/SME/i.test(issue.listingAt || '') || /\bSME\s+IPO\b/i.test(h1?.textContent || '') || (pageUrl && /\/ipo\/[^/]*sme[^/]*\//i.test(pageUrl))) {
+            type = 'SME';
+        }
+
         // Basis of Allotment date from FAQ or text
         doc.querySelectorAll('p, div, td').forEach(el => {
             if (dates.allotmentDate) return;
@@ -1861,13 +1938,13 @@ function parseChittorgarhHtml(html, pageUrl) {
             }
         });
 
-        // Fallback: Extract Open / Close Dates from Chittorgarh timeline or overview text
-        if (!dates.openDate || !dates.closeDate) {
+        // Fallback: Extract Open / Close / Listing Dates from Chittorgarh timeline or overview text
+        if (!dates.openDate || !dates.closeDate || !dates.listingDate) {
             const normPageText = pageText.replace(/\s+/g, ' ');
             const dateTokenPattern = '(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*[,\\s]+)?(?:[A-Za-z]{3,9}\\s+\\d{1,2}|\\d{1,2}\\s+[A-Za-z]{3,9})[,\\s]+20\\d\\d';
 
             if (!dates.openDate || !dates.closeDate) {
-                const narRe = new RegExp(`opens on\\s+(${dateTokenPattern})[\\s\\S]{0,60}?closes on\\s+(${dateTokenPattern})`, 'i');
+                const narRe = new RegExp(`opens?(?:\\s+for\\s+subscription)?\\s+on\\s+(${dateTokenPattern})[\\s\\S]{0,60}?closes?\\s+on\\s+(${dateTokenPattern})`, 'i');
                 const narMatch = normPageText.match(narRe);
                 if (narMatch) {
                     if (!dates.openDate) dates.openDate = parseIpoDateSingle(narMatch[1]);
@@ -1875,14 +1952,20 @@ function parseChittorgarhHtml(html, pageUrl) {
                 }
             }
 
+            if (!dates.listingDate) {
+                const listRe = new RegExp(`(?:listing date(?:\\s+fixed)?\\s+as|will list[^.]*?on)\\s+(${dateTokenPattern})`, 'i');
+                const lm = normPageText.match(listRe);
+                if (lm) dates.listingDate = parseIpoDateSingle(lm[1]);
+            }
+
             if (!dates.openDate) {
-                const openRe = new RegExp(`IPO\\s*Open(?:\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
+                const openRe = new RegExp(`IPO\\s*Open(?:s|\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
                 const m = normPageText.match(openRe);
                 if (m) dates.openDate = parseIpoDateSingle(m[1]);
             }
 
             if (!dates.closeDate) {
-                const closeRe = new RegExp(`IPO\\s*Close(?:\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
+                const closeRe = new RegExp(`IPO\\s*Close(?:s|\\s*Date)?\\s*:?\\s*(${dateTokenPattern})`, 'i');
                 const m = normPageText.match(closeRe);
                 if (m) dates.closeDate = parseIpoDateSingle(m[1]);
             }
@@ -2770,12 +2853,17 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
                 if (formBasicLogo) existing.logo = formBasicLogo;
                 if (formBasicAbout) existing.about = formBasicAbout;
             }
+            const flatDetails = {
+                ...d,
+                ...(d.dates || {}),
+                ...(d.issue || {})
+            };
             const basicSkipFields = new Set(['about']);
-            const fillFields = ['openDate', 'closeDate', 'allotmentDate', 'listingDate', 'priceBand', 'cutOff', 'lotRaw', 'lotSize', 'totalSize', 'freshIssue', 'ofs', 'faceValue', 'listingAt', 'bseCode', 'nseCode', 'isinCode', 'about', 'fin', 'valuation', 'reservation', 'subShares', 'subApps'];
+            const fillFields = ['openDate', 'closeDate', 'allotmentDate', 'listingDate', 'priceBand', 'cutOff', 'lotRaw', 'lotSize', 'totalSize', 'freshIssue', 'ofs', 'faceValue', 'empDiscount', 'listingAt', 'bseCode', 'nseCode', 'isinCode', 'about', 'fin', 'valuation', 'reservation', 'customLots', 'subShares', 'subApps'];
             for (const f of fillFields) {
                 if (isBasicLocked && basicSkipFields.has(f)) continue;
-                if (d[f] !== undefined && d[f] !== null && d[f] !== '') {
-                    existing[f] = d[f];
+                if (flatDetails[f] !== undefined && flatDetails[f] !== null && flatDetails[f] !== '') {
+                    existing[f] = flatDetails[f];
                 }
             }
             if (d.registrar) {

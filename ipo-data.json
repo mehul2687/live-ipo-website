@@ -5438,7 +5438,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:43.895Z",
+    "lastUpdated": "2026-12-18T15:55:23.454Z",
     "bseCode": "545050",
     "nseCode": "INTEGRIS",
     "isinCode": "INE05GT01023",
@@ -5540,7 +5540,7 @@
     "empDiscount": "Nil",
     "totalSize": "14,50,800 shares (agg. up to ₹16.54 Cr)",
     "freshIssue": "13,77,600 shares (agg. up to ₹15.70 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "NSE SME",
     "openDate": "2026-12-04",
     "closeDate": "2026-12-08",
@@ -5608,7 +5608,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:44.409Z",
+    "lastUpdated": "2026-12-18T15:55:22.973Z",
     "nseCode": "SBTAPES",
     "isinCode": "INE2HP701016",
     "mcScId": "SBTPL",
@@ -5950,7 +5950,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:44.023Z",
+    "lastUpdated": "2026-12-18T15:55:23.565Z",
     "bseCode": "545051",
     "nseCode": "TRAVELPLUS",
     "isinCode": "INE077301021",
@@ -6052,7 +6052,7 @@
     "empDiscount": "₹61.00",
     "totalSize": "85,70,248 shares (agg. up to ₹550.00 Cr)",
     "freshIssue": "85,70,248 shares (agg. up to ₹550.00 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE, NSE",
     "openDate": "2026-12-04",
     "closeDate": "2026-12-08",
@@ -6121,7 +6121,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:43.923Z",
+    "lastUpdated": "2026-12-18T15:55:23.602Z",
     "gmp": "32",
     "bseCode": "545049",
     "nseCode": "TMCINDIA",
@@ -6292,7 +6292,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:44.032Z",
+    "lastUpdated": "2026-12-18T15:55:23.402Z",
     "bseCode": "545052",
     "nseCode": "GUJVICTORY",
     "isinCode": "INE2CH301028",
@@ -6394,7 +6394,7 @@
     "empDiscount": "Nil",
     "totalSize": "57,72,000 shares (agg. up to ₹40.40 Cr)",
     "freshIssue": "54,82,000 shares (agg. up to ₹38.37 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "NSE SME",
     "openDate": "2026-12-07",
     "closeDate": "2026-12-09",
@@ -6463,7 +6463,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:46.149Z",
+    "lastUpdated": "2026-12-18T15:55:25.094Z",
     "nseCode": "SFABTECH",
     "isinCode": "INE0QB701013",
     "mcScId": "SFL14",
@@ -6559,7 +6559,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/yogiraj-ipo-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:46.107Z",
+    "lastUpdated": "2026-12-18T15:55:25.111Z",
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
     "subShares": [
       {
@@ -6632,7 +6632,7 @@
     "regMobile": "044-28140801/28140803",
     "regEmail": "smeipo@integratedindia.in",
     "empDiscount": "Nil",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "isAllotmentOut": true,
     "nseCode": "YOGIRAJ",
     "isinCode": "INE22RC01013",
@@ -6729,7 +6729,7 @@
     "type": "SME",
     "logo": "https://www.chittorgarh.net/images/ipo/cloud-interiors-logo.jpg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:45.997Z",
+    "lastUpdated": "2026-12-18T15:55:25.003Z",
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "subShares": [
       {
@@ -6975,7 +6975,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:45.816Z",
+    "lastUpdated": "2026-12-18T15:55:24.716Z",
     "bseCode": "545056",
     "nseCode": "MILEGEARS",
     "isinCode": "INE1V5E01021",
@@ -7077,7 +7077,7 @@
     "empDiscount": "₹22.00",
     "totalSize": "63,96,000 shares (agg. up to ₹153.24 Cr)",
     "freshIssue": "63,96,000 shares (agg. up to ₹153.24 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE, NSE",
     "openDate": "2026-12-08",
     "closeDate": "2026-12-10",
@@ -7146,7 +7146,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:45.829Z",
+    "lastUpdated": "2026-12-18T15:55:24.941Z",
     "bseCode": "545055",
     "nseCode": "MEHTAHITEC",
     "isinCode": "INE1FZX01016",
@@ -7317,7 +7317,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:47.591Z",
+    "lastUpdated": "2026-12-18T15:55:30.501Z",
     "bseCode": "545062",
     "nseCode": "VERITASFIN",
     "isinCode": "INE448U01011",
@@ -7488,7 +7488,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:47.513Z",
+    "lastUpdated": "2026-12-18T15:55:26.194Z",
     "bseCode": "545063",
     "nseCode": "INCRDFIN",
     "isinCode": "INE732W01014",
@@ -7590,7 +7590,7 @@
     "empDiscount": "Nil",
     "totalSize": "63,27,000 shares (agg. up to ₹26.57 Cr)",
     "freshIssue": "60,09,000 shares (agg. up to ₹25.24 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE SME",
     "openDate": "2026-12-08",
     "closeDate": "2026-12-10",
@@ -7659,7 +7659,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:47.900Z",
+    "lastUpdated": "2026-12-18T15:55:26.775Z",
     "bseCode": "545054",
     "isinCode": "INE0ROK01014",
     "mcScId": "MAF01",
@@ -7761,7 +7761,7 @@
     "empDiscount": "Nil",
     "totalSize": "34,32,000 shares (agg. up to ₹27.80 Cr)",
     "freshIssue": "32,57,600 shares (agg. up to ₹26.39 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE SME",
     "openDate": "2026-12-09",
     "closeDate": "2026-12-11",
@@ -7829,7 +7829,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:48.175Z",
+    "lastUpdated": "2026-12-18T15:55:27.143Z",
     "bseCode": "545064",
     "isinCode": "INE1NXX01015",
     "mcScId": "SFHL",
@@ -7931,7 +7931,7 @@
     "empDiscount": "Nil",
     "totalSize": "51,96,000 shares (agg. up to ₹55.08 Cr)",
     "freshIssue": "49,32,000 shares (agg. up to ₹52.28 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "NSE SME",
     "openDate": "2026-12-09",
     "closeDate": "2026-12-11",
@@ -8000,7 +8000,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:47.900Z",
+    "lastUpdated": "2026-12-18T15:55:26.799Z",
     "nseCode": "ACOL",
     "isinCode": "INE1V0J01013",
     "listingPriceNse": 105.9,
@@ -8102,7 +8102,7 @@
     "empDiscount": "₹1.00",
     "totalSize": "2,57,69,87,179 shares (agg. up to ₹3,350.00 Cr)",
     "freshIssue": "2,57,69,87,179 shares (agg. up to ₹3,350.00 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE, NSE",
     "openDate": "2026-12-11",
     "closeDate": "2026-12-15",
@@ -8171,7 +8171,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:48.504Z",
+    "lastUpdated": "2026-12-18T15:55:32.953Z",
     "isinCode": "INE561T01021",
     "mcScId": "OSL",
     "bseCode": "545069",
@@ -8272,8 +8272,8 @@
     "faceValue": "₹5 per share",
     "empDiscount": "₹17.00",
     "totalSize": "7,92,63,290 shares (agg. up to ₹1,418.39 Cr)",
-    "freshIssue": "4,19,22,890 shares (agg. up to ₹750.00 Cr)",
-    "ofs": "3,73,40,400 shares of ₹5 (agg. up to ₹668.39 Cr)",
+    "freshIssue": "4,19,22,890 shares (agg. up to ₹750.20 Cr)",
+    "ofs": "3,73,40,400 shares of ₹5 (agg. up to ₹668.20 Cr)",
     "listingAt": "BSE, NSE",
     "openDate": "2026-12-10",
     "closeDate": "2026-12-14",
@@ -8342,7 +8342,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:49.564Z",
+    "lastUpdated": "2026-12-18T15:55:31.688Z",
     "gmp": "4",
     "isinCode": "INE563X01029",
     "mcScId": "SWTL",
@@ -8513,7 +8513,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:48.498Z",
+    "lastUpdated": "2026-12-18T15:55:32.234Z",
     "gmp": "98",
     "isinCode": "INE1EEP01028",
     "mcScId": "LEL",
@@ -8609,7 +8609,7 @@
     "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:48.502Z",
+    "lastUpdated": "2026-12-18T15:55:30.806Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -8658,8 +8658,8 @@
     "lotSize": "118 Shares",
     "faceValue": "₹10 per share",
     "totalSize": "10,46,97,909 shares (agg. up to ₹1,329.36 Cr)",
-    "freshIssue": "3,34,72,253 shares (agg. up to ₹424.79 Cr)",
-    "ofs": "7,12,25,656 shares of ₹10 (agg. up to ₹904.57 Cr)",
+    "freshIssue": "3,34,72,253 shares (agg. up to ₹425.00 Cr)",
+    "ofs": "7,12,25,656 shares of ₹10 (agg. up to ₹904.36 Cr)",
     "listingAt": "BSE, NSE",
     "reservation": [
       {
@@ -8777,7 +8777,7 @@
     "empDiscount": "Nil",
     "totalSize": "40,49,600 shares (agg. up to ₹72.08 Cr)",
     "freshIssue": "38,45,600 shares (agg. up to ₹68.45 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE SME",
     "openDate": "2026-12-11",
     "closeDate": "2026-12-15",
@@ -8845,7 +8845,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-18T09:22:48.863Z",
+    "lastUpdated": "2026-12-18T15:55:31.944Z",
     "isinCode": "INE1KBR01019",
     "mcScId": "GNL01",
     "bseCode": "545068",
@@ -9016,7 +9016,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-18T11:45:51.612Z",
+    "lastUpdated": "2026-12-18T15:55:33.219Z",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "valuation": {
       "eps": "5.38",
@@ -9113,7 +9113,7 @@
     "type": "Mainboard",
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T11:45:51.611Z",
+    "lastUpdated": "2026-12-18T15:55:33.255Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -9359,7 +9359,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T11:45:51.612Z",
+    "lastUpdated": "2026-12-18T15:55:33.188Z",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "valuation": {
       "eps": "8.90",
@@ -9528,7 +9528,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T11:45:51.612Z",
+    "lastUpdated": "2026-12-18T15:55:34.040Z",
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
@@ -9701,7 +9701,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T11:45:51.883Z",
+    "lastUpdated": "2026-12-18T15:55:34.061Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "bseCode": "",
     "nseCode": "",
@@ -9872,7 +9872,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T11:45:51.613Z",
+    "lastUpdated": "2026-12-18T15:55:34.363Z",
     "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "bseCode": "",
     "nseCode": "",
@@ -10043,7 +10043,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T11:45:51.881Z",
+    "lastUpdated": "2026-12-18T15:55:34.337Z",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "",
     "nseCode": "",
@@ -10145,7 +10145,7 @@
     "empDiscount": "Nil",
     "totalSize": "37,50,000 shares (agg. up to ₹72.75 Cr)",
     "freshIssue": "35,61,000 shares (agg. up to ₹69.08 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "NSE SME",
     "openDate": "2026-12-15",
     "closeDate": "2026-12-17",
@@ -10214,7 +10214,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:50.178Z",
+    "lastUpdated": "2026-12-18T15:55:34.324Z",
     "about": "Incorporated on March 27, 2024, as Dasra Healthcare Limited, the Company is engaged in providing multi-speciality healthcare services through its hospital units operating under the name “Krishna Hospital” in Bhilwara and Shahpura, Rajasthan. The Company operates a 150-bed multi-speciality hospital in Bhilwara, offering a range of inpatient, outpatient, diagnostic, surgical, imaging and emergency healthcare services. Its medical specialties include general medicine, emergency medicine, orthopaedics, gynaecology and obstetrics, paediatrics, urology, cardiology, nephrology, neurology, oncology, gastro-intestinal surgery, plastic surgery and joint replacement, among others. The hospital is equipped with advanced medical infrastructure, including a Cath Lab with Live Stent Booster, CT scan, MRI-related diagnostic facilities, echocardiography, colour Doppler, endoscopy, lithotripsy and dialysis facilities, along with SICU, MICU, CCU, NICU and PICU units. It also has an in-house oxygen plant, power backup generators and a 170 KVA rooftop solar power plant.",
     "bseCode": "",
     "nseCode": "",
@@ -10384,7 +10384,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:50.177Z",
+    "lastUpdated": "2026-12-18T15:55:34.977Z",
     "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses.",
     "bseCode": "",
     "nseCode": "",
@@ -10486,7 +10486,7 @@
     "empDiscount": "Nil",
     "totalSize": "39,96,000 shares (agg. up to ₹39.96 Cr)",
     "freshIssue": "37,92,000 shares (agg. up to ₹37.92 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE SME",
     "openDate": "2026-12-15",
     "closeDate": "2026-12-17",
@@ -10555,7 +10555,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:50.185Z",
+    "lastUpdated": "2026-12-18T15:55:34.299Z",
     "about": "Incorporated on March 14, 2024, Paptech Corp Limited is engaged in the processing of paper reels into precision-cut sheets and the wholesale supply of paper reels and paper sheets. The Company provides customised paper and paperboard solutions based on customers’ specific requirements relating to size, grade and GSM. Its processing business involves converting paper reels into precision-cut sheets, including made-to-size products, while its wholesale trading business focuses on the supply of paper reels and paper sheets. The Company primarily serves small and medium-sized businesses that require customised sizes and order quantities that are generally not directly catered to by paper mills. Its sourcing network includes domestic paper mills and overseas suppliers, enabling it to offer different paper grades and specifications across product categories.",
     "bseCode": "",
     "nseCode": "",
@@ -10657,7 +10657,7 @@
     "empDiscount": "Nil",
     "totalSize": "48,09,600 shares (agg. up to ₹56.75 Cr)",
     "freshIssue": "45,64,800 shares (agg. up to ₹53.86 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "NSE SME",
     "openDate": "2026-12-15",
     "closeDate": "2026-12-17",
@@ -10726,7 +10726,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:51.619Z",
+    "lastUpdated": "2026-12-18T15:55:36.039Z",
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "",
     "nseCode": "",
@@ -10828,7 +10828,7 @@
     "empDiscount": "Nil",
     "totalSize": "58,33,200 shares (agg. up to ₹70.00 Cr)",
     "freshIssue": "58,33,200 shares (agg. up to ₹70.00 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "NSE SME",
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
@@ -10897,7 +10897,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T11:35:52.433Z",
+    "lastUpdated": "2026-12-18T15:55:35.907Z",
     "about": "Incorporated on November 1, 2019, Harit Industries Limited is engaged in the manufacturing and processing of home textile products, with a primary focus on ready-made curtains, curtain fabrics and upholstery fabrics. It operates an integrated textile manufacturing model covering design, weaving, processing and finishing, with certain weaving activities outsourced during periods of peak demand. The Company operates through three principal business divisions: fabrics for curtains and upholstery, fabric processing services and ready-made curtains. Its curtain and upholstery fabric portfolio caters to both economy and premium market segments. The ready-made curtain division covers the complete manufacturing process, including design, weaving, dyeing, stitching and finishing. The fabric processing division primarily undertakes dyeing on a job-work basis, along with weaving and embroidery services, mainly for customers in the apparel and curtain industries.",
     "bseCode": "",
     "nseCode": "",
@@ -10999,7 +10999,7 @@
     "empDiscount": "Nil",
     "totalSize": "25,07,200 shares (agg. up to ₹18.80 Cr)",
     "freshIssue": "23,80,800 shares (agg. up to ₹17.86 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE SME",
     "openDate": "2026-12-18",
     "closeDate": "2026-12-22",
@@ -11068,7 +11068,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T11:30:52.520Z",
+    "lastUpdated": "2026-12-18T15:55:35.251Z",
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "",
     "nseCode": "",
@@ -11234,16 +11234,16 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T15:12:34.162Z",
-    "about": "Incorporated on August 26, 2013, Krishna Buildspace Limited is engaged in construction and infrastructure development through an integrated Engineering, Procurement and Construction (“EPC”) business model, with in-house capabilities across design and architecture, pre-construction planning, engineering, project management and execution. The Company undertakes projects across residential, commercial, industrial, institutional, infrastructure, waste management and healthcare segments. Its services include turnkey project execution, civil and structural works, mechanical, electrical and plumbing (“MEP”) integration, infrastructure development and environmental engineering solutions. Through its Subsidiaries, the Company also undertakes specialised wastewater management projects, including the design and execution of sewage treatment plants (“STPs”).",
+    "lastUpdated": "2026-12-18T15:55:35.816Z",
     "priceBand": "129 to 136",
+    "listingDate": "2026-12-30",
+    "about": "Incorporated on August 26, 2013, Krishna Buildspace Limited is engaged in construction and infrastructure development through an integrated Engineering, Procurement and Construction (“EPC”) business model, with in-house capabilities across design and architecture, pre-construction planning, engineering, project management and execution. The Company undertakes projects across residential, commercial, industrial, institutional, infrastructure, waste management and healthcare segments. Its services include turnkey project execution, civil and structural works, mechanical, electrical and plumbing (“MEP”) integration, infrastructure development and environmental engineering solutions. Through its Subsidiaries, the Company also undertakes specialised wastewater management projects, including the design and execution of sewage treatment plants (“STPs”).",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
-    "listingDate": "2026-12-30",
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",

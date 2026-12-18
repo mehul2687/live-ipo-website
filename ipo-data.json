@@ -8175,6 +8175,9 @@
     "isinCode": "INE561T01021",
     "mcScId": "OSL",
     "bseCode": "545069",
+    "nseCode": "PRISMOYO",
+    "listingPriceNse": 13.5,
+    "listingPriceBse": 13.5,
     "about": "Incorporated in 2012, Oravel Stays Limited, popularly known as OYO, is a multinational hospitality company that operates a technology-driven platform connecting property owners with travelers seeking affordable and quality accommodation.  The company partners with hotels, homes, resorts, and other hospitality establishments, enabling them to leverage OYO's technology, brand recognition, and operational expertise to improve occupancy, revenue, and customer experience.  OYO provides a comprehensive suite of technology and operational solutions to its partner properties, including dynamic pricing, revenue management, booking distribution, property management, customer support, and performance analytics. Through its digital platform, travelers can easily discover, compare, and book accommodations while benefiting from standardized services, competitive pricing, and a seamless end-to-end booking experience.",
     "valuation": {
       "eps": "0.80",
@@ -8245,9 +8248,6 @@
         "prf": "353.02"
       }
     },
-    "nseCode": "PRISMOYO",
-    "listingPriceNse": 13.5,
-    "listingPriceBse": 13.5,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -8689,6 +8689,9 @@
     "isinCode": "INE0PF101013",
     "mcScId": "ATL10",
     "bseCode": "545070",
+    "nseCode": "ATOMBERG",
+    "listingPriceNse": 166,
+    "listingPriceBse": 164.9,
     "about": "Founded in 2012 by Manoj Kumar Meena and subsequently joined by Sibabrata Das as co-founder in 2013. Atomberg is a deep-tech, research and development led company that builds next-generation consumer appliances for Indian households.",
     "customLots": [
       {
@@ -8759,10 +8762,7 @@
         "app": 0
       }
     ],
-    "manualLockAll": false,
-    "nseCode": "ATOMBERG",
-    "listingPriceNse": 166,
-    "listingPriceBse": 164.9
+    "manualLockAll": false
   },
   "GND886": {
     "id": "GND886",
@@ -8849,6 +8849,7 @@
     "isinCode": "INE1KBR01019",
     "mcScId": "GNL01",
     "bseCode": "545068",
+    "listingPriceBse": 142.4,
     "about": "Krishna Hospital, Bhilwara, is a leading multi-specialty hospital in South-East Rajasthan. It owes its present form and status to a seed planted by the eminent laparoscopic and general surgeon Dr. Kailash Kabra in 1997. Dr. Kabra developed a burning passion to provide modern and high-quality medical care to patients, a desire that was further stimulated and strengthened by the development and population explosion in Bhilwara.",
     "valuation": {
       "eps": "11.14",
@@ -8921,7 +8922,6 @@
     },
     "nseCode": "",
     "listingPriceNse": null,
-    "listingPriceBse": 142.4,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -11153,5 +11153,15 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "KBD469": {
+    "id": "KBD469",
+    "name": "Krishna Buildspace IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-18T04:32:08.840Z"
   }
 }

@@ -8983,27 +8983,27 @@
       {
         "cat": "QIB",
         "off": 11805557,
-        "app": 20102160
+        "app": 38100400
       },
       {
         "cat": "NII",
         "off": 8854167,
-        "app": 95176640
+        "app": 148312528
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 5902778,
-        "app": 67796560
+        "app": 107232944
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 2951389,
-        "app": 27380080
+        "app": 41079584
       },
       {
         "cat": "Retail",
         "off": 20659722,
-        "app": 97163248
+        "app": 130202384
       },
       {
         "cat": "Employee",
@@ -9016,7 +9016,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-18T09:22:49.884Z",
+    "lastUpdated": "2026-12-18T11:45:51.612Z",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "valuation": {
       "eps": "5.38",
@@ -9113,38 +9113,38 @@
     "type": "Mainboard",
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:49.869Z",
+    "lastUpdated": "2026-12-18T11:45:51.611Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
         "cat": "QIB",
         "off": 38234546,
-        "app": 143479320
+        "app": 204775744
       },
       {
         "cat": "NII",
         "off": 28675909,
-        "app": 26890328
+        "app": 48308696
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 19117273,
-        "app": 16152992
+        "app": 30776800
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 9558636,
-        "app": 10737336
+        "app": 17531896
       },
       {
         "cat": "Retail",
         "off": 66910454,
-        "app": 37935840
+        "app": 76469264
       },
       {
         "cat": "Employee",
         "off": 1210000,
-        "app": 1444320
+        "app": 1620032
       },
       {
         "cat": "Shareholder",
@@ -9325,27 +9325,27 @@
       {
         "cat": "QIB",
         "off": 749000,
-        "app": 8018658
+        "app": 8019162
       },
       {
         "cat": "NII",
         "off": 561750,
-        "app": 299124
+        "app": 399996
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 374500,
-        "app": 144324
+        "app": 202500
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 187250,
-        "app": 154800
+        "app": 197496
       },
       {
         "cat": "Retail",
         "off": 1310750,
-        "app": 1174950
+        "app": 1358028
       },
       {
         "cat": "Employee",
@@ -9359,7 +9359,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:49.868Z",
+    "lastUpdated": "2026-12-18T11:45:51.612Z",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "valuation": {
       "eps": "8.90",
@@ -9499,7 +9499,7 @@
       {
         "cat": "NII",
         "off": 2339552,
-        "app": 572935
+        "app": 578050
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -9509,12 +9509,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 779851,
-        "app": 22550
+        "app": 27665
       },
       {
         "cat": "Retail",
         "off": 5458954,
-        "app": 378620
+        "app": 409145
       },
       {
         "cat": "Employee",
@@ -9528,7 +9528,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:49.866Z",
+    "lastUpdated": "2026-12-18T11:45:51.612Z",
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
@@ -9672,22 +9672,22 @@
       {
         "cat": "NII",
         "off": 2872710,
-        "app": 4586670
+        "app": 5331960
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 1915140,
-        "app": 4117410
+        "app": 4660650
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 957570,
-        "app": 469260
+        "app": 671310
       },
       {
         "cat": "Retail",
         "off": 6702990,
-        "app": 2621520
+        "app": 3081510
       },
       {
         "cat": "Employee",
@@ -9701,7 +9701,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:49.865Z",
+    "lastUpdated": "2026-12-18T11:45:51.883Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "bseCode": "",
     "nseCode": "",
@@ -9838,27 +9838,27 @@
       {
         "cat": "QIB",
         "off": 17283779,
-        "app": 4846065
+        "app": 4899720
       },
       {
         "cat": "NII",
         "off": 12962833,
-        "app": 54086480
+        "app": 70577605
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 8641889,
-        "app": 32702775
+        "app": 44171365
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 4320944,
-        "app": 21383705
+        "app": 26406240
       },
       {
         "cat": "Retail",
         "off": 30246610,
-        "app": 56582995
+        "app": 65095765
       },
       {
         "cat": "Employee",
@@ -9872,7 +9872,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:51.300Z",
+    "lastUpdated": "2026-12-18T11:45:51.613Z",
     "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "bseCode": "",
     "nseCode": "",
@@ -10009,27 +10009,27 @@
       {
         "cat": "QIB",
         "off": 4081634,
-        "app": 28161
+        "app": 45468
       },
       {
         "cat": "NII",
         "off": 3061224,
-        "app": 15408873
+        "app": 21794643
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2040816,
-        "app": 7534161
+        "app": 11216259
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1020408,
-        "app": 7874712
+        "app": 10578384
       },
       {
         "cat": "Retail",
         "off": 7142856,
-        "app": 17624871
+        "app": 22306050
       },
       {
         "cat": "Employee",
@@ -10043,7 +10043,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:50.204Z",
+    "lastUpdated": "2026-12-18T11:45:51.881Z",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "",
     "nseCode": "",
@@ -10863,27 +10863,27 @@
       {
         "cat": "QIB",
         "off": 54000,
-        "app": 698400
+        "app": 1026000
       },
       {
         "cat": "NII",
         "off": 1384800,
-        "app": 6783600
+        "app": 7345200
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 922800,
-        "app": 6438000
+        "app": 6858000
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 462000,
-        "app": 345600
+        "app": 487200
       },
       {
         "cat": "Retail",
         "off": 4101600,
-        "app": 588000
+        "app": 633600
       },
       {
         "cat": "Employee",
@@ -10897,7 +10897,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:51.600Z",
+    "lastUpdated": "2026-12-18T11:35:52.433Z",
     "about": "Incorporated on November 1, 2019, Harit Industries Limited is engaged in the manufacturing and processing of home textile products, with a primary focus on ready-made curtains, curtain fabrics and upholstery fabrics. It operates an integrated textile manufacturing model covering design, weaving, processing and finishing, with certain weaving activities outsourced during periods of peak demand. The Company operates through three principal business divisions: fabrics for curtains and upholstery, fabric processing services and ready-made curtains. Its curtain and upholstery fabric portfolio caters to both economy and premium market segments. The ready-made curtain division covers the complete manufacturing process, including design, weaving, dyeing, stitching and finishing. The fabric processing division primarily undertakes dyeing on a job-work basis, along with weaving and embroidery services, mainly for customers in the apparel and curtain industries.",
     "bseCode": "",
     "nseCode": "",
@@ -11039,22 +11039,22 @@
       {
         "cat": "NII",
         "off": 360000,
-        "app": 430400
+        "app": 600000
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 240000,
-        "app": 296000
+        "app": 470400
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 120000,
-        "app": 134400
+        "app": 129600
       },
       {
         "cat": "Retail",
         "off": 835200,
-        "app": 876800
+        "app": 1392000
       },
       {
         "cat": "Employee",
@@ -11068,7 +11068,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:51.905Z",
+    "lastUpdated": "2026-12-18T11:30:52.520Z",
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "",
     "nseCode": "",
@@ -11162,14 +11162,14 @@
     "name": "Krishna Buildspace IPO Details",
     "logo": "https://www.chittorgarh.com/_next/image/?url=https%3A%2F%2Fwww.chittorgarh.net%2Fimages%2Fipo%2Fkrishna-buildspace-logo.png&w=384&q=75",
     "type": "Mainboard",
-    "cutOff": 0,
+    "cutOff": 136,
     "lotRaw": 110,
     "lotSize": "110 Shares",
     "faceValue": "₹10 per share",
     "empDiscount": "Nil",
-    "totalSize": "N/A",
-    "freshIssue": "N/A",
-    "ofs": "N/A",
+    "totalSize": "99,00,000 shares (agg. up to ₹134.64 Cr)",
+    "freshIssue": "90,00,000 shares (agg. up to ₹122.40 Cr)",
+    "ofs": "9,00,000 shares of ₹10 (agg. up to ₹12.24 Cr)",
     "listingAt": "BSE, NSE",
     "openDate": "2026-12-22",
     "closeDate": "2026-12-24",
@@ -11234,16 +11234,16 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-18T09:22:52.544Z",
+    "lastUpdated": "2026-12-18T15:12:34.162Z",
     "about": "Incorporated on August 26, 2013, Krishna Buildspace Limited is engaged in construction and infrastructure development through an integrated Engineering, Procurement and Construction (“EPC”) business model, with in-house capabilities across design and architecture, pre-construction planning, engineering, project management and execution. The Company undertakes projects across residential, commercial, industrial, institutional, infrastructure, waste management and healthcare segments. Its services include turnkey project execution, civil and structural works, mechanical, electrical and plumbing (“MEP”) integration, infrastructure development and environmental engineering solutions. Through its Subsidiaries, the Company also undertakes specialised wastewater management projects, including the design and execution of sewage treatment plants (“STPs”).",
-    "priceBand": "",
+    "priceBand": "129 to 136",
     "bseCode": "",
     "nseCode": "",
     "isinCode": "",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
-    "listingDate": "",
+    "listingDate": "2026-12-30",
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",

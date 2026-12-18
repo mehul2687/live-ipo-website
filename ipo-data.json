@@ -11157,12 +11157,62 @@
   "KBD469": {
     "id": "KBD469",
     "name": "Krishna Buildspace IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
+    "logo": "https://www.chittorgarh.com/_next/image/?url=https%3A%2F%2Fwww.chittorgarh.net%2Fimages%2Fipo%2Fkrishna-buildspace-logo.png&w=384&q=75",
     "type": "Mainboard",
-    "lastUpdated": "2026-12-18T04:32:32.836Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
+    "about": "Incorporated on August 26, 2013, Krishna Buildspace Limited is engaged in construction and infrastructure development through an integrated Engineering, Procurement and Construction (“EPC”) business model, with in-house capabilities across design and architecture, pre-construction planning, engineering, project management and execution. The Company undertakes projects across residential, commercial, industrial, institutional, infrastructure, waste management and healthcare segments. Its services include turnkey project execution, civil and structural works, mechanical, electrical and plumbing (“MEP”) integration, infrastructure development and environmental engineering solutions. Through its Subsidiaries, the Company also undertakes specialised wastewater management projects, including the design and execution of sewage treatment plants (“STPs”).",
+    "priceBand": "",
+    "cutOff": 0,
+    "lotRaw": 110,
+    "lotSize": "110 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "N/A",
+    "freshIssue": "N/A",
+    "ofs": "N/A",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-22",
+    "closeDate": "2026-12-24",
+    "allotmentDate": "2026-12-28",
+    "listingDate": "",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "krishnabuilspace@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "7.10",
+      "pe": "19.15",
+      "ronw": "30.73%",
+      "nav": "27.65",
+      "ebitdaMargin": "16.55%",
+      "patMargin": "9.76%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -11200,11 +11250,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-22",
-    "closeDate": "2026-12-24",
-    "allotmentDate": "2026-12-28",
-    "lotRaw": 110,
-    "lotSize": "110 Shares",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -11249,32 +11311,15 @@
         "prf": "14.00"
       }
     },
-    "valuation": {
-      "ronw": "30.73%",
-      "patMargin": "9.76%",
-      "ebitdaMargin": "16.55%",
-      "nav": "27.65",
-      "eps": "7.10",
-      "pe": "19.15"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "50%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "krishnabuilspace@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-18T04:34:17.599Z"
   }
 }

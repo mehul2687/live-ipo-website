@@ -11159,9 +11159,122 @@
     "name": "Krishna Buildspace IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-18T04:32:32.836Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-18T04:32:08.840Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-22",
+    "closeDate": "2026-12-24",
+    "allotmentDate": "2026-12-28",
+    "lotRaw": 110,
+    "lotSize": "110 Shares",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 67
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "125.59",
+        "rev": "172.76",
+        "exp": "-",
+        "prf": "11.30"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "149.04",
+        "rev": "184.53",
+        "exp": "-",
+        "prf": "15.10"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "227.49",
+        "rev": "256.90",
+        "exp": "-",
+        "prf": "25.08"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "247.55",
+        "rev": "159.07",
+        "exp": "-",
+        "prf": "14.00"
+      }
+    },
+    "valuation": {
+      "ronw": "30.73%",
+      "patMargin": "9.76%",
+      "ebitdaMargin": "16.55%",
+      "nav": "27.65",
+      "eps": "7.10",
+      "pe": "19.15"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "krishnabuilspace@in.mpms.mufg.com"
   }
 }

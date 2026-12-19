@@ -10493,7 +10493,7 @@
     "allotmentDate": "2026-12-18",
     "listingDate": "2026-12-22",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -10555,7 +10555,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-19T10:36:13.950Z",
+    "lastUpdated": "2026-12-19T15:00:07.332Z",
     "about": "Incorporated on March 14, 2024, Paptech Corp Limited is engaged in the processing of paper reels into precision-cut sheets and the wholesale supply of paper reels and paper sheets. The Company provides customised paper and paperboard solutions based on customers’ specific requirements relating to size, grade and GSM. Its processing business involves converting paper reels into precision-cut sheets, including made-to-size products, while its wholesale trading business focuses on the supply of paper reels and paper sheets. The Company primarily serves small and medium-sized businesses that require customised sizes and order quantities that are generally not directly catered to by paper mills. Its sourcing network includes domestic paper mills and overseas suppliers, enabling it to offer different paper grades and specifications across product categories.",
     "bseCode": "",
     "nseCode": "",

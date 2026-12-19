@@ -264,7 +264,54 @@ function formatIssueSizeWithAmount(rawVal, price) {
     return str;
 }
 
-function formatGmpBadge(gmpVal) {
+function getResolvedIssuePrice(ipo) {
+    let price = parseFloat(ipo?.cutOff) || 0;
+    if (price <= 0 && ipo?.priceBand) {
+        const nums = String(ipo.priceBand).replace(/,/g, '').match(/\d+(?:\.\d+)?/g);
+        if (nums && nums.length > 0) {
+            price = parseFloat(nums[nums.length - 1]) || 0;
+        }
+    }
+    return price;
+}
+
+function formatUnlistedPriceHtml(ipo, options = {}) {
+    const mainFontSize = options.fontSize || '13px';
+    const pctFontSize = options.pctFontSize || '11px';
+
+    if (!ipo || ipo.gmp === null || ipo.gmp === undefined) {
+        return `<span style="color: #94a3b8; font-weight: 600; font-size: ${mainFontSize};">-</span>`;
+    }
+    const str = ipo.gmp.toString().trim();
+    if (str === '' || str === '-' || str === '--' || str.toLowerCase() === 'n/a' || str === '+') {
+        return `<span style="color: #94a3b8; font-weight: 600; font-size: ${mainFontSize};">-</span>`;
+    }
+
+    const clean = str.replace(/₹/g, '').replace(/,/g, '').trim();
+    const gmpNum = parseFloat(clean);
+    if (isNaN(gmpNum) || gmpNum === 0) {
+        return `<span style="color: #94a3b8; font-weight: 600; font-size: ${mainFontSize};">-</span>`;
+    }
+
+    const issuePrice = getResolvedIssuePrice(ipo);
+    if (issuePrice <= 0) {
+        return `<span style="color: #94a3b8; font-weight: 600; font-size: ${mainFontSize};">-</span>`;
+    }
+
+    const unlistedPrice = Math.round((issuePrice + gmpNum) * 100) / 100;
+    const pctVal = (gmpNum / issuePrice) * 100;
+    const pctRounded = Math.round(pctVal * 10) / 10;
+    const pctDisplay = Number.isInteger(pctRounded) ? `${pctRounded}%` : `${pctRounded.toFixed(1)}%`;
+    const priceDisplay = `₹${unlistedPrice.toLocaleString('en-IN')}`;
+
+    if (gmpNum > 0) {
+        return `<span style="color: #16a34a; font-weight: 700; font-size: ${mainFontSize};">${priceDisplay}</span> <span style="font-size: ${pctFontSize}; color: #16a34a; font-weight: 600;">(+${pctDisplay})</span>`;
+    }
+    return `<span style="color: #dc2626; font-weight: 700; font-size: ${mainFontSize};">${priceDisplay}</span> <span style="font-size: ${pctFontSize}; color: #dc2626; font-weight: 600;">(${pctDisplay})</span>`;
+}
+
+function formatGmpBadge(gmpVal, ipo = null) {
+    if (ipo) return formatUnlistedPriceHtml({ ...ipo, gmp: gmpVal });
     if (gmpVal === null || gmpVal === undefined) {
         return `<span style="color: #94a3b8; font-weight: 600; font-size: 13px;">-</span>`;
     }
@@ -275,17 +322,14 @@ function formatGmpBadge(gmpVal) {
 
     const clean = str.replace(/₹/g, '').replace(/,/g, '').trim();
     const num = parseFloat(clean);
-    if (isNaN(num)) {
-        return `<span style="color: #94a3b8; font-weight: 600; font-size: 13px;">${str}</span>`;
+    if (isNaN(num) || num === 0) {
+        return `<span style="color: #94a3b8; font-weight: 600; font-size: 13px;">-</span>`;
     }
 
     if (num > 0) {
         return `<span style="color: #16a34a; font-weight: 700; font-size: 13.5px;">+${num}</span>`;
-    } else if (num < 0) {
-        return `<span style="color: #dc2626; font-weight: 700; font-size: 13.5px;">${num}</span>`;
-    } else {
-        return `<span style="color: #64748b; font-weight: 600; font-size: 13px;">0</span>`;
     }
+    return `<span style="color: #dc2626; font-weight: 700; font-size: 13.5px;">${num}</span>`;
 }
 
 function getIpoStatus(openStr, closeStr, allotStr, listStr, isAllotmentOut) {
@@ -516,7 +560,7 @@ async function loadHomeIpoTable(filterType = currentHomeFilter) {
                     <td style="text-align: center; font-weight: bold; padding: 6px 8px; font-size: 12px;">₹${ipo.priceBand}</td>
                     <td style="text-align: center; padding: 6px 8px; font-size: 12px;">${ipo.lotSize}</td>
                     <td style="text-align: center; padding: 6px 8px;">
-                        ${formatGmpBadge(ipo.gmp)}
+                        ${formatUnlistedPriceHtml(ipo)}
                     </td>
                     <td style="text-align: center; font-weight: 600; color: #1e293b; padding: 6px 8px; font-size: 12px;">${overallSubTimes}</td>
                     <td style="text-align: center; padding: 6px 8px;">${homeAllotmentHtml}</td>
@@ -810,24 +854,14 @@ async function loadDynamicIpoDetails() {
     if (document.getElementById('v_ebitda')) document.getElementById('v_ebitda').innerText = val.ebitdaMargin || 'N/A';
     if (document.getElementById('v_pat')) document.getElementById('v_pat').innerText = val.patMargin || 'N/A';
 
+    const rawGmpVal = parseFloat((ipo.gmp || '').toString().replace(/₹/g, '').replace(/,/g, '').trim()) || 0;
+    let issuePriceVal = getResolvedIssuePrice(ipo);
+
     if (document.getElementById('g_gmp')) {
-        const rawGmp = parseFloat((ipo.gmp || '').toString().replace(/₹/g, '').replace(/,/g, '').trim());
-        if (!isNaN(rawGmp) && rawGmp > 0) {
-            document.getElementById('g_gmp').innerHTML = `<strong style="color: #16a34a; font-size: 15px;">+₹${rawGmp}</strong>`;
-        } else if (!isNaN(rawGmp) && rawGmp < 0) {
-            document.getElementById('g_gmp').innerHTML = `<strong style="color: #dc2626; font-size: 15px;">-₹${Math.abs(rawGmp)}</strong>`;
-        } else {
-            document.getElementById('g_gmp').innerHTML = `<span style="color: #94a3b8; font-weight: 600;">-</span>`;
-        }
+        document.getElementById('g_gmp').innerHTML = formatUnlistedPriceHtml(ipo, { fontSize: '15px', pctFontSize: '12.5px' });
     }
 
-    const rawGmpVal = parseFloat(ipo.gmp) || 0;
-    let issuePriceVal = cutOffPrice;
-    if (!issuePriceVal && ipo.priceBand) {
-        const parts = ipo.priceBand.split('to');
-        issuePriceVal = parseFloat(parts[parts.length - 1].trim()) || 0;
-    }
-    const estimatedListingPriceCalc = (issuePriceVal > 0 && rawGmpVal > 0) ? issuePriceVal + rawGmpVal : 0;
+    const estimatedListingPriceCalc = (issuePriceVal > 0 && rawGmpVal !== 0) ? Math.round((issuePriceVal + rawGmpVal) * 100) / 100 : 0;
     
     if (document.getElementById('g_estprice')) {
         document.getElementById('g_estprice').innerText = estimatedListingPriceCalc > 0 ? `₹${estimatedListingPriceCalc.toLocaleString('en-IN')}` : (ipo.estPrice || 'N/A');
@@ -1151,15 +1185,7 @@ async function loadDynamicIpoDetails() {
         let overallSubTimes = totalOff > 0 ? (totalApp / totalOff).toFixed(2) + 'x' : '0.00x';
         document.getElementById('qs_subscribed').innerText = overallSubTimes;
 
-        const upperPriceVal = ipo.priceBand ? parseFloat(ipo.priceBand.split('to')[1] || ipo.priceBand) : 0;
-        const gmpPct = upperPriceVal > 0 ? ((rawGmpVal / upperPriceVal) * 100).toFixed(1) : '0.0';
-        if (rawGmpVal > 0) {
-            document.getElementById('qs_gmp').innerHTML = `<span style="color: #16a34a; font-weight: 700;">+₹${rawGmpVal}</span> <span style="font-size:11px; color:#16a34a; font-weight: 600;">(+${gmpPct}%)</span>`;
-        } else if (rawGmpVal < 0) {
-            document.getElementById('qs_gmp').innerHTML = `<span style="color: #dc2626; font-weight: 700;">-₹${Math.abs(rawGmpVal)}</span> <span style="font-size:11px; color:#dc2626; font-weight: 600;">(${gmpPct}%)</span>`;
-        } else {
-            document.getElementById('qs_gmp').innerHTML = `<span style="color: #94a3b8; font-weight: 600;">-</span>`;
-        }
+        document.getElementById('qs_gmp').innerHTML = formatUnlistedPriceHtml(ipo);
 
         document.getElementById('qs_profit').innerHTML = `Retail: <strong style="color: #166534;">₹${exactRetailProfit.toLocaleString('en-IN')}</strong><br>HNI: <strong style="color: #166534;">₹${hniProfitTotal.toLocaleString('en-IN')}</strong>`;
 
@@ -1512,7 +1538,7 @@ const SHARE_SECTION_LABELS = {
     'section-listing': '🔔 Listing Details',
     'section-offer-docs': '📄 Offer Documents',
     'section-valuation': '📊 Company Valuation',
-    'section-gmp': '📈 Live GMP',
+    'section-gmp': '📈 Live Unlisted Price',
     'section-reservation': '🎯 IPO Reservation Quota',
     'section-registrar': '🏢 IPO Registrar'
 };

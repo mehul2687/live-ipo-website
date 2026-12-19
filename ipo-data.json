@@ -10323,7 +10323,7 @@
     "allotmentDate": "2026-12-18",
     "listingDate": "2026-12-22",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
     "registrarId": "KFIN",
     "regName": "Kfin Technologies Private Limited",
@@ -10384,7 +10384,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-19T10:36:13.695Z",
+    "lastUpdated": "2026-12-19T15:00:11.456Z",
     "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses.",
     "bseCode": "",
     "nseCode": "",

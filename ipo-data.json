@@ -11992,7 +11992,7 @@
         "prf": "7.54"
       }
     },
-    "manualBasicInfo": true,
+    "manualBasicInfo": false,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -12001,6 +12001,6 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-20T16:02:05.399Z"
+    "lastUpdated": "2026-12-20T16:04:35.204Z"
   }
 }

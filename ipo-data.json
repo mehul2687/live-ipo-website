@@ -11660,5 +11660,17 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "SDE519": {
+    "id": "SDE519",
+    "name": "Sagar Defence Engineering IPO",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
+    "type": "Mainboard",
+    "logo": "https://static.wixstatic.com/media/ce2b7a_7eac9f12cf8d4d4bb4885a1f922e076d~mv2.png/v1/fill/w_240,h_240,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/KEWAZO_edited.png",
+    "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an India-based deep-technology company specialising in the design, development, manufacturing and integration of unmanned and autonomous systems across maritime surface, underwater, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs) and Unmanned Ground Vehicles (UGVs). These advanced platforms are designed for applications such as maritime surveillance, coastal security, underwater operations, intelligence gathering, defence missions, logistics and scientific research.",
+    "manualBasicInfo": true,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-20T04:20:11.061Z"
   }
 }

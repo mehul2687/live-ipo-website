@@ -11,6 +11,7 @@
 
 const OWNER_REPO = "mehul2687/live-ipo-website";
 const WORKFLOW_FILE = "sync.yml";
+const ALLOTMENT_POSTER_WORKFLOW = "ipo-allotment-poster-telegram.yml";
 const JSONBIN_BIN_ID = "6aaf80f9ac6210605ae1bce6";
 const DEFAULT_JSONBIN_KEY = "$2a$10$Pl5b/ekYZXhRBmQVY6DwieMC10GztytHM9d7CnR0zqmje7BWYj6yC";
 const IST_OFFSET_MS = 330 * 60 * 1000;
@@ -90,6 +91,30 @@ function githubHeaders(token) {
     "User-Agent": "LiveIPO-Cloudflare-Sync-Worker",
     "Content-Type": "application/json"
   };
+}
+
+async function dispatchAllotmentPosterWorkflow(token, targetIpoId, forcePost = false) {
+  const cleanId = String(targetIpoId || "").trim().toUpperCase();
+  if (!token || !cleanId) return { ok: false, skipped: true };
+  try {
+    const ghRes = await fetch(
+      `https://api.github.com/repos/${OWNER_REPO}/actions/workflows/${ALLOTMENT_POSTER_WORKFLOW}/dispatches`,
+      {
+        method: "POST",
+        headers: githubHeaders(token),
+        body: JSON.stringify({
+          ref: "main",
+          inputs: {
+            target_ipo_id: cleanId,
+            force_post: Boolean(forcePost)
+          }
+        })
+      }
+    );
+    return { ok: ghRes.status === 204 || ghRes.ok, status: ghRes.status };
+  } catch (e) {
+    return { ok: false, status: 0, error: e.message || "dispatch failed" };
+  }
 }
 
 // ==========================================================
@@ -1815,6 +1840,8 @@ export default {
           ? mergeGitHubAndJsonBin(ghRead.ipos, jbRead.ok ? jbRead.dbData : null, { allowJsonBinOnlyKeys: action !== "delete" })
           : jbRead.dbData;
 
+        const wasAllotmentOut = Boolean(action !== "delete" && action !== "replace" && cleanId && baseMerged?.[cleanId]?.isAllotmentOut);
+
         const mutated = applyMutation(baseMerged);
         if (mutated.err) {
           return jsonResponse({ ok: false, error: mutated.err }, 400, origin);
@@ -1850,6 +1877,14 @@ export default {
           }, 502, origin);
         }
 
+        // 3. Auto-trigger Telegram Allotment Out Poster when isAllotmentOut newly flips to true
+        const isNowAllotmentOut = Boolean(action !== "delete" && action !== "replace" && cleanId && nextData?.[cleanId]?.isAllotmentOut);
+        let allotmentPosterDispatched = false;
+        if (!wasAllotmentOut && isNowAllotmentOut && token) {
+          const disp = await dispatchAllotmentPosterWorkflow(token, cleanId, false);
+          allotmentPosterDispatched = Boolean(disp && disp.ok);
+        }
+
         return jsonResponse({
           ok: true,
           ipos: nextData,
@@ -1857,6 +1892,7 @@ export default {
           jsonbinSaved: jbWrite.ok,
           jsonbinCompacted: Boolean(jbWrite.compacted),
           jsonbinTier: jbWrite.tier || 0,
+          allotmentPosterDispatched,
           updatedAt: jbWrite.payload.updatedAt
         }, 200, origin);
       } catch (err) {
@@ -1992,6 +2028,21 @@ export default {
           error: err.message || "Registrar lookup failed"
         }, httpStatus, origin);
       }
+    }
+
+    // 4A. Dispatch Allotment Out Telegram Poster workflow (manual/fallback)
+    if (request.method === "POST" && path === "/dispatch-allotment-poster") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      if (!token) {
+        return jsonResponse({ ok: false, error: "Cloudflare Worker માં GITHUB_PAT Secret સેટ કરેલું નથી." }, 500, origin);
+      }
+      let body = {};
+      try { body = await request.json(); } catch (_) {}
+      const cleanId = String(body.targetIpoId || "").trim().toUpperCase();
+      if (!cleanId) return jsonResponse({ ok: false, error: "Missing targetIpoId" }, 400, origin);
+      const disp = await dispatchAllotmentPosterWorkflow(token, cleanId, Boolean(body.forcePost));
+      return jsonResponse({ ok: Boolean(disp && disp.ok), ...disp }, disp && disp.ok ? 200 : (disp.status || 502), origin);
     }
 
     // 4. Dispatch GitHub Actions sync workflow

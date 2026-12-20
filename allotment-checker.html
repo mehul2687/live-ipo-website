@@ -1321,10 +1321,24 @@
                 .replace(/'/g, "&#039;");
         }
 
-        // Init on load
+        // Init on load (with deep-link ?ipoId= / ?id= support for Telegram & direct Allotment links)
         document.addEventListener("DOMContentLoaded", async function () {
             await loadCurrentAccounts({ refreshFromCloud: true });
             await loadDeclaredIpos();
+
+            const params = new URLSearchParams(window.location.search);
+            const requestedIpo = (params.get("ipoId") || params.get("id") || params.get("ipo") || "").trim();
+            if (requestedIpo && availableIpos.length > 0) {
+                const cleanReq = requestedIpo.toLowerCase();
+                const matched = availableIpos.find(x =>
+                    String(x.id || "").toLowerCase() === cleanReq ||
+                    String(x.name || "").toLowerCase().includes(cleanReq)
+                );
+                if (matched) {
+                    await selectIpo(matched);
+                    return;
+                }
+            }
             renderNoAccountsOrLoginPrompt();
         });
 

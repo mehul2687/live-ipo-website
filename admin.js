@@ -290,11 +290,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 manualLockAll: document.getElementById('lock_manual_all')?.checked || false
             };
 
+            const wasAllotmentOut = Boolean(existingIpo && existingIpo.isAllotmentOut);
             const oldEditingId = (currentEditingId && currentEditingId !== ipoId) ? currentEditingId : '';
             dbData[ipoId] = ipoData;
             
             // ક્લાઉડ અને લોકલસ્ટોરેજ બંનેમાં સેવ કરો
-            await saveAdminDataToCloud(dbData, {
+            const saveRes = await saveAdminDataToCloud(dbData, {
                 upsertMeta: {
                     action: 'upsert',
                     ipoId,
@@ -304,8 +305,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
             currentEditingId = ipoId;
 
+            let posterQueued = Boolean(saveRes && saveRes.allotmentPosterDispatched);
+            if (!wasAllotmentOut && ipoData.isAllotmentOut && !posterQueued) {
+                posterQueued = await triggerAllotmentPosterDispatch(ipoId).catch(() => false);
+            }
+
             if (!silent && !window._isSaveAndSyncTriggered) {
-                alert(`✓ IPO "${ipoData.name}" successfully saved & synced to cloud!`);
+                const tgNote = (!wasAllotmentOut && ipoData.isAllotmentOut)
+                    ? '\n\n📣 Allotment Out પોસ્ટર Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયું છે (~45 સેકન્ડમાં લાઇવ થશે)!'
+                    : '';
+                alert(`✓ IPO "${ipoData.name}" successfully saved & synced to cloud!${tgNote}`);
             }
             if (closeDrawer) {
                 toggleDrawer(false);
@@ -557,7 +566,12 @@ async function saveAdminDataToCloud(dbData, { upsertMeta = null } = {}) {
             if (wJson.ipos && typeof wJson.ipos === 'object') {
                 localStorage.setItem('live_ipo_master_cloud_data', JSON.stringify(wJson.ipos));
             }
-            return { ok: true, source: 'worker', ipos: wJson.ipos || dbData };
+            return {
+                ok: true,
+                source: 'worker',
+                ipos: wJson.ipos || dbData,
+                allotmentPosterDispatched: Boolean(wJson.allotmentPosterDispatched)
+            };
         }
         if (wRes.status === 401) {
             localStorage.removeItem(SYNC_ADMIN_PIN_KEY);
@@ -858,23 +872,69 @@ window.handleAdminSearch = function(val) {
     loadAdminDashboard();
 };
 
+// Fallback helper: Trigger Telegram Allotment Out Poster workflow when Worker didn't already dispatch it
+async function triggerAllotmentPosterDispatch(ipoId, forcePost = false) {
+    const cleanId = String(ipoId || '').trim().toUpperCase();
+    if (!cleanId) return false;
+    try {
+        const transport = await ensureSyncTransport();
+        if (transport.mode === 'worker') {
+            const headers = { 'Content-Type': 'application/json' };
+            if (transport.pin) headers['x-admin-key'] = transport.pin;
+            const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/dispatch-allotment-poster`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ targetIpoId: cleanId, forcePost: Boolean(forcePost) })
+            }, 8000);
+            return res.ok;
+        }
+        const activeToken = (transport.token || getStoredGithubToken() || '').trim();
+        if (!activeToken) return false;
+        const ghRes = await fetchWithTimeout(`https://api.github.com/repos/${GH_OWNER_REPO}/actions/workflows/ipo-allotment-poster-telegram.yml/dispatches`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${activeToken}`,
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                ref: 'main',
+                inputs: { target_ipo_id: cleanId, force_post: Boolean(forcePost) }
+            })
+        }, 8000);
+        return ghRes.status === 204 || ghRes.ok;
+    } catch (_) {
+        return false;
+    }
+}
+
 // ડેશબોર્ડ ટેબલ પરથી જ ડાયરેક્ટ GMP અને અલોટમેન્ટ સેવ કરવા માટે
 async function quickSaveFromDashboard(ipoId) {
     try {
         let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
         if (!dbData[ipoId]) return;
 
+        const wasAllotmentOut = Boolean(dbData[ipoId].isAllotmentOut);
         const gmpInput = document.getElementById(`dash_gmp_${ipoId}`);
         const allotCheckbox = document.getElementById(`dash_allot_${ipoId}`);
 
         if (gmpInput) dbData[ipoId].gmp = gmpInput.value.trim();
         if (allotCheckbox) dbData[ipoId].isAllotmentOut = allotCheckbox.checked;
+        const isNowAllotmentOut = Boolean(dbData[ipoId].isAllotmentOut);
 
-        await saveAdminDataToCloud(dbData, {
+        const saveRes = await saveAdminDataToCloud(dbData, {
             upsertMeta: { action: 'upsert', ipoId, ipoData: dbData[ipoId] }
         });
 
-        alert(`✓ IPO "${dbData[ipoId].name}" સફળતાપૂર્વક ક્લાઉડ પર અપડેટ થઈ ગયો છે!`);
+        let posterQueued = Boolean(saveRes && saveRes.allotmentPosterDispatched);
+        if (!wasAllotmentOut && isNowAllotmentOut && !posterQueued) {
+            posterQueued = await triggerAllotmentPosterDispatch(ipoId).catch(() => false);
+        }
+
+        const tgNote = (!wasAllotmentOut && isNowAllotmentOut)
+            ? '\n\n📣 Allotment Out પોસ્ટર Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયું છે (~45 સેકન્ડમાં લાઇવ થશે)!'
+            : '';
+        alert(`✓ IPO "${dbData[ipoId].name}" સફળતાપૂર્વક ક્લાઉડ પર અપડેટ થઈ ગયો છે!${tgNote}`);
         await loadAdminDashboard();
     } catch (err) {
         alert(`❌ ક્લાઉડ અપડેટ નિષ્ફળ:\n${err.message}`);

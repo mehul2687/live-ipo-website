@@ -752,6 +752,12 @@ async function loadDynamicIpoDetails() {
     const ipo = dbData[ipoId];
     if (!ipo) return;
 
+    window.__currentIpoDetailObj = ipo;
+    const allotShareBtn = document.getElementById('btnShareAllotmentOut');
+    if (allotShareBtn) {
+        allotShareBtn.style.display = ipo.isAllotmentOut === true ? 'inline-flex' : 'none';
+    }
+
     const lotSizeNum = ipo.lotRaw || parseInt(ipo.lotSize) || 26;
     const cutOffPrice = ipo.cutOff || 0;
     const minInvestCalc = cutOffPrice * lotSizeNum;
@@ -1551,11 +1557,57 @@ function getShareSectionBadgeLabel(sectionEl, sectionId, fileNamePrefix) {
     return String(fileNamePrefix || 'IPO Details').replace(/[-_]+/g, ' ').trim();
 }
 
+async function resolvePosterCompanyAndBrandLogos(ipoNameForFallback) {
+    const pageLogoWrap = document.getElementById('d_logo_wrap');
+    const pageLogoImg = pageLogoWrap ? pageLogoWrap.querySelector('img') : null;
+    let companyLogoSrc = window.__currentIpoLogoBase64 || (pageLogoImg ? (pageLogoImg.getAttribute('src') || pageLogoImg.src || '') : '');
+    if (companyLogoSrc && (companyLogoSrc.startsWith('http://') || companyLogoSrc.startsWith('https://'))) {
+        const convertedCompany = await convertImageUrlToBase64(companyLogoSrc).catch(() => null);
+        if (convertedCompany) {
+            companyLogoSrc = convertedCompany;
+            window.__currentIpoLogoBase64 = convertedCompany;
+        } else if (typeof window !== 'undefined' && window.location && !companyLogoSrc.startsWith(window.location.origin)) {
+            companyLogoSrc = '';
+        }
+    }
+    const rawBrandUrl = new URL('liveipo-logo.jpg', window.location.href).href;
+    let brandLogoSrc = await convertImageUrlToBase64(rawBrandUrl).catch(() => null);
+    if (!brandLogoSrc) brandLogoSrc = rawBrandUrl;
+
+    const companyFallbackText = ((pageLogoWrap && !pageLogoImg ? pageLogoWrap.innerText : '') || '')
+        .trim() || String(ipoNameForFallback || 'IPO').replace(/\b(IPO|Details|Limited|Ltd\.?)\b/gi, ' ').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'IPO';
+
+    return { companyLogoSrc, brandLogoSrc, companyFallbackText };
+}
+
+async function deliverCapturedPosterCanvas(canvas, fileName, titleText, shareText) {
+    return new Promise((resolve) => {
+        canvas.toBlob(async (blob) => {
+            if (!blob) return resolve();
+            const file = new File([blob], fileName, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        files: [file],
+                        title: titleText,
+                        text: shareText
+                    });
+                } catch (err) {
+                    if (err.name !== 'AbortError') downloadImageBlob(blob, fileName);
+                }
+            } else {
+                downloadImageBlob(blob, fileName);
+            }
+            resolve();
+        }, 'image/png');
+    });
+}
+
 async function shareSectionAsImage(sectionId, fileNamePrefix) {
     const sectionEl = document.getElementById(sectionId);
     if (!sectionEl) return;
 
-    const shareBtn = sectionEl.querySelector('.btn-share');
+    const shareBtn = sectionEl.querySelector('.btn-share:not(#btnShareAllotmentOut)');
     const originalBtnText = shareBtn ? shareBtn.innerText : '';
     if (shareBtn) {
         shareBtn.innerText = '⏳ Generating HD...';
@@ -1571,28 +1623,14 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     const ipoPrice = (document.getElementById('d_priceband') ? document.getElementById('d_priceband').innerText.trim() : '');
     const isSme = ipoType.toLowerCase().includes('sme');
     const sectionLabel = getShareSectionBadgeLabel(sectionEl, sectionId, fileNamePrefix);
-    const brandLogoUrl = new URL('liveipo-logo.jpg', window.location.href).href;
 
     const metaParts = [];
     if (ipoPrice && ipoPrice !== '-') metaParts.push(`Price: ${ipoPrice}`);
     if (ipoDates && ipoDates !== '-') metaParts.push(`Dates: ${ipoDates}`);
     const metaLine = metaParts.join('  •  ');
 
-    // Resolve current IPO's company logo for top-left header badge
-    const pageLogoWrap = document.getElementById('d_logo_wrap');
-    const pageLogoImg = pageLogoWrap ? pageLogoWrap.querySelector('img') : null;
-    let companyLogoSrc = window.__currentIpoLogoBase64 || (pageLogoImg ? (pageLogoImg.getAttribute('src') || pageLogoImg.src || '') : '');
-    if (companyLogoSrc && (companyLogoSrc.startsWith('http://') || companyLogoSrc.startsWith('https://'))) {
-        const convertedCompany = await convertImageUrlToBase64(companyLogoSrc).catch(() => null);
-        if (convertedCompany) {
-            companyLogoSrc = convertedCompany;
-            window.__currentIpoLogoBase64 = convertedCompany;
-        } else if (typeof window !== 'undefined' && window.location && !companyLogoSrc.startsWith(window.location.origin)) {
-            companyLogoSrc = '';
-        }
-    }
-    const companyFallbackText = ((pageLogoWrap && !pageLogoImg ? pageLogoWrap.innerText : '') || '')
-        .trim() || ipoName.replace(/\b(IPO|Details|Limited|Ltd\.?)\b/gi, ' ').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'IPO';
+    // Resolve current IPO's company logo and LiveIPO brand logo once cleanly
+    const { companyLogoSrc, brandLogoSrc: brandLogoUrl, companyFallbackText } = await resolvePosterCompanyAndBrandLogos(ipoName);
     const headerLogoHtml = companyLogoSrc
         ? `<img src="${escShare(companyLogoSrc)}" alt="${escShare(ipoName)}" style="max-height: 40px; max-width: 96px; width: auto; height: auto; display: block; object-fit: contain;">`
         : `<span style="font-size: 13px; font-weight: 800; color: #0f172a; letter-spacing: 0.4px; white-space: nowrap;">${escShare(companyFallbackText)}</span>`;
@@ -1788,28 +1826,10 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
             logging: false
         });
 
-        canvas.toBlob(async (blob) => {
-            if (!blob) return;
-            const safeName = ipoName.replace(/[^a-zA-Z0-9]/g, '_');
-            const fileName = `${safeName}_${fileNamePrefix}.png`;
-            const file = new File([blob], fileName, { type: 'image/png' });
-
-            const shareText = `📊 ${ipoName}\n${sectionLabel}\n👉 Track Live on Live IPO Portal: https://liveipo.in`;
-
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                try {
-                    await navigator.share({
-                        files: [file],
-                        title: ipoName,
-                        text: shareText
-                    });
-                } catch (err) {
-                    if (err.name !== 'AbortError') downloadImageBlob(blob, fileName);
-                }
-            } else {
-                downloadImageBlob(blob, fileName);
-            }
-        }, 'image/png');
+        const safeName = ipoName.replace(/[^a-zA-Z0-9]/g, '_');
+        const fileName = `${safeName}_${fileNamePrefix}.png`;
+        const shareText = `📊 ${ipoName}\n${sectionLabel}\n👉 Track Live on Live IPO Portal: https://liveipo.in`;
+        await deliverCapturedPosterCanvas(canvas, fileName, ipoName, shareText);
     } catch (error) {
         console.error('Error generating image:', error);
     } finally {
@@ -1818,6 +1838,70 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
             shareBtn.innerText = originalBtnText;
             shareBtn.disabled = false;
             shareBtn.style.display = '';
+        }
+    }
+}
+
+async function shareAllotmentOutPoster() {
+    const ipo = window.__currentIpoDetailObj;
+    if (!ipo || !window.LiveIpoAllotmentPoster) return;
+
+    const btn = document.getElementById('btnShareAllotmentOut');
+    const originalText = btn ? btn.innerText : '';
+    if (btn) {
+        btn.innerText = '⏳ Generating Poster...';
+        btn.disabled = true;
+    }
+
+    const posterHost = document.createElement('div');
+    posterHost.style.cssText = 'position:fixed; left:-99999px; top:0; width:980px; padding:10px; background:#ffffff; z-index:-1; pointer-events:none;';
+
+    try {
+        const { companyLogoSrc, brandLogoSrc } = await resolvePosterCompanyAndBrandLogos(ipo.name);
+        posterHost.innerHTML = window.LiveIpoAllotmentPoster.buildAllotmentPosterCardHtml(ipo, {
+            companyLogoUri: companyLogoSrc,
+            brandLogoUri: brandLogoSrc,
+            checkerPath: 'liveipo.in/allotment-checker.html'
+        });
+        document.body.appendChild(posterHost);
+
+        const imgs = Array.from(posterHost.querySelectorAll('img'));
+        await Promise.all(imgs.map(async (img) => {
+            if (!img.complete) {
+                await new Promise(resolve => {
+                    img.onload = resolve;
+                    img.onerror = resolve;
+                    setTimeout(resolve, 1500);
+                });
+            }
+            if (typeof img.decode === 'function') await img.decode().catch(() => {});
+        }));
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        const cardEl = posterHost.querySelector('#allotmentPosterCard') || posterHost;
+        const canvas = await html2canvas(cardEl, {
+            scale: 3,
+            width: 960,
+            height: cardEl.scrollHeight,
+            windowWidth: 1020,
+            backgroundColor: '#ffffff',
+            useCORS: true,
+            allowTaint: false,
+            imageTimeout: 15000,
+            logging: false
+        });
+
+        const safeName = String(ipo.name || 'IPO').replace(/[^a-zA-Z0-9]/g, '_');
+        const checkerUrl = `https://liveipo.in/allotment-checker.html?ipoId=${encodeURIComponent(ipo.id || '')}`;
+        const shareText = `🎉 ${ipo.name} — Allotment Out Now!\n🔍 Check Allotment in 1 Click: ${checkerUrl}`;
+        await deliverCapturedPosterCanvas(canvas, `${safeName}_Allotment_Out.png`, `${ipo.name} Allotment Out`, shareText);
+    } catch (err) {
+        console.error('Error generating Allotment Out poster:', err);
+    } finally {
+        posterHost.remove();
+        if (btn) {
+            btn.innerText = originalText;
+            btn.disabled = false;
         }
     }
 }

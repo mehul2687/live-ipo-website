@@ -21,7 +21,8 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- JavaScript Link -->
-    <script src="script.js?v=2026.11.27.2"></script>
+    <script src="allotment-poster-shared.js?v=2026.12.20.1"></script>
+    <script src="script.js?v=2026.12.20.1"></script>
 </head>
 
 <body class="ipo-detail-page">
@@ -98,8 +99,11 @@
                         </div>
                     </div>
                 </div>
-                <button class="btn-share" onclick="shareSectionAsImage('section-hero', 'IPO-Header-Schedule')">🔗
-                    Share</button>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" id="btnShareAllotmentOut" class="btn-share" onclick="shareAllotmentOutPoster()" style="display: none; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border-color: #15803d;">🎉 Share Allotment Out</button>
+                    <button class="btn-share" onclick="shareSectionAsImage('section-hero', 'IPO-Header-Schedule')">🔗
+                        Share</button>
+                </div>
             </div>
 
             <!-- Horizontal Quick Stats & Details Summary Box -->

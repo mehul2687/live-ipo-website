@@ -1,0 +1,80 @@
+name: Auto Post IPO Allotment Out to Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_ipo_id:
+        description: 'IPO ID whose Allotment just came Out (e.g. ATD288)'
+        required: false
+        default: ''
+        type: string
+      force_post:
+        description: 'Force post even if this IPO was already posted before'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipo-allotment-poster-telegram
+  cancel-in-progress: false
+
+jobs:
+  post-allotment-poster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+
+      - name: Load persistent Allotment poster state (orphan poster-state branch)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/poster-state
+          if git ls-remote --exit-code --heads origin poster-state >/dev/null 2>&1; then
+            git clone --depth 1 --branch poster-state "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" /tmp/poster-state
+          else
+            git -C /tmp/poster-state init -b poster-state
+            git -C /tmp/poster-state remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Node dependencies (reusing preinstalled Chrome)
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+          PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
+        run: npm install --no-save axios cheerio puppeteer-core
+
+      - name: Generate Allotment Out Poster & Post to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID || '@liveipotrader' }}
+          FORCE_POST: ${{ inputs.force_post == true || github.event.inputs.force_post == 'true' }}
+          TARGET_IPO_ID: ${{ inputs.target_ipo_id || github.event.inputs.target_ipo_id || '' }}
+        run: |
+          node post_ipo_allotment_poster_telegram.mjs \
+            --state-file /tmp/poster-state/ipo-allotment-poster-state.json \
+            --output-dir /tmp/ipo-allotment-posters
+
+      - name: Persist updated Allotment poster state (isolated poster-state branch)
+        if: always()
+        run: |
+          cd /tmp/poster-state
+          if [ -f ipo-allotment-poster-state.json ]; then
+            git config user.name "LiveIPO Auto-Poster"
+            git config user.email "actions@users.noreply.github.com"
+            git add ipo-allotment-poster-state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update IPO allotment poster state [skip ci]"
+              git pull --rebase origin poster-state || true
+              git push -u origin poster-state
+            fi
+          fi

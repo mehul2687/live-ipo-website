@@ -11331,8 +11331,6 @@
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
     "type": "Mainboard",
     "lastUpdated": "2026-12-20T04:13:48.463Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -11402,17 +11400,69 @@
     "regName": "MUFG Intime India Private Limited",
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
-    "regEmail": "supreetchemicals.ipo@in.mpms.mufg.com"
+    "regEmail": "supreetchemicals.ipo@in.mpms.mufg.com",
+    "manualBasicInfo": false,
+    "manualLockAll": false
   },
   "SDE213": {
     "id": "SDE213",
     "name": "Sagar Defence Engineering IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
+    "logo": "https://www.supreetchemicals.com/uploads/images/1/logo-dark1.png",
     "type": "Mainboard",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
+    "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an Indian deep-technology company engaged in the design, development, manufacturing, integration and support of unmanned and autonomous systems. The company specialises in multi-domain unmanned platforms operating across maritime surface, maritime sub-surface, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs), drones and Unmanned Ground Vehicles (UGVs). These platforms are designed for applications such as maritime surveillance, defence operations, intelligence, reconnaissance, logistics, scientific research and industrial activities.",
+    "priceBand": "93 to 98",
+    "cutOff": 98,
+    "lotRaw": 153,
+    "lotSize": "153 Shares",
+    "faceValue": "₹2 per share",
+    "empDiscount": "₹9.00",
+    "totalSize": "34,79,08,162 shares (agg. up to ₹3,409.29 Cr)",
+    "freshIssue": "12,24,48,979 shares (agg. up to ₹1,199.79 Cr)",
+    "ofs": "22,54,59,183 shares of ₹2 (agg. up to ₹2,209.50 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-22",
+    "closeDate": "2026-12-24",
+    "allotmentDate": "2026-12-28",
+    "listingDate": "2026-12-30",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-    "lastUpdated": "2026-12-20T04:14:09.025Z",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "sagardefence.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "0.92",
+      "pe": "106.52",
+      "ronw": "19.47%",
+      "nav": "3.14",
+      "ebitdaMargin": "47.50%",
+      "patMargin": "34.53%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "75%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "10%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -11450,20 +11500,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-22",
-    "closeDate": "2026-12-24",
-    "allotmentDate": "2026-12-28",
-    "listingDate": "2026-12-30",
-    "priceBand": "93 to 98",
-    "cutOff": 98,
-    "lotRaw": 153,
-    "lotSize": "153 Shares",
-    "faceValue": "₹2 per share",
-    "totalSize": "34,79,08,162 shares (agg. up to ₹3,409.29 Cr)",
-    "freshIssue": "12,24,48,979 shares (agg. up to ₹1,199.79 Cr)",
-    "ofs": "22,54,59,183 shares of ₹2 (agg. up to ₹2,209.50 Cr)",
-    "listingAt": "BSE, NSE",
-    "empDiscount": "₹9.00",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -11508,32 +11561,15 @@
         "prf": "101.61"
       }
     },
-    "valuation": {
-      "ronw": "19.47%",
-      "patMargin": "34.53%",
-      "ebitdaMargin": "47.50%",
-      "nav": "3.14",
-      "eps": "0.92",
-      "pe": "106.52"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "75%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "10%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "sagardefence.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-20T04:16:21.885Z"
   }
 }

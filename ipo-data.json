@@ -11666,7 +11666,6 @@
     "name": "Neptune Holidays IPO Details",
     "logo": "https://neptuneholidays.com/india/img/logo-invert.png",
     "type": "SME",
-    "about": "Neptune Holidays Limited is one of the leading IATA approved Travel Agents of India. Our head office is at Kolkata & branch offices at Jaipur and Siliguri. With a sound experience of over 20 years Neptune has proved itself to be the most reliable & efficient among its counter parts in this region.In Neptune we have a team of experienced professionals to take care of all your travel requirements and offer the best to our customers in terms of quality & service. We give all the travel solutions under one roof. We have a Pan India Network and also have a network of worldwide partners to help us deliver the products and services to you at best available rates at minimum time.",
     "priceBand": "68 to 72",
     "cutOff": 72,
     "lotRaw": 1600,
@@ -11677,19 +11676,10 @@
     "freshIssue": "33,37,600 shares (agg. up to ₹24.03 Cr)",
     "ofs": "9,02,400 shares of ₹10 (agg. up to ₹6.50 Cr)",
     "listingAt": "BSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-21",
     "closeDate": "2026-12-23",
     "allotmentDate": "2026-12-24",
     "listingDate": "2026-12-29",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/neptune-holidays-ipo/2044/",
     "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
@@ -11698,14 +11688,6 @@
     "regWeb": "bigshareonline.com",
     "regMobile": "8657578989/8069219065/8069219060",
     "regEmail": "ipo@bigshareonline.com",
-    "valuation": {
-      "eps": "11.68",
-      "pe": "6.16",
-      "ronw": "14.40%",
-      "nav": "26.05",
-      "ebitdaMargin": "12.80%",
-      "patMargin": "8.83%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -11760,6 +11742,25 @@
         "app": 0
       }
     ],
+    "lastUpdated": "2026-12-20T15:56:50.200Z",
+    "about": "Neptune Holidays Limited is one of the leading IATA approved Travel Agents of India. Our head office is at Kolkata & branch offices at Jaipur and Siliguri. With a sound experience of over 20 years Neptune has proved itself to be the most reliable & efficient among its counter parts in this region.In Neptune we have a team of experienced professionals to take care of all your travel requirements and offer the best to our customers in terms of quality & service. We give all the travel solutions under one roof. We have a Pan India Network and also have a network of worldwide partners to help us deliver the products and services to you at best available rates at minimum time.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "11.68",
+      "pe": "6.16",
+      "ronw": "14.40%",
+      "nav": "26.05",
+      "ebitdaMargin": "12.80%",
+      "patMargin": "8.83%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -11829,7 +11830,16 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
+    "manualLockAll": false
+  },
+  "ESI919": {
+    "id": "ESI919",
+    "name": "Ecofuel Systems India IPO Details",
+    "chittorgarhKey": "www.chittorgarh.com/ipo/ecofuel-systems-india-ipo/2060/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-20T15:56:50.200Z"
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-20T15:57:35.794Z"
   }
 }

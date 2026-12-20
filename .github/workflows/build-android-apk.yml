@@ -1,0 +1,105 @@
+name: Build Android APK (Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build Type (debug APK recommended for direct phone testing)'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release-unsigned
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/build-android-apk.yml'
+      - 'android/**'
+      - 'capacitor.config.json'
+      - 'scripts/prepare-mobile-web.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-android-apk
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Build LiveIPO Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies and sync Capacitor bundle
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+          PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run cap:sync
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Android SDK (API 37)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Install Android 37 platform & build-tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          AVAILABLE=$(sdkmanager --list 2>/dev/null || true)
+          PLAT_PKG=$(echo "$AVAILABLE" | grep -oE 'platforms;android-37(\.0)?' | head -n 1 || echo "platforms;android-37.0")
+          BT_PKG=$(echo "$AVAILABLE" | grep -oE 'build-tools;37\.[0-9]+\.[0-9]+' | sort -V | tail -n 1 || echo "build-tools;37.0.0")
+          echo "Installing SDK packages: platform-tools $PLAT_PKG $BT_PKG"
+          sdkmanager "platform-tools" "$PLAT_PKG" "$BT_PKG"
+          if [ -d "$ANDROID_HOME/platforms/android-37.0" ] && [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then
+            ln -s android-37.0 "$ANDROID_HOME/platforms/android-37"
+          fi
+
+      - name: Build Android Package
+        working-directory: android
+        run: |
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+          if [ "${{ inputs.build_type }}" = "release-unsigned" ]; then
+            ./gradlew --no-daemon assembleRelease bundleRelease
+          else
+            ./gradlew --no-daemon assembleDebug
+          fi
+
+      - name: Stage APK Artifact
+        run: |
+          mkdir -p out-apk
+          if [ "${{ inputs.build_type }}" = "release-unsigned" ]; then
+            cp android/app/build/outputs/apk/release/*.apk out-apk/LiveIPO-release-unsigned.apk 2>/dev/null || true
+            cp android/app/build/outputs/bundle/release/*.aab out-apk/LiveIPO-release-unsigned.aab 2>/dev/null || true
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk out-apk/LiveIPO-debug.apk
+          fi
+          ls -lh out-apk/
+
+      - name: Upload LiveIPO APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.build_type == 'release-unsigned' && 'LiveIPO-release-unsigned' || 'LiveIPO-debug-apk' }}
+          path: out-apk/*
+          if-no-files-found: error
+          retention-days: 30

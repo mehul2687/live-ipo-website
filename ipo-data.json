@@ -11660,5 +11660,15 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "NHD254": {
+    "id": "NHD254",
+    "name": "Neptune Holidays IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/neptune-holidays-ipo/2044/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-20T15:54:17.818Z"
   }
 }

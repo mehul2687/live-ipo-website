@@ -190,7 +190,7 @@
         <div class="sim-brand">
             <img src="liveipo-logo.jpg" alt="Live IPO" />
             <div>
-                <div class="sim-brand-title">Live IPO — Mobile App Simulator</div>
+                <div class="sim-brand-title">Live IPO — Mobile App Simulator <span style="font-size:10.5px;background:#1e293b;color:#38bdf8;padding:2px 7px;border-radius:999px;margin-left:4px;">v2026.12.20.7</span></div>
                 <div class="sim-brand-sub">Preview Android App UI &amp; Live Data directly in your PC Browser</div>
             </div>
         </div>
@@ -236,12 +236,17 @@
             const openTab = document.getElementById('simOpenTabBtn');
             let currentSrc = 'index.html?app=1';
 
+            function stripCb(urlStr) {
+                return String(urlStr || 'index.html?app=1').replace(/([?&])_cb=[^&]*(&?)/g, (_, pre, post) => (pre === '?' && post ? '?' : (post ? pre : '')));
+            }
+
             function loadScreen(src) {
-                currentSrc = src;
-                const sep = src.includes('?') ? '&' : '?';
-                frame.src = src + sep + '_cb=' + Date.now();
-                urlCode.textContent = src;
-                openTab.href = src;
+                const clean = stripCb(src);
+                currentSrc = clean;
+                const sep = clean.includes('?') ? '&' : '?';
+                frame.src = clean + sep + '_cb=' + Date.now();
+                urlCode.textContent = clean;
+                openTab.href = clean;
             }
 
             document.getElementById('widthSwitcher').addEventListener('click', (e) => {
@@ -260,7 +265,19 @@
                 loadScreen(btn.getAttribute('data-src'));
             });
 
-            document.getElementById('simReloadBtn').addEventListener('click', () => loadScreen(currentSrc));
+            document.getElementById('simReloadBtn').addEventListener('click', () => {
+                let livePath = currentSrc;
+                try {
+                    const loc = frame.contentWindow && frame.contentWindow.location;
+                    if (loc && loc.pathname) {
+                        const file = loc.pathname.split('/').pop() || 'index.html';
+                        livePath = file + (loc.search || '');
+                    }
+                } catch (_) {}
+                loadScreen(livePath);
+            });
+
+            loadScreen('index.html?app=1');
         })();
     </script>
 </body>

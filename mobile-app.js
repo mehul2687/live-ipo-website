@@ -5,6 +5,7 @@
 (function () {
     'use strict';
 
+    const APP_PREVIEW_VER = '2026.12.20.7';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const SORT_MODES = ['latest', 'sub', 'profit'];
     const SORT_LABELS = {
@@ -42,9 +43,17 @@
     function buildPageHref(href) {
         try {
             const params = new URLSearchParams(window.location.search);
-            if (params.get('app') === '1' && !href.includes('app=1') && !href.startsWith('http')) {
-                return href + (href.includes('?') ? '&' : '?') + 'app=1';
+            let out = href;
+            if (params.get('app') === '1' && !out.startsWith('http')) {
+                if (!out.includes('app=1')) {
+                    out += (out.includes('?') ? '&' : '?') + 'app=1';
+                }
+                const isNative = Boolean(window.__LIVEIPO_APP_MODE__ || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()));
+                if (!isNative && !out.includes('_pv=')) {
+                    out += `&_pv=${APP_PREVIEW_VER}`;
+                }
             }
+            return out;
         } catch (_) {}
         return href;
     }

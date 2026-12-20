@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.20.5";
+        injectScript.src = "mobile-app.js?v=2026.12.20.7";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -2095,8 +2095,63 @@ function applyLightPosterOnClone(clonedDoc) {
     }
 }
 
+function parsePosterRgb(str) {
+    const m = String(str || '').match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+}
+
+function getEffectivePosterBg(el, stopEl) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+        const bg = parsePosterRgb(window.getComputedStyle(cur).backgroundColor);
+        if (bg && bg.a > 0.15) return bg;
+        if (cur === stopEl) break;
+        cur = cur.parentElement;
+    }
+    return { r: 255, g: 255, b: 255, a: 1 };
+}
+
 function normalizeShareCloneForLightPoster(rootEl) {
     if (!rootEl) return;
+
+    rootEl.style.setProperty('background', '#ffffff', 'important');
+    rootEl.style.setProperty('background-color', '#ffffff', 'important');
+    rootEl.style.setProperty('color', '#0f172a', 'important');
+
+    rootEl.querySelectorAll('.hero-card, .card-detail, .quick-summary-box, .fin-pill-btn:not(.active)').forEach(el => {
+        el.style.setProperty('background', '#ffffff', 'important');
+        el.style.setProperty('background-color', '#ffffff', 'important');
+        el.style.setProperty('color', '#0f172a', 'important');
+        el.style.setProperty('border-color', '#e2e8f0', 'important');
+    });
+    rootEl.querySelectorAll('.fin-mode-switch, .fin-selected-readout, .allotment-summary-bar').forEach(el => {
+        el.style.setProperty('background', '#f8fafc', 'important');
+        el.style.setProperty('background-color', '#f8fafc', 'important');
+        el.style.setProperty('color', '#334155', 'important');
+        el.style.setProperty('border-color', '#e2e8f0', 'important');
+    });
+    rootEl.querySelectorAll('table.structured-table th').forEach(th => {
+        th.style.setProperty('background', '#f1f5f9', 'important');
+        th.style.setProperty('background-color', '#f1f5f9', 'important');
+        th.style.setProperty('color', '#1e293b', 'important');
+        th.style.setProperty('border-color', '#cbd5e1', 'important');
+    });
+    rootEl.querySelectorAll('table.structured-table td').forEach(td => {
+        td.style.setProperty('border-color', '#e2e8f0', 'important');
+    });
+    rootEl.querySelectorAll('table.table-data tr').forEach(tr => {
+        tr.style.setProperty('border-bottom-color', '#f1f5f9', 'important');
+    });
+    rootEl.querySelectorAll('.sub-section-title').forEach(el => {
+        el.style.setProperty('color', '#0369a1', 'important');
+    });
+    rootEl.querySelectorAll('.tag-badge').forEach(el => {
+        el.style.setProperty('background', '#dcfce7', 'important');
+        el.style.setProperty('color', '#166534', 'important');
+        el.style.setProperty('border-color', '#86efac', 'important');
+    });
+
     rootEl.querySelectorAll('svg').forEach(svg => {
         svg.querySelectorAll('text').forEach(txt => {
             const f = (txt.getAttribute('fill') || '').toLowerCase();
@@ -2117,6 +2172,20 @@ function normalizeShareCloneForLightPoster(rootEl) {
             const f = (r.getAttribute('fill') || '').toLowerCase();
             if (f.includes('99, 102, 241')) r.setAttribute('fill', '#f4f7fb');
         });
+    });
+
+    // Final guarantee sweep: if ANY element inside poster still has pale text on a white/light background, force dark ink inline!
+    rootEl.querySelectorAll('*').forEach(el => {
+        if (el.closest('svg')) return;
+        const cs = window.getComputedStyle(el);
+        const tc = parsePosterRgb(cs.color);
+        if (!tc || tc.r < 175 || tc.g < 175 || tc.b < 175) return;
+        const effBg = getEffectivePosterBg(el, rootEl);
+        if (effBg.r > 185 && effBg.g > 185 && effBg.b > 185) {
+            const tag = el.tagName;
+            const isBold = tag === 'STRONG' || tag === 'TH' || /^H[1-4]$/.test(tag) || Number(cs.fontWeight) >= 700;
+            el.style.setProperty('color', isBold ? '#0f172a' : '#334155', 'important');
+        }
     });
 }
 
@@ -2259,8 +2328,6 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         }
     });
 
-    normalizeShareCloneForLightPoster(bodyClone);
-
     // Preserve pre-cached company logo in hero card
     const clonedLogoWrap = bodyClone.querySelector('#d_logo_wrap');
     if (clonedLogoWrap) {
@@ -2306,6 +2373,7 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     posterCard.appendChild(exportFooter);
     posterHost.appendChild(posterCard);
     document.body.appendChild(posterHost);
+    normalizeShareCloneForLightPoster(bodyClone);
 
     try {
         // Convert all images (LiveIPO & Company logos) to Base64 inside cloned poster and wait for bitmap decode

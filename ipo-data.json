@@ -11324,5 +11324,15 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "SCD859": {
+    "id": "SCD859",
+    "name": "Supreet Chemicals IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-20T04:13:26.036Z"
   }
 }

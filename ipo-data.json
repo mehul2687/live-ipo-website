@@ -11449,37 +11449,37 @@
       },
       {
         "app": "Big HNI",
-        "lot": 67
+        "lot": 68
       }
     ],
     "fin": {
       "fy24": {
         "yr": "FY-2024",
-        "ast": "76.23",
-        "rev": "40.09",
+        "ast": "-",
+        "rev": "-",
         "exp": "-",
-        "prf": "-6.26"
+        "prf": "-"
       },
       "fy25": {
         "yr": "FY-2025",
-        "ast": "351.60",
-        "rev": "119.01",
+        "ast": "-",
+        "rev": "-",
         "exp": "-",
-        "prf": "30.86"
+        "prf": "-"
       },
       "fy26": {
         "yr": "FY-2026",
-        "ast": "619.56",
-        "rev": "264.95",
+        "ast": "-",
+        "rev": "-",
         "exp": "-",
-        "prf": "87.90"
+        "prf": "-"
       },
       "jun26": {
-        "yr": "30 Sep 2026",
-        "ast": "1,000.89",
-        "rev": "231.26",
+        "yr": "30 Jun 2026",
+        "ast": "-",
+        "rev": "-",
         "exp": "-",
-        "prf": "101.61"
+        "prf": "-"
       }
     },
     "manualBasicInfo": true,
@@ -11491,7 +11491,7 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-20T04:17:00.394Z"
+    "lastUpdated": "2026-12-20T04:18:02.069Z"
   },
   "SDE213": {
     "id": "SDE213",

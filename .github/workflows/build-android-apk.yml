@@ -48,7 +48,7 @@ jobs:
           PUPPETEER_SKIP_DOWNLOAD: 'true'
           PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
         run: |
-          npm ci --no-audit --no-fund
+          npm install --omit=dev --no-audit --no-fund
           npm run cap:sync
 
       - name: Set up JDK 21

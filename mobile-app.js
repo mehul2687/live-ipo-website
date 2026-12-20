@@ -14,7 +14,7 @@
     };
 
     const state = {
-        activeTab: 'all',
+        activeTab: 'live',
         showMainboard: true,
         showSme: true,
         search: '',
@@ -141,25 +141,71 @@
         } catch (_) {}
     }
 
+    function handleAppDeepLinkUrl(rawUrl) {
+        try {
+            const urlStr = String(rawUrl || '').trim();
+            if (!urlStr || !urlStr.includes('in.liveipo.app://auth')) return;
+            const hashPart = urlStr.split('#')[1] || '';
+            const queryPart = urlStr.split('#')[0].split('?')[1] || '';
+            const params = new URLSearchParams(hashPart || queryPart);
+            const jwt = params.get('jwt') || params.get('credential') || '';
+            if (!jwt) return;
+
+            const completeSignIn = () => {
+                if (typeof window.handleGoogleSignIn === 'function') {
+                    window.handleGoogleSignIn({ credential: jwt });
+                    if (typeof window.closeAuthModal === 'function') window.closeAuthModal();
+                    showMobileToast('✓ Signed in with Google!');
+                    try {
+                        const Plugins = (window.Capacitor && window.Capacitor.Plugins) || {};
+                        if (Plugins.Browser && typeof Plugins.Browser.close === 'function') {
+                            Plugins.Browser.close().catch(() => {});
+                        }
+                    } catch (_) {}
+                    return true;
+                }
+                return false;
+            };
+
+            if (!completeSignIn()) {
+                let tries = 0;
+                const iv = setInterval(() => {
+                    tries++;
+                    if (completeSignIn() || tries > 20) clearInterval(iv);
+                }, 150);
+            }
+        } catch (_) {}
+    }
+
     function initCapacitorNativeHooks() {
         try {
             const Plugins = (window.Capacitor && window.Capacitor.Plugins) || {};
             if (Plugins.SplashScreen && typeof Plugins.SplashScreen.hide === 'function') {
                 Plugins.SplashScreen.hide().catch(() => {});
             }
-            if (Plugins.App && typeof Plugins.App.addListener === 'function') {
-                Plugins.App.addListener('backButton', ({ canGoBack }) => {
-                    if (closeAnyOverlay()) return;
-                    if (!isHomeIndexPage() && canGoBack) {
-                        window.history.back();
-                        return;
-                    }
-                    if (!isHomeIndexPage()) {
-                        window.location.href = buildPageHref('index.html');
-                        return;
-                    }
-                    Plugins.App.exitApp();
-                });
+            if (Plugins.App) {
+                if (typeof Plugins.App.addListener === 'function') {
+                    Plugins.App.addListener('appUrlOpen', (event) => {
+                        if (event && event.url) handleAppDeepLinkUrl(event.url);
+                    });
+                    Plugins.App.addListener('backButton', ({ canGoBack }) => {
+                        if (closeAnyOverlay()) return;
+                        if (!isHomeIndexPage() && canGoBack) {
+                            window.history.back();
+                            return;
+                        }
+                        if (!isHomeIndexPage()) {
+                            window.location.href = buildPageHref('index.html');
+                            return;
+                        }
+                        Plugins.App.exitApp();
+                    });
+                }
+                if (typeof Plugins.App.getLaunchUrl === 'function') {
+                    Plugins.App.getLaunchUrl().then((launch) => {
+                        if (launch && launch.url) handleAppDeepLinkUrl(launch.url);
+                    }).catch(() => {});
+                }
             }
         } catch (_) {}
     }
@@ -167,6 +213,7 @@
     function closeAnyOverlay() {
         const drawer = document.getElementById('liveIpoMobileDrawer');
         const sheet = document.getElementById('liveIpoMarketSheet');
+        const wSheet = document.getElementById('liveIpoWatchlistSheet');
         const authModal = document.getElementById('liveIpoAuthModal');
         if (drawer && drawer.classList.contains('open')) {
             toggleMobileDrawer(false);
@@ -174,6 +221,10 @@
         }
         if (sheet && sheet.classList.contains('open')) {
             toggleMarketSheet(false);
+            return true;
+        }
+        if (wSheet && wSheet.classList.contains('open')) {
+            toggleWatchlistSheet(false);
             return true;
         }
         if (authModal && authModal.classList.contains('open') && typeof window.closeAuthModal === 'function') {
@@ -190,7 +241,10 @@
         const next = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
         drawer.classList.toggle('open', next);
         backdrop.classList.toggle('open', next);
-        if (next) toggleMarketSheet(false);
+        if (next) {
+            toggleMarketSheet(false);
+            toggleWatchlistSheet(false);
+        }
     }
 
     function toggleMarketSheet(forceOpen) {
@@ -200,7 +254,54 @@
         const next = typeof forceOpen === 'boolean' ? forceOpen : !sheet.classList.contains('open');
         sheet.classList.toggle('open', next);
         backdrop.classList.toggle('open', next);
-        if (next) toggleMobileDrawer(false);
+        if (next) {
+            toggleMobileDrawer(false);
+            toggleWatchlistSheet(false);
+        }
+    }
+
+    function renderWatchlistSheetContent() {
+        const body = document.getElementById('mWatchlistSheetBody');
+        if (!body) return;
+        const ids = getWatchlistIds();
+        if (ids.length === 0) {
+            body.innerHTML = `<div style="text-align:center;padding:24px 12px;color:#94a3b8;font-size:12.5px;">🔖 No bookmarked IPOs yet.<br/>Tap the bookmark icon on any IPO card to save it here.</div>`;
+            return;
+        }
+        const master = state.masterMap || window.__LIVEIPO_MASTER_IPOS__ || {};
+        body.innerHTML = ids.map(id => {
+            const ipo = master[id];
+            const title = ipo ? String(ipo.name || id).replace(/\s+Details$/i, '').trim() : id;
+            const dates = ipo ? formatShortRange(ipo.openDate, ipo.closeDate) : 'Saved IPO';
+            const href = buildPageHref(`ipo-detail.html?id=${encodeURIComponent(id)}`);
+            return `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(148,163,184,0.1);border:1px solid rgba(148,163,184,0.18);">
+                    <a href="${href}" style="min-width:0;flex:1;text-decoration:none;color:inherit;">
+                        <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeMobileHtml(title)}</div>
+                        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">${escapeMobileHtml(dates)}</div>
+                    </a>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                        <a href="${href}" class="m-btn-view" style="text-decoration:none;">View</a>
+                        <button type="button" onclick="window.LiveIpoToggleWatchlist('${escapeMobileHtml(id)}', event); window.LiveIpoRenderWatchlistSheet && window.LiveIpoRenderWatchlistSheet();" style="background:rgba(239,68,68,0.14);color:#ef4444;border:none;border-radius:8px;padding:6px 9px;font-size:11.5px;font-weight:700;cursor:pointer;">✕</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    window.LiveIpoRenderWatchlistSheet = renderWatchlistSheetContent;
+
+    function toggleWatchlistSheet(forceOpen) {
+        const sheet = document.getElementById('liveIpoWatchlistSheet');
+        const backdrop = document.getElementById('liveIpoWatchlistBackdrop');
+        if (!sheet || !backdrop) return;
+        const next = typeof forceOpen === 'boolean' ? forceOpen : !sheet.classList.contains('open');
+        if (next) renderWatchlistSheetContent();
+        sheet.classList.toggle('open', next);
+        backdrop.classList.toggle('open', next);
+        if (next) {
+            toggleMobileDrawer(false);
+            toggleMarketSheet(false);
+        }
     }
 
     function injectMobileShellDom() {
@@ -284,6 +385,23 @@
         `;
         document.body.appendChild(sheetBackdrop);
         document.body.appendChild(sheet);
+
+        // 3b. Watchlist Saved Bottom Sheet
+        const wBackdrop = document.createElement('div');
+        wBackdrop.id = 'liveIpoWatchlistBackdrop';
+        wBackdrop.className = 'mobile-sheet-backdrop';
+        const wSheet = document.createElement('div');
+        wSheet.id = 'liveIpoWatchlistSheet';
+        wSheet.className = 'mobile-market-sheet';
+        wSheet.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="font-size:15px;">🔖 Saved IPO Watchlist</strong>
+                <button type="button" id="mWatchlistSheetCloseBtn" style="background:rgba(148,163,184,0.2);border:none;color:inherit;width:28px;height:28px;border-radius:8px;cursor:pointer;font-weight:700;">✕</button>
+            </div>
+            <div id="mWatchlistSheetBody" style="display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow-y:auto;"></div>
+        `;
+        document.body.appendChild(wBackdrop);
+        document.body.appendChild(wSheet);
 
         // 4. Mobile Home Feed Container (on index.html only)
         if (isHomeIndexPage() && !document.getElementById('mobileHomeFeed')) {
@@ -370,6 +488,8 @@
         document.getElementById('mBottomMarketBtn')?.addEventListener('click', () => toggleMarketSheet());
         document.getElementById('mSheetCloseBtn')?.addEventListener('click', () => toggleMarketSheet(false));
         sheetBackdrop.addEventListener('click', () => toggleMarketSheet(false));
+        document.getElementById('mWatchlistSheetCloseBtn')?.addEventListener('click', () => toggleWatchlistSheet(false));
+        wBackdrop.addEventListener('click', () => toggleWatchlistSheet(false));
 
         document.getElementById('mSearchFocusBtn')?.addEventListener('click', () => {
             if (!isHomeIndexPage()) {
@@ -384,18 +504,14 @@
         });
 
         document.getElementById('mBottomWatchlistBtn')?.addEventListener('click', () => {
-            if (!isHomeIndexPage()) {
-                window.location.href = buildPageHref('index.html?tab=watchlist');
-                return;
-            }
-            state.activeTab = 'watchlist';
-            if (state.masterMap) renderMobileHomeFeed(state.masterMap);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            toggleWatchlistSheet(true);
         });
 
         if (isHomeIndexPage()) {
             const urlTab = (new URLSearchParams(window.location.search).get('tab') || '').toLowerCase();
-            if (['all', 'live', 'upcoming', 'allotment', 'watchlist'].includes(urlTab)) {
+            if (urlTab === 'watchlist') {
+                setTimeout(() => toggleWatchlistSheet(true), 120);
+            } else if (['live', 'upcoming', 'allotment', 'closed'].includes(urlTab)) {
                 state.activeTab = urlTab;
             }
             document.getElementById('mSearchInput')?.addEventListener('input', (e) => {
@@ -434,26 +550,35 @@
 
     async function loadMobileMarketStrip() {
         if (state.indicesLoaded) return;
-        state.indicesLoaded = true;
-        try {
-            const res = await fetch(`indices-data.json?t=${Date.now()}`, { cache: 'no-store' });
-            if (!res.ok) return;
-            const data = await res.json();
-            const list = Array.isArray(data) ? data : (data.indices || []);
-            const nifty = list.find(i => /nifty\s*50/i.test(i.name || '')) || list[0];
-            const sensex = list.find(i => /sensex/i.test(i.name || '')) || list[1];
-            const setIdx = (valId, chgId, item) => {
-                const vEl = document.getElementById(valId);
-                const cEl = document.getElementById(chgId);
-                if (!item || !vEl || !cEl) return;
-                vEl.textContent = Number(item.ltp || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                const pct = Number(item.percentChange || 0);
-                cEl.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
-                cEl.className = `m-idx-chg ${pct >= 0 ? 'up' : 'down'}`;
-            };
-            setIdx('mNiftyVal', 'mNiftyChg', nifty);
-            setIdx('mSensexVal', 'mSensexChg', sensex);
-        } catch (_) {}
+        const urls = [
+            `indices-data.json?t=${Date.now()}`,
+            `https://mehul2687.github.io/live-ipo-website/indices-data.json?t=${Date.now()}`,
+            `https://raw.githubusercontent.com/mehul2687/live-ipo-website/main/indices-data.json`
+        ];
+        for (const u of urls) {
+            try {
+                const res = await fetch(u, { cache: 'no-store' });
+                if (!res || !res.ok) continue;
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : (data.indices || []);
+                if (!Array.isArray(list) || list.length === 0) continue;
+                const nifty = list.find(i => /nifty\s*50/i.test(i.name || '')) || list[0];
+                const sensex = list.find(i => /sensex/i.test(i.name || '')) || list[1];
+                const setIdx = (valId, chgId, item) => {
+                    const vEl = document.getElementById(valId);
+                    const cEl = document.getElementById(chgId);
+                    if (!item || !vEl || !cEl) return;
+                    vEl.textContent = Number(item.ltp || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    const pct = Number(item.percentChange || 0);
+                    cEl.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+                    cEl.className = `m-idx-chg ${pct >= 0 ? 'up' : 'down'}`;
+                };
+                setIdx('mNiftyVal', 'mNiftyChg', nifty);
+                setIdx('mSensexVal', 'mSensexChg', sensex);
+                state.indicesLoaded = true;
+                return;
+            } catch (_) {}
+        }
     }
 
     function resolveCleanIpoLogoUrl(url) {
@@ -523,9 +648,8 @@
         const l = parseD(ipo.listingDate);
         if (o && today < o) return 'upcoming';
         if (o && c && today >= o && today <= c) return 'live';
-        if (l && today >= l) return 'listed';
-        if (ipo.isAllotmentOut === true) return 'allotment';
-        return 'waiting';
+        if (l && today >= l) return 'closed';
+        return 'allotment';
     }
 
     async function shareMobileIpo(ipoId, name, unlistedText, evt) {
@@ -575,26 +699,25 @@
         });
 
         const counts = {
-            all: baseFiltered.length,
             live: 0,
             upcoming: 0,
             allotment: 0,
-            watchlist: 0
+            closed: 0
         };
         baseFiltered.forEach(ipo => {
             const b = classifyIpoBucket(ipo);
-            if (b === 'live') counts.live++;
-            else if (b === 'upcoming') counts.upcoming++;
-            else if (b === 'allotment') counts.allotment++;
-            if (watchlist.has(String(ipo.id))) counts.watchlist++;
+            if (Object.prototype.hasOwnProperty.call(counts, b)) counts[b]++;
         });
 
+        if (!['live', 'upcoming', 'allotment', 'closed'].includes(state.activeTab)) {
+            state.activeTab = 'live';
+        }
+
         const tabs = [
-            { id: 'all', label: 'All', count: counts.all },
             { id: 'live', label: 'Live', count: counts.live },
             { id: 'upcoming', label: 'Upcoming', count: counts.upcoming },
             { id: 'allotment', label: 'Allotment', count: counts.allotment },
-            { id: 'watchlist', label: 'Saved', count: counts.watchlist }
+            { id: 'closed', label: 'Closed', count: counts.closed }
         ];
 
         tabsBar.innerHTML = tabs.map(t => `
@@ -606,19 +729,20 @@
 
         tabsBar.querySelectorAll('.m-tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                state.activeTab = btn.getAttribute('data-mtab') || 'all';
+                state.activeTab = btn.getAttribute('data-mtab') || 'live';
                 renderMobileHomeFeed(state.masterMap);
             });
         });
 
-        let finalItems = baseFiltered.filter(ipo => {
-            if (state.activeTab === 'all') return true;
-            if (state.activeTab === 'watchlist') return watchlist.has(String(ipo.id));
-            return classifyIpoBucket(ipo) === state.activeTab;
-        });
+        let finalItems = baseFiltered.filter(ipo => classifyIpoBucket(ipo) === state.activeTab);
 
         const sortMode = SORT_MODES[state.sortIdx];
         finalItems.sort((a, b) => {
+            if (sortMode === 'latest' && state.activeTab === 'allotment') {
+                const aOut = a.isAllotmentOut === true ? 1 : 0;
+                const bOut = b.isAllotmentOut === true ? 1 : 0;
+                if (aOut !== bOut) return bOut - aOut;
+            }
             if (sortMode === 'sub') return computeSubscriptionVal(b) - computeSubscriptionVal(a);
             if (sortMode === 'profit') {
                 const pa = (Number(String(a.gmp || '').replace(/[^\d.-]/g, '')) || -99999) * (Number(a.lotRaw) || 1);
@@ -634,7 +758,8 @@
         if (renderSlice.length === 0) {
             cardsList.innerHTML = `
                 <div style="text-align:center;padding:34px 16px;color:#94a3b8;font-size:13px;">
-                    ${state.activeTab === 'watchlist' ? '🔖 No bookmarked IPOs yet. Tap 🔖 on any IPO card to save it here!' : 'No IPOs match your selected filter.'}
+                    No ${escapeMobileHtml(state.activeTab)} IPOs right now matching your filter.
+                    ${state.activeTab === 'live' ? '<div style="margin-top:10px;"><button type="button" onclick="document.querySelector(\'[data-mtab=upcoming]\')?.click()" style="background:#6c63ff;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">View Upcoming IPOs</button></div>' : ''}
                 </div>
             `;
             return;
@@ -646,14 +771,14 @@
             const isSme = String(ipo.type || '').toLowerCase().includes('sme');
             const exchText = isSme ? (ipo.listingAt || 'NSE SME') : (ipo.listingAt ? ipo.listingAt.replace(/,\s*/g, ' • ') : 'Mainboard');
             const bucket = classifyIpoBucket(ipo);
-            const statusMap = {
-                live: { cls: 'live', label: 'Live' },
-                upcoming: { cls: 'upcoming', label: 'Upcoming' },
-                allotment: { cls: 'allotment', label: 'Allotment Out' },
-                waiting: { cls: 'waiting', label: 'Waiting' },
-                listed: { cls: 'listed', label: 'Listed' }
-            };
-            const st = statusMap[bucket] || statusMap.listed;
+            let st = { cls: 'listed', label: 'Listed' };
+            if (bucket === 'live') st = { cls: 'live', label: 'Live' };
+            else if (bucket === 'upcoming') st = { cls: 'upcoming', label: 'Upcoming' };
+            else if (bucket === 'allotment') {
+                st = ipo.isAllotmentOut === true
+                    ? { cls: 'allotment', label: 'Allotment Out' }
+                    : { cls: 'waiting', label: 'Waiting' };
+            }
 
             const cutOff = Number(ipo.cutOff) || Number(String(ipo.priceBand || '').split(/to|-/i).pop()?.replace(/[^\d.]/g, '')) || 0;
             const lotRaw = Number(ipo.lotRaw) || Number(String(ipo.lotSize || '').replace(/[^\d]/g, '')) || 0;

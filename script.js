@@ -2,7 +2,8 @@
 // 0. CAPACITOR / MOBILE APP LIVE DATA BRIDGE
 // ==========================================
 (function initLiveIpoAppRuntimeBridge() {
-    const LIVE_HOST = "https://liveipo.in";
+    const PRIMARY_LIVE_HOST = "https://mehul2687.github.io/live-ipo-website";
+    const FALLBACK_LIVE_HOST = "https://raw.githubusercontent.com/mehul2687/live-ipo-website/main";
     const LIVE_JSON_FILES = new Set([
         "ipo-data.json",
         "indices-data.json",
@@ -25,12 +26,16 @@
     if (typeof window !== "undefined" && typeof window.fetch === "function" && !window.__LIVEIPO_FETCH_PATCHED__) {
         window.__LIVEIPO_FETCH_PATCHED__ = true;
         const origFetch = window.fetch.bind(window);
-        window.fetch = function (input, init) {
+        window.fetch = async function (input, init) {
             if (isAppDataRewriteActive() && typeof input === "string" && !/^https?:\/\//i.test(input)) {
                 const cleaned = input.replace(/^\.?\//, "");
                 const baseName = cleaned.split("?")[0];
                 if (LIVE_JSON_FILES.has(baseName)) {
-                    return origFetch(`${LIVE_HOST}/${cleaned}`, init);
+                    try {
+                        const res = await origFetch(`${PRIMARY_LIVE_HOST}/${cleaned}`, init);
+                        if (res && res.ok) return res;
+                    } catch (_) {}
+                    return origFetch(`${FALLBACK_LIVE_HOST}/${baseName}`, init);
                 }
             }
             return origFetch(input, init);
@@ -40,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.20.1";
+        injectScript.src = "mobile-app.js?v=2026.12.20.5";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -3180,7 +3185,46 @@ async function handleEmailPasswordSubmit(e) {
     }
 }
 
+function isAppGoogleBridgeNeeded() {
+    if (typeof window === 'undefined') return false;
+    if (window.__LIVEIPO_APP_MODE__ === true) return true;
+    if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+        return true;
+    }
+    if (window.location.protocol === 'capacitor:' || window.location.protocol === 'ionic:') return true;
+    return /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || '');
+}
+
+window.openAppGoogleAuthBridge = function () {
+    const bridgeUrl = 'https://mehul2687.github.io/live-ipo-website/app-auth.html';
+    window.open(bridgeUrl, '_blank', 'noopener');
+};
+
+function renderAppGoogleBridgeButtons() {
+    const targets = [
+        { id: 'googleSignInBtn', compact: true },
+        { id: 'modalGoogleSignInBtn', compact: false },
+        { id: 'dematGoogleSignInBtn', compact: false }
+    ];
+    targets.forEach(({ id, compact }) => {
+        const el = document.getElementById(id);
+        if (!el || el.querySelector('.btn-google-app-bridge')) return;
+        el.innerHTML = `
+            <button type="button" class="btn-google-app-bridge" onclick="window.openAppGoogleAuthBridge()" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;width:${compact ? 'auto' : '300px'};max-width:100%;height:${compact ? '36px' : '42px'};padding:0 16px;background:#ffffff;color:#0f172a;border:1px solid #dadce0;border-radius:${compact ? '999px' : '6px'};font-size:${compact ? '12.5px' : '14px'};font-weight:600;cursor:pointer;font-family:inherit;">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.4 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-1.7H12z"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+        `;
+    });
+}
+
 function renderGoogleSignInButtons() {
+    if (isAppGoogleBridgeNeeded()) {
+        renderAppGoogleBridgeButtons();
+        return;
+    }
     if (!(window.google && google.accounts && google.accounts.id)) return;
 
     const targets = [
@@ -3243,6 +3287,11 @@ function renderUserAuthState() {
 function initGoogleSignIn() {
     ensureAuthModalDom();
     renderUserAuthState();
+
+    if (isAppGoogleBridgeNeeded()) {
+        renderAppGoogleBridgeButtons();
+        return;
+    }
 
     let attempts = 0;
     const checkGis = setInterval(() => {

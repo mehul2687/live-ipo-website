@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live IPO — Mobile App Preview (PC Simulator)</title>
+    <link rel="icon" href="liveipo-logo.jpg" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top center, #181e36 0%, #0b0e17 65%);
+            color: #f1f5f9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px 16px 18px;
+            gap: 12px;
+        }
+        .sim-topbar {
+            width: 100%;
+            max-width: 1180px;
+            background: rgba(21, 25, 42, 0.9);
+            border: 1px solid #262c44;
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+        .sim-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sim-brand img {
+            height: 30px;
+            border-radius: 7px;
+            background: #146b3a;
+        }
+        .sim-brand-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .sim-brand-sub {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .sim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .sim-pill-group {
+            display: inline-flex;
+            background: #0f1322;
+            border: 1px solid #272e48;
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+        .sim-pill {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .sim-pill:hover { color: #e2e8f0; }
+        .sim-pill.active {
+            background: #6c63ff;
+            color: #fff;
+        }
+        .sim-btn {
+            background: #1e253b;
+            border: 1px solid #303959;
+            color: #e2e8f0;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 9px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .sim-btn:hover { background: #293250; }
+        .sim-btn.primary {
+            background: #10b981;
+            border-color: #10b981;
+            color: #052e20;
+        }
+        .sim-screens-bar {
+            width: 100%;
+            max-width: 1180px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .sim-screen-btn {
+            background: #14192b;
+            border: 1px solid #272d45;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .sim-screen-btn:hover { border-color: #6c63ff; color: #fff; }
+        .sim-screen-btn.active {
+            background: rgba(108, 99, 255, 0.22);
+            border-color: #6c63ff;
+            color: #c7d2fe;
+        }
+        .phone-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .phone-bezel {
+            position: relative;
+            width: 390px;
+            height: min(790px, calc(100vh - 175px));
+            min-height: 540px;
+            background: #05070e;
+            border: 8px solid #242a40;
+            border-radius: 42px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: width 0.2s ease;
+        }
+        .phone-notch-bar {
+            height: 26px;
+            background: #0d101b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #1b2135;
+            flex-shrink: 0;
+        }
+        .phone-camera-pill {
+            width: 78px;
+            height: 12px;
+            border-radius: 999px;
+            background: #1b2033;
+            border: 1px solid #2b324e;
+        }
+        .phone-frame {
+            width: 100%;
+            flex: 1;
+            border: none;
+            background: #0b0e17;
+        }
+        .sim-hint {
+            font-size: 11.5px;
+            color: #94a3b8;
+            text-align: center;
+        }
+        .sim-hint code {
+            background: rgba(148, 163, 184, 0.14);
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+    <header class="sim-topbar">
+        <div class="sim-brand">
+            <img src="liveipo-logo.jpg" alt="Live IPO" />
+            <div>
+                <div class="sim-brand-title">Live IPO — Mobile App Simulator</div>
+                <div class="sim-brand-sub">Preview Android App UI &amp; Live Data directly in your PC Browser</div>
+            </div>
+        </div>
+        <div class="sim-controls">
+            <div class="sim-pill-group" id="widthSwitcher">
+                <button type="button" class="sim-pill" data-width="360">360px</button>
+                <button type="button" class="sim-pill active" data-width="390">390px</button>
+                <button type="button" class="sim-pill" data-width="412">412px</button>
+                <button type="button" class="sim-pill" data-width="430">430px</button>
+            </div>
+            <button type="button" class="sim-btn" id="simReloadBtn">↻ Refresh App</button>
+            <a href="index.html?app=1" target="_blank" rel="noopener" class="sim-btn primary" id="simOpenTabBtn">↗ Open Mobile Fullscreen</a>
+            <a href="index.html" class="sim-btn">← Desktop Portal</a>
+        </div>
+    </header>
+
+    <div class="sim-screens-bar" id="screensBar">
+        <button type="button" class="sim-screen-btn active" data-src="index.html?app=1">🏠 IPOs (Home)</button>
+        <button type="button" class="sim-screen-btn" data-src="allotment-checker.html?app=1">🔍 Allotment</button>
+        <button type="button" class="sim-screen-btn" data-src="ipo-bid.html?app=1">📋 IPO Bid</button>
+        <button type="button" class="sim-screen-btn" data-src="ipo-form-print.html?app=1">🧾 Form Print</button>
+        <button type="button" class="sim-screen-btn" data-src="ipo-calendar.html?app=1">📅 Calendar</button>
+        <button type="button" class="sim-screen-btn" data-src="indices.html?app=1">📈 Indices</button>
+        <button type="button" class="sim-screen-btn" data-src="fii-dii-activity.html?app=1">💰 FII / DII</button>
+        <button type="button" class="sim-screen-btn" data-src="profile.html?app=1">👤 Account</button>
+    </div>
+
+    <main class="phone-stage">
+        <div class="phone-bezel" id="phoneBezel">
+            <div class="phone-notch-bar"><div class="phone-camera-pill"></div></div>
+            <iframe class="phone-frame" id="phoneFrame" src="index.html?app=1" title="Live IPO Mobile App Preview"></iframe>
+        </div>
+        <div class="sim-hint">
+            Active Screen: <code id="simCurrentUrl">index.html?app=1</code> • Updates go live automatically right after GitHub Sync (no APK reinstall needed to preview UI!)
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const frame = document.getElementById('phoneFrame');
+            const bezel = document.getElementById('phoneBezel');
+            const urlCode = document.getElementById('simCurrentUrl');
+            const openTab = document.getElementById('simOpenTabBtn');
+            let currentSrc = 'index.html?app=1';
+
+            function loadScreen(src) {
+                currentSrc = src;
+                const sep = src.includes('?') ? '&' : '?';
+                frame.src = src + sep + '_cb=' + Date.now();
+                urlCode.textContent = src;
+                openTab.href = src;
+            }
+
+            document.getElementById('widthSwitcher').addEventListener('click', (e) => {
+                const btn = e.target.closest('.sim-pill[data-width]');
+                if (!btn) return;
+                document.querySelectorAll('#widthSwitcher .sim-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                bezel.style.width = btn.getAttribute('data-width') + 'px';
+            });
+
+            document.getElementById('screensBar').addEventListener('click', (e) => {
+                const btn = e.target.closest('.sim-screen-btn[data-src]');
+                if (!btn) return;
+                document.querySelectorAll('#screensBar .sim-screen-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                loadScreen(btn.getAttribute('data-src'));
+            });
+
+            document.getElementById('simReloadBtn').addEventListener('click', () => loadScreen(currentSrc));
+        })();
+    </script>
+</body>
+</html>

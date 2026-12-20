@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live IPO - Secure Google Sign-In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+        body {
+            min-height: 100vh;
+            background: #10121b;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 390px;
+            background: #1c1e2b;
+            border: 1px solid #2a2e42;
+            border-radius: 18px;
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .logo {
+            height: 36px;
+            border-radius: 8px;
+            background: #146b3a;
+            margin-bottom: 14px;
+        }
+        h1 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+        p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 18px; }
+        .g-wrap {
+            display: flex;
+            justify-content: center;
+            min-height: 44px;
+            margin-bottom: 14px;
+        }
+        .btn-return {
+            display: none;
+            width: 100%;
+            padding: 12px 16px;
+            background: #16a34a;
+            color: #fff;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        .status { font-size: 12.5px; color: #60a5fa; font-weight: 600; margin-top: 8px; }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <img src="liveipo-logo.jpg" alt="Live IPO" class="logo">
+        <h1>Sign in to Live IPO App</h1>
+        <p>Authenticate safely with your Google Account to sync your Demat / PAN accounts with the Android app.</p>
+        <div class="g-wrap" id="appGoogleBtn"></div>
+        <div class="status" id="authStatus">Loading Google Sign-In...</div>
+        <a id="returnAppBtn" href="#" class="btn-return">↩️ Return to Live IPO App</a>
+    </div>
+
+    <script>
+        const GOOGLE_CLIENT_ID = "207372613533-2lvj2glt01tn79f5tnd38kcc6d74h2ch.apps.googleusercontent.com";
+
+        function onAppGoogleAuth(response) {
+            if (!response || !response.credential) return;
+            const statusEl = document.getElementById('authStatus');
+            const retBtn = document.getElementById('returnAppBtn');
+            const deepLink = `in.liveipo.app://auth#jwt=${encodeURIComponent(response.credential)}`;
+
+            if (statusEl) {
+                statusEl.style.color = '#34d399';
+                statusEl.textContent = '✓ Signed in! Returning to Live IPO App...';
+            }
+            if (retBtn) {
+                retBtn.href = deepLink;
+                retBtn.style.display = 'inline-block';
+            }
+            window.location.href = deepLink;
+        }
+
+        function initAppAuthPage() {
+            let tries = 0;
+            const timer = setInterval(() => {
+                tries++;
+                if (window.google && google.accounts && google.accounts.id) {
+                    clearInterval(timer);
+                    google.accounts.id.initialize({
+                        client_id: GOOGLE_CLIENT_ID,
+                        callback: onAppGoogleAuth,
+                        auto_select: false
+                    });
+                    google.accounts.id.renderButton(document.getElementById('appGoogleBtn'), {
+                        type: 'standard',
+                        theme: 'outline',
+                        size: 'large',
+                        text: 'continue_with',
+                        shape: 'pill',
+                        width: 300
+                    });
+                    const st = document.getElementById('authStatus');
+                    if (st) st.textContent = 'Tap Continue with Google above';
+                } else if (tries > 40) {
+                    clearInterval(timer);
+                    const st = document.getElementById('authStatus');
+                    if (st) st.textContent = 'Could not load Google Sign-In. Check internet connection.';
+                }
+            }, 150);
+        }
+
+        document.addEventListener('DOMContentLoaded', initAppAuthPage);
+    </script>
+</body>
+
+</html>

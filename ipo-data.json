@@ -11835,9 +11835,65 @@
   "ESI919": {
     "id": "ESI919",
     "name": "Ecofuel Systems India IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/ecofuel-systems-india-ipo/2060/",
+    "logo": "https://ecofuel.in/wp-content/uploads/2026/07/Frame-3-1.png",
     "type": "SME",
-    "lastUpdated": "2026-12-20T16:01:04.008Z",
+    "about": " Eco Fuel Systems (India) Ltd., established in 2003, is one of India's leading companies in alternative fuel technologies, with over two decades of experience in delivering clean, economical and sustainable mobility solutions.  In collaboration with Lovato Gas S.p.A., Italy, a globally recognized pioneer in CNG and LPG conversion technology, Eco Fuel Systems has developed strong expertise across 3-wheelers, passenger vehicles, commercial vehicles, HCVs, LCVs, fleet operations and marine applications. ",
+    "priceBand": "102 to 108",
+    "cutOff": 108,
+    "lotRaw": 1200,
+    "lotSize": "1200 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "60,02,400 shares (agg. up to ₹64.83 Cr)",
+    "freshIssue": "57,01,200 shares (agg. up to ₹61.57 Cr)",
+    "ofs": "Nil",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-21",
+    "closeDate": "2026-12-23",
+    "allotmentDate": "2026-12-24",
+    "listingDate": "2026-12-29",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/ecofuel-systems-india-ipo/2060/",
+    "isAllotmentOut": false,
+    "registrarUrl": "https://www.skylinerta.com/ipo.php",
+    "registrarId": "SKYLINE",
+    "regName": "Skyline Financial Services Private Limited",
+    "regWeb": "skylinerta.com",
+    "regMobile": "011-26812682",
+    "regEmail": "ipo@arihantcapital.com",
+    "valuation": {
+      "eps": "6.93",
+      "pe": "15.58",
+      "ronw": "8.28%",
+      "nav": "57.85",
+      "ebitdaMargin": "15.48%",
+      "patMargin": "10.13%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1.03%",
+        "shares": "58,800"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "34.98%",
+        "shares": "19,94,400"
+      },
+      {
+        "category": "Retail",
+        "percentage": "63.99%",
+        "shares": "36,48,000"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -11875,22 +11931,23 @@
         "app": 0
       }
     ],
-    "manualBasicInfo": false,
-    "manualLockAll": false,
-    "registrarUrl": "https://www.skylinerta.com/ipo.php",
-    "openDate": "2026-12-21",
-    "closeDate": "2026-12-23",
-    "allotmentDate": "2026-12-24",
-    "listingDate": "2026-12-29",
-    "priceBand": "102 to 108",
-    "cutOff": 108,
-    "lotRaw": 1200,
-    "lotSize": "1200 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "60,02,400 shares (agg. up to ₹64.83 Cr)",
-    "freshIssue": "57,01,200 shares (agg. up to ₹61.57 Cr)",
-    "ofs": "Nil",
-    "listingAt": "NSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -11935,35 +11992,15 @@
         "prf": "7.54"
       }
     },
-    "valuation": {
-      "ronw": "8.28%",
-      "patMargin": "10.13%",
-      "ebitdaMargin": "15.48%",
-      "nav": "57.85",
-      "eps": "6.93",
-      "pe": "15.58"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "1.03%",
-        "shares": "58,800"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "34.98%",
-        "shares": "19,94,400"
-      },
-      {
-        "category": "Retail",
-        "percentage": "63.99%",
-        "shares": "36,48,000"
-      }
-    ],
-    "registrarId": "SKYLINE",
-    "regName": "Skyline Financial Services Private Limited",
-    "regWeb": "skylinerta.com",
-    "regMobile": "011-26812682",
-    "regEmail": "ipo@arihantcapital.com"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-20T16:02:05.399Z"
   }
 }

@@ -11330,9 +11330,19 @@
     "name": "Supreet Chemicals IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-20T04:13:26.036Z",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": ""
+  },
+  "SDE213": {
+    "id": "SDE213",
+    "name": "Sagar Defence Engineering IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
+    "type": "Mainboard",
     "manualBasicInfo": false,
     "manualLockAll": false,
     "registrarUrl": "",
-    "lastUpdated": "2026-12-20T04:13:26.036Z"
+    "lastUpdated": "2026-12-20T04:13:46.107Z"
   }
 }

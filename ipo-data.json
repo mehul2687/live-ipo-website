@@ -11330,10 +11330,79 @@
     "name": "Supreet Chemicals IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
     "type": "Mainboard",
-    "lastUpdated": "2026-12-20T04:13:26.036Z",
+    "lastUpdated": "2026-12-20T04:13:48.463Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": ""
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-22",
+    "closeDate": "2026-12-24",
+    "allotmentDate": "2026-12-28",
+    "listingDate": "2026-12-30",
+    "priceBand": "134 to 142",
+    "cutOff": 142,
+    "lotRaw": 105,
+    "lotSize": "105 Shares",
+    "faceValue": "₹2 per share",
+    "totalSize": "2,81,69,014 shares (agg. up to ₹400.00 Cr)",
+    "freshIssue": "2,81,69,014 shares (agg. up to ₹400.00 Cr)",
+    "ofs": "Nil",
+    "listingAt": "BSE, NSE",
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "supreetchemicals.ipo@in.mpms.mufg.com"
   },
   "SDE213": {
     "id": "SDE213",
@@ -11342,7 +11411,129 @@
     "type": "Mainboard",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-20T04:13:46.107Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "lastUpdated": "2026-12-20T04:14:09.025Z",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-22",
+    "closeDate": "2026-12-24",
+    "allotmentDate": "2026-12-28",
+    "listingDate": "2026-12-30",
+    "priceBand": "93 to 98",
+    "cutOff": 98,
+    "lotRaw": 153,
+    "lotSize": "153 Shares",
+    "faceValue": "₹2 per share",
+    "totalSize": "34,79,08,162 shares (agg. up to ₹3,409.29 Cr)",
+    "freshIssue": "12,24,48,979 shares (agg. up to ₹1,199.79 Cr)",
+    "ofs": "22,54,59,183 shares of ₹2 (agg. up to ₹2,209.50 Cr)",
+    "listingAt": "BSE, NSE",
+    "empDiscount": "₹9.00",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 67
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "76.23",
+        "rev": "40.09",
+        "exp": "-",
+        "prf": "-6.26"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "351.60",
+        "rev": "119.01",
+        "exp": "-",
+        "prf": "30.86"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "619.56",
+        "rev": "264.95",
+        "exp": "-",
+        "prf": "87.90"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "1,000.89",
+        "rev": "231.26",
+        "exp": "-",
+        "prf": "101.61"
+      }
+    },
+    "valuation": {
+      "ronw": "19.47%",
+      "patMargin": "34.53%",
+      "ebitdaMargin": "47.50%",
+      "nav": "3.14",
+      "eps": "0.92",
+      "pe": "106.52"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "75%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "10%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "sagardefence.ipo@in.mpms.mufg.com"
   }
 }

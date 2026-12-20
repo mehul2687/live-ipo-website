@@ -10152,7 +10152,7 @@
     "allotmentDate": "2026-12-18",
     "listingDate": "2026-12-22",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/dasra-healthcare-ipo/2185/",
-    "isAllotmentOut": true,
+    "isAllotmentOut": false,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "registrarId": "BIGSHARE",
     "regName": "Bigshare Services Private Limited",
@@ -10214,7 +10214,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-20T01:46:38.636Z",
+    "lastUpdated": "2026-12-20T05:14:23.492Z",
     "about": "Incorporated on March 27, 2024, as Dasra Healthcare Limited, the Company is engaged in providing multi-speciality healthcare services through its hospital units operating under the name “Krishna Hospital” in Bhilwara and Shahpura, Rajasthan. The Company operates a 150-bed multi-speciality hospital in Bhilwara, offering a range of inpatient, outpatient, diagnostic, surgical, imaging and emergency healthcare services. Its medical specialties include general medicine, emergency medicine, orthopaedics, gynaecology and obstetrics, paediatrics, urology, cardiology, nephrology, neurology, oncology, gastro-intestinal surgery, plastic surgery and joint replacement, among others. The hospital is equipped with advanced medical infrastructure, including a Cath Lab with Live Stent Booster, CT scan, MRI-related diagnostic facilities, echocardiography, colour Doppler, endoscopy, lithotripsy and dialysis facilities, along with SICU, MICU, CCU, NICU and PICU units. It also has an in-house oxygen plant, power backup generators and a 170 KVA rooftop solar power plant.",
     "bseCode": "",
     "nseCode": "",
@@ -11330,7 +11330,6 @@
     "name": "Supreet Chemicals IPO",
     "logo": "https://www.supreetchemicals.com/uploads/images/1/logo-dark1.png",
     "type": "Mainboard",
-    "about": "Established in 1992, Supreet Chemicals Limited is an India-based specialty chemical intermediates manufacturer, specialising in complex chemical reactions and multi-step manufacturing processes. The company is headquartered in Vapi, Gujarat, and serves customers across domestic and international markets.  The company's product portfolio is broadly divided into three categories: Aromatic Amines and Sulphonamides, Amino Phenols, and Other Specialties. Its products are used in a wide range of industries, including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals, dyes and pigments.",
     "priceBand": "134 to 142",
     "cutOff": 142,
     "lotRaw": 105,
@@ -11341,19 +11340,10 @@
     "freshIssue": "2,81,69,014 shares (agg. up to ₹400.00 Cr)",
     "ofs": "Nil",
     "listingAt": "BSE, NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-22",
     "closeDate": "2026-12-24",
     "allotmentDate": "2026-12-28",
     "listingDate": "2026-12-30",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
     "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
@@ -11362,14 +11352,6 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "supreetchemicals.ipo@in.mpms.mufg.com",
-    "valuation": {
-      "eps": "-",
-      "pe": "-",
-      "ronw": "-",
-      "nav": "-",
-      "ebitdaMargin": "-",
-      "patMargin": "-"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -11421,6 +11403,25 @@
         "app": 0
       }
     ],
+    "lastUpdated": "2026-12-20T04:23:01.154Z",
+    "about": "Established in 1992, Supreet Chemicals Limited is an India-based specialty chemical intermediates manufacturer, specialising in complex chemical reactions and multi-step manufacturing processes. The company is headquartered in Vapi, Gujarat, and serves customers across domestic and international markets.  The company's product portfolio is broadly divided into three categories: Aromatic Amines and Sulphonamides, Amino Phenols, and Other Specialties. Its products are used in a wide range of industries, including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals, dyes and pigments.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "-",
+      "pe": "-",
+      "ronw": "-",
+      "nav": "-",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -11490,8 +11491,7 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "lastUpdated": "2026-12-20T04:23:01.154Z"
+    "manualLockAll": false
   },
   "SDE519": {
     "id": "SDE519",

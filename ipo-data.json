@@ -11837,7 +11837,6 @@
     "name": "Ecofuel Systems India IPO Details",
     "logo": "https://ecofuel.in/wp-content/uploads/2026/07/Frame-3-1.png",
     "type": "SME",
-    "about": " Eco Fuel Systems (India) Ltd., established in 2003, is one of India's leading companies in alternative fuel technologies, with over two decades of experience in delivering clean, economical and sustainable mobility solutions.  In collaboration with Lovato Gas S.p.A., Italy, a globally recognized pioneer in CNG and LPG conversion technology, Eco Fuel Systems has developed strong expertise across 3-wheelers, passenger vehicles, commercial vehicles, HCVs, LCVs, fleet operations and marine applications. ",
     "priceBand": "102 to 108",
     "cutOff": 108,
     "lotRaw": 1200,
@@ -11848,19 +11847,10 @@
     "freshIssue": "57,01,200 shares (agg. up to ₹61.57 Cr)",
     "ofs": "Nil",
     "listingAt": "NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
     "openDate": "2026-12-21",
     "closeDate": "2026-12-23",
     "allotmentDate": "2026-12-24",
     "listingDate": "2026-12-29",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/ecofuel-systems-india-ipo/2060/",
     "isAllotmentOut": false,
     "registrarUrl": "https://www.skylinerta.com/ipo.php",
@@ -11869,14 +11859,6 @@
     "regWeb": "skylinerta.com",
     "regMobile": "011-26812682",
     "regEmail": "ipo@arihantcapital.com",
-    "valuation": {
-      "eps": "6.93",
-      "pe": "15.58",
-      "ronw": "8.28%",
-      "nav": "57.85",
-      "ebitdaMargin": "15.48%",
-      "patMargin": "10.13%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -11931,6 +11913,25 @@
         "app": 0
       }
     ],
+    "lastUpdated": "2026-12-20T16:04:35.204Z",
+    "about": " Eco Fuel Systems (India) Ltd., established in 2003, is one of India's leading companies in alternative fuel technologies, with over two decades of experience in delivering clean, economical and sustainable mobility solutions.  In collaboration with Lovato Gas S.p.A., Italy, a globally recognized pioneer in CNG and LPG conversion technology, Eco Fuel Systems has developed strong expertise across 3-wheelers, passenger vehicles, commercial vehicles, HCVs, LCVs, fleet operations and marine applications. ",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "6.93",
+      "pe": "15.58",
+      "ronw": "8.28%",
+      "nav": "57.85",
+      "ebitdaMargin": "15.48%",
+      "patMargin": "10.13%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -12000,7 +12001,16 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
+    "manualLockAll": false
+  },
+  "MPD609": {
+    "id": "MPD609",
+    "name": "Maharaja Polyfab IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
     "manualLockAll": false,
-    "lastUpdated": "2026-12-20T16:04:35.204Z"
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-20T16:05:08.261Z"
   }
 }

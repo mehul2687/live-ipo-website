@@ -1202,6 +1202,43 @@ function isIpoHistoricalComplete(ipo, istTodayStr) {
     return hasDates && hasPrice && hasFin && hasCodes && hasListingPx;
 }
 
+function applyLiveSubscriptionToIpo(ipo, liveData) {
+    if (!ipo || !liveData) return false;
+    if (!Array.isArray(ipo.subShares)) ipo.subShares = [];
+    const standardCats = ["QIB", "NII", "B-NII(₹10L+)", "S-NII(₹2-10L)", "Retail", "Employee", "Shareholder"];
+    standardCats.forEach(catName => {
+        if (!ipo.subShares.some(r => r.cat === catName)) {
+            ipo.subShares.push({ cat: catName, off: 0, app: 0 });
+        }
+    });
+
+    ipo.subShares.forEach(row => {
+        if (row.cat === "QIB" && liveData['QIB']) {
+            row.off = liveData['QIB'].off;
+            row.app = liveData['QIB'].app;
+        } else if (row.cat === "NII" && liveData['NII']) {
+            row.off = liveData['NII'].off;
+            row.app = liveData['NII'].app;
+        } else if (row.cat === "B-NII(₹10L+)") {
+            row.off = liveData['B-NII'] ? liveData['B-NII'].off : 0;
+            row.app = liveData['B-NII'] ? liveData['B-NII'].app : 0;
+        } else if (row.cat === "S-NII(₹2-10L)") {
+            row.off = liveData['S-NII'] ? liveData['S-NII'].off : 0;
+            row.app = liveData['S-NII'] ? liveData['S-NII'].app : 0;
+        } else if (row.cat === "Retail" && liveData['Retail']) {
+            row.off = liveData['Retail'].off;
+            row.app = liveData['Retail'].app;
+        } else if (row.cat === "Employee") {
+            row.off = liveData['Employee'] ? liveData['Employee'].off : 0;
+            row.app = liveData['Employee'] ? liveData['Employee'].app : 0;
+        } else if (row.cat === "Shareholder") {
+            row.off = liveData['Shareholder'] ? liveData['Shareholder'].off : 0;
+            row.app = liveData['Shareholder'] ? liveData['Shareholder'].app : 0;
+        }
+    });
+    return true;
+}
+
 async function syncSingleIpoRecord(ipo, istTodayStr) {
     if (!ipo) return false;
     if (ipo.manualLockAll) {
@@ -1223,38 +1260,7 @@ async function syncSingleIpoRecord(ipo, istTodayStr) {
         detailData = fetchedDetails;
 
         if (!ipo.manualSub && liveData) {
-            if (!ipo.subShares) ipo.subShares = [];
-            const standardCats = ["QIB", "NII", "B-NII(₹10L+)", "S-NII(₹2-10L)", "Retail", "Employee", "Shareholder"];
-            standardCats.forEach(catName => {
-                if (!ipo.subShares.some(r => r.cat === catName)) {
-                    ipo.subShares.push({ cat: catName, off: 0, app: 0 });
-                }
-            });
-
-            ipo.subShares.forEach(row => {
-                if (row.cat === "QIB" && liveData['QIB']) {
-                    row.off = liveData['QIB'].off;
-                    row.app = liveData['QIB'].app;
-                } else if (row.cat === "NII" && liveData['NII']) {
-                    row.off = liveData['NII'].off;
-                    row.app = liveData['NII'].app;
-                } else if (row.cat === "B-NII(₹10L+)") {
-                    row.off = liveData['B-NII'] ? liveData['B-NII'].off : 0;
-                    row.app = liveData['B-NII'] ? liveData['B-NII'].app : 0;
-                } else if (row.cat === "S-NII(₹2-10L)") {
-                    row.off = liveData['S-NII'] ? liveData['S-NII'].off : 0;
-                    row.app = liveData['S-NII'] ? liveData['S-NII'].app : 0;
-                } else if (row.cat === "Retail" && liveData['Retail']) {
-                    row.off = liveData['Retail'].off;
-                    row.app = liveData['Retail'].app;
-                } else if (row.cat === "Employee") {
-                    row.off = liveData['Employee'] ? liveData['Employee'].off : 0;
-                    row.app = liveData['Employee'] ? liveData['Employee'].app : 0;
-                } else if (row.cat === "Shareholder") {
-                    row.off = liveData['Shareholder'] ? liveData['Shareholder'].off : 0;
-                    row.app = liveData['Shareholder'] ? liveData['Shareholder'].app : 0;
-                }
-            });
+            applyLiveSubscriptionToIpo(ipo, liveData);
             updated = true;
             console.log(`  ✓ Updated subscription data for ${ipo.name}`);
         } else if (ipo.manualSub) {
@@ -1574,54 +1580,57 @@ function extractChittorgarhTargetParts(rawUrl = '') {
     };
 }
 
-async function syncAllIposFromChittorgarh(targetIpoId = '', targetChittorgarhUrl = '') {
+async function loadMergedIpoMap() {
+    let localArchive = {};
     try {
-        // 1. Load full master archive from checked-out ipo-data.json (if present)
-        let localArchive = {};
-        try {
-            if (fs.existsSync('ipo-data.json')) {
-                const rawLocal = JSON.parse(fs.readFileSync('ipo-data.json', 'utf8'));
-                localArchive = (rawLocal && rawLocal.ipos && typeof rawLocal.ipos === 'object') ? rawLocal.ipos : (rawLocal || {});
-            }
-        } catch (localErr) {
-            console.warn("⚠️ Could not read local ipo-data.json:", localErr.message);
+        if (fs.existsSync('ipo-data.json')) {
+            const rawLocal = JSON.parse(fs.readFileSync('ipo-data.json', 'utf8'));
+            localArchive = (rawLocal && rawLocal.ipos && typeof rawLocal.ipos === 'object') ? rawLocal.ipos : (rawLocal || {});
         }
+    } catch (localErr) {
+        console.warn("⚠️ Could not read local ipo-data.json:", localErr.message);
+    }
 
-        // 2. Fetch live JSONBin cloud state (with graceful fallback to localArchive)
-        let recordEnvelope = {};
-        let cloudMap = {};
-        try {
-            console.log("🔄 Fetching Master IPO data from JSONBin.io...");
-            const response = await axios.get(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}/latest?t=${Date.now()}`, {
-                headers: { 'X-Master-Key': ADMIN_API_KEY },
-                timeout: 12000
-            });
-            recordEnvelope = (response.data && response.data.record && typeof response.data.record === 'object')
-                ? response.data.record
-                : {};
-            cloudMap = recordEnvelope.ipos || response.data.record || {};
-        } catch (jbErr) {
-            console.warn("⚠️ JSONBin read failed, proceeding with local ipo-data.json archive:", jbErr.message);
+    let recordEnvelope = {};
+    let cloudMap = {};
+    try {
+        console.log("🔄 Fetching Master IPO data from JSONBin.io...");
+        const response = await axios.get(`https://api.jsonbin.io/v3/b/${ADMIN_BIN_ID}/latest?t=${Date.now()}`, {
+            headers: { 'X-Master-Key': ADMIN_API_KEY },
+            timeout: 12000
+        });
+        recordEnvelope = (response.data && response.data.record && typeof response.data.record === 'object')
+            ? response.data.record
+            : {};
+        cloudMap = recordEnvelope.ipos || response.data.record || {};
+    } catch (jbErr) {
+        console.warn("⚠️ JSONBin read failed, proceeding with local ipo-data.json archive:", jbErr.message);
+    }
+
+    let dbData = {};
+    const hasLocalArchive = localArchive && Object.keys(localArchive).length > 0;
+    const hasCloudMap = cloudMap && Object.keys(cloudMap).length > 0;
+    if (hasLocalArchive) {
+        for (const [id, rec] of Object.entries(localArchive)) {
+            dbData[id] = hasCloudMap ? mergeIpoRecords(rec, cloudMap[id]) : rec;
         }
-
-        // 3. Merge full localArchive with cloudMap (preserving full about/fin & newest live updates)
-        let dbData = {};
-        const hasLocalArchive = localArchive && Object.keys(localArchive).length > 0;
-        const hasCloudMap = cloudMap && Object.keys(cloudMap).length > 0;
-        if (hasLocalArchive) {
-            for (const [id, rec] of Object.entries(localArchive)) {
-                dbData[id] = hasCloudMap ? mergeIpoRecords(rec, cloudMap[id]) : rec;
-            }
-            if (hasCloudMap) {
-                for (const [id, rec] of Object.entries(cloudMap)) {
-                    if (!dbData[id] && rec && typeof rec === 'object') {
-                        dbData[id] = rec;
-                    }
+        if (hasCloudMap) {
+            for (const [id, rec] of Object.entries(cloudMap)) {
+                if (!dbData[id] && rec && typeof rec === 'object') {
+                    dbData[id] = rec;
                 }
             }
-        } else if (hasCloudMap) {
-            dbData = cloudMap;
         }
+    } else if (hasCloudMap) {
+        dbData = cloudMap;
+    }
+
+    return { dbData, recordEnvelope };
+}
+
+async function syncAllIposFromChittorgarh(targetIpoId = '', targetChittorgarhUrl = '') {
+    try {
+        let { dbData, recordEnvelope } = await loadMergedIpoMap();
 
         if (!dbData || typeof dbData !== 'object' || Object.keys(dbData).length === 0) {
             if (!targetChittorgarhUrl) {
@@ -1848,6 +1857,8 @@ if (process.argv[1] && process.argv[1].endsWith("sync-cron.js")) {
 
 export { 
     syncAllIposFromChittorgarh,
+    loadMergedIpoMap,
+    applyLiveSubscriptionToIpo,
     get_Chittorgarh_details_data,
     get_Chittorgarh_subscription_data,
     resolveMasterRegistrar,

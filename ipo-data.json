@@ -12007,10 +12007,133 @@
     "id": "MPD609",
     "name": "Maharaja Polyfab IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
-    "type": "Mainboard",
+    "type": "SME",
+    "lastUpdated": "2026-12-20T16:05:35.950Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-20T16:05:08.261Z"
+    "registrarUrl": "https://www.purvashare.com/investor-service/ipo-query",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-22",
+    "closeDate": "2026-12-24",
+    "allotmentDate": "2026-12-28",
+    "listingDate": "2026-12-30",
+    "priceBand": "84",
+    "cutOff": 84,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "56,51,200 shares (agg. up to ₹47.47 Cr)",
+    "freshIssue": "39,87,200 shares (agg. up to ₹33.49 Cr)",
+    "ofs": "11,20,000 shares of ₹10 (agg. up to ₹9.41 Cr)",
+    "listingAt": "BSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "22.78",
+        "rev": "18.60",
+        "exp": "-",
+        "prf": "0.82"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "42.66",
+        "rev": "23.56",
+        "exp": "-",
+        "prf": "2.87"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "62.37",
+        "rev": "56.36",
+        "exp": "-",
+        "prf": "10.66"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "77.15",
+        "rev": "33.02",
+        "exp": "-",
+        "prf": "6.64"
+      }
+    },
+    "valuation": {
+      "ronw": "50.62%",
+      "patMargin": "18.98%",
+      "ebitdaMargin": "35.76%",
+      "nav": "14.73",
+      "eps": "7.06",
+      "pe": "11.9"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "50.13%",
+        "shares": "25,60,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "49.87%",
+        "shares": "25,47,200"
+      }
+    ],
+    "registrarId": "PURVA",
+    "regName": "Purva Sharegistry (India) Private Limited",
+    "regWeb": "purvashare.com",
+    "regMobile": "022-41343255",
+    "regEmail": "newissue@purvashare.com"
   }
 }

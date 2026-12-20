@@ -19,6 +19,16 @@ on:
       - 'android/**'
       - 'capacitor.config.json'
       - 'scripts/prepare-mobile-web.mjs'
+      - 'script.js'
+      - 'style.css'
+      - 'mobile-app.js'
+      - 'allotment-poster-shared.js'
+      - 'listing-poster-shared.js'
+      - '*.html'
+      - '!admin.html'
+      - '!login.html'
+      - '!mobile-preview.html'
+      - '!app-auth.html'
 
 permissions:
   contents: read

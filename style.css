@@ -3444,3 +3444,63 @@ body.theme-dark .fin-margin-section {
 body.theme-dark .fin-margin-title {
     color: #f1f5f9;
 }
+
+/* Force crisp light-theme palette inside offscreen share poster exports even during Dark Mode */
+body.theme-dark .liveipo-share-export-stage .hero-card,
+body.theme-dark .liveipo-share-export-stage .card-detail,
+body.theme-dark .liveipo-share-export-stage .fin-pill-btn {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #e2e8f0 !important;
+}
+body.theme-dark .liveipo-share-export-stage .hero-card h1,
+body.theme-dark .liveipo-share-export-stage .hero-card h2,
+body.theme-dark .liveipo-share-export-stage .card-detail h2,
+body.theme-dark .liveipo-share-export-stage .card-detail h3,
+body.theme-dark .liveipo-share-export-stage .card-detail-header h3,
+body.theme-dark .liveipo-share-export-stage .table-data td strong,
+body.theme-dark .liveipo-share-export-stage .fin-readout-period,
+body.theme-dark .liveipo-share-export-stage .fin-margin-title {
+    color: #0f172a !important;
+}
+body.theme-dark .liveipo-share-export-stage .hero-about-text,
+body.theme-dark .liveipo-share-export-stage .hero-subtext,
+body.theme-dark .liveipo-share-export-stage .hero-subtext strong,
+body.theme-dark .liveipo-share-export-stage .hero-subtext span,
+body.theme-dark .liveipo-share-export-stage .node-label,
+body.theme-dark .liveipo-share-export-stage .node-date,
+body.theme-dark .liveipo-share-export-stage .table-data td,
+body.theme-dark .liveipo-share-export-stage .structured-table td,
+body.theme-dark .liveipo-share-export-stage .fin-legend-item,
+body.theme-dark .liveipo-share-export-stage .fin-selected-readout {
+    color: #334155 !important;
+}
+body.theme-dark .liveipo-share-export-stage .table-data tr,
+body.theme-dark .liveipo-share-export-stage .structured-table td,
+body.theme-dark .liveipo-share-export-stage .fin-margin-section {
+    border-color: #e2e8f0 !important;
+}
+body.theme-dark .liveipo-share-export-stage .structured-table th {
+    background: #f1f5f9 !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+}
+body.theme-dark .liveipo-share-export-stage .sub-section-title {
+    color: #0369a1 !important;
+}
+body.theme-dark .liveipo-share-export-stage .tag-badge {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    border-color: #86efac !important;
+}
+body.theme-dark .liveipo-share-export-stage .fin-mode-switch,
+body.theme-dark .liveipo-share-export-stage .fin-selected-readout {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+body.theme-dark .liveipo-share-export-stage .fin-mode-btn.active,
+body.theme-dark .liveipo-share-export-stage .fin-pill-btn.active {
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+    border-color: #60a5fa !important;
+}

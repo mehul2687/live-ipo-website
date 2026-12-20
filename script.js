@@ -2089,6 +2089,37 @@ async function deliverCapturedPosterCanvas(canvas, fileName, titleText, shareTex
     });
 }
 
+function applyLightPosterOnClone(clonedDoc) {
+    if (clonedDoc && clonedDoc.body) {
+        clonedDoc.body.classList.remove('theme-dark', 'is-mobile-ui');
+    }
+}
+
+function normalizeShareCloneForLightPoster(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('svg').forEach(svg => {
+        svg.querySelectorAll('text').forEach(txt => {
+            const f = (txt.getAttribute('fill') || '').toLowerCase();
+            if (f === '#ffffff' || f === '#fff') txt.setAttribute('fill', '#0F172A');
+            else if (f === '#cbd5e1') txt.setAttribute('fill', '#334155');
+            else if (f === '#e2e8f0' || f === '#f1f5f9' || f === '#f8fafc') txt.setAttribute('fill', '#475569');
+        });
+        svg.querySelectorAll('line').forEach(ln => {
+            const s = (ln.getAttribute('stroke') || '').toLowerCase();
+            if (s === '#2a2e42') ln.setAttribute('stroke', '#e2e8f0');
+            else if (s === '#475569') ln.setAttribute('stroke', '#cbd5e1');
+        });
+        svg.querySelectorAll('circle').forEach(c => {
+            const s = (c.getAttribute('stroke') || '').toLowerCase();
+            if (s === '#1c1e2b') c.setAttribute('stroke', '#ffffff');
+        });
+        svg.querySelectorAll('rect').forEach(r => {
+            const f = (r.getAttribute('fill') || '').toLowerCase();
+            if (f.includes('99, 102, 241')) r.setAttribute('fill', '#f4f7fb');
+        });
+    });
+}
+
 async function shareSectionAsImage(sectionId, fileNamePrefix) {
     const sectionEl = document.getElementById(sectionId);
     if (!sectionEl) return;
@@ -2124,12 +2155,14 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     // Build an isolated off-screen widescreen poster so desktop & mobile both generate crisp, aligned HD posters without flickering UI
     const posterWidth = Math.min(Math.max(sectionEl.offsetWidth || 880, 880), 1140);
     const posterHost = document.createElement('div');
+    posterHost.className = 'liveipo-share-export-stage';
     posterHost.style.cssText = `
         position: fixed;
         left: -99999px;
         top: 0;
         width: ${posterWidth}px;
         background: #ffffff;
+        color: #0f172a;
         z-index: -1;
         pointer-events: none;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -2226,6 +2259,8 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         }
     });
 
+    normalizeShareCloneForLightPoster(bodyClone);
+
     // Preserve pre-cached company logo in hero card
     const clonedLogoWrap = bodyClone.querySelector('#d_logo_wrap');
     if (clonedLogoWrap) {
@@ -2309,7 +2344,8 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
             useCORS: true,
             allowTaint: false,
             imageTimeout: 15000,
-            logging: false
+            logging: false,
+            onclone: applyLightPosterOnClone
         });
 
         const safeName = ipoName.replace(/[^a-zA-Z0-9]/g, '_');
@@ -2337,7 +2373,8 @@ async function captureCustomPosterHtml({ btnId, cardSelector, cardWidth, cardHtm
     }
 
     const posterHost = document.createElement('div');
-    posterHost.style.cssText = `position:fixed; left:-99999px; top:0; width:${cardWidth + 20}px; padding:10px; background:#ffffff; z-index:-1; pointer-events:none;`;
+    posterHost.className = 'liveipo-share-export-stage';
+    posterHost.style.cssText = `position:fixed; left:-99999px; top:0; width:${cardWidth + 20}px; padding:10px; background:#ffffff; color:#0f172a; z-index:-1; pointer-events:none;`;
 
     try {
         posterHost.innerHTML = cardHtml;
@@ -2366,7 +2403,8 @@ async function captureCustomPosterHtml({ btnId, cardSelector, cardWidth, cardHtm
             useCORS: true,
             allowTaint: false,
             imageTimeout: 15000,
-            logging: false
+            logging: false,
+            onclone: applyLightPosterOnClone
         });
 
         await deliverCapturedPosterCanvas(canvas, fileName, titleText, shareText);

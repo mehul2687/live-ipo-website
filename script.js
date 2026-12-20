@@ -764,6 +764,7 @@ async function loadDynamicIpoDetails() {
 
     const logoWrap = document.getElementById('d_logo_wrap');
     if (logoWrap) {
+        window.__currentIpoLogoBase64 = null;
         const logoVal = ipo.logo ? ipo.logo.trim() : '';
         if (logoVal.startsWith("http://") || logoVal.startsWith("https://") || logoVal.startsWith("data:image/")) {
             logoWrap.innerHTML = `<img src="${logoVal}" alt="Logo" crossorigin="anonymous">`;
@@ -1577,6 +1578,25 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     if (ipoDates && ipoDates !== '-') metaParts.push(`Dates: ${ipoDates}`);
     const metaLine = metaParts.join('  •  ');
 
+    // Resolve current IPO's company logo for top-left header badge
+    const pageLogoWrap = document.getElementById('d_logo_wrap');
+    const pageLogoImg = pageLogoWrap ? pageLogoWrap.querySelector('img') : null;
+    let companyLogoSrc = window.__currentIpoLogoBase64 || (pageLogoImg ? (pageLogoImg.getAttribute('src') || pageLogoImg.src || '') : '');
+    if (companyLogoSrc && (companyLogoSrc.startsWith('http://') || companyLogoSrc.startsWith('https://'))) {
+        const convertedCompany = await convertImageUrlToBase64(companyLogoSrc).catch(() => null);
+        if (convertedCompany) {
+            companyLogoSrc = convertedCompany;
+            window.__currentIpoLogoBase64 = convertedCompany;
+        } else if (typeof window !== 'undefined' && window.location && !companyLogoSrc.startsWith(window.location.origin)) {
+            companyLogoSrc = '';
+        }
+    }
+    const companyFallbackText = ((pageLogoWrap && !pageLogoImg ? pageLogoWrap.innerText : '') || '')
+        .trim() || ipoName.replace(/\b(IPO|Details|Limited|Ltd\.?)\b/gi, ' ').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'IPO';
+    const headerLogoHtml = companyLogoSrc
+        ? `<img src="${escShare(companyLogoSrc)}" alt="${escShare(ipoName)}" style="max-height: 40px; max-width: 96px; width: auto; height: auto; display: block; object-fit: contain;">`
+        : `<span style="font-size: 13px; font-weight: 800; color: #0f172a; letter-spacing: 0.4px; white-space: nowrap;">${escShare(companyFallbackText)}</span>`;
+
     // Build an isolated off-screen widescreen poster so desktop & mobile both generate crisp, aligned HD posters without flickering UI
     const posterWidth = Math.min(Math.max(sectionEl.offsetWidth || 880, 880), 1140);
     const posterHost = document.createElement('div');
@@ -1604,7 +1624,7 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         text-rendering: geometricPrecision;
     `;
 
-    // 1. Sleek Single-Row 3-Column Header: Left = LiveIPO Logo | Center = IPO Name + Type + Price/Dates | Right = Section Pill
+    // 1. Sleek Single-Row 3-Column Header: Left = Company IPO Logo | Center = IPO Name + Type + Price/Dates | Right = Section Pill
     const exportHeader = document.createElement('div');
     exportHeader.style.cssText = `
         background: linear-gradient(135deg, #09152b 0%, #172a4f 55%, #0f172a 100%);
@@ -1618,8 +1638,8 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         box-sizing: border-box;
     `;
     exportHeader.innerHTML = `
-        <div style="flex: 0 0 auto; background: #ffffff; padding: 4px 8px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); display: inline-flex; align-items: center; justify-content: center;">
-            <img src="${escShare(brandLogoUrl)}" alt="LiveIPO" style="height: 36px; width: auto; display: block; object-fit: contain;">
+        <div style="flex: 0 0 auto; min-width: 56px; max-width: 112px; height: 48px; background: #ffffff; padding: 4px 8px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">
+            ${headerLogoHtml}
         </div>
         <div style="flex: 1 1 auto; text-align: center; min-width: 0; padding: 0 4px;">
             <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
@@ -1695,24 +1715,29 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         }
     }
 
-    // 3. Branded Footer Bar
+    // 3. Branded Footer Bar (with LiveIPO Logo nicely aligned at bottom)
     const exportFooter = document.createElement('div');
     exportFooter.style.cssText = `
         background: linear-gradient(90deg, #f8fafc 0%, #f1f5f9 100%);
         border-top: 1.5px solid #e2e8f0;
-        padding: 11px 22px;
+        padding: 10px 22px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
         box-sizing: border-box;
     `;
     exportFooter.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 8px; text-align: left;">
-            <span style="font-size: 13px; font-weight: 800; color: #0f172a;">📊 Live IPO Portal</span>
-            <span style="font-size: 11.5px; color: #475569; font-weight: 600;">• Live IPO Tracking, GMP, Subscription &amp; Allotment</span>
+        <div style="display: flex; align-items: center; gap: 12px; text-align: left; min-width: 0;">
+            <div style="flex: 0 0 auto; background: #ffffff; padding: 3px 7px; border-radius: 7px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); display: inline-flex; align-items: center; justify-content: center;">
+                <img src="${escShare(brandLogoUrl)}" alt="LiveIPO" style="height: 28px; width: auto; display: block; object-fit: contain;">
+            </div>
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0;">
+                <span style="font-size: 13px; font-weight: 800; color: #0f172a; white-space: nowrap;">Live IPO Portal</span>
+                <span style="font-size: 11.5px; color: #475569; font-weight: 600;">• Live IPO Tracking, Unlisted Price, Subscription &amp; Allotment</span>
+            </div>
         </div>
-        <div style="font-size: 11.5px; font-weight: 800; color: #ffffff; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); padding: 4px 13px; border-radius: 20px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25); white-space: nowrap;">
+        <div style="flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: #ffffff; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); padding: 6px 14px; border-radius: 20px; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25); white-space: nowrap;">
             🌐 www.liveipo.in
         </div>
     `;

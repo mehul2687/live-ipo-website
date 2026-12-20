@@ -11837,10 +11837,7 @@
     "name": "Ecofuel Systems India IPO Details",
     "chittorgarhKey": "www.chittorgarh.com/ipo/ecofuel-systems-india-ipo/2060/",
     "type": "Mainboard",
-    "lastUpdated": "2026-12-20T15:57:58.709Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
-    "registrarUrl": "",
+    "lastUpdated": "2026-12-20T15:58:33.218Z",
     "subShares": [
       {
         "cat": "QIB",
@@ -11877,6 +11874,9 @@
         "off": 0,
         "app": 0
       }
-    ]
+    ],
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": ""
   }
 }

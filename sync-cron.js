@@ -1859,6 +1859,8 @@ export {
     syncAllIposFromChittorgarh,
     loadMergedIpoMap,
     applyLiveSubscriptionToIpo,
+    enrichIpoMarketData,
+    fetchMoneycontrolExchangeFeeds,
     get_Chittorgarh_details_data,
     get_Chittorgarh_subscription_data,
     resolveMasterRegistrar,

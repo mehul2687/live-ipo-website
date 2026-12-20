@@ -757,6 +757,20 @@ async function loadDynamicIpoDetails() {
     if (allotShareBtn) {
         allotShareBtn.style.display = ipo.isAllotmentOut === true ? 'inline-flex' : 'none';
     }
+    const listingShareBtn = document.getElementById('btnShareListingPoster');
+    if (listingShareBtn) {
+        const listOpenPx = Number(ipo.listingPriceNse) || Number(ipo.listingPriceBse) || 0;
+        const baseOfferPx = getResolvedIssuePrice(ipo);
+        if (listOpenPx > 0 && baseOfferPx > 0) {
+            const isGain = listOpenPx >= baseOfferPx;
+            listingShareBtn.style.display = 'inline-flex';
+            listingShareBtn.style.background = isGain ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' : 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)';
+            listingShareBtn.style.color = '#ffffff';
+            listingShareBtn.style.borderColor = isGain ? '#0369a1' : '#b91c1c';
+        } else {
+            listingShareBtn.style.display = 'none';
+        }
+    }
 
     const lotSizeNum = ipo.lotRaw || parseInt(ipo.lotSize) || 26;
     const cutOffPrice = ipo.cutOff || 0;
@@ -1607,7 +1621,7 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     const sectionEl = document.getElementById(sectionId);
     if (!sectionEl) return;
 
-    const shareBtn = sectionEl.querySelector('.btn-share:not(#btnShareAllotmentOut)');
+    const shareBtn = sectionEl.querySelector('.btn-share:not(#btnShareAllotmentOut):not(#btnShareListingPoster)');
     const originalBtnText = shareBtn ? shareBtn.innerText : '';
     if (shareBtn) {
         shareBtn.innerText = '⏳ Generating HD...';
@@ -1842,11 +1856,8 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     }
 }
 
-async function shareAllotmentOutPoster() {
-    const ipo = window.__currentIpoDetailObj;
-    if (!ipo || !window.LiveIpoAllotmentPoster) return;
-
-    const btn = document.getElementById('btnShareAllotmentOut');
+async function captureCustomPosterHtml({ btnId, cardSelector, cardWidth, cardHtml, fileName, titleText, shareText }) {
+    const btn = document.getElementById(btnId);
     const originalText = btn ? btn.innerText : '';
     if (btn) {
         btn.innerText = '⏳ Generating Poster...';
@@ -1854,15 +1865,10 @@ async function shareAllotmentOutPoster() {
     }
 
     const posterHost = document.createElement('div');
-    posterHost.style.cssText = 'position:fixed; left:-99999px; top:0; width:980px; padding:10px; background:#ffffff; z-index:-1; pointer-events:none;';
+    posterHost.style.cssText = `position:fixed; left:-99999px; top:0; width:${cardWidth + 20}px; padding:10px; background:#ffffff; z-index:-1; pointer-events:none;`;
 
     try {
-        const { companyLogoSrc, brandLogoSrc } = await resolvePosterCompanyAndBrandLogos(ipo.name);
-        posterHost.innerHTML = window.LiveIpoAllotmentPoster.buildAllotmentPosterCardHtml(ipo, {
-            companyLogoUri: companyLogoSrc,
-            brandLogoUri: brandLogoSrc,
-            checkerPath: 'liveipo.in/allotment-checker.html'
-        });
+        posterHost.innerHTML = cardHtml;
         document.body.appendChild(posterHost);
 
         const imgs = Array.from(posterHost.querySelectorAll('img'));
@@ -1878,12 +1884,12 @@ async function shareAllotmentOutPoster() {
         }));
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-        const cardEl = posterHost.querySelector('#allotmentPosterCard') || posterHost;
+        const cardEl = posterHost.querySelector(cardSelector) || posterHost;
         const canvas = await html2canvas(cardEl, {
             scale: 3,
-            width: 960,
+            width: cardWidth,
             height: cardEl.scrollHeight,
-            windowWidth: 1020,
+            windowWidth: cardWidth + 60,
             backgroundColor: '#ffffff',
             useCORS: true,
             allowTaint: false,
@@ -1891,12 +1897,9 @@ async function shareAllotmentOutPoster() {
             logging: false
         });
 
-        const safeName = String(ipo.name || 'IPO').replace(/[^a-zA-Z0-9]/g, '_');
-        const checkerUrl = `https://liveipo.in/allotment-checker.html?ipoId=${encodeURIComponent(ipo.id || '')}`;
-        const shareText = `🎉 ${ipo.name} — Allotment Out Now!\n🔍 Check Allotment in 1 Click: ${checkerUrl}`;
-        await deliverCapturedPosterCanvas(canvas, `${safeName}_Allotment_Out.png`, `${ipo.name} Allotment Out`, shareText);
+        await deliverCapturedPosterCanvas(canvas, fileName, titleText, shareText);
     } catch (err) {
-        console.error('Error generating Allotment Out poster:', err);
+        console.error('Error generating custom poster:', err);
     } finally {
         posterHost.remove();
         if (btn) {
@@ -1904,6 +1907,53 @@ async function shareAllotmentOutPoster() {
             btn.disabled = false;
         }
     }
+}
+
+async function shareAllotmentOutPoster() {
+    const ipo = window.__currentIpoDetailObj;
+    if (!ipo || !window.LiveIpoAllotmentPoster) return;
+
+    const { companyLogoSrc, brandLogoSrc } = await resolvePosterCompanyAndBrandLogos(ipo.name);
+    const cardHtml = window.LiveIpoAllotmentPoster.buildAllotmentPosterCardHtml(ipo, {
+        companyLogoUri: companyLogoSrc,
+        brandLogoUri: brandLogoSrc,
+        checkerPath: 'liveipo.in/allotment-checker.html'
+    });
+    const safeName = String(ipo.name || 'IPO').replace(/[^a-zA-Z0-9]/g, '_');
+    const checkerUrl = `https://liveipo.in/allotment-checker.html?ipoId=${encodeURIComponent(ipo.id || '')}`;
+    await captureCustomPosterHtml({
+        btnId: 'btnShareAllotmentOut',
+        cardSelector: '#allotmentPosterCard',
+        cardWidth: 960,
+        cardHtml,
+        fileName: `${safeName}_Allotment_Out.png`,
+        titleText: `${ipo.name} Allotment Out`,
+        shareText: `🎉 ${ipo.name} — Allotment Out Now!\n🔍 Check Allotment in 1 Click: ${checkerUrl}`
+    });
+}
+
+async function shareListingDayPoster() {
+    const ipo = window.__currentIpoDetailObj;
+    if (!ipo || !window.LiveIpoListingPoster) return;
+
+    const { companyLogoSrc, brandLogoSrc } = await resolvePosterCompanyAndBrandLogos(ipo.name);
+    const cardHtml = window.LiveIpoListingPoster.buildListingPosterCardHtml(ipo, {
+        companyLogoUri: companyLogoSrc,
+        brandLogoUri: brandLogoSrc
+    });
+    const m = window.LiveIpoListingPoster.extractListingPosterMetrics(ipo);
+    const safeName = String(ipo.name || 'IPO').replace(/[^a-zA-Z0-9]/g, '_');
+    const detailUrl = `https://liveipo.in/ipo-detail.html?id=${encodeURIComponent(ipo.id || '')}`;
+    const pctStr = `${m.isFlat ? '' : (m.isProfit ? '+' : '-')}${Math.abs(m.pct).toFixed(2)}%`;
+    await captureCustomPosterHtml({
+        btnId: 'btnShareListingPoster',
+        cardSelector: '#listingPosterCard',
+        cardWidth: 920,
+        cardHtml,
+        fileName: `${safeName}_Listing_Update.png`,
+        titleText: `${ipo.name} Listing Update`,
+        shareText: `🔔 ${ipo.name} Listed at ₹${Number(m.listPrice).toFixed(2)} (${pctStr}) vs Offer ₹${m.cutOff}!\n👉 Track Live Price: ${detailUrl}`
+    });
 }
 
 function downloadImageBlob(blob, fileName) {

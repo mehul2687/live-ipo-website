@@ -1,0 +1,83 @@
+name: Auto Post IPO Listing Update to Telegram
+
+on:
+  schedule:
+    # Mon-Fri exact 09:45 AM IST (04:15 UTC) + duplicate-guarded safety retries at 09:55 & 10:05 AM IST
+    - cron: '15,25,35 4 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force_post:
+        description: 'Force post even if already posted or outside today listingDate'
+        required: false
+        default: false
+        type: boolean
+      target_ipo_id:
+        description: 'Optional single IPO ID (e.g. HFP931) to test/post immediately'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipo-listing-poster-telegram
+  cancel-in-progress: false
+
+jobs:
+  post-listing-poster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+
+      - name: Load persistent Listing poster state (orphan poster-state branch)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/poster-state
+          if git ls-remote --exit-code --heads origin poster-state >/dev/null 2>&1; then
+            git clone --depth 1 --branch poster-state "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" /tmp/poster-state
+          else
+            git -C /tmp/poster-state init -b poster-state
+            git -C /tmp/poster-state remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Node dependencies (reusing preinstalled Chrome)
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+          PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
+        run: npm install --no-save axios cheerio puppeteer-core
+
+      - name: Generate Listing Day Poster & Post to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID || '@liveipotrader' }}
+          FORCE_POST: ${{ inputs.force_post == true || github.event.inputs.force_post == 'true' }}
+          TARGET_IPO_ID: ${{ inputs.target_ipo_id || github.event.inputs.target_ipo_id || '' }}
+        run: |
+          node post_ipo_listing_poster_telegram.mjs \
+            --state-file /tmp/poster-state/ipo-listing-poster-state.json \
+            --output-dir /tmp/ipo-listing-posters
+
+      - name: Persist updated Listing poster state (isolated poster-state branch)
+        if: always()
+        run: |
+          cd /tmp/poster-state
+          if [ -f ipo-listing-poster-state.json ]; then
+            git config user.name "LiveIPO Auto-Poster"
+            git config user.email "actions@users.noreply.github.com"
+            git add ipo-listing-poster-state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update IPO listing poster state [skip ci]"
+              git pull --rebase origin poster-state || true
+              git push -u origin poster-state
+            fi
+          fi

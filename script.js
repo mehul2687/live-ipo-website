@@ -1,4 +1,52 @@
 // ==========================================
+// 0. CAPACITOR / MOBILE APP LIVE DATA BRIDGE
+// ==========================================
+(function initLiveIpoAppRuntimeBridge() {
+    const LIVE_HOST = "https://liveipo.in";
+    const LIVE_JSON_FILES = new Set([
+        "ipo-data.json",
+        "indices-data.json",
+        "indices-history-data.json",
+        "index-stocks-data.json",
+        "stock_master.json",
+        "fii-dii-data.json",
+        "fii-dii-fno-data.json"
+    ]);
+
+    function isAppDataRewriteActive() {
+        if (typeof window === "undefined") return false;
+        if (window.__LIVEIPO_APP_MODE__ === true) return true;
+        if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) {
+            return true;
+        }
+        return window.location.protocol === "capacitor:" || window.location.protocol === "ionic:";
+    }
+
+    if (typeof window !== "undefined" && typeof window.fetch === "function" && !window.__LIVEIPO_FETCH_PATCHED__) {
+        window.__LIVEIPO_FETCH_PATCHED__ = true;
+        const origFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+            if (isAppDataRewriteActive() && typeof input === "string" && !/^https?:\/\//i.test(input)) {
+                const cleaned = input.replace(/^\.?\//, "");
+                const baseName = cleaned.split("?")[0];
+                if (LIVE_JSON_FILES.has(baseName)) {
+                    return origFetch(`${LIVE_HOST}/${cleaned}`, init);
+                }
+            }
+            return origFetch(input, init);
+        };
+    }
+
+    // Load mobile dark card UI + bottom nav automatically on user-facing pages
+    if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
+        const injectScript = document.createElement("script");
+        injectScript.src = "mobile-app.js?v=2026.12.20.1";
+        injectScript.defer = true;
+        (document.head || document.documentElement).appendChild(injectScript);
+    }
+})();
+
+// ==========================================
 // 1. JSONBin.io & VERSION CONFIGURATION
 // ==========================================
 const BIN_ID = "6aaf80f9ac6210605ae1bce6";
@@ -467,6 +515,8 @@ async function loadHomeIpoTable(filterType = currentHomeFilter) {
 
     currentHomeFilter = filterType;
     let dbData = await getMasterIpoData();
+    window.__LIVEIPO_MASTER_IPOS__ = dbData;
+    window.dispatchEvent(new CustomEvent('live_ipo_master_loaded', { detail: dbData }));
     tableBody.innerHTML = '';
 
     // તારીખ મુજબ સોર્ટિંગ: સૌથી લેટેસ્ટ Open / Close ડેટ ધરાવતા IPO સૌથી ઉપર (Top) આવશે
@@ -785,9 +835,17 @@ async function loadDynamicIpoDetails() {
     const logoWrap = document.getElementById('d_logo_wrap');
     if (logoWrap) {
         window.__currentIpoLogoBase64 = null;
-        const logoVal = ipo.logo ? ipo.logo.trim() : '';
+        let logoVal = ipo.logo ? ipo.logo.trim() : '';
+        if (logoVal.includes('_next/image/?url=')) {
+            try {
+                const u = new URL(logoVal);
+                const inner = u.searchParams.get('url');
+                if (inner) logoVal = inner;
+            } catch (_) {}
+        }
+        const safeFallbackLabel = (ipo.id || 'IPO').replace(/['"<>&]/g, '').slice(0, 6);
         if (logoVal.startsWith("http://") || logoVal.startsWith("https://") || logoVal.startsWith("data:image/")) {
-            logoWrap.innerHTML = `<img src="${logoVal}" alt="Logo" crossorigin="anonymous">`;
+            logoWrap.innerHTML = `<img src="${logoVal}" alt="Logo" onerror="this.parentElement.innerText='${safeFallbackLabel}'">`;
             if (logoVal.startsWith("data:image/")) {
                 window.__currentIpoLogoBase64 = logoVal;
             } else if (logoVal.startsWith("http")) {
@@ -2366,6 +2424,28 @@ async function writeAuthStoreRecord(record) {
     });
     if (!putRes.ok) throw new Error(`Cloud save HTTP ${putRes.status}`);
 }
+
+window.deleteCurrentUserCloudAccount = async function() {
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem('live_ipo_user') || 'null'); } catch (_) {}
+    const uKey = user ? (user.email || user.id || '').trim().toLowerCase() : '';
+    if (!uKey) return false;
+
+    const record = await fetchAuthStoreRecord();
+    let changed = false;
+    if (record.users && record.users[uKey] !== undefined) {
+        delete record.users[uKey];
+        changed = true;
+    }
+    if (record.authProfiles && record.authProfiles[uKey] !== undefined) {
+        delete record.authProfiles[uKey];
+        changed = true;
+    }
+    if (changed) {
+        await writeAuthStoreRecord(record);
+    }
+    return true;
+};
 
 window.handleGoogleSignIn = function(response) {
     if (!response || !response.credential) return;

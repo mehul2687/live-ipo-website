@@ -2413,3 +2413,844 @@ body.ipo-detail-page .card-detail .structured-table td {
 
 
 
+
+
+/* ==========================================================
+   7. PLAY STORE COMPLIANCE PROSE PAGES
+   ========================================================== */
+.policy-prose h2 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 16px 0 6px;
+    color: #0f172a;
+}
+.policy-prose h2:first-child {
+    margin-top: 0;
+}
+.policy-prose h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 12px 0 4px;
+    color: #1e293b;
+}
+.policy-prose p, .policy-prose li {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #334155;
+}
+.policy-prose ul {
+    padding-left: 20px;
+    margin: 6px 0 10px;
+}
+.policy-prose li {
+    margin-bottom: 5px;
+}
+
+/* ==========================================================
+   8. MOBILE APP SHELL, DARK FINTECH CARD UI & BOTTOM NAV
+   ========================================================== */
+.mobile-app-bar,
+.mobile-bottom-nav-shell,
+.mobile-home-feed,
+.mobile-drawer-backdrop,
+.mobile-drawer,
+.mobile-sheet-backdrop,
+.mobile-market-sheet,
+.mobile-toast {
+    display: none;
+}
+
+body.is-mobile-ui .sidebar {
+    display: none !important;
+}
+
+body.is-mobile-ui .main-content {
+    margin-left: 0 !important;
+    padding: 0 0 88px 0 !important;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+body.is-mobile-ui:not(.home-index-page) .main-content > *:not(.mobile-app-bar):not(.mobile-bottom-nav-shell) {
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+body.is-mobile-ui .user-header-bar {
+    display: none !important;
+}
+
+/* Mobile Top App Bar */
+body.is-mobile-ui .mobile-app-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 10px;
+}
+
+.m-brand-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+}
+.m-brand-logo {
+    height: 29px;
+    width: auto;
+    border-radius: 7px;
+    object-fit: contain;
+    background: #146b3a;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    display: block;
+}
+.m-brand-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.m-brand-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #0f172a;
+}
+.m-brand-sync {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-top: 2px;
+}
+.m-pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 6px #22c55e;
+}
+
+.m-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.m-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+    position: relative;
+}
+
+/* Home Index Mobile vs Desktop toggle */
+body.is-mobile-ui.home-index-page .hero-card,
+body.is-mobile-ui.home-index-page .card-detail {
+    display: none !important;
+}
+
+body.is-mobile-ui.home-index-page .mobile-home-feed {
+    display: block;
+}
+
+/* Mobile Market Mini Strip */
+.m-market-strip {
+    margin: 10px 14px 4px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    font-size: 11.5px;
+}
+.m-idx-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.m-idx-name { color: #64748b; font-weight: 700; }
+.m-idx-val { color: #0f172a; font-weight: 800; font-variant-numeric: tabular-nums; }
+.m-idx-chg.up { color: #16a34a; font-weight: 700; font-size: 11px; }
+.m-idx-chg.down { color: #dc2626; font-weight: 700; font-size: 11px; }
+.m-idx-sep { width: 1px; height: 14px; background: #e2e8f0; }
+
+/* Mobile Tabs Bar */
+.m-tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 8px 10px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid #e2e8f0;
+}
+.m-tabs-bar::-webkit-scrollbar { display: none; }
+.m-tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    padding: 7px 6px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748b;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.m-tab-btn.active {
+    color: #4f46e5;
+    border-bottom-color: #6c63ff;
+}
+.m-tab-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+}
+.m-tab-btn.active .m-tab-count {
+    background: rgba(108, 99, 255, 0.16);
+    color: #4f46e5;
+}
+
+/* Mobile Search & Chips Row */
+.m-filter-wrap {
+    padding: 10px 14px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.m-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 11px;
+}
+.m-search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #0f172a;
+}
+.m-chips-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.m-chip-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.m-seg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    cursor: pointer;
+}
+.m-seg-chip.active {
+    border-color: #6c63ff;
+    color: #1e293b;
+}
+.m-chip-tick {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: #cbd5e1;
+    color: #fff;
+    font-size: 9.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.m-seg-chip.active .m-chip-tick {
+    background: #6c63ff;
+}
+.m-sort-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    cursor: pointer;
+}
+
+/* IPO Card Grid */
+.m-cards-list {
+    padding: 6px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.mobile-ipo-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 13px 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+.m-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+.m-logo-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    font-weight: 800;
+    font-size: 11px;
+    color: #1e3a8a;
+}
+.m-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.m-title-wrap {
+    flex: 1;
+    min-width: 0;
+}
+.m-ipo-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.m-ipo-dates {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 3px;
+    font-weight: 500;
+}
+.m-badge-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+.m-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.m-pill-mainboard { background: #eff6ff; color: #1d4ed8; }
+.m-pill-sme { background: #fff1e6; color: #c2410c; }
+.m-pill-live { background: #fee2e2; color: #dc2626; }
+.m-pill-upcoming { background: #fef3c7; color: #b45309; }
+.m-pill-allotment { background: #dcfce7; color: #15803d; }
+.m-pill-waiting { background: #ffedd5; color: #c2410c; }
+.m-pill-listed { background: #e2e8f0; color: #334155; }
+.m-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.m-div-solid {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 10px 0;
+}
+.m-div-dashed {
+    border-top: 1px dashed #cbd5e1;
+    margin: 9px 0;
+}
+.m-metrics-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr 0.92fr 1.02fr;
+    gap: 6px;
+}
+.m-metric-right { text-align: right; }
+.m-metric-lbl { font-size: 10.5px; color: #64748b; font-weight: 500; }
+.m-metric-val { font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px; white-space: nowrap; }
+.m-metric-val.accent { color: #2563eb; }
+
+.m-kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.m-kv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+.m-kv-k { color: #64748b; font-weight: 500; }
+.m-kv-v { color: #0f172a; font-weight: 700; font-variant-numeric: tabular-nums; }
+.m-val-green { color: #16a34a; font-weight: 700; }
+.m-val-red { color: #ef4444; font-weight: 700; }
+.m-val-muted { color: #94a3b8; font-weight: 600; font-size: 11.5px; }
+
+.m-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.m-unlisted-lbl { font-size: 10.5px; color: #64748b; font-weight: 500; }
+.m-unlisted-val { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+.m-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.m-btn-view {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.m-btn-cta {
+    border: none;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.m-btn-cta.primary { background: #6c63ff; box-shadow: 0 3px 10px rgba(108, 99, 255, 0.35); }
+.m-btn-cta.success { background: #16a34a; box-shadow: 0 3px 10px rgba(22, 163, 74, 0.35); }
+.m-btn-cta.notify { background: #4f46e5; }
+.m-btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+}
+.m-btn-icon.saved {
+    color: #6c63ff;
+    border-color: #6c63ff;
+    background: rgba(108, 99, 255, 0.14);
+}
+
+/* Mobile Bottom Nav Shell */
+body.is-mobile-ui .mobile-bottom-nav-shell {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1060;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+}
+.mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    padding: 6px 6px 8px;
+}
+.m-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #64748b;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+.m-nav-item.active {
+    color: #6c63ff;
+}
+.m-nav-center-fab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin-top: -20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+.m-fab-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c63ff, #4f46e5);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(108, 99, 255, 0.45);
+    border: 3px solid #ffffff;
+    position: relative;
+}
+.m-fab-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.m-fab-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+/* Mobile Slide Drawer & Market Bottom Sheet */
+.mobile-drawer-backdrop.open,
+.mobile-sheet-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 1090;
+}
+.mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    max-width: 82vw;
+    background: #0d1b2a;
+    color: #f8fafc;
+    z-index: 1100;
+    overflow-y: auto;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 24px;
+    box-shadow: 6px 0 28px rgba(0, 0, 0, 0.45);
+}
+.mobile-drawer.open { display: block; }
+.mobile-drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+}
+.mobile-drawer .sidebar-menu { padding: 0; }
+
+.mobile-market-sheet {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ffffff;
+    border-radius: 20px 20px 0 0;
+    z-index: 1100;
+    padding: 14px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+}
+.mobile-market-sheet.open { display: block; }
+.m-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+.m-sheet-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.mobile-toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 1200;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.mobile-toast.show { display: block; }
+
+/* ==========================================================
+   9. DARK FINTECH THEME OVERRIDES (body.theme-dark)
+   ========================================================== */
+body.theme-dark {
+    background-color: #10121b;
+    color: #f1f5f9;
+}
+body.theme-dark .main-content {
+    background-color: #10121b;
+}
+body.theme-dark .mobile-app-bar {
+    background: #131521;
+    border-bottom-color: #1e2233;
+}
+body.theme-dark .m-brand-title { color: #ffffff; }
+body.theme-dark .m-brand-sync { color: #34d399; }
+body.theme-dark .m-icon-btn {
+    background: #1c1f2e;
+    border-color: #2a2f45;
+    color: #cbd5e1;
+}
+body.theme-dark .m-market-strip {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.14), rgba(16, 185, 129, 0.1));
+    border-color: #272b40;
+}
+body.theme-dark .m-idx-name { color: #94a3b8; }
+body.theme-dark .m-idx-val { color: #f8fafc; }
+body.theme-dark .m-idx-chg.up { color: #22c55e; }
+body.theme-dark .m-idx-sep { background: #2d3249; }
+body.theme-dark .m-tabs-bar { border-bottom-color: #1e2233; }
+body.theme-dark .m-tab-btn { color: #94a3b8; }
+body.theme-dark .m-tab-btn.active { color: #818cf8; }
+body.theme-dark .m-tab-count { background: #222638; color: #cbd5e1; }
+body.theme-dark .m-tab-btn.active .m-tab-count {
+    background: rgba(108, 99, 255, 0.24);
+    color: #a5b4fc;
+}
+body.theme-dark .m-search-box,
+body.theme-dark .m-seg-chip,
+body.theme-dark .m-sort-btn {
+    background: #1c1f2e;
+    border-color: #2d334c;
+    color: #e2e8f0;
+}
+body.theme-dark .m-search-box input { color: #f8fafc; }
+body.theme-dark .m-chip-tick { background: #2e344e; }
+body.theme-dark .mobile-ipo-card {
+    background: #1c1e2b;
+    border-color: #2a2e42;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+body.theme-dark .m-ipo-title { color: #ffffff; }
+body.theme-dark .m-ipo-dates { color: #94a3b8; }
+body.theme-dark .m-div-solid { background: #2a2e42; }
+body.theme-dark .m-div-dashed { border-top-color: #32374f; }
+body.theme-dark .m-metric-lbl,
+body.theme-dark .m-unlisted-lbl,
+body.theme-dark .m-kv-k { color: #94a3b8; }
+body.theme-dark .m-metric-val,
+body.theme-dark .m-kv-v { color: #f8fafc; }
+body.theme-dark .m-metric-val.accent { color: #60a5fa; }
+body.theme-dark .m-val-green { color: #22c55e; }
+body.theme-dark .m-btn-view,
+body.theme-dark .m-btn-icon {
+    background: #2b2f44;
+    border-color: #363b54;
+    color: #e2e8f0;
+}
+body.theme-dark .mobile-bottom-nav-shell {
+    background: #141724;
+    border-top-color: #252a3e;
+}
+body.theme-dark .m-nav-item,
+body.theme-dark .m-fab-label { color: #8a93a8; }
+body.theme-dark .m-nav-item.active { color: #818cf8; }
+body.theme-dark .m-fab-circle { border-color: #10121b; }
+body.theme-dark .mobile-market-sheet {
+    background: #1a1d2b;
+    color: #f8fafc;
+    border-top: 1px solid #2a2e42;
+}
+body.theme-dark .m-sheet-tile {
+    background: #23273a;
+    border-color: #313750;
+    color: #f1f5f9;
+}
+
+/* Dark theme harmonization on inner content pages */
+body.theme-dark .hero-card,
+body.theme-dark .card-detail,
+body.theme-dark .allotment-hero-card,
+body.theme-dark .allotment-card,
+body.theme-dark .demat-quota-card,
+body.theme-dark .demat-auth-lock-card,
+body.theme-dark .idx-hero-card,
+body.theme-dark .idx-table-card,
+body.theme-dark .stock-hero-card {
+    background: #1c1e2b !important;
+    border-color: #2a2e42 !important;
+    color: #f1f5f9 !important;
+}
+body.theme-dark .hero-card h1,
+body.theme-dark .hero-card h2,
+body.theme-dark .card-detail h2,
+body.theme-dark .card-detail h3,
+body.theme-dark .policy-prose h2,
+body.theme-dark .policy-prose h3,
+body.theme-dark .allotment-hero-title,
+body.theme-dark .demat-page-title {
+    color: #ffffff !important;
+}
+body.theme-dark .hero-card p,
+body.theme-dark .policy-prose p,
+body.theme-dark .policy-prose li,
+body.theme-dark .allotment-hero-subtitle,
+body.theme-dark .demat-page-subtitle,
+body.theme-dark .demat-breadcrumb {
+    color: #cbd5e1 !important;
+}
+body.theme-dark .structured-table th,
+body.theme-dark .allotment-table th {
+    background: #151722 !important;
+    color: #94a3b8 !important;
+    border-color: #2a2e42 !important;
+}
+body.theme-dark .structured-table td,
+body.theme-dark .allotment-table td {
+    border-color: #262a3d !important;
+    color: #e2e8f0 !important;
+}
+body.theme-dark .allotment-summary-bar,
+body.theme-dark .allotment-custom-select,
+body.theme-dark #selectedIpoInfoBar,
+body.theme-dark #savedAccountsCounterBadge,
+body.theme-dark .auth-cta-box {
+    background: #151824 !important;
+    border-color: #2a2e42 !important;
+    color: #e2e8f0 !important;
+}
+body.theme-dark input:not([type="checkbox"]):not([type="radio"]),
+body.theme-dark select,
+body.theme-dark textarea {
+    background: #131521 !important;
+    color: #f8fafc !important;
+    border-color: #32374f !important;
+}
+body.theme-dark .asba-form-sheet,
+body.theme-dark .asba-form-sheet * {
+    color: #0f172a !important;
+}
+body.theme-dark .asba-form-sheet {
+    background: #ffffff !important;
+}
+
+
+/* Dark Theme fixes for ipo-detail.html inner components */
+body.theme-dark .hero-about-text,
+body.theme-dark .hero-subtext,
+body.theme-dark .hero-subtext strong,
+body.theme-dark .node-label,
+body.theme-dark .node-date {
+    color: #cbd5e1 !important;
+}
+body.theme-dark .hero-subtext span,
+body.theme-dark .card-detail-header h3,
+body.theme-dark .sub-section-title,
+body.theme-dark .table-data td,
+body.theme-dark .table-data td strong {
+    color: #f1f5f9 !important;
+}
+body.theme-dark .table-data tr {
+    border-bottom-color: #262a3d !important;
+}
+body.theme-dark .tag-badge {
+    background: rgba(34, 197, 94, 0.16) !important;
+    color: #4ade80 !important;
+    border-color: rgba(34, 197, 94, 0.35) !important;
+}
+body.theme-dark .btn-share {
+    background: #23273a !important;
+    color: #e2e8f0 !important;
+    border-color: #363c58 !important;
+}
+body.is-mobile-ui .hero-card,
+body.is-mobile-ui .quick-summary-box {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}

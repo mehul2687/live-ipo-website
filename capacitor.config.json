@@ -1,0 +1,20 @@
+{
+  "appId": "in.liveipo.app",
+  "appName": "Live IPO",
+  "webDir": "dist-mobile",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#10121b",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#131521"
+    }
+  }
+}

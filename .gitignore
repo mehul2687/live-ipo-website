@@ -11,3 +11,13 @@ ipo-sub-posters/
 ipo-allotment-posters/
 .ipo-listing-poster-state.json
 ipo-listing-posters/
+dist-mobile/
+android/.gradle/
+android/app/build/
+android/build/
+android/captures/
+android/.idea/
+android/local.properties
+*.jks
+*.keystore
+scratch-checks/

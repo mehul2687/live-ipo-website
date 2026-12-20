@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live IPO - Financial Disclaimer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2026.12.20.3">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="script.js?v=2026.12.20.3"></script>
+</head>
+
+<body class="home-page">
+    <aside class="sidebar">
+        <a href="index.html" class="sidebar-brand">📊 <span>Live IPO</span></a>
+        <ul class="sidebar-menu">
+            <li class="menu-heading"><span>IPO Section</span></li>
+            <li class="menu-item"><a href="index.html">🏠 <span>Home</span></a></li>
+            <li class="menu-item"><a href="ipo-calendar.html">📅 <span>IPO Calendar</span></a></li>
+            <li class="menu-item"><a href="allotment-checker.html">🔍 <span>Allotment Checker</span></a></li>
+            <li class="menu-item"><a href="ipo-bid.html">📝 <span>IPO Bid</span></a></li>
+            <li class="menu-item"><a href="ipo-form-print.html">🖨️ <span>Form Print</span></a></li>
+            <li class="menu-heading"><span>Market Data</span></li>
+            <li class="menu-item"><a href="indices.html">📈 <span>Live Indices</span></a></li>
+            <li class="menu-item"><a href="indices-history.html">📅 <span>Indices History</span></a></li>
+            <li class="menu-item"><a href="index-stocks.html">🏢 <span>Index Stocks</span></a></li>
+            <li class="menu-item"><a href="stock-detail.html">📊 <span>Stock Analysis</span></a></li>
+            <li class="menu-item"><a href="fii-dii-activity.html">📊 <span>FII/DII Activity</span></a></li>
+            <li class="menu-heading"><span>Account & Info</span></li>
+            <li class="menu-item"><a href="my-demat-accounts.html">👥 <span>My Demat Accounts</span></a></li>
+            <li class="menu-item"><a href="profile.html">👤 <span>My Profile</span></a></li>
+            <li class="menu-item"><a href="help-support.html">💬 <span>Help / Support</span></a></li>
+            <li class="menu-item"><a href="privacy-policy.html">🔒 <span>Privacy Policy</span></a></li>
+            <li class="menu-item"><a href="disclaimer.html" class="active">⚠️ <span>Disclaimer</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="user-header-bar">
+            <div class="header-welcome-text">
+                <span class="live-pulse"></span>
+                <span>Live IPO Portal</span>
+            </div>
+            <div class="user-auth-section">
+                <div id="googleSignInBtn"></div>
+                <div id="userProfileBadge" class="user-profile-badge" style="display: none;">
+                    <img id="userAvatarImg" src="" alt="User" class="user-avatar-img">
+                    <span id="userNameText" class="user-name-text">User</span>
+                    <button type="button" class="btn-user-logout" onclick="handleUserLogout()" title="Logout">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demat-breadcrumb">
+            <a href="index.html">🏠 Home</a>
+            <span class="separator">/</span>
+            <span class="current">Disclaimer</span>
+        </div>
+
+        <div class="hero-card">
+            <h1 style="font-size: 22px; color: #0f172a; margin-bottom: 6px;">⚠️ Risk Disclaimer &amp; Regulatory Notice</h1>
+            <p style="color: #64748b; font-size: 13px;">Please read carefully before acting on any IPO, Unlisted Price, or Stock Market data displayed on Live IPO.</p>
+        </div>
+
+        <div class="card-detail policy-prose">
+            <h2>1. Educational &amp; Informational Purpose Only</h2>
+            <p>All IPO schedules, financial metrics, subscription numbers, live indices, FII/DII statistics, and technical stock indicators presented across <strong>Live IPO</strong> (website and mobile application) are solely for educational, informational, and personal tracking purposes.</p>
+
+            <h2>2. Not SEBI-Registered Advisors or Brokers</h2>
+            <p><strong>Live IPO is NOT registered with SEBI</strong> (Securities and Exchange Board of India) as an Investment Advisor, Research Analyst, Stock Broker, or Depository Participant. Nothing on this platform constitutes investment advice, a buy/sell recommendation, or an offer/solicitation to subscribe to any IPO or security. Consult a SEBI-registered financial advisor before investing.</p>
+
+            <h2>3. Unlisted Price / Grey Market Indications</h2>
+            <p>Any <strong>Unlisted Price (Est.)</strong>, expected listing gain/loss percentage, or grey market indication displayed on Live IPO is based solely on publicly discussed market indications and does <strong>not</strong> originate from NSE, BSE, or any regulated exchange. Grey market activity is unofficial and unregulated — actual listing prices can differ substantially.</p>
+
+            <h2>4. Accuracy of Registrar &amp; Exchange Data</h2>
+            <p>While we synchronize feeds frequently from public disclosures (DRHP/RHP filings, exchanges, and registrars), automated scrapes or upstream delays can cause temporary discrepancies. Always cross-verify allotment outcomes directly with your Registrar's official portal, DP, or bank ASBA/UPI status.</p>
+
+            <h2>5. Market Risk Warning</h2>
+            <p>Investments in equity markets, SME IPOs, and Mainboard IPOs are subject to market risks. Past listing performance does not guarantee future returns. Live IPO shall not be liable for any direct, indirect, or consequential financial losses resulting from investment decisions made using information on this platform.</p>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -24,6 +24,13 @@ const ALLOWED_ORIGINS = [
   "https://mehul2687.github.io"
 ];
 
+const APP_ORIGINS = new Set([
+  "https://localhost",
+  "http://localhost",
+  "capacitor://localhost",
+  "ionic://localhost"
+]);
+
 const CAPTCHA_GATED_REGISTRARS = new Set([
   "CAMEO",
   "INTEGRATED",
@@ -40,10 +47,17 @@ const DEFAULT_HEADERS = {
   "Accept-Language": "en-US,en;q=0.9"
 };
 
-function isAllowedOrigin(origin) {
+function isAdminOrigin(origin) {
   if (!origin) return false;
   if (ALLOWED_ORIGINS.includes(origin)) return true;
   return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+}
+
+function isAllowedOrigin(origin) {
+  if (isAdminOrigin(origin)) return true;
+  if (!origin) return false;
+  if (APP_ORIGINS.has(origin.toLowerCase())) return true;
+  return /^https:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
 
 function corsHeaders(origin) {
@@ -69,7 +83,8 @@ function jsonResponse(data, status, origin) {
 }
 
 function authorizeRequest(request, env, origin, { checkPin = true } = {}) {
-  if (origin && !isAllowedOrigin(origin)) {
+  const originAllowed = checkPin ? isAdminOrigin(origin) : isAllowedOrigin(origin);
+  if (origin && !originAllowed) {
     return { ok: false, status: 403, error: "Forbidden origin." };
   }
   if (checkPin) {

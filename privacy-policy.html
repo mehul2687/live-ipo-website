@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live IPO - Privacy Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2026.12.20.3">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="script.js?v=2026.12.20.3"></script>
+</head>
+
+<body class="home-page">
+    <aside class="sidebar">
+        <a href="index.html" class="sidebar-brand">📊 <span>Live IPO</span></a>
+        <ul class="sidebar-menu">
+            <li class="menu-heading"><span>IPO Section</span></li>
+            <li class="menu-item"><a href="index.html">🏠 <span>Home</span></a></li>
+            <li class="menu-item"><a href="ipo-calendar.html">📅 <span>IPO Calendar</span></a></li>
+            <li class="menu-item"><a href="allotment-checker.html">🔍 <span>Allotment Checker</span></a></li>
+            <li class="menu-item"><a href="ipo-bid.html">📝 <span>IPO Bid</span></a></li>
+            <li class="menu-item"><a href="ipo-form-print.html">🖨️ <span>Form Print</span></a></li>
+            <li class="menu-heading"><span>Market Data</span></li>
+            <li class="menu-item"><a href="indices.html">📈 <span>Live Indices</span></a></li>
+            <li class="menu-item"><a href="indices-history.html">📅 <span>Indices History</span></a></li>
+            <li class="menu-item"><a href="index-stocks.html">🏢 <span>Index Stocks</span></a></li>
+            <li class="menu-item"><a href="stock-detail.html">📊 <span>Stock Analysis</span></a></li>
+            <li class="menu-item"><a href="fii-dii-activity.html">📊 <span>FII/DII Activity</span></a></li>
+            <li class="menu-heading"><span>Account & Info</span></li>
+            <li class="menu-item"><a href="my-demat-accounts.html">👥 <span>My Demat Accounts</span></a></li>
+            <li class="menu-item"><a href="profile.html">👤 <span>My Profile</span></a></li>
+            <li class="menu-item"><a href="help-support.html">💬 <span>Help / Support</span></a></li>
+            <li class="menu-item"><a href="privacy-policy.html" class="active">🔒 <span>Privacy Policy</span></a></li>
+            <li class="menu-item"><a href="disclaimer.html">⚠️ <span>Disclaimer</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="user-header-bar">
+            <div class="header-welcome-text">
+                <span class="live-pulse"></span>
+                <span>Live IPO Portal</span>
+            </div>
+            <div class="user-auth-section">
+                <div id="googleSignInBtn"></div>
+                <div id="userProfileBadge" class="user-profile-badge" style="display: none;">
+                    <img id="userAvatarImg" src="" alt="User" class="user-avatar-img">
+                    <span id="userNameText" class="user-name-text">User</span>
+                    <button type="button" class="btn-user-logout" onclick="handleUserLogout()" title="Logout">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demat-breadcrumb">
+            <a href="index.html">🏠 Home</a>
+            <span class="separator">/</span>
+            <span class="current">Privacy Policy</span>
+        </div>
+
+        <div class="hero-card">
+            <h1 style="font-size: 22px; color: #0f172a; margin-bottom: 6px;">🔒 Privacy Policy</h1>
+            <p style="color: #64748b; font-size: 13px;">Effective Date: December 20, 2026 &bull; Applies to Live IPO Website (<code>liveipo.in</code>) &amp; Live IPO Mobile App</p>
+        </div>
+
+        <div class="card-detail policy-prose">
+            <h2>1. Overview &amp; Commitment</h2>
+            <p>Live IPO ("we", "our", "us") provides informational tracking for Indian Mainboard &amp; SME IPOs, Live Indices, Stock Analytics, FII/DII flows, Auto Allotment checking, and Pre-filled ASBA Form printing. Your privacy is central to how we engineer our web portal and Android/iOS mobile application.</p>
+
+            <h2>2. Information We Collect</h2>
+            <ul>
+                <li><strong>Account Authentication Info:</strong> When you voluntarily sign in using Google Sign-In or Email/Password, we store your display name, email address, and avatar locally and in your isolated cloud profile to sync your preferences across devices.</li>
+                <li><strong>User-Entered Demat / PAN Profiles:</strong> If you use <em>My Demat Accounts</em>, <em>Auto Allotment Checker</em>, or <em>Form Print</em>, your entered Account Holder Name, PAN number, DP ID / Client ID (CDSL/NSDL), Bank Name, and UPI ID are stored in your local browser/app storage and synced under your signed-in account key solely so you do not have to re-type details repeatedly.</li>
+                <li><strong>App Preferences &amp; Watchlist:</strong> Bookmarked IPOs, Dark/Light theme selection, and notification filter choices are saved locally on your device.</li>
+            </ul>
+
+            <h2>3. How We Use &amp; Protect Your Data</h2>
+            <ul>
+                <li><strong>Purpose-Bound Usage:</strong> PAN numbers you add are transmitted strictly when you initiate an Allotment Check request via our encrypted HTTPS Cloudflare proxy solely to query the official Registrar to the Issue (such as KFintech, Link Intime/MUFG, Bigshare, Purva, Maashitla, Abhipra, Accurate, or MAS) and display the response back to you.</li>
+                <li><strong>Zero Third-Party Selling:</strong> We do <strong>not</strong> sell, rent, or trade your personal or financial information (PAN, UPI ID, Email, Demat IDs) with advertising networks, telemarketers, or unauthorized third parties.</li>
+                <li><strong>Encryption in Transit:</strong> All communication between your app/browser and our backend endpoints uses HTTPS/TLS encryption.</li>
+            </ul>
+
+            <h2>4. Financial &amp; Sensitive Data Notice</h2>
+            <p>Live IPO <strong>never</strong> asks for or stores your Demat trading passwords, banking passwords, OTPs, CVV numbers, or UPI PINs.</p>
+
+            <h2>5. Account &amp; Data Deletion (User Control)</h2>
+            <p>In compliance with Google Play and Apple App Store Data Safety standards, you can permanently delete your saved Demat accounts, cloud profile credentials, and local app storage at any time directly inside the app/website from <a href="profile.html#delete-account" style="color:#2563eb;font-weight:600;">My Profile &rarr; Delete Account &amp; Data</a>, or by emailing our support desk from <a href="help-support.html" style="color:#2563eb;font-weight:600;">Help / Support</a>.</p>
+
+            <h2>6. Updates to This Policy</h2>
+            <p>We may revise this Privacy Policy to reflect app updates or regulatory changes. The updated version will always be published at <code>https://liveipo.in/privacy-policy.html</code> with an updated effective date.</p>
+        </div>
+    </main>
+</body>
+
+</html>

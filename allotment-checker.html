@@ -14,13 +14,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=2026.11.27.2">
+    <link rel="stylesheet" href="style.css?v=2026.12.20.3">
 
     <!-- Google Identity Services (Google Sign-In) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Shared JavaScript Link -->
-    <script src="script.js?v=2026.11.27.2"></script>
+    <script src="script.js?v=2026.12.20.3"></script>
 
     <style>
         .allotment-summary-bar {
@@ -281,9 +281,14 @@
                     <span class="stat-pill stat-pill-noshares">Not Allotted: <span id="statNoSharesCount">0</span></span>
                     <span class="stat-pill stat-pill-norecord">No Record: <span id="statNoRecordCount">0</span></span>
                 </div>
-                <button type="button" class="btn-recheck-all" id="btnRecheckAll" onclick="recheckAllAccounts()">
-                    🔄 Re-check All
-                </button>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="btn-recheck-all" id="btnPrivacyMaskPan" onclick="togglePanPrivacyMask()" style="background:#334155;" title="Mask / Unmask PAN & Names for privacy">
+                        👁️ Hide PAN
+                    </button>
+                    <button type="button" class="btn-recheck-all" id="btnRecheckAll" onclick="recheckAllAccounts()">
+                        🔄 Re-check All
+                    </button>
+                </div>
             </div>
 
             <!-- STATE A: EMPTY / LOGIN / NO-ACCOUNTS STATE -->
@@ -1231,9 +1236,41 @@
             setTxt("statNoRecordCount", String(noRecord));
         }
 
+        function isPanPrivacyMasked() {
+            return localStorage.getItem("live_ipo_pan_masked") === "1";
+        }
+
+        function maskDisplayPan(pan) {
+            const p = String(pan || "").trim().toUpperCase();
+            if (!isPanPrivacyMasked() || p.length < 6) return p;
+            return "XXXXXXX" + p.slice(-3);
+        }
+
+        function maskDisplayName(name) {
+            const s = String(name || "").trim();
+            if (!isPanPrivacyMasked() || s.length < 3) return s;
+            return s.split(/\s+/).map(w => w.length <= 2 ? w[0] + "*" : w.slice(0, 2) + "*".repeat(Math.min(5, w.length - 2))).join(" ");
+        }
+
+        function syncPrivacyMaskBtnLabel() {
+            const btn = document.getElementById("btnPrivacyMaskPan");
+            if (!btn) return;
+            const masked = isPanPrivacyMasked();
+            btn.innerHTML = masked ? "🙈 Show PAN" : "👁️ Hide PAN";
+            btn.style.background = masked ? "#6366f1" : "#334155";
+        }
+
+        function togglePanPrivacyMask() {
+            const next = !isPanPrivacyMasked();
+            localStorage.setItem("live_ipo_pan_masked", next ? "1" : "0");
+            syncPrivacyMaskBtnLabel();
+            renderTableRows();
+        }
+
         function renderTableRows() {
             const tbody = document.getElementById("allotmentTableBody");
             if (!tbody) return;
+            syncPrivacyMaskBtnLabel();
             tbody.innerHTML = "";
 
             const portalUrl = (selectedIpo && (selectedIpo.allotmentUrl || selectedIpo.registrarUrl)) || "#";
@@ -1270,8 +1307,8 @@
                 }
 
                 tr.innerHTML = `
-                    <td style="font-weight: 600;">${escapeHtml(item.name)}</td>
-                    <td style="font-family: monospace; font-weight: 700; letter-spacing: 0.5px;">${escapeHtml(item.pan)}</td>
+                    <td style="font-weight: 600;">${escapeHtml(maskDisplayName(item.name))}</td>
+                    <td style="font-family: monospace; font-weight: 700; letter-spacing: 0.5px;">${escapeHtml(maskDisplayPan(item.pan))}</td>
                     <td>${allotmentHtml}</td>
                     <td style="text-align: center; white-space: nowrap;">
                         <button type="button" class="btn-copy-pan" onclick="copyPanText(this, '${escapeHtml(item.pan)}')" title="Copy PAN">📋 Copy</button>

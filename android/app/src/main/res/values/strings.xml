@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Live IPO</string>
+    <string name="title_activity_main">Live IPO</string>
+    <string name="package_name">in.liveipo.app</string>
+    <string name="custom_url_scheme">in.liveipo.app</string>
+</resources>

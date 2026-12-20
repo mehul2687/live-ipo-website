@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live IPO - Smart Bid Planner & UPI Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2026.12.20.3">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="script.js?v=2026.12.20.3"></script>
+</head>
+
+<body class="home-page">
+    <aside class="sidebar">
+        <a href="index.html" class="sidebar-brand">📊 <span>Live IPO</span></a>
+        <ul class="sidebar-menu">
+            <li class="menu-heading"><span>IPO Section</span></li>
+            <li class="menu-item"><a href="index.html">🏠 <span>Home</span></a></li>
+            <li class="menu-item"><a href="ipo-calendar.html">📅 <span>IPO Calendar</span></a></li>
+            <li class="menu-item"><a href="allotment-checker.html">🔍 <span>Allotment Checker</span></a></li>
+            <li class="menu-item"><a href="ipo-bid.html" class="active">📝 <span>IPO Bid</span></a></li>
+            <li class="menu-item"><a href="ipo-form-print.html">🖨️ <span>Form Print</span></a></li>
+            <li class="menu-heading"><span>Market Data</span></li>
+            <li class="menu-item"><a href="indices.html">📈 <span>Live Indices</span></a></li>
+            <li class="menu-item"><a href="indices-history.html">📅 <span>Indices History</span></a></li>
+            <li class="menu-item"><a href="index-stocks.html">🏢 <span>Index Stocks</span></a></li>
+            <li class="menu-item"><a href="stock-detail.html">📊 <span>Stock Analysis</span></a></li>
+            <li class="menu-item"><a href="fii-dii-activity.html">📊 <span>FII/DII Activity</span></a></li>
+            <li class="menu-heading"><span>Account & Info</span></li>
+            <li class="menu-item"><a href="my-demat-accounts.html">👥 <span>My Demat Accounts</span></a></li>
+            <li class="menu-item"><a href="profile.html">👤 <span>My Profile</span></a></li>
+            <li class="menu-item"><a href="help-support.html">💬 <span>Help / Support</span></a></li>
+            <li class="menu-item"><a href="privacy-policy.html">🔒 <span>Privacy Policy</span></a></li>
+            <li class="menu-item"><a href="disclaimer.html">⚠️ <span>Disclaimer</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="user-header-bar">
+            <div class="header-welcome-text">
+                <span class="live-pulse"></span>
+                <span>Live IPO Portal</span>
+            </div>
+            <div class="user-auth-section">
+                <div id="googleSignInBtn"></div>
+                <div id="userProfileBadge" class="user-profile-badge" style="display: none;">
+                    <img id="userAvatarImg" src="" alt="User" class="user-avatar-img">
+                    <span id="userNameText" class="user-name-text">User</span>
+                    <button type="button" class="btn-user-logout" onclick="handleUserLogout()" title="Logout">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demat-breadcrumb">
+            <a href="index.html">🏠 Home</a>
+            <span class="separator">/</span>
+            <span class="current">IPO Bid Planner &amp; UPI Mandate Guide</span>
+        </div>
+
+        <div class="hero-card">
+            <h1 style="font-size:21px;margin-bottom:5px;">📝 IPO Bid Calculator, ASBA / UPI Readiness &amp; Tracker</h1>
+            <p style="font-size:13px;color:#64748b;">Plan your exact Retail, sHNI, or bHNI lots, verify UPI ₹5 Lakh mandate eligibility, print pre-filled ASBA forms, and log personal bids for Allotment Day.</p>
+        </div>
+
+        <div class="details-grid">
+            <div class="card-detail">
+                <h2 style="font-size:16px;margin-bottom:12px;">1. Bid &amp; Lot Calculator</h2>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <label for="bidIpoSelect" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Select Active / Upcoming IPO</label>
+                        <select id="bidIpoSelect" onchange="onBidIpoChange()" style="width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;"></select>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                        <div>
+                            <label for="bidCatSelect" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Category</label>
+                            <select id="bidCatSelect" onchange="onBidCatChange()" style="width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
+                                <option value="IND">Retail (IND)</option>
+                                <option value="sHNI">sHNI (₹2L – ₹10L)</option>
+                                <option value="bHNI">bHNI (&gt; ₹10L)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="bidLotsInput" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Lots</label>
+                            <input type="number" id="bidLotsInput" value="1" min="1" oninput="recalcBidSummary()" style="width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
+                        </div>
+                    </div>
+
+                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                        <div><div style="font-size:11px;color:#64748b;">Cut-Off Price</div><strong id="bCutOff" style="font-size:15px;">₹—</strong></div>
+                        <div><div style="font-size:11px;color:#64748b;">Total Shares</div><strong id="bShares" style="font-size:15px;">—</strong></div>
+                        <div><div style="font-size:11px;color:#64748b;">Required Block Amount</div><strong id="bAmount" style="font-size:16px;color:#2563eb;">₹—</strong></div>
+                        <div><div style="font-size:11px;color:#64748b;">Est. Listing Profit</div><strong id="bProfit" style="font-size:15px;color:#16a34a;">—</strong></div>
+                    </div>
+
+                    <div id="upiEligibilityBox" style="padding:10px 12px;border-radius:8px;font-size:12.5px;font-weight:600;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;">
+                        ✅ Eligible for UPI Mandate (≤ ₹5,00,000 limit)
+                    </div>
+
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" onclick="logAppliedBid()" style="background:#6366f1;color:#fff;border:none;padding:9px 15px;border-radius:8px;font-weight:700;cursor:pointer;">📌 Save Bid Note</button>
+                        <button type="button" onclick="openFormPrintForBid()" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;padding:9px 15px;border-radius:8px;font-weight:700;cursor:pointer;">🖨️ Open Pre-Filled Form</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-detail">
+                <h2 style="font-size:16px;margin-bottom:10px;">2. How SEBI ASBA / UPI Bidding Works</h2>
+                <ol style="padding-left:18px;font-size:13px;line-height:1.65;color:#334155;">
+                    <li>Calculate your exact lots and amount on the left.</li>
+                    <li>Submit the official IPO bid through your <strong>SEBI-registered Broker</strong> (Zerodha, Groww, Upstox, Angel One, Dhan, etc.) or <strong>Bank NetBanking ASBA</strong>. *(Live IPO is an informational portal and is not a stockbroker.)*</li>
+                    <li>For UPI bids (≤ ₹5,00,000), approve the mandate notification inside <strong>Google Pay, PhonePe, BHIM, or Paytm</strong> before <strong>5:00 PM</strong> on the closing day.</li>
+                    <li>Check Allotment instantly in one tap on Allotment Day using <a href="allotment-checker.html" style="color:#2563eb;font-weight:700;">Auto Allotment Checker</a>!</li>
+                </ol>
+
+                <h3 style="font-size:14px;margin-top:16px;margin-bottom:8px;">📋 My Saved Bid Notes (Local Device Log)</h3>
+                <div id="savedBidsList" style="font-size:12.5px;color:#64748b;">No bid notes logged yet.</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const BID_LOG_KEY = 'live_ipo_applied_bids_v1';
+        let bidIposMap = {};
+
+        function onBidIpoChange() {
+            onBidCatChange();
+        }
+
+        function onBidCatChange() {
+            const id = document.getElementById('bidIpoSelect')?.value;
+            const ipo = bidIposMap[id];
+            if (!ipo) { recalcBidSummary(); return; }
+            const cat = document.getElementById('bidCatSelect').value;
+            const customLots = Array.isArray(ipo.customLots) ? ipo.customLots : [];
+            let lots = 1;
+            if (cat === 'IND') lots = customLots.find(l => /retail/i.test(l.app))?.lot || 1;
+            else if (cat === 'sHNI') lots = customLots.find(l => /small/i.test(l.app))?.lot || 14;
+            else if (cat === 'bHNI') lots = customLots.find(l => /big/i.test(l.app))?.lot || 68;
+            document.getElementById('bidLotsInput').value = lots;
+            recalcBidSummary();
+        }
+
+        function recalcBidSummary() {
+            const id = document.getElementById('bidIpoSelect')?.value;
+            const ipo = bidIposMap[id] || {};
+            const cutOff = Number(ipo.cutOff) || Number(String(ipo.priceBand || '').split(/to|-/i).pop()?.replace(/[^\d.]/g, '')) || 0;
+            const lotRaw = Number(ipo.lotRaw) || Number(String(ipo.lotSize || '').replace(/[^\d]/g, '')) || 0;
+            const lots = Math.max(1, parseInt(document.getElementById('bidLotsInput').value, 10) || 1);
+            const shares = lots * lotRaw;
+            const amt = shares * cutOff;
+            const gmp = Number(String(ipo.gmp || '').replace(/[^\d.-]/g, ''));
+            const hasGmp = ipo.gmp !== '' && ipo.gmp !== undefined && !Number.isNaN(gmp);
+
+            document.getElementById('bCutOff').innerText = cutOff > 0 ? `₹${cutOff}` : 'TBA';
+            document.getElementById('bShares').innerText = shares > 0 ? `${shares.toLocaleString('en-IN')} (${lots} lot${lots > 1 ? 's' : ''})` : 'TBA';
+            document.getElementById('bAmount').innerText = amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : 'TBA';
+
+            const pEl = document.getElementById('bProfit');
+            if (hasGmp && shares > 0) {
+                const prof = gmp * shares;
+                pEl.innerText = `${prof >= 0 ? '+' : ''}₹${prof.toLocaleString('en-IN')}`;
+                pEl.style.color = prof >= 0 ? '#16a34a' : '#dc2626';
+            } else {
+                pEl.innerText = 'Awaiting GMP';
+                pEl.style.color = '#64748b';
+            }
+
+            const upiBox = document.getElementById('upiEligibilityBox');
+            if (amt > 500000) {
+                upiBox.style.background = '#fffbeb';
+                upiBox.style.color = '#92400e';
+                upiBox.style.borderColor = '#fde68a';
+                upiBox.innerText = '🏦 Amount exceeds ₹5,00,000 UPI cap — Use NetBanking ASBA or Bank ASBA Form!';
+            } else {
+                upiBox.style.background = '#ecfdf5';
+                upiBox.style.color = '#065f46';
+                upiBox.style.borderColor = '#a7f3d0';
+                upiBox.innerText = '✅ Eligible for UPI Mandate (≤ ₹5,00,000 limit via GPay / PhonePe / BHIM)';
+            }
+        }
+
+        function renderSavedBids() {
+            const box = document.getElementById('savedBidsList');
+            if (!box) return;
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(BID_LOG_KEY) || '[]'); } catch (_) {}
+            if (!Array.isArray(list) || list.length === 0) {
+                box.innerHTML = 'No bid notes logged yet.';
+                return;
+            }
+            box.innerHTML = list.map((b, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:6px;">
+                    <div>
+                        <strong style="color:#0f172a;">${b.name}</strong> (${b.cat}) &bull; ${b.lots} Lot(s) &bull; <span style="color:#2563eb;font-weight:700;">${b.amount}</span>
+                        <div style="font-size:11px;color:#64748b;">Saved ${new Date(b.at).toLocaleDateString()}</div>
+                    </div>
+                    <button type="button" onclick="removeSavedBid(${i})" style="background:none;border:none;color:#dc2626;cursor:pointer;font-weight:700;">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function logAppliedBid() {
+            const id = document.getElementById('bidIpoSelect')?.value;
+            const ipo = bidIposMap[id];
+            if (!ipo) return;
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(BID_LOG_KEY) || '[]'); } catch (_) {}
+            if (!Array.isArray(list)) list = [];
+            list.unshift({
+                id,
+                name: (ipo.name || id).replace(/\s+Details$/i, ''),
+                cat: document.getElementById('bidCatSelect').value,
+                lots: document.getElementById('bidLotsInput').value,
+                amount: document.getElementById('bAmount').innerText,
+                at: new Date().toISOString()
+            });
+            localStorage.setItem(BID_LOG_KEY, JSON.stringify(list.slice(0, 30)));
+            renderSavedBids();
+        }
+
+        function removeSavedBid(idx) {
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(BID_LOG_KEY) || '[]'); } catch (_) {}
+            list.splice(idx, 1);
+            localStorage.setItem(BID_LOG_KEY, JSON.stringify(list));
+            renderSavedBids();
+        }
+
+        function openFormPrintForBid() {
+            const id = document.getElementById('bidIpoSelect')?.value || '';
+            window.location.href = id ? `ipo-form-print.html?id=${encodeURIComponent(id)}` : 'ipo-form-print.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            renderSavedBids();
+            if (typeof getMasterIpoData === 'function') {
+                bidIposMap = await getMasterIpoData();
+                const list = Object.values(bidIposMap).filter(Boolean).sort((a, b) => new Date(b.openDate || 0) - new Date(a.openDate || 0));
+                const sel = document.getElementById('bidIpoSelect');
+                sel.innerHTML = '';
+                list.slice(0, 35).forEach(x => {
+                    const opt = document.createElement('option');
+                    opt.value = x.id;
+                    opt.textContent = `${(x.name || x.id).replace(/\s+Details$/i, '')} (${x.openDate || 'TBA'})`;
+                    sel.appendChild(opt);
+                });
+                const urlId = new URLSearchParams(window.location.search).get('id');
+                if (urlId && bidIposMap[urlId]) sel.value = urlId;
+                onBidCatChange();
+            }
+        });
+    </script>
+</body>
+
+</html>

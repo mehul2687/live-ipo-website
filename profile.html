@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live IPO - My Profile & Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2026.12.20.3">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="script.js?v=2026.12.20.3"></script>
+</head>
+
+<body class="home-page">
+    <aside class="sidebar">
+        <a href="index.html" class="sidebar-brand">📊 <span>Live IPO</span></a>
+        <ul class="sidebar-menu">
+            <li class="menu-heading"><span>IPO Section</span></li>
+            <li class="menu-item"><a href="index.html">🏠 <span>Home</span></a></li>
+            <li class="menu-item"><a href="ipo-calendar.html">📅 <span>IPO Calendar</span></a></li>
+            <li class="menu-item"><a href="allotment-checker.html">🔍 <span>Allotment Checker</span></a></li>
+            <li class="menu-item"><a href="ipo-bid.html">📝 <span>IPO Bid</span></a></li>
+            <li class="menu-item"><a href="ipo-form-print.html">🖨️ <span>Form Print</span></a></li>
+            <li class="menu-heading"><span>Market Data</span></li>
+            <li class="menu-item"><a href="indices.html">📈 <span>Live Indices</span></a></li>
+            <li class="menu-item"><a href="indices-history.html">📅 <span>Indices History</span></a></li>
+            <li class="menu-item"><a href="index-stocks.html">🏢 <span>Index Stocks</span></a></li>
+            <li class="menu-item"><a href="stock-detail.html">📊 <span>Stock Analysis</span></a></li>
+            <li class="menu-item"><a href="fii-dii-activity.html">📊 <span>FII/DII Activity</span></a></li>
+            <li class="menu-heading"><span>Account & Info</span></li>
+            <li class="menu-item"><a href="my-demat-accounts.html">👥 <span>My Demat Accounts</span></a></li>
+            <li class="menu-item"><a href="profile.html" class="active">👤 <span>My Profile</span></a></li>
+            <li class="menu-item"><a href="help-support.html">💬 <span>Help / Support</span></a></li>
+            <li class="menu-item"><a href="privacy-policy.html">🔒 <span>Privacy Policy</span></a></li>
+            <li class="menu-item"><a href="disclaimer.html">⚠️ <span>Disclaimer</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="user-header-bar">
+            <div class="header-welcome-text">
+                <span class="live-pulse"></span>
+                <span>Live IPO Portal</span>
+            </div>
+            <div class="user-auth-section">
+                <div id="googleSignInBtn"></div>
+                <div id="userProfileBadge" class="user-profile-badge" style="display: none;">
+                    <img id="userAvatarImg" src="" alt="User" class="user-avatar-img">
+                    <span id="userNameText" class="user-name-text">User</span>
+                    <button type="button" class="btn-user-logout" onclick="handleUserLogout()" title="Logout">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demat-breadcrumb">
+            <a href="index.html">🏠 Home</a>
+            <span class="separator">/</span>
+            <span class="current">My Profile &amp; Preferences</span>
+        </div>
+
+        <div class="hero-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+                <div style="display:flex;align-items:center;gap:14px;">
+                    <img id="profileAvatar" src="liveipo-logo.jpg" alt="Profile" style="width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #cbd5e1;background:#fff;">
+                    <div>
+                        <h1 id="profileName" style="font-size:20px;margin:0;color:#0f172a;">Guest Investor</h1>
+                        <div id="profileEmail" style="font-size:13px;color:#64748b;margin-top:2px;">Sign in to sync your Demat accounts &amp; preferences across devices</div>
+                        <span id="profileProviderPill" style="display:inline-block;margin-top:5px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8;">Not Signed In</span>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" id="profileLoginBtn" onclick="openAuthModal('login', true)" style="background:#2563eb;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;">🔐 Sign In / Switch Account</button>
+                    <button type="button" id="profileLogoutBtn" onclick="handleUserLogout()" style="display:none;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-grid">
+            <div class="card-detail">
+                <h2 style="font-size:16px;margin-bottom:12px;">🎨 App Appearance &amp; Quick Stats</h2>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+                    <a href="my-demat-accounts.html" style="text-decoration:none;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;color:inherit;">
+                        <div style="font-size:11.5px;color:#64748b;font-weight:600;">Saved Demat Accounts</div>
+                        <div id="statDematCount" style="font-size:20px;font-weight:800;margin-top:4px;color:#2563eb;">0</div>
+                    </a>
+                    <a href="index.html?tab=watchlist" style="text-decoration:none;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;color:inherit;">
+                        <div style="font-size:11.5px;color:#64748b;font-weight:600;">Bookmarked IPOs</div>
+                        <div id="statWatchlistCount" style="font-size:20px;font-weight:800;margin-top:4px;color:#7c3aed;">0</div>
+                    </a>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:8px;">
+                    <div>
+                        <div style="font-weight:700;font-size:13.5px;">🌙 Mobile Dark Fintech Theme</div>
+                        <div style="font-size:12px;color:#64748b;">Switch between sleek Dark Card mode and classic Light theme</div>
+                    </div>
+                    <button type="button" id="profileThemeToggleBtn" onclick="if(window.toggleLiveIpoTheme) window.toggleLiveIpoTheme(); renderProfilePage();" style="background:#1e293b;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer;">Toggle Theme</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                    <a href="ipo-form-print.html" style="padding:8px 12px;border-radius:8px;background:#eff6ff;color:#1d4ed8;text-decoration:none;font-weight:700;font-size:12.5px;">🖨️ Pre-Filled ASBA Form</a>
+                    <a href="ipo-bid.html" style="padding:8px 12px;border-radius:8px;background:#ecfdf5;color:#047857;text-decoration:none;font-weight:700;font-size:12.5px;">📝 IPO Bid Calculator</a>
+                    <a href="help-support.html" style="padding:8px 12px;border-radius:8px;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;text-decoration:none;font-weight:700;font-size:12.5px;">💬 Help &amp; FAQs</a>
+                </div>
+            </div>
+
+            <div class="card-detail">
+                <h2 style="font-size:16px;margin-bottom:12px;">🔔 Custom IPO Alert Preferences</h2>
+                <p style="font-size:12.5px;color:#64748b;margin-bottom:10px;">Choose which categories matter to you so you can filter noisy SME or non-relevant alerts.</p>
+                <div style="display:flex;flex-direction:column;gap:9px;" id="notifPrefsList">
+                    <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;">
+                        <span style="font-weight:600;font-size:13px;">🏢 Mainboard IPO Open &amp; Closing Alerts</span>
+                        <input type="checkbox" data-pref="mainboard" onchange="saveNotifPrefs()">
+                    </label>
+                    <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;">
+                        <span style="font-weight:600;font-size:13px;">⚡ SME IPO Alerts</span>
+                        <input type="checkbox" data-pref="sme" onchange="saveNotifPrefs()">
+                    </label>
+                    <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;">
+                        <span style="font-weight:600;font-size:13px;">🎉 Allotment Out &amp; Auto Check Reminders</span>
+                        <input type="checkbox" data-pref="allotment" onchange="saveNotifPrefs()">
+                    </label>
+                    <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;">
+                        <span style="font-weight:600;font-size:13px;">📈 Listing Day 9:45 AM Open Price Alerts</span>
+                        <input type="checkbox" data-pref="listing" onchange="saveNotifPrefs()">
+                    </label>
+                </div>
+                <div id="notifSavedHint" style="font-size:11.5px;color:#16a34a;margin-top:8px;font-weight:600;display:none;">✓ Preferences saved on this device</div>
+            </div>
+        </div>
+
+        <div class="card-detail" id="delete-account" style="border-color:#fecaca;background:#fffafa;">
+            <h2 style="font-size:16px;color:#991b1b;margin-bottom:6px;">🗑️ Account &amp; Cloud Data Deletion (Play Store Compliance)</h2>
+            <p style="font-size:13px;color:#7f1d1d;line-height:1.5;margin-bottom:12px;">
+                You remain in full control of your data. Clicking the button below permanently deletes your saved Demat/PAN records from Live IPO's cloud store (if signed in), removes your email login credentials, clears local watchlist &amp; bid logs, and signs you out. This action cannot be undone.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button type="button" id="btnDeleteAccountData" onclick="confirmDeleteAccountData()" style="background:#dc2626;color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;">🗑️ Permanently Delete My Account &amp; Data</button>
+                <a href="privacy-policy.html" style="font-size:12.5px;color:#64748b;font-weight:600;">Read Privacy Policy ↗</a>
+            </div>
+            <div id="deleteStatusMsg" style="margin-top:10px;font-size:13px;font-weight:600;display:none;"></div>
+        </div>
+    </main>
+
+    <script>
+        const PREFS_KEY = 'live_ipo_notif_prefs_v1';
+
+        function loadNotifPrefs() {
+            let prefs = { mainboard: true, sme: true, allotment: true, listing: true };
+            try {
+                const raw = JSON.parse(localStorage.getItem(PREFS_KEY));
+                if (raw && typeof raw === 'object') prefs = { ...prefs, ...raw };
+            } catch (_) {}
+            document.querySelectorAll('#notifPrefsList input[data-pref]').forEach(cb => {
+                const k = cb.getAttribute('data-pref');
+                cb.checked = Boolean(prefs[k]);
+            });
+        }
+
+        function saveNotifPrefs() {
+            const prefs = {};
+            document.querySelectorAll('#notifPrefsList input[data-pref]').forEach(cb => {
+                prefs[cb.getAttribute('data-pref')] = cb.checked;
+            });
+            localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+            const hint = document.getElementById('notifSavedHint');
+            if (hint) {
+                hint.style.display = 'block';
+                setTimeout(() => { hint.style.display = 'none'; }, 1800);
+            }
+        }
+
+        function renderProfilePage() {
+            let user = null;
+            try { user = JSON.parse(localStorage.getItem('live_ipo_user')); } catch (_) {}
+
+            const av = document.getElementById('profileAvatar');
+            const nm = document.getElementById('profileName');
+            const em = document.getElementById('profileEmail');
+            const pv = document.getElementById('profileProviderPill');
+            const loginBtn = document.getElementById('profileLoginBtn');
+            const logoutBtn = document.getElementById('profileLogoutBtn');
+
+            if (user && user.email) {
+                if (av) av.src = user.avatar || 'liveipo-logo.jpg';
+                if (nm) nm.innerText = user.name || 'Investor';
+                if (em) em.innerText = user.email;
+                if (pv) {
+                    pv.innerText = `Signed in via ${(user.provider || 'cloud').toUpperCase()}`;
+                    pv.style.background = '#ecfdf5';
+                    pv.style.color = '#065f46';
+                }
+                if (logoutBtn) logoutBtn.style.display = 'inline-block';
+                if (loginBtn) loginBtn.innerText = '🔄 Switch Account';
+            } else {
+                if (av) av.src = 'liveipo-logo.jpg';
+                if (nm) nm.innerText = 'Guest Investor';
+                if (em) em.innerText = 'Sign in to sync Demat accounts & profile across devices';
+                if (pv) {
+                    pv.innerText = 'Not Signed In';
+                    pv.style.background = '#eff6ff';
+                    pv.style.color = '#1d4ed8';
+                }
+                if (logoutBtn) logoutBtn.style.display = 'none';
+                if (loginBtn) loginBtn.innerText = '🔐 Sign In / Create Account';
+            }
+
+            let dematCount = 0;
+            try {
+                const uKey = user ? (user.email || user.id || '').trim().toLowerCase() : '';
+                if (uKey) {
+                    const list = JSON.parse(localStorage.getItem(`live_ipo_demat_accounts_${encodeURIComponent(uKey)}`) || '[]');
+                    if (Array.isArray(list)) dematCount = list.length;
+                }
+            } catch (_) {}
+            document.getElementById('statDematCount').innerText = dematCount;
+
+            let wlCount = 0;
+            try {
+                const wl = JSON.parse(localStorage.getItem('live_ipo_watchlist_v1') || '[]');
+                if (Array.isArray(wl)) wlCount = wl.length;
+            } catch (_) {}
+            document.getElementById('statWatchlistCount').innerText = wlCount;
+
+            const themeBtn = document.getElementById('profileThemeToggleBtn');
+            if (themeBtn) {
+                const isDark = document.body.classList.contains('theme-dark');
+                themeBtn.innerText = isDark ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
+            }
+        }
+
+        async function confirmDeleteAccountData() {
+            const ok = confirm('Are you sure you want to permanently delete your saved Demat accounts, cloud profile, and local app data? This cannot be undone.');
+            if (!ok) return;
+
+            const btn = document.getElementById('btnDeleteAccountData');
+            const msgEl = document.getElementById('deleteStatusMsg');
+            if (btn) { btn.disabled = true; btn.innerText = 'Deleting data...'; }
+
+            try {
+                let cloudDeleted = false;
+                if (typeof window.deleteCurrentUserCloudAccount === 'function') {
+                    cloudDeleted = await window.deleteCurrentUserCloudAccount();
+                }
+
+                // Clear local user data safely (keep public IPO cache optional or clear user keys)
+                Object.keys(localStorage).forEach(k => {
+                    if (k.startsWith('live_ipo_demat_accounts_') || k === 'live_ipo_user' || k === 'live_ipo_watchlist_v1' || k === 'live_ipo_applied_bids_v1' || k === PREFS_KEY) {
+                        localStorage.removeItem(k);
+                    }
+                });
+
+                if (window.handleUserLogout) handleUserLogout();
+                renderProfilePage();
+                loadNotifPrefs();
+
+                if (msgEl) {
+                    msgEl.style.display = 'block';
+                    msgEl.style.color = '#15803d';
+                    msgEl.innerText = cloudDeleted
+                        ? '✓ Your cloud Demat records, credentials, and local app data have been permanently deleted.'
+                        : '✓ Your local session, saved Demat cache, watchlist, and preferences have been deleted from this device.';
+                }
+            } catch (err) {
+                if (msgEl) {
+                    msgEl.style.display = 'block';
+                    msgEl.style.color = '#b91c1c';
+                    msgEl.innerText = '⚠️ Deletion failed: ' + (err.message || 'Network error');
+                }
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerText = '🗑️ Permanently Delete My Account & Data'; }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNotifPrefs();
+            renderProfilePage();
+            window.addEventListener('live_ipo_auth_changed', renderProfilePage);
+            window.addEventListener('live_ipo_theme_changed', renderProfilePage);
+        });
+    </script>
+</body>
+
+</html>

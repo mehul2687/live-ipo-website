@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live IPO - Pre-Filled ASBA Form Print</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2026.12.20.3">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="script.js?v=2026.12.20.3"></script>
+    <style>
+        .asba-form-sheet {
+            background: #ffffff;
+            color: #0f172a;
+            border: 2px solid #1e293b;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-top: 14px;
+        }
+        .asba-sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .asba-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px 14px;
+        }
+        .asba-field-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 10px;
+            background: #f8fafc;
+        }
+        .asba-field-box label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .asba-field-box .val {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            word-break: break-word;
+        }
+        .form-grid-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .form-ctrl label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .form-ctrl input, .form-ctrl select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+        @media print {
+            .sidebar, .user-header-bar, .demat-breadcrumb, .no-print, .mobile-bottom-nav, .mobile-app-bar {
+                display: none !important;
+            }
+            .main-content {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+            .asba-form-sheet {
+                border: 2px solid #000 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="home-page">
+    <aside class="sidebar">
+        <a href="index.html" class="sidebar-brand">📊 <span>Live IPO</span></a>
+        <ul class="sidebar-menu">
+            <li class="menu-heading"><span>IPO Section</span></li>
+            <li class="menu-item"><a href="index.html">🏠 <span>Home</span></a></li>
+            <li class="menu-item"><a href="ipo-calendar.html">📅 <span>IPO Calendar</span></a></li>
+            <li class="menu-item"><a href="allotment-checker.html">🔍 <span>Allotment Checker</span></a></li>
+            <li class="menu-item"><a href="ipo-bid.html">📝 <span>IPO Bid</span></a></li>
+            <li class="menu-item"><a href="ipo-form-print.html" class="active">🖨️ <span>Form Print</span></a></li>
+            <li class="menu-heading"><span>Market Data</span></li>
+            <li class="menu-item"><a href="indices.html">📈 <span>Live Indices</span></a></li>
+            <li class="menu-item"><a href="indices-history.html">📅 <span>Indices History</span></a></li>
+            <li class="menu-item"><a href="index-stocks.html">🏢 <span>Index Stocks</span></a></li>
+            <li class="menu-item"><a href="stock-detail.html">📊 <span>Stock Analysis</span></a></li>
+            <li class="menu-item"><a href="fii-dii-activity.html">📊 <span>FII/DII Activity</span></a></li>
+            <li class="menu-heading"><span>Account & Info</span></li>
+            <li class="menu-item"><a href="my-demat-accounts.html">👥 <span>My Demat Accounts</span></a></li>
+            <li class="menu-item"><a href="profile.html">👤 <span>My Profile</span></a></li>
+            <li class="menu-item"><a href="help-support.html">💬 <span>Help / Support</span></a></li>
+            <li class="menu-item"><a href="privacy-policy.html">🔒 <span>Privacy Policy</span></a></li>
+            <li class="menu-item"><a href="disclaimer.html">⚠️ <span>Disclaimer</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="user-header-bar">
+            <div class="header-welcome-text">
+                <span class="live-pulse"></span>
+                <span>Live IPO Portal</span>
+            </div>
+            <div class="user-auth-section">
+                <div id="googleSignInBtn"></div>
+                <div id="userProfileBadge" class="user-profile-badge" style="display: none;">
+                    <img id="userAvatarImg" src="" alt="User" class="user-avatar-img">
+                    <span id="userNameText" class="user-name-text">User</span>
+                    <button type="button" class="btn-user-logout" onclick="handleUserLogout()" title="Logout">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demat-breadcrumb">
+            <a href="index.html">🏠 Home</a>
+            <span class="separator">/</span>
+            <span class="current">Pre-Filled ASBA Form Print</span>
+        </div>
+
+        <div class="hero-card no-print">
+            <h1 style="font-size:21px;margin-bottom:4px;">🖨️ Pre-Filled IPO ASBA / Application Form</h1>
+            <p style="font-size:13px;color:#64748b;">Select any IPO and auto-fill from your saved Demat accounts to print or save a ready-to-submit ASBA reference sheet.</p>
+
+            <div class="form-grid-inputs" style="margin-top:14px;">
+                <div class="form-ctrl">
+                    <label for="fpIpoSelect">Select IPO</label>
+                    <select id="fpIpoSelect" onchange="updateFormPreview()"></select>
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpSavedAcc">Load Saved Demat Account</label>
+                    <select id="fpSavedAcc" onchange="applySelectedDemat()">
+                        <option value="">-- Enter Manually / Pick Account --</option>
+                    </select>
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpCategory">Investor Category</label>
+                    <select id="fpCategory" onchange="updateCategoryLots()">
+                        <option value="IND">IND / Retail (Min Lot)</option>
+                        <option value="sHNI">sHNI (₹2L – ₹10L)</option>
+                        <option value="bHNI">bHNI (Above ₹10L)</option>
+                    </select>
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpLots">Number of Lots</label>
+                    <input type="number" id="fpLots" value="1" min="1" onchange="updateFormPreview()" oninput="updateFormPreview()">
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpName">Sole / 1st Applicant Name</label>
+                    <input type="text" id="fpName" placeholder="Full Name as per PAN" oninput="updateFormPreview()">
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpPan">PAN Number</label>
+                    <input type="text" id="fpPan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" oninput="updateFormPreview()">
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpDepo">Depository</label>
+                    <select id="fpDepo" onchange="updateFormPreview()">
+                        <option value="CDSL">CDSL (16-digit BO ID)</option>
+                        <option value="NSDL">NSDL (DP ID + Client ID)</option>
+                    </select>
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpDpId">DP ID (if NSDL)</label>
+                    <input type="text" id="fpDpId" placeholder="IN300513" oninput="updateFormPreview()">
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpClientId">Client ID / CDSL BO ID</label>
+                    <input type="text" id="fpClientId" placeholder="1201090000000000" oninput="updateFormPreview()">
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpBankName">SCSB Bank Name</label>
+                    <input type="text" id="fpBankName" placeholder="e.g. HDFC Bank / SBI" oninput="updateFormPreview()">
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpBankAcc">Bank Account No. (for ASBA)</label>
+                    <input type="text" id="fpBankAcc" placeholder="Bank A/c Number" oninput="updateFormPreview()">
+                </div>
+                <div class="form-ctrl">
+                    <label for="fpUpi">UPI ID (Optional for Retail/sHNI)</label>
+                    <input type="text" id="fpUpi" placeholder="name@okhdfcbank / @ybl" oninput="updateFormPreview()">
+                </div>
+            </div>
+
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" onclick="window.print()" style="background:#2563eb;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-weight:700;cursor:pointer;">🖨️ Print / Save as PDF</button>
+                <a href="my-demat-accounts.html" style="background:#f1f5f9;color:#0f172a;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:700;border:1px solid #cbd5e1;">👥 Manage Saved Demats</a>
+            </div>
+        </div>
+
+        <!-- Printable ASBA Form Preview -->
+        <section class="asba-form-sheet" id="asbaSheet">
+            <div class="asba-sheet-header">
+                <div>
+                    <div style="font-size:11px;font-weight:800;color:#2563eb;letter-spacing:0.6px;text-transform:uppercase;">ASBA / IPO APPLICATION SUMMARY SHEET</div>
+                    <h2 id="sheetIpoName" style="font-size:18px;margin-top:2px;">Select an IPO</h2>
+                    <div id="sheetIpoSub" style="font-size:12px;color:#475569;margin-top:2px;">Issue Dates &amp; Registrar Details</div>
+                </div>
+                <img src="liveipo-logo.jpg" alt="LiveIPO" style="height:32px;border-radius:6px;object-fit:contain;">
+            </div>
+
+            <div class="asba-grid">
+                <div class="asba-field-box"><label>1st Applicant Name</label><div class="val" id="outName">—</div></div>
+                <div class="asba-field-box"><label>PAN Number</label><div class="val" id="outPan">—</div></div>
+                <div class="asba-field-box"><label>Depository / DP &amp; Client ID</label><div class="val" id="outDemat">—</div></div>
+                <div class="asba-field-box"><label>Category</label><div class="val" id="outCat">IND (Retail)</div></div>
+                <div class="asba-field-box"><label>Bid Option (Cut-Off Price)</label><div class="val" id="outBid">—</div></div>
+                <div class="asba-field-box"><label>Total Amount to Block</label><div class="val" id="outAmt" style="color:#15803d;">—</div></div>
+                <div class="asba-field-box"><label>SCSB Bank &amp; A/c No.</label><div class="val" id="outBank">—</div></div>
+                <div class="asba-field-box"><label>UPI ID (If UPI Mode)</label><div class="val" id="outUpi">—</div></div>
+            </div>
+
+            <div style="margin-top:14px;padding-top:10px;border-top:1px dashed #94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;color:#475569;">
+                <span><strong>Note:</strong> Reference sheet generated by Live IPO (liveipo.in). Verify DP/PAN/Bank details before submitting at your SCSB branch or broker ASBA portal.</span>
+                <span>Signature of 1st Applicant: _______________________</span>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let allIposMap = {};
+        let savedAccList = [];
+
+        function loadSavedAccounts() {
+            const sel = document.getElementById('fpSavedAcc');
+            if (!sel) return;
+            savedAccList = [];
+            try {
+                const user = JSON.parse(localStorage.getItem('live_ipo_user') || 'null');
+                const uKey = user ? (user.email || user.id || '').trim().toLowerCase() : '';
+                if (uKey) {
+                    const arr = JSON.parse(localStorage.getItem(`live_ipo_demat_accounts_${encodeURIComponent(uKey)}`) || '[]');
+                    if (Array.isArray(arr)) savedAccList = arr;
+                }
+            } catch (_) {}
+            sel.innerHTML = '<option value="">-- Enter Manually / Pick Account --</option>';
+            savedAccList.forEach((a, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = `${a.name || 'Account'} (${a.pan || ''})`;
+                sel.appendChild(opt);
+            });
+        }
+
+        function applySelectedDemat() {
+            const idx = document.getElementById('fpSavedAcc')?.value;
+            if (idx === '' || !savedAccList[Number(idx)]) return;
+            const acc = savedAccList[Number(idx)];
+            document.getElementById('fpName').value = acc.name || '';
+            document.getElementById('fpPan').value = (acc.pan || '').toUpperCase();
+            document.getElementById('fpDepo').value = (acc.type || 'CDSL').toUpperCase();
+            document.getElementById('fpDpId').value = acc.dpid || '';
+            document.getElementById('fpClientId').value = acc.clientId || '';
+            document.getElementById('fpBankName').value = acc.bankName || '';
+            document.getElementById('fpBankAcc').value = acc.bankNo || '';
+            document.getElementById('fpUpi').value = acc.upi || '';
+            updateFormPreview();
+        }
+
+        function updateCategoryLots() {
+            const id = document.getElementById('fpIpoSelect')?.value;
+            const ipo = allIposMap[id];
+            if (!ipo) { updateFormPreview(); return; }
+            const cat = document.getElementById('fpCategory').value;
+            const customLots = Array.isArray(ipo.customLots) ? ipo.customLots : [];
+            let lots = 1;
+            if (cat === 'IND') lots = customLots.find(l => /retail/i.test(l.app))?.lot || 1;
+            else if (cat === 'sHNI') lots = customLots.find(l => /small/i.test(l.app))?.lot || 14;
+            else if (cat === 'bHNI') lots = customLots.find(l => /big/i.test(l.app))?.lot || 68;
+            document.getElementById('fpLots').value = lots;
+            updateFormPreview();
+        }
+
+        function updateFormPreview() {
+            const id = document.getElementById('fpIpoSelect')?.value;
+            const ipo = allIposMap[id] || {};
+            const cutOff = Number(ipo.cutOff) || Number(String(ipo.priceBand || '').split(/to|-/i).pop()?.replace(/[^\d.]/g, '')) || 0;
+            const lotRaw = Number(ipo.lotRaw) || Number(String(ipo.lotSize || '').replace(/[^\d]/g, '')) || 0;
+            const lots = Math.max(1, parseInt(document.getElementById('fpLots').value, 10) || 1);
+            const shares = lots * lotRaw;
+            const amt = shares * cutOff;
+
+            document.getElementById('sheetIpoName').innerText = (ipo.name || 'Select an IPO').replace(/\s+Details$/i, '');
+            document.getElementById('sheetIpoSub').innerText = `${ipo.type || 'Mainboard'} | Open: ${ipo.openDate || 'TBA'} to ${ipo.closeDate || 'TBA'} | Price: ₹${ipo.priceBand || cutOff || 'TBA'} | Registrar: ${ipo.regName || 'Official Registrar'}`;
+
+            document.getElementById('outName').innerText = document.getElementById('fpName').value.trim() || '—';
+            document.getElementById('outPan').innerText = (document.getElementById('fpPan').value.trim() || '—').toUpperCase();
+
+            const depo = document.getElementById('fpDepo').value;
+            const dp = document.getElementById('fpDpId').value.trim();
+            const cid = document.getElementById('fpClientId').value.trim();
+            document.getElementById('outDemat').innerText = cid ? (depo === 'NSDL' ? `NSDL: ${dp} - ${cid}` : `CDSL: ${cid}`) : '—';
+
+            const catMap = { IND: 'IND (Retail)', sHNI: 'sHNI (₹2L – ₹10L)', bHNI: 'bHNI (Above ₹10L)' };
+            document.getElementById('outCat').innerText = catMap[document.getElementById('fpCategory').value] || 'IND';
+            document.getElementById('outBid').innerText = shares > 0 ? `${lots} Lot(s) = ${shares.toLocaleString('en-IN')} Shares @ ₹${cutOff} (Cut-off)` : '—';
+            document.getElementById('outAmt').innerText = amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : '—';
+
+            const bn = document.getElementById('fpBankName').value.trim();
+            const ba = document.getElementById('fpBankAcc').value.trim();
+            document.getElementById('outBank').innerText = (bn || ba) ? `${bn} ${ba ? '• A/c ' + ba : ''}`.trim() : '—';
+            document.getElementById('outUpi').innerText = document.getElementById('fpUpi').value.trim() || '—';
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            loadSavedAccounts();
+            window.addEventListener('live_ipo_auth_changed', loadSavedAccounts);
+
+            if (typeof getMasterIpoData === 'function') {
+                allIposMap = await getMasterIpoData();
+                const list = Object.values(allIposMap).filter(Boolean).sort((a, b) => new Date(b.openDate || 0) - new Date(a.openDate || 0));
+                const sel = document.getElementById('fpIpoSelect');
+                sel.innerHTML = '';
+                list.slice(0, 35).forEach(x => {
+                    const opt = document.createElement('option');
+                    opt.value = x.id;
+                    opt.textContent = `${(x.name || x.id).replace(/\s+Details$/i, '')} (${x.openDate || 'TBA'})`;
+                    sel.appendChild(opt);
+                });
+                const urlId = new URLSearchParams(window.location.search).get('id');
+                if (urlId && allIposMap[urlId]) sel.value = urlId;
+                updateCategoryLots();
+            }
+        });
+    </script>
+</body>
+
+</html>

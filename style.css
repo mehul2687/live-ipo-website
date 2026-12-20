@@ -3014,7 +3014,36 @@ body.is-mobile-ui .mobile-bottom-nav-shell {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     margin-bottom: 10px;
 }
-.mobile-drawer .sidebar-menu { padding: 0; }
+.mobile-drawer .sidebar-menu { padding: 0 2px 18px; }
+.mobile-drawer .menu-item { margin-bottom: 4px; }
+.mobile-drawer .menu-item a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 11px !important;
+    padding: 10px 12px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #cbd5e1 !important;
+    border-radius: 10px !important;
+    text-align: left !important;
+}
+.mobile-drawer .menu-item span {
+    display: inline-block !important;
+    color: inherit !important;
+    white-space: nowrap;
+}
+.mobile-drawer .menu-item a:hover,
+.mobile-drawer .menu-item a.active {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+.mobile-drawer .menu-heading {
+    display: flex !important;
+    padding: 12px 12px 5px !important;
+    font-size: 10.5px !important;
+    color: #64748b !important;
+}
 
 .mobile-market-sheet {
     display: none;

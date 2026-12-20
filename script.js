@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.20.7";
+        injectScript.src = "mobile-app.js?v=2026.12.20.8";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }

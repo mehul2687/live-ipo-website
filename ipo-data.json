@@ -11327,9 +11327,10 @@
   },
   "SCD859": {
     "id": "SCD859",
-    "name": "Supreet Chemicals IPO Details",
+    "name": "Supreet Chemicals IPO",
     "logo": "https://www.supreetchemicals.com/uploads/images/1/logo-dark1.png",
     "type": "Mainboard",
+    "about": "Established in 1992, Supreet Chemicals Limited is an India-based specialty chemical intermediates manufacturer, specialising in complex chemical reactions and multi-step manufacturing processes. The company is headquartered in Vapi, Gujarat, and serves customers across domestic and international markets.  The company's product portfolio is broadly divided into three categories: Aromatic Amines and Sulphonamides, Amino Phenols, and Other Specialties. Its products are used in a wide range of industries, including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals, dyes and pigments.",
     "priceBand": "134 to 142",
     "cutOff": 142,
     "lotRaw": 105,
@@ -11340,10 +11341,19 @@
     "freshIssue": "2,81,69,014 shares (agg. up to ₹400.00 Cr)",
     "ofs": "Nil",
     "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
     "openDate": "2026-12-22",
     "closeDate": "2026-12-24",
     "allotmentDate": "2026-12-28",
     "listingDate": "2026-12-30",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
     "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
@@ -11352,6 +11362,14 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "supreetchemicals.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "-",
+      "pe": "-",
+      "ronw": "-",
+      "nav": "-",
+      "ebitdaMargin": "-",
+      "patMargin": "-"
+    },
     "reservation": [
       {
         "category": "QIB",
@@ -11403,26 +11421,6 @@
         "app": 0
       }
     ],
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-20T04:18:02.069Z",
-    "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an Indian deep-technology company engaged in the design, development, manufacturing, integration and support of unmanned and autonomous systems. The company specialises in multi-domain unmanned platforms operating across maritime surface, maritime sub-surface, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs), drones and Unmanned Ground Vehicles (UGVs). These platforms are designed for applications such as maritime surveillance, defence operations, intelligence, reconnaissance, logistics, scientific research and industrial activities.",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
-    "valuation": {
-      "eps": "-",
-      "pe": "-",
-      "ronw": "-",
-      "nav": "-",
-      "ebitdaMargin": "-",
-      "patMargin": "-"
-    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -11484,6 +11482,7 @@
         "prf": "-"
       }
     },
+    "manualBasicInfo": false,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -11491,7 +11490,8 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-20T04:23:01.154Z"
   },
   "SDE519": {
     "id": "SDE519",

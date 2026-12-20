@@ -1145,17 +1145,11 @@ async function loadDynamicIpoDetails() {
         });
     }
 
-    // Company Financials rendering fix
+    // Company Financials rendering (all years dynamically sorted + comparison chart)
     const finTbody = document.getElementById('financialsTableBody');
     if (finTbody && ipo.fin) {
         finTbody.innerHTML = '';
-        const finObj = ipo.fin || {};
-        const fList = [
-            finObj.fy24 || { yr: "FY-2024", ast: "-", rev: "-", exp: "-", prf: "-" },
-            finObj.fy25 || { yr: "FY-2025", ast: "-", rev: "-", exp: "-", prf: "-" },
-            finObj.fy26 || { yr: "FY-2026", ast: "-", rev: "-", exp: "-", prf: "-" },
-            finObj.jun26 || finObj.latest || { yr: "30 Jun 2026", ast: "-", rev: "-", exp: "-", prf: "-" }
-        ];
+        const fList = extractOrderedFinancialRows(ipo.fin);
 
         fList.forEach(f => {
             const tr = document.createElement('tr');
@@ -1169,6 +1163,7 @@ async function loadDynamicIpoDetails() {
             finTbody.appendChild(tr);
         });
     }
+    initFinancialComparisonChart(ipo);
 
     // ==========================================
     // IPO Registrar (Dynamic Sync from IPO Data + Saved Registrars)
@@ -1296,6 +1291,419 @@ async function loadDynamicIpoDetails() {
     try {
         initPageViewsCounter(ipoId);
     } catch (_) {}
+}
+
+// ==========================================
+// 6.0 COMPANY FINANCIALS COMPARISON CHART (4 Metrics + Margin Line)
+// ==========================================
+const FIN_CHART_METRICS = [
+    { key: 'ast', label: 'Total Asset', color: '#5B82D8', group: 'balance' },
+    { key: 'rev', label: 'Total Revenue', color: '#2CA58D', group: 'income' },
+    { key: 'exp', label: 'Total Expenses', color: '#E09F3E', group: 'balance' },
+    { key: 'prf', label: 'Profit', color: '#7C69EF', group: 'income' }
+];
+
+const finChartState = {
+    rows: [],
+    mode: 'columns',
+    group: 'all',
+    hiddenKeys: new Set(),
+    selectedIdx: 0
+};
+
+function parseFinMetricNum(raw) {
+    if (raw === null || raw === undefined) return null;
+    const cleaned = String(raw).replace(/[₹,\s]|Cr\.?/gi, '').trim();
+    if (!cleaned || cleaned === '-' || /^n\/?a$/i.test(cleaned) || /^nil$/i.test(cleaned)) return null;
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : null;
+}
+
+function formatFinSvgNum(val) {
+    if (val === null || val === undefined || !Number.isFinite(val)) return '-';
+    const abs = Math.abs(val);
+    if (abs >= 1000) {
+        return val.toLocaleString('en-IN', { maximumFractionDigits: 1 });
+    }
+    return Number.isInteger(val)
+        ? String(val)
+        : val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function formatFinReadoutNum(val) {
+    if (val === null || val === undefined || !Number.isFinite(val)) return '—';
+    return val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function extractOrderedFinancialRows(finObj) {
+    if (!finObj || typeof finObj !== 'object') {
+        return [
+            { yr: 'FY-2024', ast: '-', rev: '-', exp: '-', prf: '-' },
+            { yr: 'FY-2025', ast: '-', rev: '-', exp: '-', prf: '-' },
+            { yr: 'FY-2026', ast: '-', rev: '-', exp: '-', prf: '-' },
+            { yr: '30 Jun 2026', ast: '-', rev: '-', exp: '-', prf: '-' }
+        ];
+    }
+    if (Array.isArray(finObj)) return finObj.filter(Boolean);
+
+    const keyRank = (k) => {
+        const fyMatch = String(k).match(/^fy(\d{2,4})$/i);
+        if (fyMatch) {
+            const yrNum = parseInt(fyMatch[1], 10);
+            return (yrNum < 100 ? 2000 + yrNum : yrNum) * 100;
+        }
+        if (/latest/i.test(k)) return 999999;
+        return 900000;
+    };
+
+    const sortedKeys = Object.keys(finObj).sort((a, b) => keyRank(a) - keyRank(b));
+    const seenLabels = new Set();
+    const out = [];
+    for (const k of sortedKeys) {
+        const row = finObj[k];
+        if (!row || typeof row !== 'object') continue;
+        const lbl = String(row.yr || k).trim();
+        if (seenLabels.has(lbl)) continue;
+        seenLabels.add(lbl);
+        out.push({ ...row, yr: lbl });
+    }
+    return out;
+}
+
+function getActiveFinMetrics() {
+    const base = FIN_CHART_METRICS.filter(m => {
+        if (finChartState.group === 'income') return m.group === 'income';
+        if (finChartState.group === 'balance') return m.group === 'balance';
+        return true;
+    });
+    const visible = base.filter(m => !finChartState.hiddenKeys.has(m.key));
+    return visible.length > 0 ? visible : base;
+}
+
+function isChartDarkTheme() {
+    return typeof document !== 'undefined' && document.body.classList.contains('theme-dark');
+}
+
+function renderFinLegendRow(allRows) {
+    const host = document.getElementById('finLegendRow');
+    if (!host) return;
+    const groupMetrics = FIN_CHART_METRICS.filter(m =>
+        finChartState.group === 'all' || m.group === finChartState.group
+    );
+
+    host.innerHTML = groupMetrics.map(m => {
+        const hasAnyData = allRows.some(r => r[m.key] !== null);
+        const isMuted = finChartState.hiddenKeys.has(m.key);
+        const naTag = hasAnyData ? '' : ' <span style="opacity:0.65;font-weight:500;">(—)</span>';
+        return `
+            <button type="button" class="fin-legend-item ${isMuted ? 'muted' : ''}" data-fin-key="${m.key}" title="Toggle ${m.label}">
+                <span class="fin-legend-swatch" style="background:${m.color};"></span>
+                <span>${m.label}${naTag}</span>
+            </button>
+        `;
+    }).join('');
+
+    host.querySelectorAll('.fin-legend-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const k = btn.getAttribute('data-fin-key');
+            if (!k) return;
+            if (finChartState.hiddenKeys.has(k)) {
+                finChartState.hiddenKeys.delete(k);
+            } else {
+                const groupKeys = groupMetrics.map(x => x.key);
+                const remaining = groupKeys.filter(x => x !== k && !finChartState.hiddenKeys.has(x));
+                if (remaining.length === 0) {
+                    groupKeys.forEach(x => finChartState.hiddenKeys.delete(x));
+                } else {
+                    finChartState.hiddenKeys.add(k);
+                }
+            }
+            renderFinancialComparisonViews();
+        });
+    });
+}
+
+function renderFinSelectedReadout() {
+    const host = document.getElementById('finSelectedReadout');
+    if (!host) return;
+    const rows = finChartState.rows;
+    if (!rows.length) {
+        host.innerHTML = '';
+        return;
+    }
+    const idx = Math.min(Math.max(0, finChartState.selectedIdx), rows.length - 1);
+    const row = rows[idx];
+    const groupMetrics = FIN_CHART_METRICS.filter(m =>
+        finChartState.group === 'all' || m.group === finChartState.group
+    );
+
+    const metricsHtml = groupMetrics.map(m => `
+        <span class="fin-readout-metric">
+            <span class="fin-legend-swatch" style="background:${m.color};"></span>
+            <span>${m.label}: <strong>${formatFinReadoutNum(row[m.key])}</strong></span>
+        </span>
+    `).join('');
+
+    host.innerHTML = `<span class="fin-readout-period">${row.label}:</span> ${metricsHtml}`;
+}
+
+function renderFinMainChartSvg(layoutMeta) {
+    const host = document.getElementById('finMainChartHost');
+    if (!host) return;
+    const { rows, svgW, padL, padR, groupW, drawnMetrics } = layoutMeta;
+
+    const isDark = isChartDarkTheme();
+    const labelColor = isDark ? '#cbd5e1' : '#334155';
+    const xLabelColor = isDark ? '#e2e8f0' : '#475569';
+    const gridColor = isDark ? '#2a2e42' : '#e2e8f0';
+    const zeroColor = isDark ? '#475569' : '#cbd5e1';
+    const hiBg = isDark ? 'rgba(99, 102, 241, 0.13)' : '#f4f7fb';
+
+    const svgH = 236;
+    const padT = 26;
+    const padB = 42;
+    const plotH = svgH - padT - padB;
+
+    const allVals = [];
+    rows.forEach(r => drawnMetrics.forEach(m => {
+        if (r[m.key] !== null) allVals.push(r[m.key]);
+    }));
+
+    const maxVal = Math.max(0, ...(allVals.length ? allVals : [100]));
+    const minVal = Math.min(0, ...(allVals.length ? allVals : [0]));
+    const span = (maxVal - minVal) || 1;
+    const yOf = (v) => padT + ((maxVal - v) / span) * plotH;
+    const yZero = yOf(0);
+
+    const gridLines = [0.25, 0.5, 0.75].map(frac => {
+        const y = (padT + plotH * frac).toFixed(1);
+        return `<line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="${gridColor}" stroke-width="1" stroke-dasharray="3 3" />`;
+    }).join('');
+
+    const highlights = rows.map((_, i) => {
+        const gx = padL + i * groupW;
+        const active = i === finChartState.selectedIdx;
+        return `<rect x="${gx + 4}" y="4" width="${groupW - 8}" height="${svgH - 8}" rx="10" fill="${active ? hiBg : 'transparent'}" class="fin-year-slot" data-fin-idx="${i}" style="cursor:pointer;" />`;
+    }).join('');
+
+    let shapesHtml = '';
+
+    if (finChartState.mode === 'lines') {
+        drawnMetrics.forEach(m => {
+            const pts = [];
+            rows.forEach((r, i) => {
+                const v = r[m.key];
+                if (v === null) return;
+                const cx = padL + i * groupW + groupW / 2;
+                const cy = yOf(v);
+                pts.push({ cx, cy, val: v, i });
+            });
+            if (pts.length >= 2) {
+                const d = pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.cx.toFixed(1)} ${p.cy.toFixed(1)}`).join(' ');
+                shapesHtml += `<path d="${d}" fill="none" stroke="${m.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
+            }
+            pts.forEach(p => {
+                shapesHtml += `
+                    <circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="4.5" fill="${m.color}" stroke="${isDark ? '#1c1e2b' : '#ffffff'}" stroke-width="1.5" />
+                    <text x="${p.cx.toFixed(1)}" y="${(p.cy - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${labelColor}">${formatFinSvgNum(p.val)}</text>
+                `;
+            });
+        });
+    } else {
+        const nBars = drawnMetrics.length;
+        const barW = nBars >= 4 ? 22 : (nBars === 3 ? 28 : 34);
+        const gap = nBars >= 4 ? 8 : 10;
+        const clusterW = nBars * barW + (nBars - 1) * gap;
+
+        rows.forEach((r, i) => {
+            const gx = padL + i * groupW;
+            const startX = gx + (groupW - clusterW) / 2;
+
+            drawnMetrics.forEach((m, bIdx) => {
+                const val = r[m.key];
+                const bx = startX + bIdx * (barW + gap);
+                if (val === null) return;
+
+                const isNeg = val < 0;
+                const yVal = yOf(val);
+                const rawH = Math.abs(yZero - yVal);
+                const barH = Math.max(3, rawH);
+                const by = isNeg ? yZero : (yZero - barH);
+                const barFill = isNeg ? '#EF4444' : m.color;
+                const textY = isNeg ? (by + barH + 12) : (by - 6);
+
+                shapesHtml += `
+                    <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW}" height="${barH.toFixed(1)}" rx="3" fill="${barFill}" style="pointer-events:none;" />
+                    <text x="${(bx + barW / 2).toFixed(1)}" y="${textY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${isNeg ? '#EF4444' : labelColor}" style="pointer-events:none;">${formatFinSvgNum(val)}</text>
+                `;
+            });
+        });
+    }
+
+    const xLabels = rows.map((r, i) => {
+        const cx = padL + i * groupW + groupW / 2;
+        const active = i === finChartState.selectedIdx;
+        return `<text x="${cx.toFixed(1)}" y="${svgH - 11}" text-anchor="middle" font-size="11.5" font-weight="${active ? '800' : '600'}" fill="${active ? (isDark ? '#FFFFFF' : '#0F172A') : xLabelColor}" style="pointer-events:none;">${r.label}</text>`;
+    }).join('');
+
+    host.innerHTML = `
+        <svg class="fin-svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="min-width:${svgW}px;">
+            ${gridLines}
+            ${highlights}
+            <line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${svgW - padR}" y2="${yZero.toFixed(1)}" stroke="${zeroColor}" stroke-width="1.2" />
+            ${shapesHtml}
+            ${xLabels}
+        </svg>
+    `;
+
+    host.querySelectorAll('.fin-year-slot').forEach(el => {
+        const pick = () => {
+            const idx = parseInt(el.getAttribute('data-fin-idx'), 10);
+            if (!Number.isNaN(idx) && idx !== finChartState.selectedIdx) {
+                finChartState.selectedIdx = idx;
+                renderFinancialComparisonViews();
+            }
+        };
+        el.addEventListener('click', pick);
+        el.addEventListener('mouseenter', pick);
+    });
+}
+
+function renderFinMarginChartSvg(layoutMeta) {
+    const section = document.getElementById('finMarginSection');
+    const host = document.getElementById('finMarginChartHost');
+    if (!section || !host) return;
+
+    const { rows, svgW, padL, groupW } = layoutMeta;
+    const pts = [];
+    rows.forEach((r, i) => {
+        if (r.rev !== null && r.rev > 0 && r.prf !== null) {
+            const pct = (r.prf / r.rev) * 100;
+            pts.push({ i, pct, cx: padL + i * groupW + groupW / 2, label: r.label });
+        }
+    });
+
+    if (pts.length < 2) {
+        section.style.display = 'none';
+        return;
+    }
+    section.style.display = 'block';
+
+    const isDark = isChartDarkTheme();
+    const labelColor = isDark ? '#e2e8f0' : '#334155';
+    const xLabelColor = isDark ? '#94a3b8' : '#64748b';
+    const lineColor = '#5B82D8';
+
+    const svgH = 92;
+    const padT = 24;
+    const padB = 24;
+    const plotH = svgH - padT - padB;
+    const vals = pts.map(p => p.pct);
+    const minP = Math.min(...vals);
+    const maxP = Math.max(...vals);
+    const span = (maxP - minP) || 10;
+
+    const coords = pts.map(p => ({
+        ...p,
+        cy: padT + ((maxP - p.pct) / span) * plotH
+    }));
+
+    const pathD = coords.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.cx.toFixed(1)} ${p.cy.toFixed(1)}`).join(' ');
+    const nodesHtml = coords.map(p => `
+        <circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="3.5" fill="${lineColor}" stroke="${isDark ? '#1c1e2b' : '#ffffff'}" stroke-width="1.5" />
+        <text x="${p.cx.toFixed(1)}" y="${(p.cy - 8).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${labelColor}">${p.pct.toFixed(1)}%</text>
+    `).join('');
+
+    const xTicks = rows.map((r, i) => {
+        const cx = padL + i * groupW + groupW / 2;
+        return `<text x="${cx.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${xLabelColor}">${r.label}</text>`;
+    }).join('');
+
+    host.innerHTML = `
+        <svg class="fin-svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="min-width:${svgW}px;">
+            <path d="${pathD}" fill="none" stroke="${lineColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            ${nodesHtml}
+            ${xTicks}
+        </svg>
+    `;
+}
+
+function renderFinancialComparisonViews() {
+    const rows = finChartState.rows;
+    const host = document.getElementById('finMainChartHost');
+    if (!host) return;
+
+    if (!rows.length) {
+        host.innerHTML = `<div style="padding:18px;text-align:center;color:#94a3b8;font-size:12.5px;">Financial data is not yet available for comparison chart.</div>`;
+        const ro = document.getElementById('finSelectedReadout');
+        if (ro) ro.style.display = 'none';
+        const ms = document.getElementById('finMarginSection');
+        if (ms) ms.style.display = 'none';
+        return;
+    }
+
+    const activeMetrics = getActiveFinMetrics();
+    const withData = activeMetrics.filter(m => rows.some(r => r[m.key] !== null));
+    const drawnMetrics = withData.length > 0 ? withData : activeMetrics;
+
+    const minGroupW = finChartState.mode === 'lines' ? 110 : Math.max(96, drawnMetrics.length * 30 + 22);
+    const padL = 8;
+    const padR = 8;
+    const containerW = host.parentElement?.clientWidth || 540;
+    const neededW = padL + padR + rows.length * minGroupW;
+    const svgW = Math.max(containerW, neededW, 460);
+    const groupW = (svgW - padL - padR) / rows.length;
+
+    const layoutMeta = { rows, svgW, padL, padR, groupW, drawnMetrics };
+    renderFinLegendRow(rows);
+    renderFinMainChartSvg(layoutMeta);
+    const ro = document.getElementById('finSelectedReadout');
+    if (ro) ro.style.display = 'flex';
+    renderFinSelectedReadout();
+    renderFinMarginChartSvg(layoutMeta);
+}
+
+window.setFinChartMode = function (mode) {
+    finChartState.mode = mode === 'lines' ? 'lines' : 'columns';
+    document.getElementById('finBtnColumns')?.classList.toggle('active', finChartState.mode === 'columns');
+    document.getElementById('finBtnLines')?.classList.toggle('active', finChartState.mode === 'lines');
+    renderFinancialComparisonViews();
+};
+
+window.setFinChartGroup = function (group) {
+    finChartState.group = ['all', 'income', 'balance'].includes(group) ? group : 'all';
+    document.querySelectorAll('#finMetricFilterRow .fin-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-fin-group') === finChartState.group);
+    });
+    renderFinancialComparisonViews();
+};
+
+function initFinancialComparisonChart(ipo) {
+    const box = document.getElementById('section-financial-chart');
+    if (!box) return;
+
+    const rawRows = extractOrderedFinancialRows(ipo && ipo.fin);
+    const parsedRows = rawRows.map(r => ({
+        label: String(r.yr || 'FY').trim(),
+        ast: parseFinMetricNum(r.ast),
+        rev: parseFinMetricNum(r.rev),
+        exp: parseFinMetricNum(r.exp),
+        prf: parseFinMetricNum(r.prf)
+    })).filter(r => r.ast !== null || r.rev !== null || r.exp !== null || r.prf !== null);
+
+    finChartState.rows = parsedRows;
+    finChartState.selectedIdx = 0;
+    finChartState.hiddenKeys = new Set();
+
+    renderFinancialComparisonViews();
+
+    if (!window.__finChartListenersBound) {
+        window.__finChartListenersBound = true;
+        window.addEventListener('live_ipo_theme_changed', renderFinancialComparisonViews);
+        window.addEventListener('resize', () => {
+            if (finChartState.rows.length) renderFinancialComparisonViews();
+        });
+    }
 }
 
 // ==========================================
@@ -1613,6 +2021,7 @@ const SHARE_SECTION_LABELS = {
     'section-combined-details': '📋 Important Dates & Details',
     'section-detailed-subscription': '📈 Subscription Details',
     'section-consolidated-financials': '💰 Company Financials (₹ in Cr)',
+    'section-financial-chart': '📊 Financial comparison (₹ Crore)',
     'section-lotsizes-box': '📦 Lot Size Details',
     'section-listing': '🔔 Listing Details',
     'section-offer-docs': '📄 Offer Documents',

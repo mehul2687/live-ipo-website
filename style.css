@@ -3254,3 +3254,193 @@ body.is-mobile-ui .quick-summary-box {
     min-width: 0;
     box-sizing: border-box;
 }
+
+
+/* ==========================================================
+   10. COMPANY FINANCIALS INTERACTIVE COMPARISON CHART
+   ========================================================== */
+.fin-chart-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.fin-chart-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.fin-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+}
+.fin-mode-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.fin-mode-btn.active {
+    background: #eff6ff;
+    color: #1d4ed8;
+    box-shadow: 0 0 0 1px #93c5fd inset;
+}
+
+.fin-metric-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 4px 0 10px;
+}
+.fin-pill-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.fin-pill-btn.active {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #60a5fa;
+    font-weight: 700;
+}
+
+.fin-legend-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.fin-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #334155;
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+.fin-legend-item.muted {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+.fin-legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.fin-chart-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.fin-main-chart-host {
+    min-width: 100%;
+}
+.fin-svg {
+    display: block;
+    user-select: none;
+}
+
+.fin-selected-readout {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 9px 11px;
+    margin-top: 6px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #334155;
+}
+.fin-readout-period {
+    font-weight: 800;
+    color: #0f172a;
+}
+.fin-readout-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fin-margin-section {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+.fin-margin-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+/* Dark theme adjustments for Financial Chart */
+body.theme-dark .fin-mode-switch {
+    background: #131521;
+    border-color: #2f354d;
+}
+body.theme-dark .fin-mode-btn {
+    color: #94a3b8;
+}
+body.theme-dark .fin-mode-btn.active {
+    background: rgba(99, 102, 241, 0.22);
+    color: #a5b4fc;
+    box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.5) inset;
+}
+body.theme-dark .fin-pill-btn {
+    background: #151824;
+    border-color: #2f354d;
+    color: #cbd5e1;
+}
+body.theme-dark .fin-pill-btn.active {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #818cf8;
+    color: #c7d2fe;
+}
+body.theme-dark .fin-legend-item {
+    color: #e2e8f0;
+}
+body.theme-dark .fin-selected-readout {
+    background: #141724;
+    border-color: #2a2e42;
+    color: #cbd5e1;
+}
+body.theme-dark .fin-readout-period {
+    color: #ffffff;
+}
+body.theme-dark .fin-margin-section {
+    border-top-color: #2a2e42;
+}
+body.theme-dark .fin-margin-title {
+    color: #f1f5f9;
+}

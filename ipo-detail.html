@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=2026.12.20.3">
+    <link rel="stylesheet" href="style.css?v=2026.12.20.4">
 
     <!-- Google Identity Services (Google Sign-In) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -23,7 +23,7 @@
     <!-- JavaScript Link -->
     <script src="allotment-poster-shared.js?v=2026.12.20.2"></script>
     <script src="listing-poster-shared.js?v=2026.12.20.2"></script>
-    <script src="script.js?v=2026.12.20.3"></script>
+    <script src="script.js?v=2026.12.20.4"></script>
 </head>
 
 <body class="ipo-detail-page">
@@ -309,6 +309,43 @@
                             <tbody id="financialsTableBody"></tbody>
                         </table>
                     </div>
+                    <div class="export-brand-footer">Live IPO Tracking Portal</div>
+                </div>
+
+                <!-- 3B. Financial Comparison Interactive Chart Box (Directly below Company Financials) -->
+                <div class="card-detail" id="section-financial-chart">
+                    <div class="card-detail-header fin-chart-top-row">
+                        <h3>📊 Financial comparison <span style="font-size: 12px; font-weight: normal; color: #64748b;">(₹ Crore)</span></h3>
+                        <div class="fin-chart-head-actions">
+                            <div class="fin-mode-switch" role="tablist" aria-label="Chart Type">
+                                <button type="button" class="fin-mode-btn active" id="finBtnColumns" onclick="setFinChartMode('columns')">Columns</button>
+                                <button type="button" class="fin-mode-btn" id="finBtnLines" onclick="setFinChartMode('lines')">Lines</button>
+                            </div>
+                            <button class="btn-share" onclick="shareSectionAsImage('section-financial-chart', 'Financial-Comparison-Chart')">🔗 Share</button>
+                        </div>
+                    </div>
+
+                    <div class="fin-metric-tabs" id="finMetricFilterRow">
+                        <button type="button" class="fin-pill-btn active" data-fin-group="all" onclick="setFinChartGroup('all')">All Metrics</button>
+                        <button type="button" class="fin-pill-btn" data-fin-group="income" onclick="setFinChartGroup('income')">Revenue &amp; Profit</button>
+                        <button type="button" class="fin-pill-btn" data-fin-group="balance" onclick="setFinChartGroup('balance')">Assets &amp; Expenses</button>
+                    </div>
+
+                    <div class="fin-legend-row" id="finLegendRow"></div>
+
+                    <div class="fin-chart-scroll">
+                        <div id="finMainChartHost" class="fin-main-chart-host"></div>
+                    </div>
+
+                    <div class="fin-selected-readout" id="finSelectedReadout"></div>
+
+                    <div class="fin-margin-section" id="finMarginSection">
+                        <div class="fin-margin-title">Profit margin (profit as % of revenue)</div>
+                        <div class="fin-chart-scroll">
+                            <div id="finMarginChartHost"></div>
+                        </div>
+                    </div>
+
                     <div class="export-brand-footer">Live IPO Tracking Portal</div>
                 </div>
 

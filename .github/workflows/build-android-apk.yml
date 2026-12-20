@@ -66,23 +66,28 @@ jobs:
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
           AVAILABLE=$(sdkmanager --list 2>/dev/null || true)
-          PLAT_PKG=$(echo "$AVAILABLE" | grep -oE 'platforms;android-37(\.0)?' | head -n 1 || echo "platforms;android-37.0")
-          BT_PKG=$(echo "$AVAILABLE" | grep -oE 'build-tools;37\.[0-9]+\.[0-9]+' | sort -V | tail -n 1 || echo "build-tools;37.0.0")
+          PLAT_PKG=$(echo "$AVAILABLE" | grep -oE 'platforms;android-37(\.[0-9]+)?' | head -n 1 || true)
+          BT_PKG=$(echo "$AVAILABLE" | grep -oE 'build-tools;3[67]\.[0-9]+\.[0-9]+' | sort -V | tail -n 1 || true)
+          if [ -z "$PLAT_PKG" ]; then PLAT_PKG="platforms;android-37.0"; fi
+          if [ -z "$BT_PKG" ]; then BT_PKG="build-tools;37.0.0"; fi
           echo "Installing SDK packages: platform-tools $PLAT_PKG $BT_PKG"
-          sdkmanager "platform-tools" "$PLAT_PKG" "$BT_PKG"
+          sdkmanager "platform-tools" "$PLAT_PKG" "$BT_PKG" || sdkmanager "platform-tools" "platforms;android-37" "$BT_PKG"
           if [ -d "$ANDROID_HOME/platforms/android-37.0" ] && [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then
             ln -s android-37.0 "$ANDROID_HOME/platforms/android-37"
           fi
+          ls -la "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
 
       - name: Build Android Package
         working-directory: android
         run: |
+          mkdir -p ../out-apk
           sed -i 's/\r$//' gradlew
           chmod +x gradlew
+          set -o pipefail
           if [ "${{ inputs.build_type }}" = "release-unsigned" ]; then
-            ./gradlew --no-daemon assembleRelease bundleRelease
+            ./gradlew --no-daemon assembleRelease bundleRelease --stacktrace 2>&1 | tee ../out-apk/gradle-build.log
           else
-            ./gradlew --no-daemon assembleDebug
+            ./gradlew --no-daemon assembleDebug --stacktrace 2>&1 | tee ../out-apk/gradle-build.log
           fi
 
       - name: Stage APK Artifact
@@ -94,10 +99,12 @@ jobs:
           else
             cp android/app/build/outputs/apk/debug/app-debug.apk out-apk/LiveIPO-debug.apk
           fi
+          rm -f out-apk/gradle-build.log
           ls -lh out-apk/
 
       - name: Upload LiveIPO APK Artifact
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ${{ inputs.build_type == 'release-unsigned' && 'LiveIPO-release-unsigned' || 'LiveIPO-debug-apk' }}
           path: out-apk/*

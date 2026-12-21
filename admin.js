@@ -872,41 +872,73 @@ window.handleAdminSearch = function(val) {
     loadAdminDashboard();
 };
 
-// Fallback helper: Trigger Telegram Allotment Out Poster workflow when Worker didn't already dispatch it
-async function triggerAllotmentPosterDispatch(ipoId, forcePost = false) {
-    const cleanId = String(ipoId || '').trim().toUpperCase();
-    if (!cleanId) return false;
+// Shared Telegram poster workflow dispatcher (uses Cloudflare Worker if available, else stored GitHub PAT)
+async function dispatchPosterWorkflowFromAdmin(workerEndpoint, workflowFile, { targetIpoId = '', forcePost = false } = {}) {
+    const cleanId = String(targetIpoId || '').trim().toUpperCase();
     try {
         const transport = await ensureSyncTransport();
         if (transport.mode === 'worker') {
             const headers = { 'Content-Type': 'application/json' };
             if (transport.pin) headers['x-admin-key'] = transport.pin;
-            const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/dispatch-allotment-poster`, {
+            const body = { forcePost: Boolean(forcePost) };
+            if (cleanId) body.targetIpoId = cleanId;
+            const res = await fetchWithTimeout(`${SYNC_WORKER_URL}${workerEndpoint}`, {
                 method: 'POST',
                 headers,
-                body: JSON.stringify({ targetIpoId: cleanId, forcePost: Boolean(forcePost) })
+                body: JSON.stringify(body)
             }, 8000);
             return res.ok;
         }
         const activeToken = (transport.token || getStoredGithubToken() || '').trim();
         if (!activeToken) return false;
-        const ghRes = await fetchWithTimeout(`https://api.github.com/repos/${GH_OWNER_REPO}/actions/workflows/ipo-allotment-poster-telegram.yml/dispatches`, {
+        const inputs = { force_post: Boolean(forcePost) };
+        if (cleanId) inputs.target_ipo_id = cleanId;
+        const ghRes = await fetchWithTimeout(`https://api.github.com/repos/${GH_OWNER_REPO}/actions/workflows/${workflowFile}/dispatches`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${activeToken}`,
                 'Accept': 'application/vnd.github+json',
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({
-                ref: 'main',
-                inputs: { target_ipo_id: cleanId, force_post: Boolean(forcePost) }
-            })
+            body: JSON.stringify({ ref: 'main', inputs })
         }, 8000);
         return ghRes.status === 204 || ghRes.ok;
     } catch (_) {
         return false;
     }
 }
+
+async function triggerAllotmentPosterDispatch(ipoId, forcePost = false) {
+    const cleanId = String(ipoId || '').trim().toUpperCase();
+    if (!cleanId) return false;
+    return dispatchPosterWorkflowFromAdmin('/dispatch-allotment-poster', 'ipo-allotment-poster-telegram.yml', {
+        targetIpoId: cleanId,
+        forcePost
+    });
+}
+
+window.triggerSubscriptionPosterManual = async function(event) {
+    if (event) event.preventDefault();
+    const btn = document.getElementById('btnSubTgNow');
+    const lbl = document.getElementById('subTgBtnText');
+    if (btn) btn.disabled = true;
+    if (lbl) lbl.innerText = 'Sending...';
+    try {
+        const forcePost = confirm('બધા Live અને Closing Today IPOs ના Subscription સ્ક્રીનશોટ Telegram માં મોકલવા છે?\n\nOK = આજે પહેલેથી પોસ્ટ ન થયા હોય તે મોકલો (અથવા ફરી મોકલવા Force માટે).');
+        if (!forcePost) return;
+        const ok = await dispatchPosterWorkflowFromAdmin('/dispatch-sub-poster', 'ipo-sub-poster-telegram.yml', {
+            forcePost: false
+        });
+        if (ok) {
+            alert('📨 બધા Live અને Closing Today IPOs ના Subscription પોસ્ટર Telegram પર મોકલવાની પ્રક્રિયા શરૂ થઈ ગઈ છે! (~45-90 સેકન્ડમાં ચેનલમાં આવી જશે.)');
+        } else {
+            alert('❌ Telegram Poster મોકલવામાં સમસ્યા આવી. Cloudflare Worker / GitHub Token ચકાસો.');
+        }
+    } finally {
+        if (btn) btn.disabled = false;
+        if (lbl) lbl.innerText = 'Post TG Sub';
+    }
+};
 
 // ડેશબોર્ડ ટેબલ પરથી જ ડાયરેક્ટ GMP અને અલોટમેન્ટ સેવ કરવા માટે
 async function quickSaveFromDashboard(ipoId) {

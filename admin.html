@@ -17,7 +17,7 @@
 
     <!-- JavaScript Links -->
     <script src="script.js?v=2026.11.11.1"></script>
-    <script src="admin.js?v=2026.11.19.1"></script>
+    <script src="admin.js?v=2026.12.21.1"></script>
     <script>
         // જો લોગિન ના કરેલું હોય તો સીધું લોગિન પેજ પર મોકલી દો
         if (localStorage.getItem('live_ipo_admin_logged') !== 'true') {
@@ -724,6 +724,10 @@
                     <button type="button" class="btn-sync-now" id="btnSyncNow" onclick="triggerInstantSync(event)" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: none; padding: 9px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 7px; box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25); transition: all 0.2s;">
                         <span id="syncIcon" style="font-size: 14px;">⚡</span>
                         <span id="syncText">Auto-Sync Data Now</span>
+                    </button>
+                    <button type="button" id="btnSubTgNow" onclick="triggerSubscriptionPosterManual(event)" title="બધા Live અને Closing Today IPOs નો Subscription સ્ક્રીનશોટ તરત Telegram ચેનલમાં મોકલો" style="background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); color: #ffffff; border: none; padding: 9px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(13, 148, 136, 0.25); transition: all 0.2s;">
+                        <span>📨</span>
+                        <span id="subTgBtnText">Post TG Sub</span>
                     </button>
                     <button type="button" id="btnGithubToken" onclick="configureGithubToken()" title="Set GitHub Token for Cloud Sync" style="background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; padding: 9px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.2s;">
                         <span>🔑</span>

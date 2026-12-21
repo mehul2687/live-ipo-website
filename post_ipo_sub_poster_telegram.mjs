@@ -74,10 +74,11 @@ function isIpoLiveOnDate(ipo, istIsoDate) {
     const openIso = normalizeIsoDate(ipo.openDate);
     const closeIso = normalizeIsoDate(ipo.closeDate);
     const listIso = normalizeIsoDate(ipo.listingDate);
-    if (!openIso || !closeIso) return false;
     if (ipo.isAllotmentOut === true) return false;
     if (listIso && istIsoDate >= listIso) return false;
-    return istIsoDate >= openIso && istIsoDate <= closeIso;
+    const isClosingToday = Boolean(closeIso && istIsoDate === closeIso);
+    const isOpenLive = Boolean(openIso && closeIso && istIsoDate >= openIso && istIsoDate < closeIso);
+    return isClosingToday || isOpenLive;
 }
 
 function selectTargetIpos(dbData, opts, istToday) {
@@ -275,10 +276,14 @@ function computeSubscriptionMetrics(ipo) {
     };
 }
 
-function buildPosterHtml(ipo, metrics, companyLogoUri, brandLogoUri) {
+function buildPosterHtml(ipo, metrics, companyLogoUri, brandLogoUri, istToday = '') {
     const ipoName = ipo.name || 'IPO Details';
     const ipoType = `${ipo.type || 'Mainboard'} IPO`;
     const isSme = /sme/i.test(ipoType);
+    const isClosingToday = Boolean(istToday && normalizeIsoDate(ipo.closeDate) === istToday);
+    const statusBadgeHtml = isClosingToday
+        ? `<span style="background:linear-gradient(135deg,#d97706 0%,#ea580c 100%); color:#ffffff; padding:3px 9px; border-radius:5px; font-size:11px; font-weight:800; letter-spacing:0.2px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">⏳ Closing Today</span>`
+        : `<span style="background:linear-gradient(135deg,#16a34a 0%,#15803d 100%); color:#ffffff; padding:3px 9px; border-radius:5px; font-size:11px; font-weight:800; letter-spacing:0.2px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">🔴 Live Now</span>`;
 
     const openStr = formatDateReadable(ipo.openDate);
     const closeStr = formatDateReadable(ipo.closeDate);
@@ -396,6 +401,7 @@ function buildPosterHtml(ipo, metrics, companyLogoUri, brandLogoUri) {
                 <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
                     <span style="font-size:18px; font-weight:800; color:#ffffff; letter-spacing:-0.25px; line-height:1.25;">${escapeHtml(ipoName)}</span>
                     <span style="background:${isSme ? 'linear-gradient(135deg,#9333ea 0%,#7e22ce 100%)' : 'linear-gradient(135deg,#0284c7 0%,#0ea5e9 100%)'}; color:#ffffff; padding:3px 9px; border-radius:5px; font-size:11px; font-weight:800; letter-spacing:0.2px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">${escapeHtml(ipoType)}</span>
+                    ${statusBadgeHtml}
                 </div>
                 ${metaLine ? `<div style="font-size:12px; color:#cbd5e1; margin-top:5px; font-weight:600; letter-spacing:0.1px;">${escapeHtml(metaLine)}</div>` : ''}
             </div>
@@ -664,7 +670,7 @@ async function main() {
             try {
                 const metrics = computeSubscriptionMetrics(ipo);
                 const companyLogoUri = await resolveCompanyLogoDataUri(ipo.logo);
-                const html = buildPosterHtml(ipo, metrics, companyLogoUri, brandLogoUri);
+                const html = buildPosterHtml(ipo, metrics, companyLogoUri, brandLogoUri, istToday);
 
                 await page.setContent(html, { waitUntil: 'networkidle0', timeout: 10000 }).catch(() => {});
                 await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));

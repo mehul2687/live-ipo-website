@@ -5,4 +5,4 @@ workers_dev = true
 keep_vars = true
 
 [triggers]
-crons = ["*/5 4-12 * * MON-FRI"]
+crons = ["*/5 4-15 * * MON-FRI"]

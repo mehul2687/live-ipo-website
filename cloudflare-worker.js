@@ -12,6 +12,9 @@
 const OWNER_REPO = "mehul2687/live-ipo-website";
 const WORKFLOW_FILE = "sync.yml";
 const ALLOTMENT_POSTER_WORKFLOW = "ipo-allotment-poster-telegram.yml";
+const SUB_POSTER_WORKFLOW = "ipo-sub-poster-telegram.yml";
+const LISTING_POSTER_WORKFLOW = "ipo-listing-poster-telegram.yml";
+const FII_POSTER_WORKFLOW = "fii-poster-telegram.yml";
 const JSONBIN_BIN_ID = "6aaf80f9ac6210605ae1bce6";
 const DEFAULT_JSONBIN_KEY = "$2a$10$Pl5b/ekYZXhRBmQVY6DwieMC10GztytHM9d7CnR0zqmje7BWYj6yC";
 const IST_OFFSET_MS = 330 * 60 * 1000;
@@ -108,28 +111,31 @@ function githubHeaders(token) {
   };
 }
 
-async function dispatchAllotmentPosterWorkflow(token, targetIpoId, forcePost = false) {
-  const cleanId = String(targetIpoId || "").trim().toUpperCase();
-  if (!token || !cleanId) return { ok: false, skipped: true };
+async function dispatchGithubWorkflow(token, workflowFile, inputs = {}) {
+  if (!token || !workflowFile) return { ok: false, skipped: true };
   try {
     const ghRes = await fetch(
-      `https://api.github.com/repos/${OWNER_REPO}/actions/workflows/${ALLOTMENT_POSTER_WORKFLOW}/dispatches`,
+      `https://api.github.com/repos/${OWNER_REPO}/actions/workflows/${workflowFile}/dispatches`,
       {
         method: "POST",
         headers: githubHeaders(token),
-        body: JSON.stringify({
-          ref: "main",
-          inputs: {
-            target_ipo_id: cleanId,
-            force_post: Boolean(forcePost)
-          }
-        })
+        body: JSON.stringify({ ref: "main", inputs }),
+        signal: AbortSignal.timeout(7000)
       }
     );
-    return { ok: ghRes.status === 204 || ghRes.ok, status: ghRes.status };
+    return { ok: ghRes.status === 204 || ghRes.ok, dispatched: ghRes.status === 204 || ghRes.ok, status: ghRes.status };
   } catch (e) {
-    return { ok: false, status: 0, error: e.message || "dispatch failed" };
+    return { ok: false, dispatched: false, status: 0, error: e.message || "dispatch failed" };
   }
+}
+
+async function dispatchAllotmentPosterWorkflow(token, targetIpoId, forcePost = false) {
+  const cleanId = String(targetIpoId || "").trim().toUpperCase();
+  if (!token || !cleanId) return { ok: false, skipped: true };
+  return dispatchGithubWorkflow(token, ALLOTMENT_POSTER_WORKFLOW, {
+    target_ipo_id: cleanId,
+    force_post: Boolean(forcePost)
+  });
 }
 
 // ==========================================================
@@ -1727,15 +1733,118 @@ async function runSmartScheduledSync(env, { force = false, dryRun = false } = {}
   };
 }
 
+async function dispatchTelegramWorkflowIfPendingToday(token, workflowFile, {
+  istTodayStr,
+  windowStartMinutes,
+  minRetryCooldownMs = 8 * 60 * 1000,
+  inputs = { force_post: false }
+} = {}) {
+  if (!token || !workflowFile) return { dispatched: false, reason: "missing_config" };
+  try {
+    const runsRes = await fetch(
+      `https://api.github.com/repos/${OWNER_REPO}/actions/workflows/${workflowFile}/runs?per_page=8`,
+      { headers: githubHeaders(token), signal: AbortSignal.timeout(6000) }
+    );
+    if (runsRes.ok) {
+      const runsJson = await runsRes.json();
+      const runs = Array.isArray(runsJson.workflow_runs) ? runsJson.workflow_runs : [];
+      const windowRuns = runs.filter(r => {
+        if (!r || !r.created_at) return false;
+        const c = getIstClock(new Date(r.created_at));
+        return c.todayStr === istTodayStr && c.minutesOfDay >= (windowStartMinutes - 5);
+      });
+      if (windowRuns.some(r => r.status === "queued" || r.status === "in_progress" || r.conclusion === "success")) {
+        return { dispatched: false, reason: "already_dispatched_or_succeeded" };
+      }
+      const latestWindowRun = windowRuns[0];
+      if (latestWindowRun && latestWindowRun.created_at) {
+        const ageMs = Date.now() - new Date(latestWindowRun.created_at).getTime();
+        if (ageMs < minRetryCooldownMs) {
+          return { dispatched: false, reason: "retry_cooldown" };
+        }
+      }
+    }
+    return await dispatchGithubWorkflow(token, workflowFile, inputs);
+  } catch (err) {
+    return { dispatched: false, reason: err.message || "dispatch_check_failed" };
+  }
+}
+
+function hasLiveOrClosingIposToday(dbData, todayStr) {
+  return Object.values(dbData || {}).some(ipo => {
+    if (!ipo || ipo.isAllotmentOut === true) return false;
+    const open = (ipo.openDate || "").trim();
+    const close = (ipo.closeDate || "").trim();
+    const list = (ipo.listingDate || "").trim();
+    if (list && todayStr >= list) return false;
+    if (close && close === todayStr) return true;
+    return Boolean(open && close && open <= todayStr && todayStr < close);
+  });
+}
+
+function hasListingIposToday(dbData, todayStr) {
+  return Object.values(dbData || {}).some(ipo => ipo && (ipo.listingDate || "").trim() === todayStr);
+}
+
+async function runScheduledTelegramDispatchers(env, clock = getIstClock(), preloadedDb = null) {
+  const token = (env.GITHUB_PAT || "").trim();
+  if (!token || !clock.isWeekday) return { skipped: true, reason: !clock.isWeekday ? "weekend" : "no_token" };
+
+  const inListingWin = clock.minutesOfDay >= (9 * 60 + 45) && clock.minutesOfDay <= (10 * 60 + 45);
+  const inSubWin = clock.minutesOfDay >= (17 * 60 + 30) && clock.minutesOfDay <= (18 * 60 + 45);
+  const inFiiWin = clock.minutesOfDay >= (18 * 60 + 30) && clock.minutesOfDay <= (21 * 60);
+
+  if (!inListingWin && !inSubWin && !inFiiWin) {
+    return { skipped: true, reason: "outside_poster_windows" };
+  }
+
+  let dbData = preloadedDb;
+  if ((inListingWin || inSubWin) && !dbData) {
+    const readRes = await readJsonBinRecord(env);
+    if (readRes.ok) dbData = readRes.dbData;
+  }
+
+  const out = {};
+  if (inListingWin && (!dbData || hasListingIposToday(dbData, clock.todayStr))) {
+    out.listing = await dispatchTelegramWorkflowIfPendingToday(token, LISTING_POSTER_WORKFLOW, {
+      istTodayStr: clock.todayStr,
+      windowStartMinutes: 9 * 60 + 45
+    });
+  }
+  if (inSubWin && (!dbData || hasLiveOrClosingIposToday(dbData, clock.todayStr))) {
+    out.subscription = await dispatchTelegramWorkflowIfPendingToday(token, SUB_POSTER_WORKFLOW, {
+      istTodayStr: clock.todayStr,
+      windowStartMinutes: 17 * 60 + 30
+    });
+  }
+  if (inFiiWin) {
+    out.fii = await dispatchTelegramWorkflowIfPendingToday(token, FII_POSTER_WORKFLOW, {
+      istTodayStr: clock.todayStr,
+      windowStartMinutes: 18 * 60 + 30,
+      minRetryCooldownMs: 25 * 60 * 1000
+    });
+  }
+  return out;
+}
+
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(
-      runSmartScheduledSync(env).then(summary => {
-        console.log("SmartCron:", JSON.stringify(summary));
-      }).catch(err => {
+    ctx.waitUntil((async () => {
+      const clock = getIstClock();
+      let preloadedDb = null;
+      try {
+        const syncSummary = await runSmartScheduledSync(env);
+        console.log("SmartCron:", JSON.stringify(syncSummary));
+      } catch (err) {
         console.error("SmartCron Error:", err.message);
-      })
-    );
+      }
+      try {
+        const tgSummary = await runScheduledTelegramDispatchers(env, clock, preloadedDb);
+        console.log("TelegramCron:", JSON.stringify(tgSummary));
+      } catch (err) {
+        console.error("TelegramCron Error:", err.message);
+      }
+    })());
   },
 
   async fetch(request, env) {
@@ -1764,7 +1873,9 @@ export default {
         cloudProxy: true,
         hybridArchive: true,
         smartCron: true,
-        smartSchedule: "Mon-Fri 09:30-17:30 IST (5m) + 30m GitHub Sync",
+        smartSchedule: "Mon-Fri 09:30-17:30 IST (5m) + Exact Telegram Posters",
+        subPosterAuto: true,
+        telegramAutoDispatch: true,
         kfinAuto: true,
         purvaAuto: true,
         bigshareV2: true,
@@ -2057,6 +2168,22 @@ export default {
       const cleanId = String(body.targetIpoId || "").trim().toUpperCase();
       if (!cleanId) return jsonResponse({ ok: false, error: "Missing targetIpoId" }, 400, origin);
       const disp = await dispatchAllotmentPosterWorkflow(token, cleanId, Boolean(body.forcePost));
+      return jsonResponse({ ok: Boolean(disp && disp.ok), ...disp }, disp && disp.ok ? 200 : (disp.status || 502), origin);
+    }
+
+    // 4B. Dispatch Live & Closing Today Subscription Telegram Poster workflow (manual/immediate)
+    if (request.method === "POST" && path === "/dispatch-sub-poster") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      if (!token) {
+        return jsonResponse({ ok: false, error: "Cloudflare Worker માં GITHUB_PAT Secret સેટ કરેલું નથી." }, 500, origin);
+      }
+      let body = {};
+      try { body = await request.json(); } catch (_) {}
+      const cleanId = String(body.targetIpoId || "").trim().toUpperCase();
+      const inputs = { force_post: Boolean(body.forcePost) };
+      if (cleanId) inputs.target_ipo_id = cleanId;
+      const disp = await dispatchGithubWorkflow(token, SUB_POSTER_WORKFLOW, inputs);
       return jsonResponse({ ok: Boolean(disp && disp.ok), ...disp }, disp && disp.ok ? 200 : (disp.status || 502), origin);
     }
 

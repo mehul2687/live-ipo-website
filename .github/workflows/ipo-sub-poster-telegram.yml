@@ -2,8 +2,8 @@ name: Auto Post Live IPO Subscription to Telegram
 
 on:
   schedule:
-    # Mon-Fri exact 05:30 PM IST (12:00 UTC) + duplicate-guarded safety retries at 05:40 & 05:55 PM IST
-    - cron: '0,10,25 12 * * 1-5'
+    # Backup schedule (Primary trigger runs via Cloudflare Worker cron at exact 05:30 PM IST)
+    - cron: '0,10,25,40 12 * * 1-5'
   workflow_dispatch:
     inputs:
       force_post:
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   post-ipo-subscription-poster:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
 
     steps:
       - name: Checkout main repository

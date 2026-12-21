@@ -8955,7 +8955,7 @@
     "allotmentDate": "2026-12-21",
     "listingDate": "2026-12-23",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "registrarId": "BIGSHARE",
     "regName": "Bigshare Services Private Limited",
@@ -9016,95 +9016,8 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-21T08:42:25.088Z",
-    "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
-    "valuation": {
-      "eps": "5.38",
-      "pe": "13.38",
-      "ronw": "18.92%",
-      "nav": "21.87",
-      "ebitdaMargin": "16.13%",
-      "patMargin": "9.80%"
-    },
-    "subApps": [
-      {
-        "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
-      },
-      {
-        "cat": "Retail",
-        "off": 0,
-        "app": 0
-      }
-    ],
-    "customLots": [
-      {
-        "app": "Retail Min",
-        "lot": 1
-      },
-      {
-        "app": "Small HNI",
-        "lot": 14
-      },
-      {
-        "app": "Big HNI",
-        "lot": 67
-      }
-    ],
-    "fin": {
-      "fy24": {
-        "yr": "FY-2024",
-        "ast": "642.42",
-        "rev": "890.09",
-        "exp": "-",
-        "prf": "88.62"
-      },
-      "fy25": {
-        "yr": "FY-2025",
-        "ast": "786.08",
-        "rev": "1,008.27",
-        "exp": "-",
-        "prf": "103.81"
-      },
-      "fy26": {
-        "yr": "FY-2026",
-        "ast": "1,227.00",
-        "rev": "1,048.40",
-        "exp": "-",
-        "prf": "101.57"
-      },
-      "jun26": {
-        "yr": "30 Sep 2026",
-        "ast": "1,270.90",
-        "rev": "646.36",
-        "exp": "-",
-        "prf": "75.54"
-      }
-    },
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
-    "manualBasicInfo": false,
-    "manualDates": false,
-    "manualIssueInfo": false,
-    "manualLots": false,
-    "manualFin": false,
-    "manualValuation": false,
-    "manualSub": false,
-    "manualListingInfo": false,
-    "manualLockAll": false
+    "lastUpdated": "2026-12-21T17:03:52.277Z",
+    "gmp": ""
   },
   "SMD822": {
     "id": "SMD822",
@@ -9325,27 +9238,27 @@
       {
         "cat": "QIB",
         "off": 749000,
-        "app": 8366778
+        "app": 9311274
       },
       {
         "cat": "NII",
         "off": 561750,
-        "app": 3721482
+        "app": 6660378
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 374500,
-        "app": 2502234
+        "app": 4556970
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 187250,
-        "app": 1219248
+        "app": 2103408
       },
       {
         "cat": "Retail",
         "off": 1310750,
-        "app": 4471740
+        "app": 6437448
       },
       {
         "cat": "Employee",
@@ -9359,7 +9272,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-21T08:42:25.179Z",
+    "lastUpdated": "2026-12-21T11:45:51.554Z",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "valuation": {
       "eps": "8.90",
@@ -9494,27 +9407,27 @@
       {
         "cat": "QIB",
         "off": 3119403,
-        "app": 3805835
+        "app": 6662590
       },
       {
         "cat": "NII",
         "off": 2339552,
-        "app": 2029500
+        "app": 3569995
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 1559701,
-        "app": 1950025
+        "app": 3396030
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 779851,
-        "app": 79475
+        "app": 173965
       },
       {
         "cat": "Retail",
         "off": 5458954,
-        "app": 1210220
+        "app": 1972575
       },
       {
         "cat": "Employee",
@@ -9528,7 +9441,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-21T08:42:25.085Z",
+    "lastUpdated": "2026-12-21T11:45:51.789Z",
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
@@ -9667,27 +9580,27 @@
       {
         "cat": "QIB",
         "off": 3830280,
-        "app": 25758540
+        "app": 55085490
       },
       {
         "cat": "NII",
         "off": 2872710,
-        "app": 21920220
+        "app": 46974240
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 1915140,
-        "app": 15153300
+        "app": 32402250
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 957570,
-        "app": 6766920
+        "app": 14571990
       },
       {
         "cat": "Retail",
         "off": 6702990,
-        "app": 13233060
+        "app": 27826830
       },
       {
         "cat": "Employee",
@@ -9701,7 +9614,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-21T08:42:26.530Z",
+    "lastUpdated": "2026-12-21T11:40:52.308Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "bseCode": "",
     "nseCode": "",
@@ -9838,27 +9751,27 @@
       {
         "cat": "QIB",
         "off": 17283779,
-        "app": 336838145
+        "app": 3076511130
       },
       {
         "cat": "NII",
         "off": 12962833,
-        "app": 444745490
+        "app": 603680875
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 8641889,
-        "app": 340277560
+        "app": 464171890
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 4320944,
-        "app": 104467930
+        "app": 139508985
       },
       {
         "cat": "Retail",
         "off": 30246610,
-        "app": 176651545
+        "app": 237009220
       },
       {
         "cat": "Employee",
@@ -9872,7 +9785,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-21T08:42:26.522Z",
+    "lastUpdated": "2026-12-21T12:00:52.377Z",
     "gmp": "87",
     "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "bseCode": "",
@@ -10009,27 +9922,27 @@
       {
         "cat": "QIB",
         "off": 4081634,
-        "app": 878148
+        "app": 955179
       },
       {
         "cat": "NII",
         "off": 3061224,
-        "app": 106130115
+        "app": 140833593
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 2040816,
-        "app": 65508777
+        "app": 88272747
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1020408,
-        "app": 40621338
+        "app": 52560846
       },
       {
         "cat": "Retail",
         "off": 7142856,
-        "app": 68894928
+        "app": 85650912
       },
       {
         "cat": "Employee",
@@ -10043,7 +9956,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-21T08:42:26.514Z",
+    "lastUpdated": "2026-12-21T11:40:52.327Z",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "",
     "nseCode": "",
@@ -10863,27 +10776,27 @@
       {
         "cat": "QIB",
         "off": 54000,
-        "app": 3117600
+        "app": 3318000
       },
       {
         "cat": "NII",
         "off": 1384800,
-        "app": 11668800
+        "app": 18097200
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 922800,
-        "app": 11152800
+        "app": 17346000
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 462000,
-        "app": 516000
+        "app": 751200
       },
       {
         "cat": "Retail",
         "off": 4101600,
-        "app": 2100000
+        "app": 2884800
       },
       {
         "cat": "Employee",
@@ -10897,7 +10810,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-21T08:42:27.706Z",
+    "lastUpdated": "2026-12-21T11:35:52.237Z",
     "about": "Incorporated on November 1, 2019, Harit Industries Limited is engaged in the manufacturing and processing of home textile products, with a primary focus on ready-made curtains, curtain fabrics and upholstery fabrics. It operates an integrated textile manufacturing model covering design, weaving, processing and finishing, with certain weaving activities outsourced during periods of peak demand. The Company operates through three principal business divisions: fabrics for curtains and upholstery, fabric processing services and ready-made curtains. Its curtain and upholstery fabric portfolio caters to both economy and premium market segments. The ready-made curtain division covers the complete manufacturing process, including design, weaving, dyeing, stitching and finishing. The fabric processing division primarily undertakes dyeing on a job-work basis, along with weaving and embroidery services, mainly for customers in the apparel and curtain industries.",
     "bseCode": "",
     "nseCode": "",
@@ -11039,22 +10952,22 @@
       {
         "cat": "NII",
         "off": 360000,
-        "app": 1051200
+        "app": 1664000
       },
       {
         "cat": "B-NII(₹10L+)",
         "off": 240000,
-        "app": 734400
+        "app": 1233600
       },
       {
         "cat": "S-NII(₹2-10L)",
         "off": 120000,
-        "app": 316800
+        "app": 430400
       },
       {
         "cat": "Retail",
         "off": 835200,
-        "app": 2217600
+        "app": 2742400
       },
       {
         "cat": "Employee",
@@ -11068,7 +10981,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-21T08:42:27.694Z",
+    "lastUpdated": "2026-12-21T11:35:52.273Z",
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "",
     "nseCode": "",
@@ -11729,7 +11642,7 @@
       {
         "cat": "Retail",
         "off": 3136000,
-        "app": 35200
+        "app": 64000
       },
       {
         "cat": "Employee",
@@ -11742,7 +11655,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-21T08:42:28.926Z",
+    "lastUpdated": "2026-12-21T11:30:52.302Z",
     "about": "Neptune Holidays Limited is one of the leading IATA approved Travel Agents of India. Our head office is at Kolkata & branch offices at Jaipur and Siliguri. With a sound experience of over 20 years Neptune has proved itself to be the most reliable & efficient among its counter parts in this region.In Neptune we have a team of experienced professionals to take care of all your travel requirements and offer the best to our customers in terms of quality & service. We give all the travel solutions under one roof. We have a Pan India Network and also have a network of worldwide partners to help us deliver the products and services to you at best available rates at minimum time.",
     "bseCode": "",
     "nseCode": "",
@@ -11885,7 +11798,7 @@
       {
         "cat": "NII",
         "off": 1994400,
-        "app": 1644000
+        "app": 1930800
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -11895,12 +11808,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 664800,
-        "app": 350400
+        "app": 637200
       },
       {
         "cat": "Retail",
         "off": 3648000,
-        "app": 228000
+        "app": 352800
       },
       {
         "cat": "Employee",
@@ -11913,7 +11826,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-21T08:42:28.925Z",
+    "lastUpdated": "2026-12-21T11:55:52.299Z",
     "about": " Eco Fuel Systems (India) Ltd., established in 2003, is one of India's leading companies in alternative fuel technologies, with over two decades of experience in delivering clean, economical and sustainable mobility solutions.  In collaboration with Lovato Gas S.p.A., Italy, a globally recognized pioneer in CNG and LPG conversion technology, Eco Fuel Systems has developed strong expertise across 3-wheelers, passenger vehicles, commercial vehicles, HCVs, LCVs, fleet operations and marine applications. ",
     "bseCode": "",
     "nseCode": "",

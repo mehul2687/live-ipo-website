@@ -9979,7 +9979,7 @@
       {
         "cat": "NII",
         "off": 3061224,
-        "app": 389911563
+        "app": 390036411
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -9989,12 +9989,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1020408,
-        "app": 116457723
+        "app": 116582571
       },
       {
         "cat": "Retail",
         "off": 7142856,
-        "app": 188219025
+        "app": 189479034
       },
       {
         "cat": "Employee",
@@ -10008,7 +10008,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T11:43:49.378Z",
+    "lastUpdated": "2026-12-22T11:45:55.287Z",
     "gmp": "271",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "",
@@ -11547,6 +11547,7 @@
     ],
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-22T11:45:28.640Z",
+    "gmp": "1",
     "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an India-based deep-technology company specialising in the design, development, manufacturing and integration of unmanned and autonomous systems across maritime surface, underwater, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs) and Unmanned Ground Vehicles (UGVs). These advanced platforms are designed for applications such as maritime surveillance, coastal security, underwater operations, intelligence gathering, defence missions, logistics and scientific research.",
     "bseCode": "",
     "nseCode": "",
@@ -11554,7 +11555,6 @@
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
-    "gmp": "1",
     "estPrice": "",
     "bookProfit": "",
     "valuation": {
@@ -11859,7 +11859,7 @@
       {
         "cat": "NII",
         "off": 1994400,
-        "app": 2505600
+        "app": 2509200
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -11869,12 +11869,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 664800,
-        "app": 861600
+        "app": 865200
       },
       {
         "cat": "Retail",
         "off": 3648000,
-        "app": 2786400
+        "app": 2815200
       },
       {
         "cat": "Employee",
@@ -11887,7 +11887,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T11:44:29.763Z",
+    "lastUpdated": "2026-12-22T11:45:55.246Z",
     "gmp": "17",
     "about": " Eco Fuel Systems (India) Ltd., established in 2003, is one of India's leading companies in alternative fuel technologies, with over two decades of experience in delivering clean, economical and sustainable mobility solutions.  In collaboration with Lovato Gas S.p.A., Italy, a globally recognized pioneer in CNG and LPG conversion technology, Eco Fuel Systems has developed strong expertise across 3-wheelers, passenger vehicles, commercial vehicles, HCVs, LCVs, fleet operations and marine applications. ",
     "bseCode": "",
@@ -12146,5 +12146,15 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "TTD554": {
+    "id": "TTD554",
+    "name": "Transline Technologies IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/transline-technologies-ipo/2575/",
+    "type": "Mainboard",
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-22T11:46:47.228Z"
   }
 }

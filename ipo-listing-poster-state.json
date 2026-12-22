@@ -1,0 +1,29 @@
+{
+  "postedIds": {
+    "DHD161": {
+      "name": "Dasra Healthcare IPO Details",
+      "listingDate": "2026-12-22",
+      "postedAt": "2026-12-22T04:16:30.045Z",
+      "messageId": 673
+    },
+    "IPO702": {
+      "name": "Meta Tech Ventures IPO",
+      "listingDate": "2026-12-22",
+      "postedAt": "2026-12-22T04:16:43.048Z",
+      "messageId": 674
+    },
+    "PCD505": {
+      "name": "Paptech Corp IPO Details",
+      "listingDate": "2026-12-22",
+      "postedAt": "2026-12-22T04:16:55.688Z",
+      "messageId": 675
+    },
+    "ADD762": {
+      "name": "Alps Digital Devices IPO Details",
+      "listingDate": "2026-12-22",
+      "postedAt": "2026-12-22T04:17:08.368Z",
+      "messageId": 676
+    }
+  },
+  "lastRunAt": "2026-12-22T04:17:08.368Z"
+}

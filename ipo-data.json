@@ -9017,6 +9017,9 @@
       }
     ],
     "lastUpdated": "2026-12-22T15:45:12.943Z",
+    "bseCode": "545078",
+    "nseCode": "SILLVERTON",
+    "isinCode": "INE1C2101020",
     "gmp": "",
     "customLots": [
       {
@@ -9069,10 +9072,7 @@
       "nav": "21.87",
       "eps": "5.38",
       "pe": "13.38"
-    },
-    "bseCode": "545078",
-    "nseCode": "SILLVERTON",
-    "isinCode": "INE1C2101020"
+    }
   },
   "SMD822": {
     "id": "SMD822",
@@ -9157,6 +9157,8 @@
     "regMobile": "022-49186000",
     "regEmail": "svatantra.ipo@in.mpms.mufg.com",
     "isAllotmentOut": true,
+    "bseCode": "545077",
+    "isinCode": "INE00MX01016",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "customLots": [
       {
@@ -9227,9 +9229,7 @@
         "app": 0
       }
     ],
-    "bseCode": "545077",
     "nseCode": "",
-    "isinCode": "INE00MX01016",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -9607,7 +9607,7 @@
     "allotmentDate": "2026-12-22",
     "listingDate": "2026-12-24",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://ipostatus.kfintech.com/",
     "registrarId": "KFIN",
     "regName": "Kfin Technologies Private Limited",
@@ -9669,7 +9669,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T15:45:14.383Z",
+    "lastUpdated": "2026-12-22T16:06:59.581Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "bseCode": "",
     "nseCode": "",

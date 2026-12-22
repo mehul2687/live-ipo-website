@@ -12488,9 +12488,130 @@
     "name": "Oswal Cables IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/oswal-cables-ipo/2677/",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-22T12:46:42.776Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-22T12:46:12.721Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-28",
+    "closeDate": "2026-12-30",
+    "allotmentDate": "2026-12-31",
+    "listingDate": "2027-01-04",
+    "priceBand": "100 to 106",
+    "cutOff": 106,
+    "lotRaw": 141,
+    "lotSize": "141 Shares",
+    "faceValue": "₹5 per share",
+    "totalSize": "4,10,37,886 shares (agg. up to ₹435.00 Cr)",
+    "freshIssue": "2,83,01,886 shares (agg. up to ₹300.00 Cr)",
+    "ofs": "1,27,36,000 shares of ₹5 (agg. up to ₹135.00 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 67
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "304.73",
+        "rev": "504.46",
+        "exp": "-",
+        "prf": "26.74"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "342.50",
+        "rev": "638.90",
+        "exp": "-",
+        "prf": "29.77"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "571.66",
+        "rev": "626.47",
+        "exp": "-",
+        "prf": "28.93"
+      },
+      "jun26": {
+        "yr": "30 Sep 2026",
+        "ast": "806.80",
+        "rev": "657.11",
+        "exp": "-",
+        "prf": "44.23"
+      }
+    },
+    "valuation": {
+      "ronw": "21.05%",
+      "patMargin": "4.62%",
+      "ebitdaMargin": "9.27%",
+      "nav": "7.27",
+      "eps": "4.07",
+      "pe": "26.04"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "oswalcables.ipo@in.mpms.mufg.com"
   }
 }

@@ -12317,13 +12317,63 @@
   },
   "SFI310": {
     "id": "SFI310",
-    "name": "Shriram Food Industry IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/shriram-food-industry-ipo/2613/",
+    "name": "Shriram Food Industry IPO ",
+    "logo": "https://www.shriramfood.com/wp-content/uploads/2025/01/shriram-food.jpg",
     "type": "Mainboard",
-    "lastUpdated": "2026-12-22T12:31:25.403Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
+    "about": "We operate on a business-to-business (“B2B”) model and are primarily engaged in the export of rice to international markets. We are part of the well-diversified Greta Group of Companies, a global business house with presence in diverse sectors such as steel, scrap metals recycling, power generation, mineral exploration and food processing.  Our Company represents the Greta Group’s footprint in the agri-commodity sector, with a particular focus on the rice industry",
+    "priceBand": "52 to 57",
+    "cutOff": 57,
+    "lotRaw": 260,
+    "lotSize": "260 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "₹5.00",
+    "totalSize": "2,64,00,000 shares (agg. up to ₹150.43 Cr)",
+    "freshIssue": "2,12,00,000 shares (agg. up to ₹120.79 Cr)",
+    "ofs": "52,00,000 shares of ₹10 (agg. up to ₹29.64 Cr)",
+    "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-28",
+    "closeDate": "2026-12-30",
+    "allotmentDate": "2026-12-31",
+    "listingDate": "2027-01-04",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/shriram-food-industry-ipo/2613/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "shriramfood.ipo@in.mpms.mufg.com",
+    "valuation": {
+      "eps": "5.23",
+      "pe": "10.9",
+      "ronw": "20.02%",
+      "nav": "21.13",
+      "ebitdaMargin": "4.25%",
+      "patMargin": "2.40%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "29%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "70%"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -12361,20 +12411,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-28",
-    "closeDate": "2026-12-30",
-    "allotmentDate": "2026-12-31",
-    "listingDate": "2027-01-04",
-    "priceBand": "52 to 57",
-    "cutOff": 57,
-    "lotRaw": 260,
-    "lotSize": "260 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "2,64,00,000 shares (agg. up to ₹150.43 Cr)",
-    "freshIssue": "2,12,00,000 shares (agg. up to ₹120.79 Cr)",
-    "ofs": "52,00,000 shares of ₹10 (agg. up to ₹29.64 Cr)",
-    "listingAt": "BSE, NSE",
-    "empDiscount": "₹5.00",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -12419,32 +12472,15 @@
         "prf": "13.76"
       }
     },
-    "valuation": {
-      "ronw": "20.02%",
-      "patMargin": "2.40%",
-      "ebitdaMargin": "4.25%",
-      "nav": "21.13",
-      "eps": "5.23",
-      "pe": "10.9"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "1%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "29%"
-      },
-      {
-        "category": "Retail",
-        "percentage": "70%"
-      }
-    ],
-    "registrarId": "MUFG",
-    "regName": "MUFG Intime India Private Limited",
-    "regWeb": "in.mpms.mufg.com",
-    "regMobile": "022-49186000",
-    "regEmail": "shriramfood.ipo@in.mpms.mufg.com"
+    "manualBasicInfo": false,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "lastUpdated": "2026-12-22T12:34:15.996Z"
   }
 }

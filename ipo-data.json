@@ -9979,7 +9979,7 @@
       {
         "cat": "NII",
         "off": 3061224,
-        "app": 141676722
+        "app": 141684066
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -9989,12 +9989,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1020408,
-        "app": 53403975
+        "app": 53411319
       },
       {
         "cat": "Retail",
         "off": 7142856,
-        "app": 87915510
+        "app": 87930495
       },
       {
         "cat": "Employee",
@@ -10008,7 +10008,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T04:16:24.191Z",
+    "lastUpdated": "2026-12-22T04:22:44.902Z",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "",
     "nseCode": "",
@@ -10016,7 +10016,7 @@
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
-    "gmp": "",
+    "gmp": "270",
     "estPrice": "",
     "bookProfit": "",
     "valuation": {
@@ -10183,9 +10183,9 @@
     "nseCode": "DASRA",
     "isinCode": "INE0XR701016",
     "mcScId": "DHL01",
+    "listingPriceNse": 180,
     "about": "Incorporated on March 27, 2024, as Dasra Healthcare Limited, the Company is engaged in providing multi-speciality healthcare services through its hospital units operating under the name “Krishna Hospital” in Bhilwara and Shahpura, Rajasthan. The Company operates a 150-bed multi-speciality hospital in Bhilwara, offering a range of inpatient, outpatient, diagnostic, surgical, imaging and emergency healthcare services. Its medical specialties include general medicine, emergency medicine, orthopaedics, gynaecology and obstetrics, paediatrics, urology, cardiology, nephrology, neurology, oncology, gastro-intestinal surgery, plastic surgery and joint replacement, among others. The hospital is equipped with advanced medical infrastructure, including a Cath Lab with Live Stent Booster, CT scan, MRI-related diagnostic facilities, echocardiography, colour Doppler, endoscopy, lithotripsy and dialysis facilities, along with SICU, MICU, CCU, NICU and PICU units. It also has an in-house oxygen plant, power backup generators and a 170 KVA rooftop solar power plant.",
     "bseCode": "",
-    "listingPriceNse": 180,
     "listingPriceBse": null,
     "gmp": "",
     "estPrice": "",
@@ -10353,10 +10353,10 @@
     "isinCode": "INE2IXS01013",
     "bseCode": "545071",
     "mcScId": "MTVL",
+    "listingPriceBse": 61.6,
     "about": "Incorporated in December 2018, Meta Tech Ventures Limited is an Indian technology-driven company operating in the EdTech and Communication Technology (CommTech) sectors through its two core divisions—Study At Home and LeminAi. The company provides online education, digital learning solutions, SaaS-based customer communication platforms, AI-powered automation, and CPaaS services for students, businesses, and institutions.  The Study At Home division offers e-learning courses, e-books, digital study materials, online test series, mock examinations, and educational support services across professional education, finance, accounting, communication skills, and career development. The LeminAi division provides WhatsApp Business API, RCS messaging, chatbot solutions, workflow automation, and AI-powered customer engagement platforms for businesses.",
     "nseCode": "",
     "listingPriceNse": null,
-    "listingPriceBse": 61.6,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -10524,10 +10524,10 @@
     "bseCode": "545072",
     "isinCode": "INE2WC201013",
     "mcScId": "PCL04",
+    "listingPriceBse": 100.08,
     "about": "Incorporated on March 14, 2024, Paptech Corp Limited is engaged in the processing of paper reels into precision-cut sheets and the wholesale supply of paper reels and paper sheets. The Company provides customised paper and paperboard solutions based on customers’ specific requirements relating to size, grade and GSM. Its processing business involves converting paper reels into precision-cut sheets, including made-to-size products, while its wholesale trading business focuses on the supply of paper reels and paper sheets. The Company primarily serves small and medium-sized businesses that require customised sizes and order quantities that are generally not directly catered to by paper mills. Its sourcing network includes domestic paper mills and overseas suppliers, enabling it to offer different paper grades and specifications across product categories.",
     "nseCode": "",
     "listingPriceNse": null,
-    "listingPriceBse": 100.08,
     "gmp": "",
     "estPrice": "",
     "bookProfit": "",
@@ -10695,9 +10695,9 @@
     "nseCode": "ADD",
     "isinCode": "INE1XFU01025",
     "mcScId": "ADD",
+    "listingPriceNse": 118,
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "",
-    "listingPriceNse": 118,
     "listingPriceBse": null,
     "gmp": "",
     "estPrice": "",

@@ -12653,14 +12653,66 @@
   },
   "CTD592": {
     "id": "CTD592",
-    "name": "Conceptia Technologies IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/conceptia-technologies-ipo/3330/",
+    "name": "Conceptia Technologies IPO",
+    "logo": "https://www.conceptia.in/wp-content/themes/conceptia/logo.png",
     "type": "SME",
-    "awaitingNewIpoTelegram": true,
-    "lastUpdated": "2026-12-22T14:52:48.179Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
+    "about": "Conceptia Technologies Limited. is a registered and trademarked Indian engineering technology company dedicated to advancing humankind and the environment through purposeful innovation. Operating through specialized business divisions, Conceptia integrates deep engineering knowledge with modern digital capabilities, serving sectors such as Marine, Oil & Gas, Aviation, Energy, Infrastructure, Manufacturing, and Renewable Power.",
+    "priceBand": "77 to 81",
+    "cutOff": 81,
+    "lotRaw": 1600,
+    "lotSize": "1600 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "26,01,600 shares (agg. up to ₹21.07 Cr)",
+    "freshIssue": "24,70,400 shares (agg. up to ₹20.01 Cr)",
+    "ofs": "Nil",
+    "listingAt": "NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-28",
+    "closeDate": "2026-12-30",
+    "allotmentDate": "2026-12-31",
+    "listingDate": "2027-01-04",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/conceptia-technologies-ipo/3330/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
+    "registrarId": "INTEGRATED",
+    "regName": "Integrated Registry Management Services (P) Limited",
+    "regWeb": "integratedregistry.in",
+    "regMobile": "044-28140801/28140803",
+    "regEmail": "smeipo@integratedindia.in",
+    "valuation": {
+      "eps": "4.53",
+      "pe": "17.88",
+      "ronw": "28.40%",
+      "nav": "30.18",
+      "ebitdaMargin": "11.03%",
+      "patMargin": "6.57%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "49.74%",
+        "shares": "12,28,800"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15.16%",
+        "shares": "3,74,400"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35.1%",
+        "shares": "8,67,200"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -12698,19 +12750,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-28",
-    "closeDate": "2026-12-30",
-    "allotmentDate": "2026-12-31",
-    "listingDate": "2027-01-04",
-    "priceBand": "77 to 81",
-    "cutOff": 81,
-    "lotRaw": 1600,
-    "lotSize": "1600 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "26,01,600 shares (agg. up to ₹21.07 Cr)",
-    "freshIssue": "24,70,400 shares (agg. up to ₹20.01 Cr)",
-    "ofs": "Nil",
-    "listingAt": "NSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -12755,35 +12811,17 @@
         "prf": "1.09"
       }
     },
-    "valuation": {
-      "ronw": "28.40%",
-      "patMargin": "6.57%",
-      "ebitdaMargin": "11.03%",
-      "nav": "30.18",
-      "eps": "4.53",
-      "pe": "17.88"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "49.74%",
-        "shares": "12,28,800"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "15.16%",
-        "shares": "3,74,400"
-      },
-      {
-        "category": "Retail",
-        "percentage": "35.10%",
-        "shares": "8,67,200"
-      }
-    ],
-    "registrarId": "INTEGRATED",
-    "regName": "Integrated Registry Management Services (P) Limited",
-    "regWeb": "integratedregistry.in",
-    "regMobile": "044-28140801/28140803",
-    "regEmail": "smeipo@integratedindia.in"
+    "manualBasicInfo": true,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "awaitingNewIpoTelegram": false,
+    "newIpoPosterSent": true,
+    "lastUpdated": "2026-12-22T14:54:13.903Z"
   }
 }

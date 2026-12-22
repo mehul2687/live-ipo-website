@@ -12,6 +12,7 @@
 const OWNER_REPO = "mehul2687/live-ipo-website";
 const WORKFLOW_FILE = "sync.yml";
 const ALLOTMENT_POSTER_WORKFLOW = "ipo-allotment-poster-telegram.yml";
+const NEW_IPO_POSTER_WORKFLOW = "ipo-new-poster-telegram.yml";
 const SUB_POSTER_WORKFLOW = "ipo-sub-poster-telegram.yml";
 const LISTING_POSTER_WORKFLOW = "ipo-listing-poster-telegram.yml";
 const FII_POSTER_WORKFLOW = "fii-poster-telegram.yml";
@@ -1875,6 +1876,7 @@ export default {
         smartCron: true,
         smartSchedule: "Mon-Fri 09:30-17:30 IST (5m) + Exact Telegram Posters",
         subPosterAuto: true,
+        newIpoPosterAuto: true,
         telegramAutoDispatch: true,
         kfinAuto: true,
         purvaAuto: true,
@@ -1967,6 +1969,7 @@ export default {
           : jbRead.dbData;
 
         const wasAllotmentOut = Boolean(action !== "delete" && action !== "replace" && cleanId && baseMerged?.[cleanId]?.isAllotmentOut);
+        const isBrandNewIpo = Boolean(action === "upsert" && cleanId && !cleanOldId && !baseMerged?.[cleanId]);
 
         const mutated = applyMutation(baseMerged);
         if (mutated.err) {
@@ -2011,6 +2014,16 @@ export default {
           allotmentPosterDispatched = Boolean(disp && disp.ok);
         }
 
+        // 3B. Auto-trigger New IPO Important Dates & Details Poster strictly on brand-new IPO creation
+        let newIpoPosterDispatched = false;
+        if (isBrandNewIpo && !body.deferNewIpoPoster && token) {
+          const dispNew = await dispatchGithubWorkflow(token, NEW_IPO_POSTER_WORKFLOW, {
+            target_ipo_id: cleanId,
+            force_post: false
+          });
+          newIpoPosterDispatched = Boolean(dispNew && dispNew.ok);
+        }
+
         return jsonResponse({
           ok: true,
           ipos: nextData,
@@ -2019,6 +2032,7 @@ export default {
           jsonbinCompacted: Boolean(jbWrite.compacted),
           jsonbinTier: jbWrite.tier || 0,
           allotmentPosterDispatched,
+          newIpoPosterDispatched,
           updatedAt: jbWrite.payload.updatedAt
         }, 200, origin);
       } catch (err) {
@@ -2184,6 +2198,24 @@ export default {
       const inputs = { force_post: Boolean(body.forcePost) };
       if (cleanId) inputs.target_ipo_id = cleanId;
       const disp = await dispatchGithubWorkflow(token, SUB_POSTER_WORKFLOW, inputs);
+      return jsonResponse({ ok: Boolean(disp && disp.ok), ...disp }, disp && disp.ok ? 200 : (disp.status || 502), origin);
+    }
+
+    // 4C. Dispatch New IPO Important Dates & Details Telegram Poster workflow (fallback / manual)
+    if (request.method === "POST" && path === "/dispatch-new-ipo-poster") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      if (!token) {
+        return jsonResponse({ ok: false, error: "Cloudflare Worker માં GITHUB_PAT Secret સેટ કરેલું નથી." }, 500, origin);
+      }
+      let body = {};
+      try { body = await request.json(); } catch (_) {}
+      const cleanId = String(body.targetIpoId || "").trim().toUpperCase();
+      if (!cleanId) return jsonResponse({ ok: false, error: "Missing targetIpoId" }, 400, origin);
+      const disp = await dispatchGithubWorkflow(token, NEW_IPO_POSTER_WORKFLOW, {
+        target_ipo_id: cleanId,
+        force_post: Boolean(body.forcePost)
+      });
       return jsonResponse({ ok: Boolean(disp && disp.ok), ...disp }, disp && disp.ok ? 200 : (disp.status || 502), origin);
     }
 

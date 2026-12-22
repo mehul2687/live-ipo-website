@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     markManualLock('#adm_bseCode, #adm_nseCode, #adm_isinCode, #adm_mcScId, #adm_listingPriceNse, #adm_listingPriceBse', 'lock_manual_listing');
 
     // ૫. Form Save Helper & Submit Handler (ક્લાઉડ સેવ સાથે)
-    window.saveCurrentFormToCloud = async function({ silent = false, closeDrawer = true } = {}) {
+    window.saveCurrentFormToCloud = async function({ silent = false, closeDrawer = true, deferNewIpoPoster = false } = {}) {
             const ipoIdInput = document.getElementById('adm_id');
             if (!ipoIdInput) return null;
             const ipoId = ipoIdInput.value.trim().toUpperCase();
@@ -152,6 +152,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
+            const isBrandNewIpo = !currentEditingId && !dbData[ipoId];
 
             // જો એડિટ કરતી વખતે યુઝરે આઈડી બદલ્યો હોય, તો જૂનો આઈડી ડીલીટ કરવો જેથી ડુપ્લિકેટ ન બને
             if (currentEditingId && currentEditingId !== ipoId) {
@@ -300,21 +301,32 @@ document.addEventListener('DOMContentLoaded', async () => {
                     action: 'upsert',
                     ipoId,
                     ipoData,
-                    oldIpoId: oldEditingId
+                    oldIpoId: oldEditingId,
+                    deferNewIpoPoster: Boolean(deferNewIpoPoster)
                 }
             });
             currentEditingId = ipoId;
+            window.__lastSavedBrandNewIpoId = (isBrandNewIpo && deferNewIpoPoster) ? ipoId : '';
 
             let posterQueued = Boolean(saveRes && saveRes.allotmentPosterDispatched);
             if (!wasAllotmentOut && ipoData.isAllotmentOut && !posterQueued) {
                 posterQueued = await triggerAllotmentPosterDispatch(ipoId).catch(() => false);
             }
 
+            let newIpoPosterQueued = Boolean(saveRes && saveRes.newIpoPosterDispatched);
+            if (isBrandNewIpo && !deferNewIpoPoster && !newIpoPosterQueued) {
+                newIpoPosterQueued = await triggerNewIpoPosterDispatch(ipoId).catch(() => false);
+            }
+
             if (!silent && !window._isSaveAndSyncTriggered) {
-                const tgNote = (!wasAllotmentOut && ipoData.isAllotmentOut)
-                    ? '\n\n📣 Allotment Out પોસ્ટર Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયું છે (~45 સેકન્ડમાં લાઇવ થશે)!'
-                    : '';
-                alert(`✓ IPO "${ipoData.name}" successfully saved & synced to cloud!${tgNote}`);
+                const tgNotes = [];
+                if (!wasAllotmentOut && ipoData.isAllotmentOut) {
+                    tgNotes.push('📣 Allotment Out પોસ્ટર Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયું છે (~45 સેકન્ડમાં લાઇવ થશે)!');
+                }
+                if (isBrandNewIpo && newIpoPosterQueued) {
+                    tgNotes.push('🆕 નવા IPO નો "Important Dates & Details" સ્ક્રીનશોટ Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયો છે (~45 સેકન્ડમાં લાઇવ થશે)!');
+                }
+                alert(`✓ IPO "${ipoData.name}" successfully saved & synced to cloud!${tgNotes.length ? '\n\n' + tgNotes.join('\n') : ''}`);
             }
             if (closeDrawer) {
                 toggleDrawer(false);
@@ -912,6 +924,15 @@ async function triggerAllotmentPosterDispatch(ipoId, forcePost = false) {
     const cleanId = String(ipoId || '').trim().toUpperCase();
     if (!cleanId) return false;
     return dispatchPosterWorkflowFromAdmin('/dispatch-allotment-poster', 'ipo-allotment-poster-telegram.yml', {
+        targetIpoId: cleanId,
+        forcePost
+    });
+}
+
+async function triggerNewIpoPosterDispatch(ipoId, forcePost = false) {
+    const cleanId = String(ipoId || '').trim().toUpperCase();
+    if (!cleanId) return false;
+    return dispatchPosterWorkflowFromAdmin('/dispatch-new-ipo-poster', 'ipo-new-poster-telegram.yml', {
         targetIpoId: cleanId,
         forcePost
     });
@@ -3286,8 +3307,13 @@ window.saveAndSyncIpo = async function(event) {
         return;
     }
 
-    const savedId = await window.saveCurrentFormToCloud({ silent: true, closeDrawer: true });
+    const savedId = await window.saveCurrentFormToCloud({ silent: true, closeDrawer: true, deferNewIpoPoster: true });
     if (savedId) {
+        const shouldSendNewPoster = window.__lastSavedBrandNewIpoId === savedId;
+        window.__lastSavedBrandNewIpoId = '';
         await window.syncSingleIpo(savedId);
+        if (shouldSendNewPoster) {
+            await triggerNewIpoPosterDispatch(savedId).catch(() => false);
+        }
     }
 };

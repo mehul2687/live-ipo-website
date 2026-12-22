@@ -12152,9 +12152,129 @@
     "name": "Transline Technologies IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/transline-technologies-ipo/2575/",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-22T11:47:15.652Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-22T11:46:47.228Z"
+    "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-28",
+    "closeDate": "2026-12-30",
+    "allotmentDate": "2026-12-31",
+    "listingDate": "2027-01-04",
+    "priceBand": "252 to 265",
+    "cutOff": 265,
+    "lotRaw": 56,
+    "lotSize": "56 Shares",
+    "faceValue": "₹2 per share",
+    "totalSize": "1,61,91,500 shares (agg. up to ₹429.07 Cr)",
+    "ofs": "1,61,91,500 shares of ₹2 (agg. up to ₹429.07 Cr)",
+    "listingAt": "BSE, NSE",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "219.50",
+        "rev": "226.34",
+        "exp": "-",
+        "prf": "35.47"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "397.47",
+        "rev": "371.91",
+        "exp": "-",
+        "prf": "48.33"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "548.11",
+        "rev": "489.80",
+        "exp": "-",
+        "prf": "70.28"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "-",
+        "rev": "-",
+        "exp": "-",
+        "prf": "-"
+      }
+    },
+    "valuation": {
+      "ronw": "32.87%",
+      "patMargin": "14.35%",
+      "ebitdaMargin": "22.36%",
+      "nav": "27.78",
+      "eps": "7.84",
+      "pe": "33.8"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "50%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "15%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "35%"
+      }
+    ],
+    "registrarId": "BIGSHARE",
+    "regName": "Bigshare Services Private Limited",
+    "regWeb": "bigshareonline.com",
+    "regMobile": "8657578989/8069219065/8069219060",
+    "regEmail": "ipo@bigshareonline.com"
   }
 }

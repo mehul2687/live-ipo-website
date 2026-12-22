@@ -6975,7 +6975,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:44.762Z",
+    "lastUpdated": "2026-12-22T15:44:56.536Z",
     "bseCode": "545056",
     "nseCode": "MILEGEARS",
     "isinCode": "INE1V5E01021",
@@ -7146,7 +7146,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:44.613Z",
+    "lastUpdated": "2026-12-22T15:44:56.902Z",
     "bseCode": "545055",
     "nseCode": "MEHTAHITEC",
     "isinCode": "INE1FZX01016",
@@ -7317,7 +7317,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:44.873Z",
+    "lastUpdated": "2026-12-22T15:44:56.047Z",
     "bseCode": "545062",
     "nseCode": "VERITASFIN",
     "isinCode": "INE448U01011",
@@ -7488,7 +7488,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:44.677Z",
+    "lastUpdated": "2026-12-22T15:44:56.854Z",
     "bseCode": "545063",
     "nseCode": "INCRDFIN",
     "isinCode": "INE732W01014",
@@ -7659,7 +7659,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:45.407Z",
+    "lastUpdated": "2026-12-22T15:44:57.041Z",
     "bseCode": "545054",
     "isinCode": "INE0ROK01014",
     "mcScId": "MAF01",
@@ -7829,7 +7829,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:46.399Z",
+    "lastUpdated": "2026-12-22T15:44:58.742Z",
     "bseCode": "545064",
     "isinCode": "INE1NXX01015",
     "mcScId": "SFHL",
@@ -8000,7 +8000,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:47.525Z",
+    "lastUpdated": "2026-12-22T15:44:59.076Z",
     "nseCode": "ACOL",
     "isinCode": "INE1V0J01013",
     "listingPriceNse": 105.9,
@@ -8171,7 +8171,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:47.232Z",
+    "lastUpdated": "2026-12-22T15:44:58.533Z",
     "isinCode": "INE561T01021",
     "mcScId": "OSL",
     "bseCode": "545069",
@@ -8342,7 +8342,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:46.759Z",
+    "lastUpdated": "2026-12-22T15:44:58.470Z",
     "gmp": "4",
     "isinCode": "INE563X01029",
     "mcScId": "SWTL",
@@ -8513,7 +8513,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:47.043Z",
+    "lastUpdated": "2026-12-22T15:44:58.577Z",
     "gmp": "98",
     "isinCode": "INE1EEP01028",
     "mcScId": "LEL",
@@ -8609,7 +8609,7 @@
     "type": "Mainboard",
     "logo": "https://www.chittorgarh.net/images/ipo/atomberg-logo.png",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:48.966Z",
+    "lastUpdated": "2026-12-22T15:45:00.598Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -8845,7 +8845,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T07:53:49.074Z",
+    "lastUpdated": "2026-12-22T15:45:00.627Z",
     "isinCode": "INE1KBR01019",
     "mcScId": "GNL01",
     "bseCode": "545068",
@@ -9016,7 +9016,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T07:53:47.798Z",
+    "lastUpdated": "2026-12-22T15:45:12.943Z",
     "gmp": "",
     "customLots": [
       {
@@ -9069,7 +9069,10 @@
       "nav": "21.87",
       "eps": "5.38",
       "pe": "13.38"
-    }
+    },
+    "bseCode": "545078",
+    "nseCode": "SILLVERTON",
+    "isinCode": "INE1C2101020"
   },
   "SMD822": {
     "id": "SMD822",
@@ -9078,7 +9081,7 @@
     "type": "Mainboard",
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:49.019Z",
+    "lastUpdated": "2026-12-22T15:45:05.791Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -9224,9 +9227,9 @@
         "app": 0
       }
     ],
-    "bseCode": "",
+    "bseCode": "545077",
     "nseCode": "",
-    "isinCode": "",
+    "isinCode": "INE00MX01016",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -9324,7 +9327,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:47.822Z",
+    "lastUpdated": "2026-12-22T15:45:00.397Z",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "valuation": {
       "eps": "8.90",
@@ -9493,7 +9496,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:50.431Z",
+    "lastUpdated": "2026-12-22T15:45:14.277Z",
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
@@ -9666,7 +9669,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:49.351Z",
+    "lastUpdated": "2026-12-22T15:45:14.383Z",
     "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "bseCode": "",
     "nseCode": "",
@@ -9837,7 +9840,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:49.331Z",
+    "lastUpdated": "2026-12-22T15:45:13.277Z",
     "gmp": "87",
     "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "bseCode": "",
@@ -9979,7 +9982,7 @@
       {
         "cat": "NII",
         "off": 3061224,
-        "app": 390036411
+        "app": 390041406
       },
       {
         "cat": "B-NII(₹10L+)",
@@ -9989,12 +9992,12 @@
       {
         "cat": "S-NII(₹2-10L)",
         "off": 1020408,
-        "app": 116582571
+        "app": 116587566
       },
       {
         "cat": "Retail",
         "off": 7142856,
-        "app": 189479115
+        "app": 189484839
       },
       {
         "cat": "Employee",
@@ -10008,7 +10011,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T12:00:55.231Z",
+    "lastUpdated": "2026-12-22T15:45:13.276Z",
     "gmp": "271",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "",
@@ -10179,7 +10182,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:49.646Z",
+    "lastUpdated": "2026-12-22T15:45:13.712Z",
     "nseCode": "DASRA",
     "isinCode": "INE0XR701016",
     "mcScId": "DHL01",
@@ -10349,7 +10352,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:52.544Z",
+    "lastUpdated": "2026-12-22T15:45:16.442Z",
     "isinCode": "INE2IXS01013",
     "bseCode": "545071",
     "mcScId": "MTVL",
@@ -10520,7 +10523,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:52.464Z",
+    "lastUpdated": "2026-12-22T15:45:15.110Z",
     "bseCode": "545072",
     "isinCode": "INE2WC201013",
     "mcScId": "PCL04",
@@ -10691,7 +10694,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:52.407Z",
+    "lastUpdated": "2026-12-22T15:45:16.208Z",
     "nseCode": "ADD",
     "isinCode": "INE1XFU01025",
     "mcScId": "ADD",
@@ -10862,7 +10865,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T07:53:51.453Z",
+    "lastUpdated": "2026-12-22T15:45:15.615Z",
     "about": "Incorporated on November 1, 2019, Harit Industries Limited is engaged in the manufacturing and processing of home textile products, with a primary focus on ready-made curtains, curtain fabrics and upholstery fabrics. It operates an integrated textile manufacturing model covering design, weaving, processing and finishing, with certain weaving activities outsourced during periods of peak demand. The Company operates through three principal business divisions: fabrics for curtains and upholstery, fabric processing services and ready-made curtains. Its curtain and upholstery fabric portfolio caters to both economy and premium market segments. The ready-made curtain division covers the complete manufacturing process, including design, weaving, dyeing, stitching and finishing. The fabric processing division primarily undertakes dyeing on a job-work basis, along with weaving and embroidery services, mainly for customers in the apparel and curtain industries.",
     "bseCode": "",
     "nseCode": "",
@@ -11019,7 +11022,7 @@
       {
         "cat": "Retail",
         "off": 835200,
-        "app": 8832000
+        "app": 8867200
       },
       {
         "cat": "Employee",
@@ -11033,7 +11036,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T11:40:55.012Z",
+    "lastUpdated": "2026-12-22T15:45:15.510Z",
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "",
     "nseCode": "",
@@ -11202,7 +11205,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T11:40:54.993Z",
+    "lastUpdated": "2026-12-22T15:45:16.731Z",
     "priceBand": "129 to 136",
     "listingDate": "2026-12-30",
     "gmp": "10",
@@ -11374,7 +11377,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T11:45:09.834Z",
+    "lastUpdated": "2026-12-22T15:45:16.716Z",
     "gmp": "9",
     "about": "Established in 1992, Supreet Chemicals Limited is an India-based specialty chemical intermediates manufacturer, specialising in complex chemical reactions and multi-step manufacturing processes. The company is headquartered in Vapi, Gujarat, and serves customers across domestic and international markets.  The company's product portfolio is broadly divided into three categories: Aromatic Amines and Sulphonamides, Amino Phenols, and Other Specialties. Its products are used in a wide range of industries, including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals, dyes and pigments.",
     "bseCode": "",
@@ -11546,7 +11549,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T11:45:28.640Z",
+    "lastUpdated": "2026-12-22T15:45:16.707Z",
     "gmp": "1",
     "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an India-based deep-technology company specialising in the design, development, manufacturing and integration of unmanned and autonomous systems across maritime surface, underwater, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs) and Unmanned Ground Vehicles (UGVs). These advanced platforms are designed for applications such as maritime surveillance, coastal security, underwater operations, intelligence gathering, defence missions, logistics and scientific research.",
     "bseCode": "",
@@ -11716,7 +11719,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T11:20:55.437Z",
+    "lastUpdated": "2026-12-22T15:45:17.755Z",
     "about": "Neptune Holidays Limited is one of the leading IATA approved Travel Agents of India. Our head office is at Kolkata & branch offices at Jaipur and Siliguri. With a sound experience of over 20 years Neptune has proved itself to be the most reliable & efficient among its counter parts in this region.In Neptune we have a team of experienced professionals to take care of all your travel requirements and offer the best to our customers in terms of quality & service. We give all the travel solutions under one roof. We have a Pan India Network and also have a network of worldwide partners to help us deliver the products and services to you at best available rates at minimum time.",
     "bseCode": "",
     "nseCode": "",
@@ -11874,7 +11877,7 @@
       {
         "cat": "Retail",
         "off": 3648000,
-        "app": 2822400
+        "app": 2851200
       },
       {
         "cat": "Employee",
@@ -11887,7 +11890,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T11:55:55.108Z",
+    "lastUpdated": "2026-12-22T15:45:17.858Z",
     "gmp": "17",
     "about": " Eco Fuel Systems (India) Ltd., established in 2003, is one of India's leading companies in alternative fuel technologies, with over two decades of experience in delivering clean, economical and sustainable mobility solutions.  In collaboration with Lovato Gas S.p.A., Italy, a globally recognized pioneer in CNG and LPG conversion technology, Eco Fuel Systems has developed strong expertise across 3-wheelers, passenger vehicles, commercial vehicles, HCVs, LCVs, fleet operations and marine applications. ",
     "bseCode": "",
@@ -12057,7 +12060,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T11:30:55.092Z",
+    "lastUpdated": "2026-12-22T15:45:18.118Z",
     "about": "Incorporated on January 20, 2021, Maharaja Polyfab Limited is engaged in the manufacture of polypropylene (“PP”) woven packaging products used for packaging, storage and transportation across various industries. The Company’s product portfolio includes PP woven bags, PP printed woven bags, PP colour woven bags, PP laminated bags, BOPP laminated bags and PP woven rolls. These products are available in different sizes, colours and fabric weights ranging from 40 GSM to 90 GSM, with load-bearing capacities ranging from 5 kg to 100 kg. Its products serve customers across animal feed and nutrition, FMCG, agriculture, food grains, seeds, mining, minerals, chemicals and other industrial sectors. The Company also supplies PP woven rolls as a base material for customers undertaking further packaging and processing activities.",
     "bseCode": "",
     "nseCode": "",
@@ -12225,7 +12228,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T12:30:39.862Z",
+    "lastUpdated": "2026-12-22T15:45:18.129Z",
     "about": "Founded in 2001, Transline Technologies is India’s pioneering AI surveillance and intelligent security company. For over two decades, we have engineered systems that governments, enterprises and national institutions depend on, from biometric identity infrastructure and Aadhaar deployments to AI-powered video analytics and intelligent command centres.  We deliver the complete intelligent security ecosystem, end to end - the hardware on the ground, the AI that processes what it sees, and the intelligence that drives every critical decision.",
     "bseCode": "",
     "nseCode": "",
@@ -12393,7 +12396,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-22T12:34:15.996Z",
+    "lastUpdated": "2026-12-22T15:45:19.192Z",
     "about": "We operate on a business-to-business (“B2B”) model and are primarily engaged in the export of rice to international markets. We are part of the well-diversified Greta Group of Companies, a global business house with presence in diverse sectors such as steel, scrap metals recycling, power generation, mineral exploration and food processing.  Our Company represents the Greta Group’s footprint in the agri-commodity sector, with a particular focus on the rice industry",
     "bseCode": "",
     "nseCode": "",
@@ -12562,7 +12565,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T12:49:43.237Z",
+    "lastUpdated": "2026-12-22T15:45:19.253Z",
     "about": "Incorporated on September 6, 1971, Oswal Cables Limited is an integrated manufacturer of high-voltage conductors and cables, catering to the energy transmission and distribution industry, renewable energy integration, railways and industrial applications. Its products are designed for voltage applications of up to 765 kV. The Company's product portfolio includes standard conductors, advanced conductors, aerial bunched cables, low-voltage energy cables, railway signalling cables, service drop cables and concentric cables. It manufactures conductors and cables of up to six cores, with sizes ranging from 1.5 sq. mm to 1,000 sq. mm. The Company also provides turnkey engineering, procurement and commissioning (EPC) solutions for transmission lines, substations, underground cabling and renewable energy evacuation projects.",
     "bseCode": "",
     "nseCode": "",
@@ -12656,7 +12659,6 @@
     "name": "Conceptia Technologies IPO",
     "logo": "https://www.conceptia.in/wp-content/themes/conceptia/logo.png",
     "type": "SME",
-    "about": "Conceptia Technologies Limited. is a registered and trademarked Indian engineering technology company dedicated to advancing humankind and the environment through purposeful innovation. Operating through specialized business divisions, Conceptia integrates deep engineering knowledge with modern digital capabilities, serving sectors such as Marine, Oil & Gas, Aviation, Energy, Infrastructure, Manufacturing, and Renewable Power.",
     "priceBand": "77 to 81",
     "cutOff": 81,
     "lotRaw": 1600,
@@ -12666,20 +12668,11 @@
     "totalSize": "26,01,600 shares (agg. up to ₹21.07 Cr)",
     "freshIssue": "24,70,400 shares (agg. up to ₹20.01 Cr)",
     "ofs": "Nil",
-    "listingAt": "NSE",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
+    "listingAt": "NSE SME",
     "openDate": "2026-12-28",
     "closeDate": "2026-12-30",
     "allotmentDate": "2026-12-31",
     "listingDate": "2027-01-04",
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/conceptia-technologies-ipo/3330/",
     "isAllotmentOut": false,
     "registrarUrl": "https://www.integratedregistry.in/IRMS_V2/IPOListing.aspx",
@@ -12688,14 +12681,6 @@
     "regWeb": "integratedregistry.in",
     "regMobile": "044-28140801/28140803",
     "regEmail": "smeipo@integratedindia.in",
-    "valuation": {
-      "eps": "4.53",
-      "pe": "17.88",
-      "ronw": "28.40%",
-      "nav": "30.18",
-      "ebitdaMargin": "11.03%",
-      "patMargin": "6.57%"
-    },
     "reservation": [
       {
         "category": "QIB",
@@ -12709,7 +12694,7 @@
       },
       {
         "category": "Retail",
-        "percentage": "35.1%",
+        "percentage": "35.10%",
         "shares": "8,67,200"
       }
     ],
@@ -12750,6 +12735,28 @@
         "app": 0
       }
     ],
+    "manualBasicInfo": true,
+    "awaitingNewIpoTelegram": false,
+    "newIpoPosterSent": true,
+    "lastUpdated": "2026-12-22T15:45:19.053Z",
+    "about": "Conceptia Technologies Limited. is a registered and trademarked Indian engineering technology company dedicated to advancing humankind and the environment through purposeful innovation. Operating through specialized business divisions, Conceptia integrates deep engineering knowledge with modern digital capabilities, serving sectors such as Marine, Oil & Gas, Aviation, Energy, Infrastructure, Manufacturing, and Renewable Power.",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "valuation": {
+      "eps": "4.53",
+      "pe": "17.88",
+      "ronw": "28.40%",
+      "nav": "30.18",
+      "ebitdaMargin": "11.03%",
+      "patMargin": "6.57%"
+    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -12811,7 +12818,6 @@
         "prf": "1.09"
       }
     },
-    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -12819,9 +12825,6 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false,
-    "awaitingNewIpoTelegram": false,
-    "newIpoPosterSent": true,
-    "lastUpdated": "2026-12-22T14:54:13.903Z"
+    "manualLockAll": false
   }
 }

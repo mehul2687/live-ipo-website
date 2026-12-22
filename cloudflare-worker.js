@@ -1970,6 +1970,9 @@ export default {
 
         const wasAllotmentOut = Boolean(action !== "delete" && action !== "replace" && cleanId && baseMerged?.[cleanId]?.isAllotmentOut);
         const isBrandNewIpo = Boolean(action === "upsert" && cleanId && !cleanOldId && !baseMerged?.[cleanId]);
+        const wasAwaitingNewTg = Boolean(action !== "delete" && action !== "replace" && cleanId && baseMerged?.[cleanId]?.awaitingNewIpoTelegram);
+        const stillAwaitingNewTg = Boolean(action !== "delete" && action !== "replace" && body.ipoData && body.ipoData.awaitingNewIpoTelegram);
+        const alreadySentNewTg = Boolean(action !== "delete" && action !== "replace" && cleanId && baseMerged?.[cleanId]?.newIpoPosterSent);
 
         const mutated = applyMutation(baseMerged);
         if (mutated.err) {
@@ -2014,9 +2017,16 @@ export default {
           allotmentPosterDispatched = Boolean(disp && disp.ok);
         }
 
-        // 3B. Auto-trigger New IPO Important Dates & Details Poster strictly on brand-new IPO creation
+        // 3B. Auto-trigger New IPO Important Dates & Details Poster strictly when finalized (after Auto-Fetch -> Update IPO Details, or fresh Save & Publish)
         let newIpoPosterDispatched = false;
-        if (isBrandNewIpo && !body.deferNewIpoPoster && token) {
+        const shouldDispatchNewIpo = Boolean(
+          action === "upsert" &&
+          !body.deferNewIpoPoster &&
+          !stillAwaitingNewTg &&
+          !alreadySentNewTg &&
+          (isBrandNewIpo || wasAwaitingNewTg)
+        );
+        if (shouldDispatchNewIpo && token) {
           const dispNew = await dispatchGithubWorkflow(token, NEW_IPO_POSTER_WORKFLOW, {
             target_ipo_id: cleanId,
             force_post: false

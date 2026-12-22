@@ -292,6 +292,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             };
 
             const wasAllotmentOut = Boolean(existingIpo && existingIpo.isAllotmentOut);
+            const wasAwaitingNewTg = Boolean(existingIpo && existingIpo.awaitingNewIpoTelegram);
+            const alreadySentNewTg = Boolean(existingIpo && existingIpo.newIpoPosterSent);
+            const finalizeNewIpoPoster = Boolean((isBrandNewIpo || wasAwaitingNewTg) && !deferNewIpoPoster && !alreadySentNewTg);
+
+            ipoData.awaitingNewIpoTelegram = Boolean((isBrandNewIpo || wasAwaitingNewTg) && deferNewIpoPoster && !alreadySentNewTg);
+            ipoData.newIpoPosterSent = Boolean(alreadySentNewTg || finalizeNewIpoPoster);
+
             const oldEditingId = (currentEditingId && currentEditingId !== ipoId) ? currentEditingId : '';
             dbData[ipoId] = ipoData;
             
@@ -314,7 +321,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             let newIpoPosterQueued = Boolean(saveRes && saveRes.newIpoPosterDispatched);
-            if (isBrandNewIpo && !deferNewIpoPoster && !newIpoPosterQueued) {
+            if (finalizeNewIpoPoster && !newIpoPosterQueued) {
                 newIpoPosterQueued = await triggerNewIpoPosterDispatch(ipoId).catch(() => false);
             }
 
@@ -323,7 +330,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (!wasAllotmentOut && ipoData.isAllotmentOut) {
                     tgNotes.push('📣 Allotment Out પોસ્ટર Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયું છે (~45 સેકન્ડમાં લાઇવ થશે)!');
                 }
-                if (isBrandNewIpo && newIpoPosterQueued) {
+                if (finalizeNewIpoPoster && newIpoPosterQueued) {
                     tgNotes.push('🆕 નવા IPO નો "Important Dates & Details" સ્ક્રીનશોટ Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયો છે (~45 સેકન્ડમાં લાઇવ થશે)!');
                 }
                 alert(`✓ IPO "${ipoData.name}" successfully saved & synced to cloud!${tgNotes.length ? '\n\n' + tgNotes.join('\n') : ''}`);
@@ -2949,6 +2956,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
 
         if (localData && localData.details) {
             let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
+            const isNewBeforeFetch = !currentEditingId && !dbData[ipoId];
             let existing = dbData[ipoId] || {};
             const d = localData.details;
             existing = {
@@ -2957,7 +2965,8 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
                 name: isBasicLocked ? (formBasicName || existing.name || 'New IPO') : (d.name || companyName || existing.name || 'New IPO'),
                 chittorgarhKey: rawVal,
                 type: isBasicLocked ? (formBasicType || existing.type || 'Mainboard') : (d.type || formBasicType || existing.type || 'Mainboard'),
-                manualBasicInfo: Boolean(document.getElementById('lock_manual_basic')?.checked)
+                manualBasicInfo: Boolean(document.getElementById('lock_manual_basic')?.checked),
+                awaitingNewIpoTelegram: Boolean((existing.awaitingNewIpoTelegram || isNewBeforeFetch) && !existing.newIpoPosterSent)
             };
             if (isBasicLocked) {
                 existing.logo = formBasicLogo;
@@ -2998,7 +3007,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
             }
             dbData[ipoId] = existing;
             await saveAdminDataToCloud(dbData, {
-                upsertMeta: { action: 'upsert', ipoId, ipoData: existing }
+                upsertMeta: { action: 'upsert', ipoId, ipoData: existing, deferNewIpoPoster: true }
             });
             populatedIpo = existing;
         } else {
@@ -3007,11 +3016,13 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
 
             setStatus('⏳ IPO લિંક ક્લાઉડ પર સેવ થઈ રહી છે...', '#0284c7');
             let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
+            const isNewBeforeFetch = !currentEditingId && !dbData[ipoId];
             let existing = dbData[ipoId] || {};
             existing.id = ipoId;
             existing.name = companyName || existing.name || 'New IPO';
             existing.chittorgarhKey = rawVal;
             existing.type = formBasicType || existing.type || 'Mainboard';
+            existing.awaitingNewIpoTelegram = Boolean((existing.awaitingNewIpoTelegram || isNewBeforeFetch) && !existing.newIpoPosterSent);
             if (isBasicLocked) {
                 existing.logo = formBasicLogo;
                 existing.about = formBasicAbout;
@@ -3024,7 +3035,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
             existing.registrarUrl = currentAllotmentLink;
             dbData[ipoId] = existing;
             await saveAdminDataToCloud(dbData, {
-                upsertMeta: { action: 'upsert', ipoId, ipoData: existing }
+                upsertMeta: { action: 'upsert', ipoId, ipoData: existing, deferNewIpoPoster: true }
             });
 
             const syncResult = await runUnifiedCloudSync({

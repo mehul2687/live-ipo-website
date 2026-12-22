@@ -11375,6 +11375,7 @@
       }
     ],
     "lastUpdated": "2026-12-22T11:45:09.834Z",
+    "gmp": "9",
     "about": "Established in 1992, Supreet Chemicals Limited is an India-based specialty chemical intermediates manufacturer, specialising in complex chemical reactions and multi-step manufacturing processes. The company is headquartered in Vapi, Gujarat, and serves customers across domestic and international markets.  The company's product portfolio is broadly divided into three categories: Aromatic Amines and Sulphonamides, Amino Phenols, and Other Specialties. Its products are used in a wide range of industries, including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals, dyes and pigments.",
     "bseCode": "",
     "nseCode": "",
@@ -11382,7 +11383,6 @@
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
-    "gmp": "9",
     "estPrice": "",
     "bookProfit": "",
     "valuation": {
@@ -11546,7 +11546,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T11:40:54.993Z",
+    "lastUpdated": "2026-12-22T11:45:28.640Z",
     "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an India-based deep-technology company specialising in the design, development, manufacturing and integration of unmanned and autonomous systems across maritime surface, underwater, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs) and Unmanned Ground Vehicles (UGVs). These advanced platforms are designed for applications such as maritime surveillance, coastal security, underwater operations, intelligence gathering, defence missions, logistics and scientific research.",
     "bseCode": "",
     "nseCode": "",
@@ -11554,7 +11554,7 @@
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
-    "gmp": "",
+    "gmp": "1",
     "estPrice": "",
     "bookProfit": "",
     "valuation": {

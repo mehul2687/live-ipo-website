@@ -12320,9 +12320,131 @@
     "name": "Shriram Food Industry IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shriram-food-industry-ipo/2613/",
     "type": "Mainboard",
+    "lastUpdated": "2026-12-22T12:31:25.403Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-22T12:30:58.831Z"
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-28",
+    "closeDate": "2026-12-30",
+    "allotmentDate": "2026-12-31",
+    "listingDate": "2027-01-04",
+    "priceBand": "52 to 57",
+    "cutOff": 57,
+    "lotRaw": 260,
+    "lotSize": "260 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "2,64,00,000 shares (agg. up to ₹150.43 Cr)",
+    "freshIssue": "2,12,00,000 shares (agg. up to ₹120.79 Cr)",
+    "ofs": "52,00,000 shares of ₹10 (agg. up to ₹29.64 Cr)",
+    "listingAt": "BSE, NSE",
+    "empDiscount": "₹5.00",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 1
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "161.55",
+        "rev": "674.07",
+        "exp": "-",
+        "prf": "14.48"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "410.88",
+        "rev": "1,370.71",
+        "exp": "-",
+        "prf": "42.76"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "637.25",
+        "rev": "1,375.62",
+        "exp": "-",
+        "prf": "32.35"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "831.59",
+        "rev": "508.22",
+        "exp": "-",
+        "prf": "13.76"
+      }
+    },
+    "valuation": {
+      "ronw": "20.02%",
+      "patMargin": "2.40%",
+      "ebitdaMargin": "4.25%",
+      "nav": "21.13",
+      "eps": "5.23",
+      "pe": "10.9"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "1%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "29%"
+      },
+      {
+        "category": "Retail",
+        "percentage": "70%"
+      }
+    ],
+    "registrarId": "MUFG",
+    "regName": "MUFG Intime India Private Limited",
+    "regWeb": "in.mpms.mufg.com",
+    "regMobile": "022-49186000",
+    "regEmail": "shriramfood.ipo@in.mpms.mufg.com"
   }
 }

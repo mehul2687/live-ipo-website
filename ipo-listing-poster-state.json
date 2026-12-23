@@ -23,7 +23,19 @@
       "listingDate": "2026-12-22",
       "postedAt": "2026-12-22T04:17:08.368Z",
       "messageId": 676
+    },
+    "SID115": {
+      "name": "Sillverton Industries IPO Details",
+      "listingDate": "2026-12-23",
+      "postedAt": "2026-12-23T04:16:45.398Z",
+      "messageId": 693
+    },
+    "SMD822": {
+      "name": "Svatantra Microfin IPO Details",
+      "listingDate": "2026-12-23",
+      "postedAt": "2026-12-23T04:16:59.471Z",
+      "messageId": 694
     }
   },
-  "lastRunAt": "2026-12-22T04:17:08.368Z"
+  "lastRunAt": "2026-12-23T04:16:59.471Z"
 }

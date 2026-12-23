@@ -9159,6 +9159,7 @@
     "isAllotmentOut": true,
     "bseCode": "545077",
     "isinCode": "INE00MX01016",
+    "nseCode": "SVATANTRA",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "customLots": [
       {
@@ -9229,7 +9230,6 @@
         "app": 0
       }
     ],
-    "nseCode": "SVATANTRA",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -9778,7 +9778,7 @@
     "allotmentDate": "2026-12-22",
     "listingDate": "2026-12-24",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -9840,7 +9840,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-22T21:21:46.429Z",
+    "lastUpdated": "2026-12-23T00:41:15.125Z",
     "gmp": "87",
     "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "bseCode": "",

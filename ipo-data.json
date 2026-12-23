@@ -9020,6 +9020,7 @@
     "bseCode": "545078",
     "nseCode": "SILLVERTON",
     "isinCode": "INE1C2101020",
+    "mcScId": "SIL38",
     "gmp": "",
     "customLots": [
       {
@@ -9072,8 +9073,7 @@
       "nav": "21.87",
       "eps": "5.38",
       "pe": "13.38"
-    },
-    "mcScId": "SIL38"
+    }
   },
   "SMD822": {
     "id": "SMD822",
@@ -9161,6 +9161,7 @@
     "bseCode": "545077",
     "isinCode": "INE00MX01016",
     "nseCode": "SVATANTRA",
+    "mcScId": "SML10",
     "about": "Incorporated in January 2014, Alps Digital Devices Limited is a regional distributor and stockist of leading global digital technology products, primarily operating across Kerala, Tamil Nadu and the Union Territory of Puducherry.  The company is engaged in the distribution of a wide range of digital devices, including smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, and other electronic products. It also facilitates the sale of extended warranty and service packages associated with these products.",
     "customLots": [
       {
@@ -9231,7 +9232,6 @@
         "app": 0
       }
     ],
-    "mcScId": "SML10",
     "listingPriceNse": null,
     "listingPriceBse": null,
     "gmp": "",
@@ -10804,7 +10804,7 @@
     "allotmentDate": "2026-12-22",
     "listingDate": "2026-12-24",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "registrarId": "BIGSHARE",
     "regName": "Bigshare Services Private Limited",
@@ -10866,7 +10866,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-23T01:39:33.724Z",
+    "lastUpdated": "2026-12-23T02:09:20.784Z",
     "about": "Incorporated on November 1, 2019, Harit Industries Limited is engaged in the manufacturing and processing of home textile products, with a primary focus on ready-made curtains, curtain fabrics and upholstery fabrics. It operates an integrated textile manufacturing model covering design, weaving, processing and finishing, with certain weaving activities outsourced during periods of peak demand. The Company operates through three principal business divisions: fabrics for curtains and upholstery, fabric processing services and ready-made curtains. Its curtain and upholstery fabric portfolio caters to both economy and premium market segments. The ready-made curtain division covers the complete manufacturing process, including design, weaving, dyeing, stitching and finishing. The fabric processing division primarily undertakes dyeing on a job-work basis, along with weaving and embroidery services, mainly for customers in the apparel and curtain industries.",
     "bseCode": "",
     "nseCode": "",

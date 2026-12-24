@@ -12834,11 +12834,134 @@
     "id": "USD698",
     "name": "Utazzo Services IPO Details",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/utazzo-services-ipo/3147/",
-    "type": "Mainboard",
+    "type": "SME",
     "awaitingNewIpoTelegram": true,
+    "lastUpdated": "2026-12-24T02:22:22.051Z",
     "manualBasicInfo": false,
     "manualLockAll": false,
-    "registrarUrl": "",
-    "lastUpdated": "2026-12-24T02:21:54.693Z"
+    "registrarUrl": "https://www.masserv.com/opt.asp",
+    "subShares": [
+      {
+        "cat": "QIB",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "NII",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Employee",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Shareholder",
+        "off": 0,
+        "app": 0
+      }
+    ],
+    "openDate": "2026-12-28",
+    "closeDate": "2026-12-30",
+    "allotmentDate": "2026-12-31",
+    "listingDate": "2027-01-04",
+    "priceBand": "63",
+    "cutOff": 63,
+    "lotRaw": 2000,
+    "lotSize": "2000 Shares",
+    "faceValue": "₹10 per share",
+    "totalSize": "27,76,000 shares (agg. up to ₹17.49 Cr)",
+    "freshIssue": "26,36,000 shares (agg. up to ₹16.61 Cr)",
+    "ofs": "Nil",
+    "listingAt": "BSE SME",
+    "customLots": [
+      {
+        "app": "Retail Min",
+        "lot": 2
+      },
+      {
+        "app": "Small HNI",
+        "lot": 14
+      },
+      {
+        "app": "Big HNI",
+        "lot": 68
+      }
+    ],
+    "fin": {
+      "fy24": {
+        "yr": "FY-2024",
+        "ast": "7.36",
+        "rev": "19.59",
+        "exp": "-",
+        "prf": "2.35"
+      },
+      "fy25": {
+        "yr": "FY-2025",
+        "ast": "8.68",
+        "rev": "20.22",
+        "exp": "-",
+        "prf": "0.97"
+      },
+      "fy26": {
+        "yr": "FY-2026",
+        "ast": "14.26",
+        "rev": "22.27",
+        "exp": "-",
+        "prf": "4.22"
+      },
+      "jun26": {
+        "yr": "30 Jun 2026",
+        "ast": "18.02",
+        "rev": "5.55",
+        "exp": "-",
+        "prf": "1.12"
+      }
+    },
+    "valuation": {
+      "ronw": "40.86%",
+      "patMargin": "19.11%",
+      "ebitdaMargin": "26.94%",
+      "nav": "13.49",
+      "eps": "4.31",
+      "pe": "14.62"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "50.00%",
+        "shares": "13,18,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50.00%",
+        "shares": "13,18,000"
+      }
+    ],
+    "registrarId": "MAS",
+    "regName": "Mas Services Limited",
+    "regWeb": "masserv.com",
+    "regMobile": "011-2638728182",
+    "regEmail": "info@masserv.com"
   }
 }

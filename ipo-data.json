@@ -9332,6 +9332,8 @@
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-23T21:29:58.007Z",
     "isinCode": "INE1HT701013",
+    "bseCode": "545080",
+    "nseCode": "APPLCONTNR",
     "about": "Incorporated on October 21, 2021, APPL Containers Limited is an India-based manufacturing company primarily engaged in the manufacturing of ISO shipping containers. The company operates its manufacturing facility in Bhavnagar, Gujarat, under the Government of India's Make in India initiative.  The company's product portfolio includes a wide range of shipping containers, such as standard containers, high-cube containers, open-top containers, cement tank containers, Battery Energy Storage System (BESS) containers, coil containers and other specialised containers designed to meet diverse transportation and industrial requirements.",
     "valuation": {
       "eps": "8.90",
@@ -9402,8 +9404,6 @@
         "prf": "3.33"
       }
     },
-    "bseCode": "545080",
-    "nseCode": "APPLCONTNR",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -9503,6 +9503,8 @@
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "isinCode": "INE2HMM01011",
+    "bseCode": "545079",
+    "nseCode": "HOTELPOLO",
     "about": "Incorporated in February 1986, Hotel Polo Towers Limited is an established hospitality company engaged in developing, owning, operating and managing upscale...",
     "valuation": {
       "eps": "5.70",
@@ -9573,8 +9575,6 @@
         "prf": "9.58"
       }
     },
-    "bseCode": "545079",
-    "nseCode": "HOTELPOLO",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -9674,9 +9674,9 @@
     "manualBasicInfo": true,
     "lastUpdated": "2026-12-23T21:29:55.489Z",
     "isinCode": "INE2J9C01014",
-    "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "bseCode": "545081",
     "nseCode": "UJINPHARMA",
+    "about": "Established in May 2005 as a partnership firm under the name Ujin Pharma Chem, Ujin Pharma Limited is an India-based company engaged in the import, distribution and supply of a diversified portfolio of industrial solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.  The company's product portfolio caters to a wide range of industries, including pharmaceuticals, agrochemicals, specialty chemicals, petrochemicals, automotive, paints and coatings, printing inks and packaging. It serves manufacturers, traders, distributors and other industrial customers through its extensive domestic and international supplier network.",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -9846,9 +9846,9 @@
     "lastUpdated": "2026-12-23T21:29:59.752Z",
     "gmp": "87",
     "isinCode": "INE2PJK01022",
-    "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "bseCode": "545083",
     "nseCode": "CARLINDIA",
+    "about": "Incorporated on May 3, 2006, Carlsberg India Limited (formerly known as Carlsberg India Private Limited) is a leading alcoholic beverage (alcobev) company engaged in the manufacturing, marketing and sale of beer across India. The company is part of the globally renowned Carlsberg Group, which was established in 1847 and has a long-standing presence in the international beverage industry.  Carlsberg India offers a diversified portfolio of internationally recognized beer brands across mainstream, premium and super-premium categories. Its key brands include Carlsberg, Tuborg, Tuborg Strong, Tuborg Green, Carlsberg Elephant and 1664 Blanc.",
     "mcScId": "",
     "listingPriceNse": null,
     "listingPriceBse": null,
@@ -9952,7 +9952,7 @@
     "allotmentDate": "2026-12-23",
     "listingDate": "2026-12-28",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/anjali-labtech-ipo/2786/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -10014,7 +10014,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-23T21:29:58.313Z",
+    "lastUpdated": "2026-12-24T01:26:29.024Z",
     "gmp": "271",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "",

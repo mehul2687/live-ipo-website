@@ -35,7 +35,37 @@
       "listingDate": "2026-12-23",
       "postedAt": "2026-12-23T04:16:59.471Z",
       "messageId": 694
+    },
+    "ACD256": {
+      "name": "Appl Containers IPO Details",
+      "listingDate": "2026-12-24",
+      "postedAt": "2026-12-24T04:16:51.331Z",
+      "messageId": 707
+    },
+    "HPT939": {
+      "name": "Hotel Polo Towers IPO Details",
+      "listingDate": "2026-12-24",
+      "postedAt": "2026-12-24T04:17:04.482Z",
+      "messageId": 708
+    },
+    "UP179": {
+      "name": "Ujin Pharma IPO",
+      "listingDate": "2026-12-24",
+      "postedAt": "2026-12-24T04:17:17.074Z",
+      "messageId": 709
+    },
+    "CI868": {
+      "name": "Carlsberg India IPO",
+      "listingDate": "2026-12-24",
+      "postedAt": "2026-12-24T04:17:29.873Z",
+      "messageId": 710
+    },
+    "HID547": {
+      "name": "Harit Industries IPO Details",
+      "listingDate": "2026-12-24",
+      "postedAt": "2026-12-24T04:17:42.292Z",
+      "messageId": 711
     }
   },
-  "lastRunAt": "2026-12-23T04:16:59.471Z"
+  "lastRunAt": "2026-12-24T04:17:42.292Z"
 }

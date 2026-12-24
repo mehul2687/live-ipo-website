@@ -12832,14 +12832,65 @@
   },
   "USD698": {
     "id": "USD698",
-    "name": "Utazzo Services IPO Details",
-    "chittorgarhKey": "https://www.chittorgarh.com/ipo/utazzo-services-ipo/3147/",
+    "name": "Utazzo Services IPO",
+    "logo": "https://ik.imagekit.io/utazzo/config/2026/07/48b2cb1b-4c66-4d5d-87f2-50d31b38c708-logo-5-.svg",
     "type": "SME",
-    "awaitingNewIpoTelegram": true,
-    "lastUpdated": "2026-12-24T02:22:22.051Z",
-    "manualBasicInfo": false,
-    "manualLockAll": false,
+    "about": "Incorporated on March 10, 2012, Utazzo Services Limited is an India-based travel solutions company engaged in providing end-to-end holiday planning and travel management services. The company was originally incorporated as Prestybourn Travel Private Limited and subsequently changed its name to Makeyou Travel Private Limited in 2015 and Utazzo Services Private Limited in 2018. It was converted into a public limited company in March 2025.",
+    "priceBand": "63",
+    "cutOff": 63,
+    "lotRaw": 2000,
+    "lotSize": "2000 Shares",
+    "faceValue": "₹10 per share",
+    "empDiscount": "Nil",
+    "totalSize": "27,76,000 shares (agg. up to ₹17.49 Cr)",
+    "freshIssue": "26,36,000 shares (agg. up to ₹16.61 Cr)",
+    "ofs": "Nil",
+    "listingAt": "BSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
+    "openDate": "2026-12-28",
+    "closeDate": "2026-12-30",
+    "allotmentDate": "2026-12-31",
+    "listingDate": "2027-01-04",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/utazzo-services-ipo/3147/",
+    "isAllotmentOut": false,
     "registrarUrl": "https://www.masserv.com/opt.asp",
+    "registrarId": "MAS",
+    "regName": "Mas Services Limited",
+    "regWeb": "masserv.com",
+    "regMobile": "011-2638728182",
+    "regEmail": "info@masserv.com",
+    "valuation": {
+      "eps": "4.31",
+      "pe": "14.62",
+      "ronw": "40.86%",
+      "nav": "13.49",
+      "ebitdaMargin": "26.94%",
+      "patMargin": "19.11%"
+    },
+    "reservation": [
+      {
+        "category": "QIB",
+        "percentage": "0%"
+      },
+      {
+        "category": "NII (HNI)",
+        "percentage": "50%",
+        "shares": "13,18,000"
+      },
+      {
+        "category": "Retail",
+        "percentage": "50%",
+        "shares": "13,18,000"
+      }
+    ],
     "subShares": [
       {
         "cat": "QIB",
@@ -12877,19 +12928,23 @@
         "app": 0
       }
     ],
-    "openDate": "2026-12-28",
-    "closeDate": "2026-12-30",
-    "allotmentDate": "2026-12-31",
-    "listingDate": "2027-01-04",
-    "priceBand": "63",
-    "cutOff": 63,
-    "lotRaw": 2000,
-    "lotSize": "2000 Shares",
-    "faceValue": "₹10 per share",
-    "totalSize": "27,76,000 shares (agg. up to ₹17.49 Cr)",
-    "freshIssue": "26,36,000 shares (agg. up to ₹16.61 Cr)",
-    "ofs": "Nil",
-    "listingAt": "BSE SME",
+    "subApps": [
+      {
+        "cat": "B-NII(₹10L+)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "S-NII(₹2-10L)",
+        "off": 0,
+        "app": 0
+      },
+      {
+        "cat": "Retail",
+        "off": 0,
+        "app": 0
+      }
+    ],
     "customLots": [
       {
         "app": "Retail Min",
@@ -12934,34 +12989,17 @@
         "prf": "1.12"
       }
     },
-    "valuation": {
-      "ronw": "40.86%",
-      "patMargin": "19.11%",
-      "ebitdaMargin": "26.94%",
-      "nav": "13.49",
-      "eps": "4.31",
-      "pe": "14.62"
-    },
-    "reservation": [
-      {
-        "category": "QIB",
-        "percentage": "0%"
-      },
-      {
-        "category": "NII (HNI)",
-        "percentage": "50.00%",
-        "shares": "13,18,000"
-      },
-      {
-        "category": "Retail",
-        "percentage": "50.00%",
-        "shares": "13,18,000"
-      }
-    ],
-    "registrarId": "MAS",
-    "regName": "Mas Services Limited",
-    "regWeb": "masserv.com",
-    "regMobile": "011-2638728182",
-    "regEmail": "info@masserv.com"
+    "manualBasicInfo": false,
+    "manualDates": false,
+    "manualIssueInfo": false,
+    "manualLots": false,
+    "manualFin": false,
+    "manualValuation": false,
+    "manualSub": false,
+    "manualListingInfo": false,
+    "manualLockAll": false,
+    "awaitingNewIpoTelegram": false,
+    "newIpoPosterSent": true,
+    "lastUpdated": "2026-12-24T02:24:32.040Z"
   }
 }

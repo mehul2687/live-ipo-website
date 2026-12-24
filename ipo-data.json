@@ -12829,5 +12829,16 @@
     "manualSub": false,
     "manualListingInfo": false,
     "manualLockAll": false
+  },
+  "USD698": {
+    "id": "USD698",
+    "name": "Utazzo Services IPO Details",
+    "chittorgarhKey": "https://www.chittorgarh.com/ipo/utazzo-services-ipo/3147/",
+    "type": "Mainboard",
+    "awaitingNewIpoTelegram": true,
+    "manualBasicInfo": false,
+    "manualLockAll": false,
+    "registrarUrl": "",
+    "lastUpdated": "2026-12-24T02:21:54.693Z"
   }
 }

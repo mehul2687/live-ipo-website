@@ -11832,7 +11832,7 @@
     "allotmentDate": "2026-12-24",
     "listingDate": "2026-12-29",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/ecofuel-systems-india-ipo/2060/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://www.skylinerta.com/ipo.php",
     "registrarId": "SKYLINE",
     "regName": "Skyline Financial Services Private Limited",
@@ -11893,7 +11893,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-24T08:38:49.019Z",
+    "lastUpdated": "2026-12-24T11:48:41.740Z",
     "gmp": "17",
     "about": " Eco Fuel Systems (India) Ltd., established in 2003, is one of India's leading companies in alternative fuel technologies, with over two decades of experience in delivering clean, economical and sustainable mobility solutions.  In collaboration with Lovato Gas S.p.A., Italy, a globally recognized pioneer in CNG and LPG conversion technology, Eco Fuel Systems has developed strong expertise across 3-wheelers, passenger vehicles, commercial vehicles, HCVs, LCVs, fleet operations and marine applications. ",
     "bseCode": "",

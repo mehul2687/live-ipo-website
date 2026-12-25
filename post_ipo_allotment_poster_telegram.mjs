@@ -16,6 +16,7 @@ const {
 } = sharedSandbox.LiveIpoAllotmentPoster;
 
 const DEFAULT_CHANNEL_ID = '@liveipotrader';
+const TELEGRAM_CHANNEL_URL = 'https://t.me/liveipotrader';
 const DEFAULT_STATE_FILE = path.join(__dirname, '.ipo-allotment-poster-state.json');
 const DEFAULT_OUTPUT_DIR = path.join(__dirname, 'ipo-allotment-posters');
 
@@ -135,54 +136,18 @@ function buildPosterDocumentHtml(ipo, companyLogoUri, brandLogoUri) {
 
 function buildTelegramPayloadMeta(ipo) {
     const m = extractAllotmentPosterMetrics(ipo);
-    const checkerUrl = `https://liveipo.in/allotment-checker.html?ipoId=${encodeURIComponent(m.id)}`;
-    const detailUrl = `https://liveipo.in/ipo-detail.html?id=${encodeURIComponent(m.id)}`;
-    const rawRegUrl = String(ipo.registrarUrl || '').trim();
-    const validRegUrl = /^https?:\/\//i.test(rawRegUrl) ? rawRegUrl : '';
-
-    const subBits = [];
-    if (m.qibTimes) subBits.push(`QIB: ${m.qibTimes}`);
-    if (m.niiTimes) subBits.push(`NII: ${m.niiTimes}`);
-    if (m.retailTimes) subBits.push(`Retail: ${m.retailTimes}`);
-    const subSummary = subBits.length > 0 ? ` (${subBits.join(' | ')})` : '';
 
     const lines = [
         `🎉 <b>${escapeHtml(m.name)}</b> (${escapeHtml(m.typeLabel)}) — <b>Allotment Out Now!</b>`,
         '',
-        `💰 <b>Issue Price:</b> ${escapeHtml(m.cutOff > 0 ? `₹${m.cutOff}` : m.priceBandStr)}  •  <b>Lot:</b> ${escapeHtml(m.lotText)} (${escapeHtml(m.minInvText)})`,
-        `📊 <b>Subscribed:</b> <b>${escapeHtml(m.totalTimes)}</b>${escapeHtml(subSummary)}`
+        `📢 <b>Join Telegram:</b> ${TELEGRAM_CHANNEL_URL}`,
+        '',
+        '#AllotmentOut #IPOAllotment #LiveIPO #StockMarketIndia'
     ];
-
-    if (m.hasValidGmp) {
-        lines.push(`🚀 <b>Unlisted Price:</b> ${escapeHtml(m.unlistedText)}  •  ${escapeHtml(m.unlistedSubText)}`);
-    } else if (m.shortIssueSize) {
-        lines.push(`📦 <b>Total Issue Size:</b> ${escapeHtml(m.totalSizeRaw || m.shortIssueSize)}`);
-    }
-
-    lines.push(`🏛️ <b>Registrar:</b> ${escapeHtml(m.regName)}`);
-    if (m.listingDateText && m.listingDateText !== '-') {
-        lines.push(`📅 <b>Listing Date:</b> ${escapeHtml(m.listingDateText)} (${escapeHtml(m.listingAt)})`);
-    }
-
-    lines.push('');
-    lines.push(`👉 <b>1-Click Auto PAN Checker:</b> ${checkerUrl}`);
-    lines.push(`🔗 <b>IPO Details:</b> ${detailUrl}`);
-    lines.push('');
-    lines.push('#AllotmentOut #IPOAllotment #LiveIPO #StockMarketIndia');
-
-    let caption = lines.join('\n');
-    if (caption.length > 1024) caption = caption.slice(0, 1020) + '...';
-
-    const buttonRow = [
-        { text: '🔍 Check Allotment Now (1-Click)', url: checkerUrl }
-    ];
-    if (validRegUrl) {
-        buttonRow.push({ text: '🏛️ Official Registrar', url: validRegUrl });
-    }
 
     return {
-        caption,
-        replyMarkup: { inline_keyboard: [buttonRow] }
+        caption: lines.join('\n'),
+        replyMarkup: null
     };
 }
 

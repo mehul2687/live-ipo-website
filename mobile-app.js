@@ -5,8 +5,11 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.27.2';
+    const APP_PREVIEW_VER = '2026.12.27.3';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
+    const INDICES_CACHE_KEY = 'live_ipo_indices_cache_v1';
+    const MASTER_CACHE_KEY = 'live_ipo_master_cloud_data';
+    const TAB_ORDER = ['live', 'upcoming', 'allotment', 'closed'];
     const SORT_MODES = ['latest', 'sub', 'profit'];
     const SORT_LABELS = {
         latest: '⇅ Latest First',
@@ -21,6 +24,11 @@
         search: '',
         sortIdx: 0,
         masterMap: null,
+        parsedCacheMapRef: null,
+        parsedCacheDayKey: '',
+        parsedList: [],
+        lastSlideDir: 0,
+        suppressNextCardClick: false,
         indicesLoaded: false,
         nifty: null,
         sensex: null
@@ -524,33 +532,205 @@
             } else if (['live', 'upcoming', 'allotment', 'closed'].includes(urlTab)) {
                 state.activeTab = urlTab;
             }
+            let searchTimer = null;
             document.getElementById('mSearchInput')?.addEventListener('input', (e) => {
-                state.search = (e.target.value || '').trim().toLowerCase();
-                if (state.masterMap) renderMobileHomeFeed(state.masterMap);
+                const nextQ = (e.target.value || '').trim().toLowerCase();
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => {
+                    state.search = nextQ;
+                    state.lastSlideDir = 0;
+                    if (state.masterMap) renderMobileHomeFeed(state.masterMap);
+                }, 90);
             });
             document.getElementById('mChipMainboard')?.addEventListener('click', () => {
                 state.showMainboard = !state.showMainboard;
                 if (!state.showMainboard && !state.showSme) state.showSme = true;
+                state.lastSlideDir = 0;
                 syncFilterChips();
                 if (state.masterMap) renderMobileHomeFeed(state.masterMap);
             });
             document.getElementById('mChipSme')?.addEventListener('click', () => {
                 state.showSme = !state.showSme;
                 if (!state.showSme && !state.showMainboard) state.showMainboard = true;
+                state.lastSlideDir = 0;
                 syncFilterChips();
                 if (state.masterMap) renderMobileHomeFeed(state.masterMap);
             });
             document.getElementById('mSortCycleBtn')?.addEventListener('click', () => {
                 state.sortIdx = (state.sortIdx + 1) % SORT_MODES.length;
+                state.lastSlideDir = 0;
                 const mode = SORT_MODES[state.sortIdx];
                 const btn = document.getElementById('mSortCycleBtn');
                 if (btn) btn.textContent = SORT_LABELS[mode];
                 if (state.masterMap) renderMobileHomeFeed(state.masterMap);
             });
+            attachHomeTabSwipeGestures();
             loadMobileMarketStrip();
         }
 
         syncWatchlistFabCount();
+    }
+
+    function switchMobileTab(nextTab, dirHint = 0) {
+        if (!TAB_ORDER.includes(nextTab)) return;
+        const prevIdx = TAB_ORDER.indexOf(state.activeTab);
+        const nextIdx = TAB_ORDER.indexOf(nextTab);
+        if (prevIdx === nextIdx) return;
+
+        state.lastSlideDir = dirHint !== 0 ? dirHint : (nextIdx > prevIdx ? 1 : -1);
+        state.activeTab = nextTab;
+        if (state.masterMap) renderMobileHomeFeed(state.masterMap);
+
+        // Keep active tab pill visible inside top bar
+        const activeBtn = document.querySelector(`#mTabsBar .m-tab-btn[data-mtab="${nextTab}"]`);
+        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+            try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+        }
+
+        // If user had scrolled far down the previous tab, bring the new tab back to top smoothly
+        const feedEl = document.getElementById('mobileHomeFeed');
+        if (feedEl && window.scrollY > 170) {
+            window.scrollTo({ top: Math.max(0, feedEl.offsetTop - 52), behavior: 'auto' });
+        }
+    }
+    window.LiveIpoSwitchMobileTab = switchMobileTab;
+
+    function attachHomeTabSwipeGestures() {
+        const swipeZone = document.getElementById('mCardsList');
+        if (!swipeZone || swipeZone._swipeBound) return;
+        swipeZone._swipeBound = true;
+
+        const isBlockedTarget = (el) => {
+            if (!el || !el.closest) return false;
+            return Boolean(el.closest('input, textarea, select, .mobile-drawer, .mobile-market-sheet, .liveipo-share-modal-backdrop, .auth-modal-overlay'));
+        };
+
+        let active = false;
+        let startX = 0;
+        let startY = 0;
+        let lockedAxis = ''; // 'h' | 'v' | ''
+        let lastDx = 0;
+        let startTime = 0;
+        let isMouseDrag = false;
+
+        const resetDragVisual = () => {
+            swipeZone.style.transition = 'transform 180ms ease-out';
+            swipeZone.style.transform = '';
+            setTimeout(() => {
+                if (swipeZone) swipeZone.style.transition = '';
+            }, 200);
+        };
+
+        const finishSwipe = (dx, dy, elapsed) => {
+            if (!active) return;
+            active = false;
+            const threshold = isMouseDrag ? 70 : 48;
+            const fastFlick = !isMouseDrag && elapsed < 260 && Math.abs(dx) >= 32;
+            const horizontalWin = lockedAxis === 'h' || (Math.abs(dx) > Math.abs(dy) * 1.35 && Math.abs(dy) < 95);
+
+            resetDragVisual();
+
+            if (horizontalWin && (Math.abs(dx) >= threshold || fastFlick)) {
+                const curIdx = TAB_ORDER.indexOf(state.activeTab);
+                const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
+                if (nextIdx >= 0 && nextIdx < TAB_ORDER.length) {
+                    state.suppressNextCardClick = true;
+                    setTimeout(() => { state.suppressNextCardClick = false; }, 350);
+                    switchMobileTab(TAB_ORDER[nextIdx], dx < 0 ? 1 : -1);
+                }
+            }
+            lockedAxis = '';
+            lastDx = 0;
+            isMouseDrag = false;
+        };
+
+        // Native Touch Events (Android APK + Mobile Browsers)
+        swipeZone.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1 || isBlockedTarget(e.target)) return;
+            active = true;
+            isMouseDrag = false;
+            lockedAxis = '';
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            lastDx = 0;
+            startTime = Date.now();
+            swipeZone.style.transition = '';
+        }, { passive: true });
+
+        swipeZone.addEventListener('touchmove', (e) => {
+            if (!active || isMouseDrag || e.touches.length !== 1) return;
+            const dx = e.touches[0].clientX - startX;
+            const dy = e.touches[0].clientY - startY;
+            lastDx = dx;
+
+            if (!lockedAxis) {
+                if (Math.abs(dx) > 12 || Math.abs(dy) > 12) {
+                    lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.25 ? 'h' : 'v';
+                }
+            }
+            if (lockedAxis === 'h') {
+                const curIdx = TAB_ORDER.indexOf(state.activeTab);
+                const atEdge = (dx > 0 && curIdx === 0) || (dx < 0 && curIdx === TAB_ORDER.length - 1);
+                const damp = atEdge ? 0.16 : 0.32;
+                const shift = Math.max(-52, Math.min(52, dx * damp));
+                swipeZone.style.transform = `translate3d(${shift}px, 0, 0)`;
+            }
+        }, { passive: true });
+
+        swipeZone.addEventListener('touchend', (e) => {
+            if (!active || isMouseDrag) return;
+            const t = (e.changedTouches && e.changedTouches[0]) || null;
+            const dx = t ? t.clientX - startX : lastDx;
+            const dy = t ? t.clientY - startY : 0;
+            finishSwipe(dx, dy, Date.now() - startTime);
+        }, { passive: true });
+
+        swipeZone.addEventListener('touchcancel', () => {
+            active = false;
+            lockedAxis = '';
+            lastDx = 0;
+            resetDragVisual();
+        }, { passive: true });
+
+        // Light Mouse Drag support for PC Mobile Preview Simulator (never steals clicks or button taps)
+        swipeZone.addEventListener('mousedown', (e) => {
+            if (e.button !== 0 || isBlockedTarget(e.target) || e.target.closest('button, a')) return;
+            active = true;
+            isMouseDrag = true;
+            lockedAxis = '';
+            startX = e.clientX;
+            startY = e.clientY;
+            lastDx = 0;
+            startTime = Date.now();
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!active || !isMouseDrag) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            lastDx = dx;
+            if (!lockedAxis && (Math.abs(dx) > 14 || Math.abs(dy) > 14)) {
+                lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.4 ? 'h' : 'v';
+            }
+            if (lockedAxis === 'h') {
+                const curIdx = TAB_ORDER.indexOf(state.activeTab);
+                const atEdge = (dx > 0 && curIdx === 0) || (dx < 0 && curIdx === TAB_ORDER.length - 1);
+                const shift = Math.max(-46, Math.min(46, dx * (atEdge ? 0.14 : 0.28)));
+                swipeZone.style.transform = `translate3d(${shift}px, 0, 0)`;
+            }
+        });
+        window.addEventListener('mouseup', (e) => {
+            if (!active || !isMouseDrag) return;
+            finishSwipe(e.clientX - startX, e.clientY - startY, Date.now() - startTime);
+        });
+
+        // Prevent accidental card open right after finishing a horizontal swipe
+        swipeZone.addEventListener('click', (e) => {
+            if (state.suppressNextCardClick) {
+                e.preventDefault();
+                e.stopPropagation();
+                state.suppressNextCardClick = false;
+            }
+        }, true);
     }
 
     function syncFilterChips() {
@@ -558,7 +738,33 @@
         document.getElementById('mChipSme')?.classList.toggle('active', state.showSme);
     }
 
+    function applyMarketStripItems(list) {
+        if (!Array.isArray(list) || list.length === 0) return false;
+        const nifty = list.find(i => /nifty\s*50/i.test(i.name || '')) || list[0];
+        const sensex = list.find(i => /sensex/i.test(i.name || '')) || list[1];
+        const setIdx = (valId, chgId, item) => {
+            const vEl = document.getElementById(valId);
+            const cEl = document.getElementById(chgId);
+            if (!item || !vEl || !cEl) return;
+            vEl.textContent = Number(item.ltp || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const pct = Number(item.percentChange || 0);
+            cEl.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+            cEl.className = `m-idx-chg ${pct >= 0 ? 'up' : 'down'}`;
+        };
+        setIdx('mNiftyVal', 'mNiftyChg', nifty);
+        setIdx('mSensexVal', 'mSensexChg', sensex);
+        return true;
+    }
+
     async function loadMobileMarketStrip() {
+        // 1. Instant 0ms render from localStorage cache so strip never looks empty on startup
+        try {
+            const cached = JSON.parse(localStorage.getItem(INDICES_CACHE_KEY) || 'null');
+            if (Array.isArray(cached) && cached.length > 0) {
+                applyMarketStripItems(cached);
+            }
+        } catch (_) {}
+
         if (state.indicesLoaded) return;
         const urls = [
             `indices-data.json?t=${Date.now()}`,
@@ -566,28 +772,22 @@
             `https://raw.githubusercontent.com/mehul2687/live-ipo-website/main/indices-data.json`
         ];
         for (const u of urls) {
+            const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
             try {
-                const res = await fetch(u, { cache: 'no-store' });
+                const res = await fetch(u, ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' });
                 if (!res || !res.ok) continue;
                 const data = await res.json();
                 const list = Array.isArray(data) ? data : (data.indices || []);
-                if (!Array.isArray(list) || list.length === 0) continue;
-                const nifty = list.find(i => /nifty\s*50/i.test(i.name || '')) || list[0];
-                const sensex = list.find(i => /sensex/i.test(i.name || '')) || list[1];
-                const setIdx = (valId, chgId, item) => {
-                    const vEl = document.getElementById(valId);
-                    const cEl = document.getElementById(chgId);
-                    if (!item || !vEl || !cEl) return;
-                    vEl.textContent = Number(item.ltp || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                    const pct = Number(item.percentChange || 0);
-                    cEl.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
-                    cEl.className = `m-idx-chg ${pct >= 0 ? 'up' : 'down'}`;
-                };
-                setIdx('mNiftyVal', 'mNiftyChg', nifty);
-                setIdx('mSensexVal', 'mSensexChg', sensex);
-                state.indicesLoaded = true;
-                return;
-            } catch (_) {}
+                if (applyMarketStripItems(list)) {
+                    try { localStorage.setItem(INDICES_CACHE_KEY, JSON.stringify(list.slice(0, 10))); } catch (_) {}
+                    state.indicesLoaded = true;
+                    return;
+                }
+            } catch (_) {
+            } finally {
+                if (timer) clearTimeout(timer);
+            }
         }
     }
 
@@ -956,24 +1156,68 @@
     window.LiveIpoMobileShare = shareMobileIpo;
     window.LiveIpoToggleWatchlist = toggleWatchlistIpo;
 
+    function ensureParsedIpoCache(masterMap) {
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        const dayKey = now.toISOString().slice(0, 10);
+        if (state.parsedCacheMapRef === masterMap && state.parsedCacheDayKey === dayKey && state.parsedList.length > 0) {
+            return state.parsedList;
+        }
+        const todayMs = now.getTime();
+        const parseMs = (s) => {
+            if (!s) return NaN;
+            const t = new Date(s + 'T00:00:00').getTime();
+            return Number.isNaN(t) ? NaN : t;
+        };
+        state.parsedList = Object.values(masterMap).filter(Boolean).map(ipo => {
+            const id = String(ipo.id || '');
+            const oMs = parseMs(ipo.openDate);
+            const cMs = parseMs(ipo.closeDate);
+            const lMs = parseMs(ipo.listingDate);
+            let bucket = 'allotment';
+            if (!Number.isNaN(oMs) && todayMs < oMs) bucket = 'upcoming';
+            else if (!Number.isNaN(oMs) && !Number.isNaN(cMs) && todayMs >= oMs && todayMs <= cMs) bucket = 'live';
+            else if (!Number.isNaN(lMs) && todayMs >= lMs) bucket = 'closed';
+
+            const name = String(ipo.name || '');
+            const subVal = computeSubscriptionVal(ipo);
+            const gmpNum = Number(String(ipo.gmp || '').replace(/[^\d.-]/g, ''));
+            const lotRaw = Number(ipo.lotRaw) || Number(String(ipo.lotSize || '').replace(/[^\d]/g, '')) || 0;
+            const profitScore = (Number.isNaN(gmpNum) ? -99999 : gmpNum) * (lotRaw || 1);
+            const sortDateMs = parseMs(ipo.openDate || ipo.closeDate) || 0;
+
+            return {
+                ipo,
+                idLower: id.toLowerCase(),
+                nameLower: name.toLowerCase(),
+                isSme: String(ipo.type || '').toLowerCase().includes('sme'),
+                bucket,
+                isAllotOut: ipo.isAllotmentOut === true ? 1 : 0,
+                subVal,
+                profitScore,
+                sortDateMs
+            };
+        });
+        state.parsedCacheMapRef = masterMap;
+        state.parsedCacheDayKey = dayKey;
+        return state.parsedList;
+    }
+
     window.renderMobileHomeFeed = function (dbData) {
         state.masterMap = dbData || state.masterMap;
         const cardsList = document.getElementById('mCardsList');
         const tabsBar = document.getElementById('mTabsBar');
         if (!cardsList || !tabsBar || !state.masterMap) return;
 
-        const allList = Object.values(state.masterMap).filter(Boolean);
+        const parsedAll = ensureParsedIpoCache(state.masterMap);
         const watchlist = new Set(getWatchlistIds());
 
-        // Bucket counts matching Mainboard/SME + Search filters
-        const baseFiltered = allList.filter(ipo => {
-            const isSme = String(ipo.type || '').toLowerCase().includes('sme');
-            if (isSme && !state.showSme) return false;
-            if (!isSme && !state.showMainboard) return false;
+        // Bucket counts matching Mainboard/SME + Search filters (cached parse = <1ms!)
+        const baseFiltered = parsedAll.filter(entry => {
+            if (entry.isSme && !state.showSme) return false;
+            if (!entry.isSme && !state.showMainboard) return false;
             if (state.search) {
-                const nm = String(ipo.name || '').toLowerCase();
-                const id = String(ipo.id || '').toLowerCase();
-                if (!nm.includes(state.search) && !id.includes(state.search)) return false;
+                if (!entry.nameLower.includes(state.search) && !entry.idLower.includes(state.search)) return false;
             }
             return true;
         });
@@ -984,12 +1228,12 @@
             allotment: 0,
             closed: 0
         };
-        baseFiltered.forEach(ipo => {
-            const b = classifyIpoBucket(ipo);
-            if (Object.prototype.hasOwnProperty.call(counts, b)) counts[b]++;
-        });
+        for (let i = 0; i < baseFiltered.length; i++) {
+            const b = baseFiltered[i].bucket;
+            if (counts[b] !== undefined) counts[b]++;
+        }
 
-        if (!['live', 'upcoming', 'allotment', 'closed'].includes(state.activeTab)) {
+        if (!TAB_ORDER.includes(state.activeTab)) {
             state.activeTab = 'live';
         }
 
@@ -1009,39 +1253,41 @@
 
         tabsBar.querySelectorAll('.m-tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                state.activeTab = btn.getAttribute('data-mtab') || 'live';
-                renderMobileHomeFeed(state.masterMap);
+                const targetTab = btn.getAttribute('data-mtab') || 'live';
+                switchMobileTab(targetTab);
             });
         });
 
-        let finalItems = baseFiltered.filter(ipo => classifyIpoBucket(ipo) === state.activeTab);
+        const finalEntries = baseFiltered.filter(entry => entry.bucket === state.activeTab);
 
         const sortMode = SORT_MODES[state.sortIdx];
-        finalItems.sort((a, b) => {
+        finalEntries.sort((a, b) => {
             if (sortMode === 'latest' && state.activeTab === 'allotment') {
-                const aOut = a.isAllotmentOut === true ? 1 : 0;
-                const bOut = b.isAllotmentOut === true ? 1 : 0;
-                if (aOut !== bOut) return bOut - aOut;
+                if (a.isAllotOut !== b.isAllotOut) return b.isAllotOut - a.isAllotOut;
             }
-            if (sortMode === 'sub') return computeSubscriptionVal(b) - computeSubscriptionVal(a);
-            if (sortMode === 'profit') {
-                const pa = (Number(String(a.gmp || '').replace(/[^\d.-]/g, '')) || -99999) * (Number(a.lotRaw) || 1);
-                const pb = (Number(String(b.gmp || '').replace(/[^\d.-]/g, '')) || -99999) * (Number(b.lotRaw) || 1);
-                return pb - pa;
-            }
-            const tA = new Date(a.openDate || a.closeDate || 0).getTime();
-            const tB = new Date(b.openDate || b.closeDate || 0).getTime();
-            return tB - tA;
+            if (sortMode === 'sub') return b.subVal - a.subVal;
+            if (sortMode === 'profit') return b.profitScore - a.profitScore;
+            return b.sortDateMs - a.sortDateMs;
         });
 
-        const renderSlice = finalItems.slice(0, 60);
+        const triggerSlideAnim = () => {
+            const dir = state.lastSlideDir;
+            state.lastSlideDir = 0;
+            cardsList.classList.remove('m-slide-from-right', 'm-slide-from-left');
+            if (!dir) return;
+            void cardsList.offsetWidth;
+            cardsList.classList.add(dir > 0 ? 'm-slide-from-right' : 'm-slide-from-left');
+        };
+
+        const renderSlice = finalEntries.slice(0, 60).map(e => e.ipo);
         if (renderSlice.length === 0) {
             cardsList.innerHTML = `
                 <div style="text-align:center;padding:34px 16px;color:#94a3b8;font-size:13px;">
                     No ${escapeMobileHtml(state.activeTab)} IPOs right now matching your filter.
-                    ${state.activeTab === 'live' ? '<div style="margin-top:10px;"><button type="button" onclick="document.querySelector(\'[data-mtab=upcoming]\')?.click()" style="background:#6c63ff;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">View Upcoming IPOs</button></div>' : ''}
+                    ${state.activeTab === 'live' ? '<div style="margin-top:10px;"><button type="button" onclick="window.LiveIpoSwitchMobileTab(\'upcoming\', 1)" style="background:#6c63ff;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">View Upcoming IPOs</button></div>' : ''}
                 </div>
             `;
+            triggerSlideAnim();
             return;
         }
 
@@ -1095,7 +1341,7 @@
             const logoRaw = resolveCleanIpoLogoUrl(ipo.logo);
             const fallbackCode = escapeMobileHtml(id.slice(0, 4) || cleanTitle.slice(0, 3).toUpperCase());
             const logoInner = (logoRaw.startsWith('http') || logoRaw.startsWith('data:image/'))
-                ? `<img src="${escapeMobileHtml(logoRaw)}" alt="${escapeMobileHtml(cleanTitle)}" onerror="this.parentElement.innerHTML='<span>${fallbackCode}</span>'" />`
+                ? `<img loading="lazy" decoding="async" src="${escapeMobileHtml(logoRaw)}" alt="${escapeMobileHtml(cleanTitle)}" onerror="this.parentElement.innerHTML='<span>${fallbackCode}</span>'" />`
                 : `<span>${fallbackCode}</span>`;
 
             let ctaHtml = `<a class="m-btn-cta primary" href="${buildPageHref(`ipo-detail.html?id=${encodeURIComponent(id)}`)}">Details</a>`;
@@ -1174,6 +1420,7 @@
                 </article>
             `;
         }).join('');
+        triggerSlideAnim();
     };
 
     function renderDrawerUserCard() {
@@ -1210,6 +1457,14 @@
 
         if (window.__LIVEIPO_MASTER_IPOS__) {
             window.renderMobileHomeFeed(window.__LIVEIPO_MASTER_IPOS__);
+        } else if (isHomeIndexPage()) {
+            // Instant 0ms render from local cache while fresh cloud data loads in background
+            try {
+                const cachedMaster = JSON.parse(localStorage.getItem(MASTER_CACHE_KEY) || 'null');
+                if (cachedMaster && typeof cachedMaster === 'object' && Object.keys(cachedMaster).length > 0) {
+                    window.renderMobileHomeFeed(cachedMaster);
+                }
+            } catch (_) {}
         }
         window.addEventListener('live_ipo_master_loaded', (e) => {
             if (e && e.detail) window.renderMobileHomeFeed(e.detail);

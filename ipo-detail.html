@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=2026.12.27.7">
+    <link rel="stylesheet" href="style.css?v=2026.12.27.8">
 
     <!-- Google Identity Services (Google Sign-In) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -23,7 +23,7 @@
     <!-- JavaScript Link -->
     <script src="allotment-poster-shared.js?v=2026.12.20.2"></script>
     <script src="listing-poster-shared.js?v=2026.12.20.2"></script>
-    <script src="script.js?v=2026.12.27.7"></script>
+    <script src="script.js?v=2026.12.27.8"></script>
 </head>
 
 <body class="ipo-detail-page">
@@ -89,22 +89,23 @@
                 <div class="hero-company-info">
                     <div class="company-avatar-large" id="d_logo_wrap">IPO</div>
                     <div class="company-title-wrap">
-                        <h1>
-                            <span id="d_name">IPO Details</span>
-                            <span class="tag-badge" id="d_type">Mainboard IPO</span>
-                        </h1>
+                        <div class="hero-title-row">
+                            <h1>
+                                <span id="d_name">IPO Details</span>
+                                <span class="tag-badge" id="d_type">Mainboard IPO</span>
+                            </h1>
+                            <div class="hero-action-btns">
+                                <button type="button" id="btnShareListingPoster" class="btn-share btn-share-compact" onclick="shareListingDayPoster()" style="display: none;">📈 Share Listing</button>
+                                <button type="button" id="btnShareAllotmentOut" class="btn-share btn-share-compact" onclick="shareAllotmentOutPoster()" style="display: none; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border-color: #15803d;">🎉 Share Allotment Out</button>
+                                <button type="button" class="btn-share btn-share-compact" onclick="shareSectionAsImage('section-hero', 'IPO-Header-Schedule')">🔗 Share</button>
+                            </div>
+                        </div>
                         <div class="hero-about-text" id="d_about">Loading details...</div>
                         <div class="hero-subtext">
                             <strong>IPO Date:</strong> <span id="d_dates">-</span> &nbsp;|&nbsp;
                             <strong>Price Band:</strong> <span id="d_priceband">-</span>
                         </div>
                     </div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <button type="button" id="btnShareListingPoster" class="btn-share" onclick="shareListingDayPoster()" style="display: none;">📈 Share Listing</button>
-                    <button type="button" id="btnShareAllotmentOut" class="btn-share" onclick="shareAllotmentOutPoster()" style="display: none; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border-color: #15803d;">🎉 Share Allotment Out</button>
-                    <button class="btn-share" onclick="shareSectionAsImage('section-hero', 'IPO-Header-Schedule')">🔗
-                        Share</button>
                 </div>
             </div>
 

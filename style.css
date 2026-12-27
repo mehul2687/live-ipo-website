@@ -197,6 +197,40 @@ table, .stat-value, .metric-value, .price, .badge, .pill, .gmp-badge, .chg-val,
 
 .company-title-wrap {
     flex: 1;
+    min-width: 0;
+}
+
+.hero-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
+    margin-bottom: 4px;
+}
+
+.hero-title-row h1 {
+    margin: 0 !important;
+    min-width: 0;
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+
+.hero-action-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+}
+
+.btn-share.btn-share-compact {
+    padding: 4px 10px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    border-radius: 6px;
+    white-space: nowrap;
+    gap: 4px;
 }
 
 .company-title-wrap h1 {
@@ -3887,6 +3921,15 @@ body.theme-dark .liveipo-share-export-stage #section-company-contact .table-data
     body.ipo-detail-page .hero-company-info,
     body.ipo-detail-page .company-title-wrap {
         width: 100%;
+    }
+    body.ipo-detail-page .hero-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    body.ipo-detail-page .hero-action-btns {
+        flex-wrap: wrap;
+        gap: 6px;
     }
     body.ipo-detail-page .company-title-wrap h1 {
         flex-wrap: wrap;

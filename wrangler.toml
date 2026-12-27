@@ -6,3 +6,7 @@ keep_vars = true
 
 [triggers]
 crons = ["*/5 4-15 * * MON-FRI"]
+
+[[kv_namespaces]]
+binding = "USER_STORE"
+id = "e8d36d5106104a269c86dc94b3f506cc"

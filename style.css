@@ -3698,3 +3698,437 @@ body.theme-dark .liveipo-share-export-stage .fin-pill-btn.active {
     color: #1d4ed8 !important;
     border-color: #60a5fa !important;
 }
+
+/* ==========================================================
+   11. COLOR-CODED 5 HOME TABS (Light & Dark Editions)
+   ========================================================== */
+.m-tab-btn {
+    border-radius: 10px 10px 0 0;
+    padding: 7px 9px 9px;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.m-tab-btn[data-mtab="live"] { color: #dc2626; }
+.m-tab-btn[data-mtab="live"] .m-tab-count { background: #fee2e2; color: #b91c1c; }
+.m-tab-btn[data-mtab="live"].active { color: #dc2626; border-bottom-color: #ef4444; background: rgba(239, 68, 68, 0.08); }
+.m-tab-btn[data-mtab="live"].active .m-tab-count { background: #ef4444; color: #ffffff; }
+
+.m-tab-btn[data-mtab="upcoming"] { color: #d97706; }
+.m-tab-btn[data-mtab="upcoming"] .m-tab-count { background: #fef3c7; color: #b45309; }
+.m-tab-btn[data-mtab="upcoming"].active { color: #b45309; border-bottom-color: #f59e0b; background: rgba(245, 158, 11, 0.10); }
+.m-tab-btn[data-mtab="upcoming"].active .m-tab-count { background: #f59e0b; color: #0f172a; }
+
+.m-tab-btn[data-mtab="allotment"] { color: #15803d; }
+.m-tab-btn[data-mtab="allotment"] .m-tab-count { background: #dcfce7; color: #15803d; }
+.m-tab-btn[data-mtab="allotment"].active { color: #15803d; border-bottom-color: #22c55e; background: rgba(34, 197, 94, 0.09); }
+.m-tab-btn[data-mtab="allotment"].active .m-tab-count { background: #16a34a; color: #ffffff; }
+
+.m-tab-btn[data-mtab="listing"] { color: #0369a1; }
+.m-tab-btn[data-mtab="listing"] .m-tab-count { background: #e0f2fe; color: #0369a1; }
+.m-tab-btn[data-mtab="listing"].active { color: #0284c7; border-bottom-color: #0ea5e9; background: rgba(14, 165, 233, 0.09); }
+.m-tab-btn[data-mtab="listing"].active .m-tab-count { background: #0284c7; color: #ffffff; }
+
+.m-tab-btn[data-mtab="closed"] { color: #475569; }
+.m-tab-btn[data-mtab="closed"] .m-tab-count { background: #e2e8f0; color: #334155; }
+.m-tab-btn[data-mtab="closed"].active { color: #334155; border-bottom-color: #64748b; background: rgba(100, 116, 139, 0.10); }
+.m-tab-btn[data-mtab="closed"].active .m-tab-count { background: #475569; color: #ffffff; }
+
+/* Dark Edition Tab Colors */
+body.theme-dark .m-tab-btn[data-mtab="live"] { color: #fca5a5; }
+body.theme-dark .m-tab-btn[data-mtab="live"] .m-tab-count { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+body.theme-dark .m-tab-btn[data-mtab="live"].active { color: #f87171; border-bottom-color: #f87171; background: rgba(239, 68, 68, 0.14); }
+body.theme-dark .m-tab-btn[data-mtab="live"].active .m-tab-count { background: #ef4444; color: #ffffff; }
+
+body.theme-dark .m-tab-btn[data-mtab="upcoming"] { color: #fcd34d; }
+body.theme-dark .m-tab-btn[data-mtab="upcoming"] .m-tab-count { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+body.theme-dark .m-tab-btn[data-mtab="upcoming"].active { color: #fbbf24; border-bottom-color: #fbbf24; background: rgba(245, 158, 11, 0.14); }
+body.theme-dark .m-tab-btn[data-mtab="upcoming"].active .m-tab-count { background: #f59e0b; color: #0f172a; }
+
+body.theme-dark .m-tab-btn[data-mtab="allotment"] { color: #86efac; }
+body.theme-dark .m-tab-btn[data-mtab="allotment"] .m-tab-count { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+body.theme-dark .m-tab-btn[data-mtab="allotment"].active { color: #4ade80; border-bottom-color: #4ade80; background: rgba(34, 197, 94, 0.14); }
+body.theme-dark .m-tab-btn[data-mtab="allotment"].active .m-tab-count { background: #16a34a; color: #ffffff; }
+
+body.theme-dark .m-tab-btn[data-mtab="listing"] { color: #7dd3fc; }
+body.theme-dark .m-tab-btn[data-mtab="listing"] .m-tab-count { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
+body.theme-dark .m-tab-btn[data-mtab="listing"].active { color: #38bdf8; border-bottom-color: #38bdf8; background: rgba(14, 165, 233, 0.15); }
+body.theme-dark .m-tab-btn[data-mtab="listing"].active .m-tab-count { background: #0284c7; color: #ffffff; }
+
+body.theme-dark .m-tab-btn[data-mtab="closed"] { color: #cbd5e1; }
+body.theme-dark .m-tab-btn[data-mtab="closed"] .m-tab-count { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+body.theme-dark .m-tab-btn[data-mtab="closed"].active { color: #f1f5f9; border-bottom-color: #94a3b8; background: rgba(148, 163, 184, 0.16); }
+body.theme-dark .m-tab-btn[data-mtab="closed"].active .m-tab-count { background: #64748b; color: #ffffff; }
+
+/* ==========================================================
+   12. ANDROID APP COMPACT ALLOTMENT CHECKER (NAME + STATUS ONLY)
+   Desktop keeps all 4 columns (NAME, PAN, ALLOTMENT, ACTIONS).
+   ========================================================== */
+body.is-mobile-ui #allotmentResultsTable th:nth-child(2),
+body.is-mobile-ui #allotmentResultsTable td:nth-child(2),
+body.is-mobile-ui #allotmentResultsTable th:nth-child(4),
+body.is-mobile-ui #allotmentResultsTable td:nth-child(4) {
+    display: none !important;
+}
+body.is-mobile-ui #allotmentResultsTable {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+}
+body.is-mobile-ui #allotmentResultsTable th:nth-child(1),
+body.is-mobile-ui #allotmentResultsTable td:nth-child(1) {
+    width: 52% !important;
+    word-break: break-word;
+}
+body.is-mobile-ui #allotmentResultsTable th:nth-child(3),
+body.is-mobile-ui #allotmentResultsTable td:nth-child(3) {
+    width: 48% !important;
+    word-break: break-word;
+}
+
+/* ==========================================================
+   13. COMPREHENSIVE DARK EDITION CONTRAST & SURFACE FIXES
+   Never alters Light Edition.
+   ========================================================== */
+body.theme-dark .demat-breadcrumb,
+body.theme-dark .demat-breadcrumb .separator {
+    color: #94a3b8 !important;
+}
+body.theme-dark .demat-breadcrumb a {
+    color: #93c5fd !important;
+}
+body.theme-dark .demat-breadcrumb .current {
+    color: #f8fafc !important;
+}
+body.theme-dark .page-views-pill {
+    background: #1c1f2e !important;
+    color: #cbd5e1 !important;
+    border-color: #2f354e !important;
+}
+body.theme-dark .page-views-pill strong,
+body.theme-dark .page-views-count {
+    color: #f8fafc !important;
+}
+body.theme-dark .card-detail p,
+body.theme-dark .card-detail li,
+body.theme-dark .card-detail ol,
+body.theme-dark .card-detail ul {
+    color: #cbd5e1 !important;
+}
+body.theme-dark .card-detail strong,
+body.theme-dark .card-detail li strong,
+body.theme-dark .card-detail h2,
+body.theme-dark .card-detail h3,
+body.theme-dark .card-detail h4 {
+    color: #f8fafc !important;
+}
+body.theme-dark .card-detail p > a:not(.btn-download):not(.btn-share),
+body.theme-dark .card-detail li > a:not(.btn-download):not(.btn-share),
+body.theme-dark main p > a:not(.btn-download):not(.btn-share),
+body.theme-dark main li > a:not(.btn-download):not(.btn-share) {
+    color: #60a5fa !important;
+}
+body.theme-dark .doc-row a.btn-download {
+    background: rgba(14, 165, 233, 0.2) !important;
+    color: #7dd3fc !important;
+    border-color: rgba(56, 189, 248, 0.4) !important;
+}
+
+/* IPO Detail Offer Docs */
+body.theme-dark .doc-row {
+    background: #161926 !important;
+    border-color: #2a2f45 !important;
+}
+body.theme-dark .doc-title {
+    color: #f1f5f9 !important;
+}
+body.theme-dark .doc-subtitle,
+body.theme-dark .doc-meta {
+    color: #94a3b8 !important;
+}
+
+/* Allotment Checker */
+body.theme-dark .allotment-card,
+body.theme-dark .allotment-card-header,
+body.theme-dark .allotment-empty-state,
+body.theme-dark .allotment-table-container,
+body.theme-dark .allotment-select-group {
+    background: #1c1e2b !important;
+    border-color: #2a2f45 !important;
+    color: #f1f5f9 !important;
+}
+body.theme-dark .allotment-card-header span,
+body.theme-dark .allotment-select-label,
+body.theme-dark .allotment-empty-title,
+body.theme-dark .allotment-hero-title {
+    color: #f8fafc !important;
+}
+body.theme-dark .allotment-empty-sub,
+body.theme-dark .allotment-hero-subtitle {
+    color: #94a3b8 !important;
+}
+body.theme-dark #allotmentResultsTable thead th {
+    background: #141724 !important;
+    color: #cbd5e1 !important;
+    border-color: #2a2f45 !important;
+}
+body.theme-dark #allotmentResultsTable tbody td {
+    border-color: #262b40 !important;
+    color: #e2e8f0 !important;
+}
+body.theme-dark .allotment-row-success { background: rgba(22, 163, 74, 0.14) !important; }
+body.theme-dark .allotment-row-success strong { color: #4ade80 !important; }
+body.theme-dark .allotment-row-fail { background: rgba(239, 68, 68, 0.13) !important; }
+body.theme-dark .allotment-row-fail span { color: #fca5a5 !important; }
+body.theme-dark .allotment-row-norecord { background: #171a29 !important; }
+body.theme-dark .allotment-row-norecord span { color: #cbd5e1 !important; }
+body.theme-dark .allotment-row-pending { background: #1c1e2b !important; }
+
+/* IPO Bid Calculator */
+body.theme-dark .bid-calc-summary {
+    background: #141724 !important;
+    border-color: #2a2f45 !important;
+    color: #e2e8f0 !important;
+}
+body.theme-dark .bid-calc-summary strong {
+    color: #f8fafc !important;
+}
+body.theme-dark #bAmount { color: #60a5fa !important; }
+body.theme-dark #bProfit { color: #4ade80 !important; }
+body.theme-dark #upiEligibilityBox {
+    background: rgba(16, 185, 129, 0.14) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Profile Danger Card */
+body.theme-dark #delete-account {
+    background: rgba(220, 38, 38, 0.12) !important;
+    border-color: rgba(248, 113, 113, 0.38) !important;
+}
+body.theme-dark #delete-account h2 {
+    color: #fecaca !important;
+}
+body.theme-dark #delete-account p {
+    color: #fca5a5 !important;
+}
+
+/* Keep ASBA Printable Sheet as crisp white paper with guaranteed dark ink */
+body.theme-dark .asba-form-sheet,
+body.theme-dark .asba-form-sheet .asba-field-box {
+    background: #ffffff !important;
+    color: #0f172a !important;
+}
+body.theme-dark .asba-form-sheet *,
+body.theme-dark .asba-form-sheet label,
+body.theme-dark .asba-form-sheet div,
+body.theme-dark .asba-form-sheet span,
+body.theme-dark .asba-form-sheet td,
+body.theme-dark .asba-form-sheet th {
+    color: #0f172a !important;
+}
+
+/* Market Data Pages: Indices, Indices History, Index Stocks */
+body.theme-dark .indices-page-title,
+body.theme-dark .history-page-title,
+body.theme-dark .stocks-page-title,
+body.theme-dark .fii-page-title,
+body.theme-dark .demat-page-title,
+body.theme-dark .stock-company-title,
+body.theme-dark .stock-hero-price {
+    color: #f8fafc !important;
+}
+body.theme-dark .demat-page-subtitle,
+body.theme-dark .fii-unit-label,
+body.theme-dark .ma-term {
+    color: #94a3b8 !important;
+}
+body.theme-dark .index-stat-card,
+body.theme-dark .index-hero-card,
+body.theme-dark .hero-stat-box,
+body.theme-dark .index-selector-container,
+body.theme-dark .view-mode-btn-group,
+body.theme-dark .indices-controls-panel,
+body.theme-dark .history-controls-panel,
+body.theme-dark .stocks-controls-panel,
+body.theme-dark .indices-table-container,
+body.theme-dark .history-table-container,
+body.theme-dark .stocks-table-container,
+body.theme-dark .indices-table-info-bar,
+body.theme-dark .history-table-info-bar,
+body.theme-dark .stocks-table-info-bar,
+body.theme-dark .fii-tabs-container,
+body.theme-dark .fii-table-card,
+body.theme-dark .fii-table-controls,
+body.theme-dark .fii-summary-card,
+body.theme-dark .demat-card,
+body.theme-dark .demat-controls-bar,
+body.theme-dark .demat-form-card,
+body.theme-dark .demat-quota-card,
+body.theme-dark .demat-auth-lock-card {
+    background: #1c1e2b !important;
+    border-color: #2a2f45 !important;
+    color: #e2e8f0 !important;
+}
+body.theme-dark .indices-table th,
+body.theme-dark .history-table th,
+body.theme-dark .stocks-table th,
+body.theme-dark .fii-table th,
+body.theme-dark .demat-table th,
+body.theme-dark .th-sticky-first,
+body.theme-dark .th-index-name,
+body.theme-dark .th-stock-name,
+body.theme-dark .th-sector {
+    background: #141724 !important;
+    color: #cbd5e1 !important;
+    border-color: #2a2f45 !important;
+}
+body.theme-dark .indices-table td,
+body.theme-dark .history-table td,
+body.theme-dark .stocks-table td,
+body.theme-dark .fii-table td,
+body.theme-dark .demat-table td {
+    background: #1c1e2b !important;
+    color: #e2e8f0 !important;
+    border-color: #262b40 !important;
+}
+body.theme-dark td.td-net-1 { background: rgba(59, 130, 246, 0.14) !important; }
+body.theme-dark td.td-net-2 { background: rgba(16, 185, 129, 0.14) !important; }
+body.theme-dark td.td-total-net { background: rgba(148, 163, 184, 0.12) !important; }
+body.theme-dark .sort-icon { color: #cbd5e1 !important; }
+body.theme-dark .val-positive,
+body.theme-dark .fii-summary-value.val-positive { color: #4ade80 !important; }
+body.theme-dark .val-negative,
+body.theme-dark .fii-summary-value.val-negative { color: #f87171 !important; }
+body.theme-dark .hero-stat-val { color: #f8fafc !important; }
+body.theme-dark .hero-stat-box .val-positive { color: #4ade80 !important; }
+body.theme-dark .card-index-title,
+body.theme-dark .card-ltp-val,
+body.theme-dark .index-title-text,
+body.theme-dark .index-title-link,
+body.theme-dark .indices-table td a,
+body.theme-dark .history-table td a,
+body.theme-dark .history-table td a span,
+body.theme-dark .stocks-table td a,
+body.theme-dark .hero-index-name,
+body.theme-dark .hero-ltp-val,
+body.theme-dark .demat-card-title,
+body.theme-dark .demat-table td div {
+    color: #f8fafc !important;
+}
+body.theme-dark .btn-view-mode:not(.active) {
+    background: #1c1e2b !important;
+    color: #cbd5e1 !important;
+    border-color: #2f354e !important;
+}
+
+/* Stock Detail Technical Analysis Cards */
+body.theme-dark .stock-control-panel,
+body.theme-dark .range-slider-card,
+body.theme-dark .tech-decision-section,
+body.theme-dark .tech-decision-card,
+body.theme-dark .decision-summary-box,
+body.theme-dark .indicator-subcard,
+body.theme-dark .crossover-status-row,
+body.theme-dark .rsi-takeaway-note,
+body.theme-dark .action-levels-bar,
+body.theme-dark .tech-widget-card,
+body.theme-dark .tech-widget-card-header,
+body.theme-dark .tech-widget-body,
+body.theme-dark .tech-widget-footer,
+body.theme-dark .chart-section-card,
+body.theme-dark .tv-chart-container-box,
+body.theme-dark .bifurcation-card,
+body.theme-dark .peers-section-card,
+body.theme-dark .peer-stock-pill {
+    background: #1c1e2b !important;
+    border-color: #2a2f45 !important;
+    color: #e2e8f0 !important;
+}
+body.theme-dark .peer-stock-pill.active {
+    background: rgba(59, 130, 246, 0.22) !important;
+    border-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+body.theme-dark .selector-box label,
+body.theme-dark .range-card-title,
+body.theme-dark .decision-sub-label {
+    color: #cbd5e1 !important;
+}
+body.theme-dark .range-val-big,
+body.theme-dark .tech-section-title,
+body.theme-dark .summary-text-en,
+body.theme-dark .subcard-title,
+body.theme-dark .ma-name,
+body.theme-dark .ma-val-col,
+body.theme-dark .rsi-big-number,
+body.theme-dark .tech-widget-card-header h3,
+body.theme-dark .widget-header-title,
+body.theme-dark .bifurcation-card-header,
+body.theme-dark .peers-title,
+body.theme-dark .peer-sym,
+body.theme-dark .peer-ltp,
+body.theme-dark .stat-value,
+body.theme-dark .lvl-val,
+body.theme-dark .chart-section-card h2,
+body.theme-dark .bifurcation-card h3,
+body.theme-dark .peers-section-card h3 {
+    color: #f8fafc !important;
+}
+body.theme-dark .range-lbl-right .range-val-big,
+body.theme-dark .val-pos,
+body.theme-dark .lvl-val.val-pos,
+body.theme-dark .stat-value.val-pos,
+body.theme-dark .peer-pchg.val-pos,
+body.theme-dark .peer-pchg.val-positive,
+body.theme-dark .rsi-reading-desc {
+    color: #4ade80 !important;
+}
+body.theme-dark .val-neg,
+body.theme-dark .lvl-val.val-neg,
+body.theme-dark .stat-value.val-neg,
+body.theme-dark .peer-pchg.val-neg,
+body.theme-dark .peer-pchg.val-negative {
+    color: #f87171 !important;
+}
+body.theme-dark .decision-primary-label {
+    color: #fca5a5 !important;
+}
+body.theme-dark .decision-main-badge {
+    background: #23283c !important;
+    border-color: #363e5c !important;
+    color: #f8fafc !important;
+}
+body.theme-dark .decision-icon,
+body.theme-dark .summary-quote-icon {
+    color: #f8fafc !important;
+}
+body.theme-dark .rsi-zone-labels span {
+    color: #cbd5e1 !important;
+}
+body.theme-dark .rsi-zone-labels span:first-child { color: #4ade80 !important; }
+body.theme-dark .rsi-zone-labels span:last-child { color: #f87171 !important; }
+
+/* Dark Form Inputs & Selects across all pages */
+body.theme-dark main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.theme-dark main select,
+body.theme-dark main textarea,
+body.theme-dark .demat-input,
+body.theme-dark .demat-select-type,
+body.theme-dark .demat-select-entries,
+body.theme-dark .demat-search-input {
+    background: #141724 !important;
+    color: #f8fafc !important;
+    border-color: #323954 !important;
+}
+body.theme-dark .demat-auth-lock-card .auth-lock-title { color: #f8fafc !important; }
+body.theme-dark .demat-auth-lock-card .auth-lock-desc { color: #94a3b8 !important; }
+body.theme-dark .demat-table-container { background: #1c1e2b !important; }
+body.theme-dark .demat-table td.td-name,
+body.theme-dark .demat-table td.td-pan,
+body.theme-dark .demat-table td.td-clientid { color: #f1f5f9 !important; }
+body.theme-dark .asba-form-sheet input,
+body.theme-dark .asba-form-sheet select,
+body.theme-dark .asba-form-sheet textarea {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}

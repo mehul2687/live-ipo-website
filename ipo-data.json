@@ -12607,6 +12607,7 @@
     "name": "Oswal Cables IPO Details",
     "logo": "https://oswalcables.com/wp-content/uploads/2026/02/WhatsApp_Image_2026-02-10_at_4.38.43_PM-removebg-preview.png",
     "type": "Mainboard",
+    "about": "Incorporated on September 6, 1971, Oswal Cables Limited is an integrated manufacturer of high-voltage conductors and cables, catering to the energy transmission and distribution industry, renewable energy integration, railways and industrial applications. Its products are designed for voltage applications of up to 765 kV. The Company's product portfolio includes standard conductors, advanced conductors, aerial bunched cables, low-voltage energy cables, railway signalling cables, service drop cables and concentric cables. It manufactures conductors and cables of up to six cores, with sizes ranging from 1.5 sq. mm to 1,000 sq. mm. The Company also provides turnkey engineering, procurement and commissioning (EPC) solutions for transmission lines, substations, underground cabling and renewable energy evacuation projects.",
     "priceBand": "100 to 106",
     "cutOff": 106,
     "lotRaw": 141,
@@ -12617,10 +12618,19 @@
     "freshIssue": "2,83,01,886 shares (agg. up to ₹300.00 Cr)",
     "ofs": "1,27,36,000 shares of ₹5 (agg. up to ₹135.00 Cr)",
     "listingAt": "BSE, NSE",
+    "bseCode": "",
+    "nseCode": "",
+    "isinCode": "",
+    "mcScId": "",
+    "listingPriceNse": null,
+    "listingPriceBse": null,
     "openDate": "2026-12-28",
     "closeDate": "2026-12-30",
     "allotmentDate": "2026-12-31",
     "listingDate": "2027-01-04",
+    "gmp": "",
+    "estPrice": "",
+    "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/oswal-cables-ipo/2677/",
     "isAllotmentOut": false,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
@@ -12629,6 +12639,22 @@
     "regWeb": "in.mpms.mufg.com",
     "regMobile": "022-49186000",
     "regEmail": "oswalcables.ipo@in.mpms.mufg.com",
+    "companyContactName": "Oswal Cables Ltd.",
+    "companyContactAddress": "G-8, First and Second Floor, Janpath, Shyam Nagar, Jaipur, Rajasthan, 302019",
+    "companyContactPhone": "0141 236 9420",
+    "companyContactEmail": "cs@oswalcables.com",
+    "companyContactWebsite": "https://www.oswalcables.com/",
+    "rhpLink": "https://dasrahealthcare.com/wp-content/uploads/2026/12/RHP.pdf",
+    "drhpLink": "",
+    "anchorLink": "https://www.chittorgarh.net/reports/anchor-investor/oswalanchor12d04c38-2fd7-4d35-9550-ccb1d4f17b43.pdf",
+    "valuation": {
+      "eps": "4.07",
+      "pe": "26.04",
+      "ronw": "21.05%",
+      "nav": "7.27",
+      "ebitdaMargin": "9.27%",
+      "patMargin": "4.62%"
+    },
     "reservation": [
       {
         "category": "QIB",
@@ -12683,26 +12709,6 @@
         "app": 0
       }
     ],
-    "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T11:59:34.365Z",
-    "about": "Incorporated on September 6, 1971, Oswal Cables Limited is an integrated manufacturer of high-voltage conductors and cables, catering to the energy transmission and distribution industry, renewable energy integration, railways and industrial applications. Its products are designed for voltage applications of up to 765 kV. The Company's product portfolio includes standard conductors, advanced conductors, aerial bunched cables, low-voltage energy cables, railway signalling cables, service drop cables and concentric cables. It manufactures conductors and cables of up to six cores, with sizes ranging from 1.5 sq. mm to 1,000 sq. mm. The Company also provides turnkey engineering, procurement and commissioning (EPC) solutions for transmission lines, substations, underground cabling and renewable energy evacuation projects.",
-    "bseCode": "",
-    "nseCode": "",
-    "isinCode": "",
-    "mcScId": "",
-    "listingPriceNse": null,
-    "listingPriceBse": null,
-    "gmp": "",
-    "estPrice": "",
-    "bookProfit": "",
-    "valuation": {
-      "eps": "4.07",
-      "pe": "26.04",
-      "ronw": "21.05%",
-      "nav": "7.27",
-      "ebitdaMargin": "9.27%",
-      "patMargin": "4.62%"
-    },
     "subApps": [
       {
         "cat": "B-NII(₹10L+)",
@@ -12764,6 +12770,7 @@
         "prf": "44.23"
       }
     },
+    "manualBasicInfo": true,
     "manualDates": false,
     "manualIssueInfo": false,
     "manualLots": false,
@@ -12771,12 +12778,11 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
+    "manualCompanyContact": false,
     "manualLockAll": false,
-    "companyContactName": "Oswal Cables Ltd.",
-    "companyContactAddress": "G-8, First and Second Floor, Janpath, Shyam Nagar, Jaipur, Rajasthan, 302019",
-    "companyContactPhone": "0141 236 9420",
-    "companyContactEmail": "cs@oswalcables.com",
-    "companyContactWebsite": "https://www.oswalcables.com/"
+    "awaitingNewIpoTelegram": false,
+    "newIpoPosterSent": false,
+    "lastUpdated": "2026-12-27T13:09:45.261Z"
   },
   "CTD592": {
     "id": "CTD592",

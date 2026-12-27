@@ -12,13 +12,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=2026.12.27.1">
+    <link rel="stylesheet" href="style.css?v=2026.12.27.2">
 
     <!-- Google Identity Services (Google Sign-In) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Shared JavaScript Link -->
-    <script src="script.js?v=2026.12.27.1"></script>
+    <script src="script.js?v=2026.12.27.2"></script>
 </head>
 
 <body class="home-page">
@@ -137,8 +137,8 @@
                                 100 more allowed
                             </span>
                         </div>
-                        <span id="cloudSyncBadge" style="font-size: 11.5px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: #ecfdf5; color: #065f46; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #a7f3d0;" title="All your Demat accounts are permanently synced to the cloud and available on any device!">
-                            ☁️ Cloud Synced • Multi-Device
+                        <span id="cloudSyncBadge" style="font-size: 11.5px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: #fef3c7; color: #92400e; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #fcd34d;" title="Live permanent cloud sync status for your signed-in account">
+                            🔄 Checking Cloud Status...
                         </span>
                     </div>
                     <div class="quota-progress-track">
@@ -347,9 +347,7 @@
             { id: "acc_8", name: "JIGO", pan: "CFVPR7958N", type: "CDSL", dpid: "", clientId: "1203320013441251", upi: "mehul26587@ybl", bankNo: "01234567897", bankName: "BOB" }
         ];
 
-        // Centralized Cloud Database Configuration (JSONBin.io User Store)
-        const DEMAT_BIN_ID = "6ae9de79ac6210605a68ca72";
-        const DEMAT_API_KEY = "$2a$10$Pl5b/ekYZXhRBmQVY6DwieMC10GztytHM9d7CnR0zqmje7BWYj6yC";
+        // Permanent Private Cloud Store is handled via window.LiveIpoCloudDemat (Cloudflare Worker KV)
 
         function submitCustomLogin() {
             const input = document.getElementById('customUserEmail');
@@ -365,21 +363,28 @@
             }
         }
 
-        function setCloudSyncStatus(status, text) {
+        function setCloudSyncStatus(status, text, { action = null } = {}) {
             const badge = document.getElementById('cloudSyncBadge');
             if (!badge) return;
+            badge.style.cursor = action ? 'pointer' : 'default';
+            badge.onclick = action || null;
             if (status === 'syncing') {
-                badge.innerHTML = '🔄 Syncing with Cloud...';
+                badge.innerHTML = text || '🔄 Syncing with Cloud...';
                 badge.style.background = '#fef3c7';
                 badge.style.color = '#92400e';
                 badge.style.borderColor = '#fcd34d';
             } else if (status === 'success') {
-                badge.innerHTML = text || '☁️ Cloud Synced • Multi-Device';
+                badge.innerHTML = text || '☁️ Cloud Saved • Permanent';
                 badge.style.background = '#ecfdf5';
                 badge.style.color = '#065f46';
                 badge.style.borderColor = '#a7f3d0';
-            } else if (status === 'error') {
-                badge.innerHTML = '⚠️ Offline Cache Active';
+            } else if (status === 'warn') {
+                badge.innerHTML = text || '🔄 Re-Sign In to Sync Cloud';
+                badge.style.background = '#fff7ed';
+                badge.style.color = '#c2410c';
+                badge.style.borderColor = '#fdba74';
+            } else {
+                badge.innerHTML = text || '⚠️ Local Only • Cloud Sync Failed';
                 badge.style.background = '#fee2e2';
                 badge.style.color = '#b91c1c';
                 badge.style.borderColor = '#fecaca';
@@ -394,68 +399,45 @@
         function getStorageKey() {
             const uKey = getUserKey();
             if (!uKey) return null;
-            return `live_ipo_demat_accounts_${encodeURIComponent(uKey)}`;
+            return (window.LiveIpoCloudDemat && window.LiveIpoCloudDemat.getStorageKey(uKey))
+                || `live_ipo_demat_accounts_${encodeURIComponent(uKey)}`;
         }
 
-        // Fetch user's isolated accounts from Cloud Database
-        async function fetchUserAccountsFromCloud(userKey) {
-            try {
-                const response = await fetch(`https://api.jsonbin.io/v3/b/${DEMAT_BIN_ID}/latest?t=${Date.now()}`, {
-                    cache: 'no-store',
-                    headers: { 'X-Master-Key': DEMAT_API_KEY }
-                });
-                if (response.ok) {
-                    const result = await response.json();
-                    const record = result.record || {};
-                    const users = record.users || {};
-                    return users[userKey] !== undefined ? users[userKey] : null;
+        function mergeAccountsByIdOrPan(cloudList, localList) {
+            const merged = [...(Array.isArray(cloudList) ? cloudList : [])];
+            const seen = new Set(merged.map(a => String((a && (a.pan || a.id)) || '').toUpperCase().trim()).filter(Boolean));
+            for (const item of (Array.isArray(localList) ? localList : [])) {
+                const sig = String((item && (item.pan || item.id)) || '').toUpperCase().trim();
+                if (sig && !seen.has(sig)) {
+                    merged.push(item);
+                    seen.add(sig);
                 }
-            } catch (err) {
-                console.warn("Cloud demat fetch error:", err);
             }
-            return null;
+            return merged.slice(0, 100);
         }
 
-        // Persist user's accounts to Cloud Database (strictly isolated under users[userKey])
-        async function persistUserAccountsToCloud(userKey, accounts) {
-            try {
-                setCloudSyncStatus('syncing');
-                const getRes = await fetch(`https://api.jsonbin.io/v3/b/${DEMAT_BIN_ID}/latest?t=${Date.now()}`, {
-                    cache: 'no-store',
-                    headers: { 'X-Master-Key': DEMAT_API_KEY }
-                });
-                let record = { description: "LiveIPO User Demat Accounts Central Store", users: {} };
-                if (getRes.ok) {
-                    const data = await getRes.json();
-                    if (data.record) record = data.record;
-                    if (!record.users) record.users = {};
-                }
-
-                // Isolate: only update THIS user's array
-                record.users[userKey] = accounts;
-                record.updatedAt = new Date().toISOString();
-
-                const putRes = await fetch(`https://api.jsonbin.io/v3/b/${DEMAT_BIN_ID}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Master-Key': DEMAT_API_KEY
-                    },
-                    body: JSON.stringify(record)
-                });
-
-                if (putRes.ok) {
-                    setCloudSyncStatus('success', `☁️ Cloud Synced (${accounts.length} accounts)`);
-                    return true;
-                } else {
-                    setCloudSyncStatus('error');
-                    return false;
-                }
-            } catch (err) {
-                console.error("Cloud persist error:", err);
-                setCloudSyncStatus('error');
-                return false;
+        // Persist user's accounts to Private Cloudflare KV Cloud Store (strictly isolated under demat:<email>)
+        async function persistUserAccountsToCloud(userKey, accounts, { allowEmpty = false } = {}) {
+            if (!window.LiveIpoCloudDemat) {
+                setCloudSyncStatus('error', '⚠️ Cloud Sync Unavailable • Retry', { action: () => loadUserAccounts() });
+                return { ok: false, error: 'Cloud module not loaded.' };
             }
+            setCloudSyncStatus('syncing', '🔄 Saving to Permanent Cloud...');
+            const res = await window.LiveIpoCloudDemat.saveDematAccounts(userKey, accounts, { allowEmpty });
+            if (res.ok) {
+                setCloudSyncStatus('success', `☁️ Cloud Saved (${accounts.length} accounts)`);
+            } else if (res.reason === 'no_token' || res.reason === 'auth_expired') {
+                setCloudSyncStatus('warn', '🔄 Tap to Sign In & Sync Cloud', {
+                    action: () => window.openAuthModal && window.openAuthModal('login', false)
+                });
+            } else if (res.reason === 'kv_not_bound') {
+                setCloudSyncStatus('error', '⚠️ Cloud DB Setup Pending • Retry', { action: () => loadUserAccounts() });
+            } else {
+                setCloudSyncStatus('error', '⚠️ Not Synced Yet • Tap to Retry', {
+                    action: () => persistUserAccountsToCloud(userKey, userAccounts, { allowEmpty })
+                });
+            }
+            return res;
         }
 
         // Initialize Authentication & Load Accounts
@@ -486,18 +468,18 @@
             }
         }
 
-        // Listen for Google Auth changes from script.js
-        window.addEventListener('live_ipo_auth_changed', function(e) {
+        // Listen for Google/Email Auth changes from script.js
+        window.addEventListener('live_ipo_auth_changed', function() {
             checkAndRenderAuth();
         });
 
-        // Load Accounts: first from local cache, then sync from Cloud Database
+        // Load Accounts: instant local render, then authoritative sync from Private Cloudflare KV Cloud Store
         async function loadUserAccounts() {
             const userKey = getUserKey();
             if (!userKey) return;
             const localKey = getStorageKey();
 
-            // 1. Instant local render
+            // 1. Instant local cache render (for speed only; never treated as permanent cloud backup!)
             let cachedAccounts = [];
             if (localKey) {
                 const stored = localStorage.getItem(localKey);
@@ -505,46 +487,67 @@
                     try { cachedAccounts = JSON.parse(stored); } catch (e) {}
                 }
             }
-            userAccounts = Array.isArray(cachedAccounts) ? cachedAccounts : [];
+            const localList = Array.isArray(cachedAccounts) ? cachedAccounts : [];
+            userAccounts = [...localList];
             filteredAccounts = [...userAccounts];
             selectedAccountIds.clear();
             renderQuota();
             renderTable();
 
-            // 2. Fetch from Cloud Database
-            setCloudSyncStatus('syncing');
-            try {
-                const cloudAccounts = await fetchUserAccountsFromCloud(userKey);
-                if (cloudAccounts !== null) {
-                    userAccounts = Array.isArray(cloudAccounts) ? cloudAccounts : [];
-                    if (localKey) {
-                        localStorage.setItem(localKey, JSON.stringify(userAccounts));
-                    }
-                    filteredAccounts = [...userAccounts];
-                    renderQuota();
-                    renderTable();
-                    setCloudSyncStatus('success', `☁️ Cloud Synced (${userAccounts.length} accounts)`);
-                } else {
-                    // First time on cloud: migrate local accounts if any
-                    if (userAccounts.length > 0) {
-                        await persistUserAccountsToCloud(userKey, userAccounts);
-                    } else {
-                        setCloudSyncStatus('success', '☁️ Cloud Connected');
-                    }
-                }
-            } catch (err) {
-                console.warn("Cloud load error, using local cache:", err);
-                setCloudSyncStatus('error');
+            // 2. Fetch authoritative data from Private Cloudflare KV
+            if (!window.LiveIpoCloudDemat) {
+                setCloudSyncStatus('error', '⚠️ Cloud Sync Unavailable');
+                return;
             }
+            setCloudSyncStatus('syncing', '🔄 Syncing with Cloud...');
+            const cloudRes = await window.LiveIpoCloudDemat.fetchDematAccounts(userKey);
+
+            if (!cloudRes.ok) {
+                if (cloudRes.reason === 'no_token' || cloudRes.reason === 'auth_expired') {
+                    setCloudSyncStatus('warn', '🔄 Tap to Sign In & Sync Cloud', {
+                        action: () => window.openAuthModal && window.openAuthModal('login', false)
+                    });
+                } else if (cloudRes.reason === 'kv_not_bound') {
+                    setCloudSyncStatus('error', '⚠️ Cloud DB Setup Pending • Retry', { action: () => loadUserAccounts() });
+                } else {
+                    setCloudSyncStatus('error', '⚠️ Offline Cache • Tap to Retry', { action: () => loadUserAccounts() });
+                }
+                return;
+            }
+
+            const cloudAccounts = Array.isArray(cloudRes.accounts) ? cloudRes.accounts : [];
+            const hadPending = window.LiveIpoCloudDemat.hasPendingSync(userKey);
+
+            // Auto-migrate local device accounts if cloud has never been initialized OR offline edits were pending
+            if ((!cloudRes.exists && localList.length > 0) || (hadPending && localList.length > 0)) {
+                const merged = cloudRes.exists ? mergeAccountsByIdOrPan(cloudAccounts, localList) : localList;
+                userAccounts = merged;
+                if (localKey) localStorage.setItem(localKey, JSON.stringify(userAccounts));
+                filteredAccounts = [...userAccounts];
+                renderQuota();
+                renderTable();
+                await persistUserAccountsToCloud(userKey, userAccounts, { allowEmpty: false });
+                return;
+            }
+
+            // Otherwise cloud is the single permanent source of truth
+            userAccounts = cloudAccounts;
+            if (localKey) {
+                localStorage.setItem(localKey, JSON.stringify(userAccounts));
+            }
+            filteredAccounts = [...userAccounts];
+            renderQuota();
+            renderTable();
+            setCloudSyncStatus('success', `☁️ Cloud Saved (${userAccounts.length} accounts)`);
         }
 
-        // Save Accounts to local cache AND Centralized Cloud Database
-        async function persistUserAccounts() {
+        // Save Accounts to local cache AND Permanent Private Cloudflare KV Store
+        async function persistUserAccounts({ allowEmpty = false } = {}) {
             const userKey = getUserKey();
             const localKey = getStorageKey();
             if (!userKey) {
                 alert("Please log in first.");
-                return false;
+                return { ok: false, error: 'Not logged in.' };
             }
 
             // 1. Update local cache immediately
@@ -552,8 +555,8 @@
                 localStorage.setItem(localKey, JSON.stringify(userAccounts));
             }
 
-            // 2. Persist to Cloud
-            return await persistUserAccountsToCloud(userKey, userAccounts);
+            // 2. Persist to Permanent Private Cloud (never claim synced unless HTTP 200 ok!)
+            return await persistUserAccountsToCloud(userKey, userAccounts, { allowEmpty });
         }
 
         // Update Quota Bar
@@ -899,12 +902,16 @@
                 userAccounts.unshift(newAcc);
             }
 
-            const cloudOk = await persistUserAccounts();
+            const cloudRes = await persistUserAccounts({ allowEmpty: false });
             filteredAccounts = [...userAccounts];
             renderQuota();
             renderTable();
             hideAddEditForm();
-            alert(id ? "✓ Account updated and synced to cloud!" : "✓ New Demat Account saved and synced to cloud!");
+            if (cloudRes && cloudRes.ok) {
+                alert(id ? "✓ Account updated and permanently saved to your cloud account!" : "✓ New Demat Account permanently saved to your cloud account!");
+            } else {
+                alert(`⚠️ Account saved on THIS device only — cloud sync failed:\n${(cloudRes && cloudRes.error) || 'Unknown error'}\n\nPlease tap the orange/red Cloud badge at top to sign in again or retry sync.`);
+            }
         }
 
         // Delete Single Account
@@ -919,9 +926,12 @@
             filteredAccounts = filteredAccounts.filter(a => a.id !== id);
             selectedAccountIds.delete(id);
 
-            persistUserAccounts();
+            const cloudRes = await persistUserAccounts({ allowEmpty: userAccounts.length === 0 });
             renderQuota();
             renderTable();
+            if (!cloudRes || !cloudRes.ok) {
+                alert(`⚠️ Deleted on this device, but cloud sync failed:\n${(cloudRes && cloudRes.error) || 'Unknown error'}`);
+            }
         }
 
         // Delete Selected Accounts
@@ -939,10 +949,14 @@
             filteredAccounts = filteredAccounts.filter(a => !selectedAccountIds.has(a.id));
             selectedAccountIds.clear();
 
-            persistUserAccounts();
+            const cloudRes = await persistUserAccounts({ allowEmpty: userAccounts.length === 0 });
             renderQuota();
             renderTable();
-            alert("✓ Selected account(s) deleted successfully.");
+            if (cloudRes && cloudRes.ok) {
+                alert("✓ Selected account(s) deleted and synced to cloud.");
+            } else {
+                alert(`⚠️ Deleted on this device, but cloud sync failed:\n${(cloudRes && cloudRes.error) || 'Unknown error'}`);
+            }
         }
 
         // Export Helpers
@@ -1008,7 +1022,7 @@
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = async function(e) {
                 try {
                     const content = e.target.result;
                     let imported = [];
@@ -1049,11 +1063,15 @@
                             }
                         });
 
-                        persistUserAccounts();
+                        const cloudRes = await persistUserAccounts({ allowEmpty: false });
                         filteredAccounts = [...userAccounts];
                         renderQuota();
                         renderTable();
-                        alert(`✓ Successfully imported ${addedCount} Demat accounts!`);
+                        if (cloudRes && cloudRes.ok) {
+                            alert(`✓ Successfully imported ${addedCount} Demat accounts and saved to cloud!`);
+                        } else {
+                            alert(`⚠️ Imported ${addedCount} accounts locally ONLY — cloud sync failed:\n${(cloudRes && cloudRes.error) || 'Unknown error'}`);
+                        }
                     } else {
                         alert("No valid Demat account records found in the selected file.");
                     }
@@ -1100,11 +1118,15 @@
             }
 
             userAccounts = JSON.parse(JSON.stringify(sampleScreenshotAccounts));
-            persistUserAccounts();
+            const cloudRes = await persistUserAccounts({ allowEmpty: false });
             filteredAccounts = [...userAccounts];
             renderQuota();
             renderTable();
-            alert("✓ Sample Demat accounts loaded successfully!");
+            if (cloudRes && cloudRes.ok) {
+                alert("✓ Sample Demat accounts loaded and saved to cloud!");
+            } else {
+                alert(`⚠️ Sample accounts loaded locally ONLY — cloud sync failed:\n${(cloudRes && cloudRes.error) || 'Unknown error'}`);
+            }
         }
 
         // Initial setup on load

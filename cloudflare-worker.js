@@ -64,12 +64,150 @@ function isAllowedOrigin(origin) {
   return /^https:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
 
+const GOOGLE_CLIENT_ID = "207372613533-2lvj2glt01tn79f5tnd38kcc6d74h2ch.apps.googleusercontent.com";
+const USER_SESSION_TTL_SEC = 365 * 24 * 60 * 60; // 1 year signed session
+const USER_DEMAT_MAX_ACCOUNTS = 100;
+
+function base64UrlEncodeBytes(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function base64UrlDecodeToBytes(str) {
+  const clean = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+  const pad = clean.length % 4 === 0 ? "" : "=".repeat(4 - (clean.length % 4));
+  const bin = atob(clean + pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function constantTimeEqual(a, b) {
+  const sa = String(a || "");
+  const sb = String(b || "");
+  if (sa.length !== sb.length) return false;
+  let diff = 0;
+  for (let i = 0; i < sa.length; i++) {
+    diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function getUserSessionSecret(env) {
+  const raw = (env.USER_AUTH_SECRET || env.GITHUB_PAT || "").trim();
+  return raw ? `liveipo-user-session-v1:${raw}` : "";
+}
+
+async function importHmacKey(secretStr) {
+  const enc = new TextEncoder();
+  return crypto.subtle.importKey(
+    "raw",
+    enc.encode(secretStr),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"]
+  );
+}
+
+async function signUserSessionToken(env, userObj) {
+  const secret = getUserSessionSecret(env);
+  if (!secret) throw new Error("Missing server session secret");
+  const nowSec = Math.floor(Date.now() / 1000);
+  const payload = {
+    email: String(userObj.email || "").trim().toLowerCase(),
+    name: String(userObj.name || "User").trim().slice(0, 120),
+    provider: String(userObj.provider || "email").trim().slice(0, 32),
+    iat: nowSec,
+    exp: nowSec + USER_SESSION_TTL_SEC
+  };
+  const enc = new TextEncoder();
+  const payloadB64 = base64UrlEncodeBytes(enc.encode(JSON.stringify(payload)));
+  const key = await importHmacKey(secret);
+  const sigBuf = await crypto.subtle.sign("HMAC", key, enc.encode(payloadB64));
+  const sigB64 = base64UrlEncodeBytes(new Uint8Array(sigBuf));
+  return `${payloadB64}.${sigB64}`;
+}
+
+async function verifyUserSessionToken(request, env) {
+  const secret = getUserSessionSecret(env);
+  if (!secret) return { ok: false, status: 500, error: "Server auth secret not configured" };
+
+  const authHeader = (request.headers.get("Authorization") || "").trim();
+  const token = authHeader.toLowerCase().startsWith("bearer ")
+    ? authHeader.slice(7).trim()
+    : (request.headers.get("x-session-token") || "").trim();
+
+  if (!token || !token.includes(".")) {
+    return { ok: false, status: 401, error: "Missing session token. Please sign in again." };
+  }
+  const parts = token.split(".");
+  if (parts.length !== 2) {
+    return { ok: false, status: 401, error: "Invalid session token format." };
+  }
+
+  try {
+    const enc = new TextEncoder();
+    const key = await importHmacKey(secret);
+    const expectedSig = base64UrlEncodeBytes(
+      new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(parts[0])))
+    );
+    if (!constantTimeEqual(parts[1], expectedSig)) {
+      return { ok: false, status: 401, error: "Invalid session signature. Please sign in again." };
+    }
+    const payloadJson = new TextDecoder().decode(base64UrlDecodeToBytes(parts[0]));
+    const payload = JSON.parse(payloadJson);
+    const email = String(payload.email || "").trim().toLowerCase();
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (!email || !payload.exp || nowSec > Number(payload.exp)) {
+      return { ok: false, status: 401, error: "Session expired. Please sign in again." };
+    }
+    return { ok: true, user: { email, name: payload.name || "User", provider: payload.provider || "email" } };
+  } catch (_) {
+    return { ok: false, status: 401, error: "Malformed session token. Please sign in again." };
+  }
+}
+
+async function hashUserPassword(password, saltHex) {
+  const enc = new TextEncoder();
+  const buf = await crypto.subtle.digest("SHA-256", enc.encode(`${saltHex}:${password}`));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function generateHexSalt(byteLen = 16) {
+  const bytes = new Uint8Array(byteLen);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function sanitizeDematAccountItem(raw, fallbackIdx = 0) {
+  const item = raw && typeof raw === "object" ? raw : {};
+  const type = String(item.type || "CDSL").toUpperCase() === "NSDL" ? "NSDL" : "CDSL";
+  const pan = String(item.pan || "").trim().toUpperCase().slice(0, 16);
+  const name = String(item.name || "").trim().slice(0, 120);
+  if (!name || !pan) return null;
+  const id = String(item.id || `demat_${Date.now()}_${fallbackIdx}`).trim().slice(0, 80);
+  return {
+    id,
+    type,
+    name,
+    pan,
+    dpid: type === "NSDL" ? String(item.dpid || "").trim().toUpperCase().slice(0, 16) : "",
+    clientId: String(item.clientId || "").trim().slice(0, 40),
+    upi: String(item.upi || "").trim().slice(0, 120),
+    bankNo: String(item.bankNo || "").trim().slice(0, 40),
+    bankName: String(item.bankName || "").trim().slice(0, 80),
+    createdAt: item.createdAt ? String(item.createdAt).slice(0, 40) : new Date().toISOString(),
+    updatedAt: item.updatedAt ? String(item.updatedAt).slice(0, 40) : new Date().toISOString()
+  };
+}
+
 function corsHeaders(origin) {
   const allowOrigin = isAllowedOrigin(origin) ? origin : "https://liveipo.in";
   return {
     "Access-Control-Allow-Origin": allowOrigin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, x-admin-key",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, x-admin-key, x-session-token",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
@@ -1878,6 +2016,7 @@ export default {
         subPosterAuto: true,
         newIpoPosterAuto: true,
         telegramAutoDispatch: true,
+        userCloudStore: Boolean(env.USER_STORE),
         kfinAuto: true,
         purvaAuto: true,
         bigshareV2: true,
@@ -1886,6 +2025,198 @@ export default {
         accurateAuto: true,
         masAuto: true,
         repo: OWNER_REPO
+      }, 200, origin);
+    }
+
+    // 1B. Private User Auth & Permanent Demat Cloud Store (Cloudflare Workers KV: env.USER_STORE)
+    if (request.method === "GET" && path === "/user-store/health") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      return jsonResponse({
+        ok: true,
+        kvBound: Boolean(env.USER_STORE),
+        hasAuthSecret: Boolean(getUserSessionSecret(env)),
+        storage: "cloudflare-kv",
+        maxAccountsPerUser: USER_DEMAT_MAX_ACCOUNTS
+      }, 200, origin);
+    }
+
+    if (request.method === "POST" && path === "/user-auth/google") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      const idToken = String(body.credential || "").trim();
+      if (!idToken) return jsonResponse({ ok: false, error: "Missing Google credential token." }, 400, origin);
+
+      try {
+        const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+        if (!verifyRes.ok) {
+          return jsonResponse({ ok: false, error: "Google token verification failed. Please sign in again." }, 401, origin);
+        }
+        const info = await verifyRes.json();
+        const email = String(info.email || "").trim().toLowerCase();
+        const verified = info.email_verified === true || info.email_verified === "true";
+        if (!email || !verified || info.aud !== GOOGLE_CLIENT_ID) {
+          return jsonResponse({ ok: false, error: "Unauthorized Google account or client ID mismatch." }, 401, origin);
+        }
+
+        const user = {
+          id: String(info.sub || email),
+          name: String(info.name || info.given_name || email.split("@")[0]).trim(),
+          email,
+          provider: "google",
+          avatar: String(info.picture || "")
+        };
+        const sessionToken = await signUserSessionToken(env, user);
+        return jsonResponse({ ok: true, user, sessionToken }, 200, origin);
+      } catch (err) {
+        return jsonResponse({ ok: false, error: "Google verification service error." }, 502, origin);
+      }
+    }
+
+    if (request.method === "POST" && (path === "/user-auth/signup" || path === "/user-auth/login")) {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      if (!env.USER_STORE) {
+        return jsonResponse({ ok: false, code: "kv_not_bound", error: "Cloud USER_STORE KV binding is not configured yet on liveipo-sync Worker." }, 503, origin);
+      }
+
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      const email = String(body.email || "").trim().toLowerCase();
+      const password = String(body.password || "");
+      const fullName = String(body.name || "").trim().slice(0, 120);
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        return jsonResponse({ ok: false, error: "Please enter a valid Email ID." }, 400, origin);
+      }
+      if (password.length < 4) {
+        return jsonResponse({ ok: false, error: "Password must be at least 4 characters." }, 400, origin);
+      }
+
+      const authKey = `auth:${email}`;
+      const existing = await env.USER_STORE.get(authKey, "json");
+      const isApple = /@(icloud|me|mac)\.com$|@privaterelay\.appleid\.com$/i.test(email);
+      const provider = isApple ? "apple_email" : "email";
+
+      if (path === "/user-auth/signup") {
+        if (fullName.length < 2) {
+          return jsonResponse({ ok: false, error: "Please enter your full name." }, 400, origin);
+        }
+        if (existing) {
+          return jsonResponse({ ok: false, code: "already_exists", error: "This email is already registered. Please log in with your password." }, 409, origin);
+        }
+        const salt = generateHexSalt(16);
+        const passHash = await hashUserPassword(password, salt);
+        const profile = { name: fullName, email, provider, salt, passHash, createdAt: new Date().toISOString() };
+        await env.USER_STORE.put(authKey, JSON.stringify(profile));
+        const user = { id: "email_" + encodeURIComponent(email), name: fullName, email, provider };
+        const sessionToken = await signUserSessionToken(env, user);
+        return jsonResponse({ ok: true, user, sessionToken }, 200, origin);
+      }
+
+      // Login
+      if (!existing) {
+        return jsonResponse({ ok: false, code: "not_found", error: "No account found for this email. Switch to Create Account to register free." }, 404, origin);
+      }
+      const attemptHash = await hashUserPassword(password, existing.salt || "");
+      if (!constantTimeEqual(attemptHash, existing.passHash || "")) {
+        return jsonResponse({ ok: false, code: "wrong_password", error: "Incorrect password! Please try again." }, 401, origin);
+      }
+      const displayName = String(existing.name || email.split("@")[0]).trim();
+      const user = { id: "email_" + encodeURIComponent(email), name: displayName, email, provider: existing.provider || provider };
+      const sessionToken = await signUserSessionToken(env, user);
+      return jsonResponse({ ok: true, user, sessionToken }, 200, origin);
+    }
+
+    if (request.method === "POST" && path === "/user-auth/delete") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      const sess = await verifyUserSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, code: "auth_expired", error: sess.error }, sess.status, origin);
+      if (!env.USER_STORE) {
+        return jsonResponse({ ok: false, code: "kv_not_bound", error: "Cloud USER_STORE KV binding is not configured yet." }, 503, origin);
+      }
+      await env.USER_STORE.delete(`demat:${sess.user.email}`);
+      await env.USER_STORE.delete(`auth:${sess.user.email}`);
+      return jsonResponse({ ok: true, deleted: true }, 200, origin);
+    }
+
+    if (request.method === "GET" && path === "/user-demat") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      const sess = await verifyUserSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, code: "auth_expired", error: sess.error }, sess.status, origin);
+      if (!env.USER_STORE) {
+        return jsonResponse({ ok: false, code: "kv_not_bound", error: "Cloud USER_STORE KV binding is not configured yet on liveipo-sync Worker." }, 503, origin);
+      }
+      const stored = await env.USER_STORE.get(`demat:${sess.user.email}`, "json");
+      const accounts = stored && Array.isArray(stored.accounts) ? stored.accounts : [];
+      return jsonResponse({
+        ok: true,
+        email: sess.user.email,
+        exists: Boolean(stored),
+        accounts,
+        updatedAt: (stored && stored.updatedAt) || null
+      }, 200, origin);
+    }
+
+    if (request.method === "POST" && path === "/user-demat/save") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      const sess = await verifyUserSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, code: "auth_expired", error: sess.error }, sess.status, origin);
+      if (!env.USER_STORE) {
+        return jsonResponse({ ok: false, code: "kv_not_bound", error: "Cloud USER_STORE KV binding is not configured yet on liveipo-sync Worker." }, 503, origin);
+      }
+
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      if (!Array.isArray(body.accounts)) {
+        return jsonResponse({ ok: false, error: "accounts must be an array." }, 400, origin);
+      }
+      if (body.accounts.length > USER_DEMAT_MAX_ACCOUNTS) {
+        return jsonResponse({ ok: false, error: `Maximum ${USER_DEMAT_MAX_ACCOUNTS} Demat accounts allowed per user.` }, 400, origin);
+      }
+
+      const cleaned = [];
+      for (let i = 0; i < body.accounts.length; i++) {
+        const item = sanitizeDematAccountItem(body.accounts[i], i);
+        if (item) cleaned.push(item);
+      }
+
+      const kvKey = `demat:${sess.user.email}`;
+      if (cleaned.length === 0 && body.allowEmpty !== true) {
+        const prev = await env.USER_STORE.get(kvKey, "json");
+        if (prev && Array.isArray(prev.accounts) && prev.accounts.length > 0) {
+          return jsonResponse({
+            ok: false,
+            code: "prevented_empty_wipe",
+            error: "Refused empty overwrite of existing cloud Demat accounts."
+          }, 409, origin);
+        }
+      }
+
+      const updatedAt = new Date().toISOString();
+      await env.USER_STORE.put(kvKey, JSON.stringify({
+        email: sess.user.email,
+        accounts: cleaned,
+        updatedAt
+      }));
+
+      return jsonResponse({
+        ok: true,
+        email: sess.user.email,
+        count: cleaned.length,
+        updatedAt
       }, 200, origin);
     }
 

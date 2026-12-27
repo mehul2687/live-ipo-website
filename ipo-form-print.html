@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.12.27.1">
+    <link rel="stylesheet" href="style.css?v=2026.12.27.2">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="script.js?v=2026.12.27.1"></script>
+    <script src="script.js?v=2026.12.27.2"></script>
     <style>
         .asba-form-sheet {
             background: #ffffff;
@@ -240,25 +240,39 @@
         let allIposMap = {};
         let savedAccList = [];
 
-        function loadSavedAccounts() {
+        async function loadSavedAccounts() {
             const sel = document.getElementById('fpSavedAcc');
             if (!sel) return;
             savedAccList = [];
+            let uKey = '';
             try {
                 const user = JSON.parse(localStorage.getItem('live_ipo_user') || 'null');
-                const uKey = user ? (user.email || user.id || '').trim().toLowerCase() : '';
+                uKey = user ? (user.email || user.id || '').trim().toLowerCase() : '';
                 if (uKey) {
                     const arr = JSON.parse(localStorage.getItem(`live_ipo_demat_accounts_${encodeURIComponent(uKey)}`) || '[]');
                     if (Array.isArray(arr)) savedAccList = arr;
                 }
             } catch (_) {}
-            sel.innerHTML = '<option value="">-- Enter Manually / Pick Account --</option>';
-            savedAccList.forEach((a, idx) => {
-                const opt = document.createElement('option');
-                opt.value = String(idx);
-                opt.textContent = `${a.name || 'Account'} (${a.pan || ''})`;
-                sel.appendChild(opt);
-            });
+
+            const renderOptions = () => {
+                sel.innerHTML = '<option value="">-- Enter Manually / Pick Account --</option>';
+                savedAccList.forEach((a, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = String(idx);
+                    opt.textContent = `${a.name || 'Account'} (${a.pan || ''})`;
+                    sel.appendChild(opt);
+                });
+            };
+            renderOptions();
+
+            if (uKey && window.LiveIpoCloudDemat) {
+                const cloudRes = await window.LiveIpoCloudDemat.fetchDematAccounts(uKey);
+                if (cloudRes && cloudRes.ok && Array.isArray(cloudRes.accounts)) {
+                    savedAccList = cloudRes.accounts;
+                    try { localStorage.setItem(`live_ipo_demat_accounts_${encodeURIComponent(uKey)}`, JSON.stringify(savedAccList)); } catch (_) {}
+                    renderOptions();
+                }
+            }
         }
 
         function applySelectedDemat() {

@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.27.1';
+    const APP_PREVIEW_VER = '2026.12.27.2';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const SORT_MODES = ['latest', 'sub', 'profit'];
     const SORT_LABELS = {

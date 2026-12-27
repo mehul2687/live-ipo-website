@@ -14,13 +14,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=2026.12.27.1">
+    <link rel="stylesheet" href="style.css?v=2026.12.27.2">
 
     <!-- Google Identity Services (Google Sign-In) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Shared JavaScript Link -->
-    <script src="script.js?v=2026.12.27.1"></script>
+    <script src="script.js?v=2026.12.27.2"></script>
 
     <style>
         .allotment-summary-bar {
@@ -328,8 +328,6 @@
     <!-- ========================================== -->
     <script>
         const ALLOTMENT_WORKER_BASE = "https://liveipo-sync.mehul2687.workers.dev";
-        const DEMAT_BIN_ID = "6ae9de79ac6210605a68ca72";
-        const DEMAT_API_KEY = "$2a$10$Pl5b/ekYZXhRBmQVY6DwieMC10GztytHM9d7CnR0zqmje7BWYj6yC";
 
         const AUTO_SUPPORTED_REGISTRARS = new Set(["BIGSHARE", "KFIN", "MUFG", "PURVA", "MAASHITLA", "SKYLINE", "SATELLITE", "ABHIPRA", "ACCURATE", "MAS"]);
         const CAPTCHA_REGISTRARS = new Set(["CAMEO", "INTEGRATED", "BEETALFC", "ALANKIT", "ANKIT", "MUDRA", "NSE", "BSE"]);
@@ -508,16 +506,12 @@
             }
             updateHeaderAccountsBadge();
 
-            if (refreshFromCloud) {
+            if (refreshFromCloud && window.LiveIpoCloudDemat) {
                 try {
-                    const r = await fetch(`https://api.jsonbin.io/v3/b/${DEMAT_BIN_ID}/latest?t=${Date.now()}`, {
-                        cache: "no-store",
-                        headers: { "X-Master-Key": DEMAT_API_KEY }
-                    });
-                    if (r.ok) {
-                        const res = await r.json();
-                        const cloudAccs = res.record?.users?.[uKey];
-                        if (Array.isArray(cloudAccs)) {
+                    const cloudRes = await window.LiveIpoCloudDemat.fetchDematAccounts(uKey);
+                    if (cloudRes && cloudRes.ok && Array.isArray(cloudRes.accounts)) {
+                        const cloudAccs = cloudRes.accounts;
+                        if (cloudRes.exists || cloudAccs.length > 0 || !window.LiveIpoCloudDemat.hasPendingSync(uKey)) {
                             const prevSig = JSON.stringify(accountsToCheck.map(a => a.pan));
                             accountsToCheck = cloudAccs.map(a => ({
                                 id: a.id || `acc_${a.pan}`,

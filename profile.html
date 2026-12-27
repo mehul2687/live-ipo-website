@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.12.27.1">
+    <link rel="stylesheet" href="style.css?v=2026.12.27.2">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="script.js?v=2026.12.27.1"></script>
+    <script src="script.js?v=2026.12.27.2"></script>
 </head>
 
 <body class="home-page">
@@ -206,14 +206,26 @@
             }
 
             let dematCount = 0;
+            let uKey = '';
             try {
-                const uKey = user ? (user.email || user.id || '').trim().toLowerCase() : '';
+                uKey = user ? (user.email || user.id || '').trim().toLowerCase() : '';
                 if (uKey) {
                     const list = JSON.parse(localStorage.getItem(`live_ipo_demat_accounts_${encodeURIComponent(uKey)}`) || '[]');
                     if (Array.isArray(list)) dematCount = list.length;
                 }
             } catch (_) {}
             document.getElementById('statDematCount').innerText = dematCount;
+            if (uKey && window.LiveIpoCloudDemat && !window.__profileCloudSyncing) {
+                window.__profileCloudSyncing = true;
+                window.LiveIpoCloudDemat.fetchDematAccounts(uKey).then(cloudRes => {
+                    window.__profileCloudSyncing = false;
+                    if (cloudRes && cloudRes.ok && Array.isArray(cloudRes.accounts)) {
+                        try { localStorage.setItem(`live_ipo_demat_accounts_${encodeURIComponent(uKey)}`, JSON.stringify(cloudRes.accounts)); } catch (_) {}
+                        const statEl = document.getElementById('statDematCount');
+                        if (statEl) statEl.innerText = cloudRes.accounts.length;
+                    }
+                }).catch(() => { window.__profileCloudSyncing = false; });
+            }
 
             let wlCount = 0;
             try {
@@ -245,7 +257,7 @@
 
                 // Clear local user data safely (keep public IPO cache optional or clear user keys)
                 Object.keys(localStorage).forEach(k => {
-                    if (k.startsWith('live_ipo_demat_accounts_') || k === 'live_ipo_user' || k === 'live_ipo_watchlist_v1' || k === 'live_ipo_applied_bids_v1' || k === PREFS_KEY) {
+                    if (k.startsWith('live_ipo_demat_accounts_') || k.startsWith('live_ipo_demat_pending_') || k === 'live_ipo_user' || k === 'live_ipo_user_session' || k === 'live_ipo_watchlist_v1' || k === 'live_ipo_applied_bids_v1' || k === PREFS_KEY) {
                         localStorage.removeItem(k);
                     }
                 });

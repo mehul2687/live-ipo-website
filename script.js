@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.27.1";
+        injectScript.src = "mobile-app.js?v=2026.12.27.2";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -3089,8 +3089,8 @@ window.syncGlobalPageViews = syncGlobalPageViews;
 // USER AUTHENTICATION (GOOGLE + FREE APPLE/ICLOUD & EMAIL)
 // ==========================================
 const GOOGLE_CLIENT_ID = "207372613533-2lvj2glt01tn79f5tnd38kcc6d74h2ch.apps.googleusercontent.com";
-const AUTH_STORE_BIN_ID = "6ae9de79ac6210605a68ca72";
-const AUTH_STORE_API_KEY = "$2a$10$Pl5b/ekYZXhRBmQVY6DwieMC10GztytHM9d7CnR0zqmje7BWYj6yC";
+const USER_CLOUD_WORKER_URL = "https://liveipo-sync.mehul2687.workers.dev";
+const USER_SESSION_TOKEN_KEY = "live_ipo_user_session";
 
 let activeAuthModalMode = 'login';
 
@@ -3144,100 +3144,254 @@ function isAppleEmailDomain(email) {
     return /@(icloud|me|mac)\.com$|@privaterelay\.appleid\.com$/i.test(String(email || '').trim());
 }
 
-function saveUserSession(user) {
+function getSessionUser() {
+    try {
+        return JSON.parse(localStorage.getItem('live_ipo_user') || 'null');
+    } catch (_) {
+        return null;
+    }
+}
+
+function getUserStorageKey(userOrKey) {
+    const raw = typeof userOrKey === 'string'
+        ? userOrKey
+        : ((userOrKey && (userOrKey.email || userOrKey.id)) || '');
+    const clean = String(raw).trim().toLowerCase();
+    return clean ? `live_ipo_demat_accounts_${encodeURIComponent(clean)}` : null;
+}
+
+function getUserPendingKey(userOrKey) {
+    const raw = typeof userOrKey === 'string'
+        ? userOrKey
+        : ((userOrKey && (userOrKey.email || userOrKey.id)) || '');
+    const clean = String(raw).trim().toLowerCase();
+    return clean ? `live_ipo_demat_pending_${encodeURIComponent(clean)}` : null;
+}
+
+function getUserSessionToken() {
+    try {
+        return (localStorage.getItem(USER_SESSION_TOKEN_KEY) || '').trim();
+    } catch (_) {
+        return '';
+    }
+}
+
+function setUserSessionToken(token) {
+    try {
+        if (token) localStorage.setItem(USER_SESSION_TOKEN_KEY, String(token).trim());
+        else localStorage.removeItem(USER_SESSION_TOKEN_KEY);
+    } catch (_) {}
+}
+
+function saveUserSession(user, sessionToken) {
     localStorage.setItem('live_ipo_user', JSON.stringify(user));
+    if (sessionToken !== undefined) {
+        setUserSessionToken(sessionToken);
+    }
     renderUserAuthState();
     closeAuthModal();
-    window.dispatchEvent(new CustomEvent('live_ipo_auth_changed', { detail: { user } }));
+    window.dispatchEvent(new CustomEvent('live_ipo_auth_changed', {
+        detail: { user, sessionReady: Boolean(getUserSessionToken()) }
+    }));
 }
 
-async function fetchAuthStoreRecord() {
-    const res = await fetch(`https://api.jsonbin.io/v3/b/${AUTH_STORE_BIN_ID}/latest?t=${Date.now()}`, {
-        cache: 'no-store',
-        headers: { 'X-Master-Key': AUTH_STORE_API_KEY }
+async function exchangeGoogleTokenForSession(idToken) {
+    const res = await fetch(`${USER_CLOUD_WORKER_URL}/user-auth/google`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credential: idToken })
     });
-    if (!res.ok) throw new Error(`Cloud store HTTP ${res.status}`);
-    const json = await res.json();
-    const record = json.record || { description: "LiveIPO User Demat Accounts Central Store", users: {} };
-    if (!record.users) record.users = {};
-    if (!record.authProfiles) record.authProfiles = {};
-    return record;
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok || !json.sessionToken) {
+        throw new Error(json.error || `Google verification HTTP ${res.status}`);
+    }
+    return json;
 }
 
-async function writeAuthStoreRecord(record) {
-    record.updatedAt = new Date().toISOString();
-    const putRes = await fetch(`https://api.jsonbin.io/v3/b/${AUTH_STORE_BIN_ID}`, {
-        method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-Master-Key': AUTH_STORE_API_KEY
-        },
-        body: JSON.stringify(record)
-    });
-    if (!putRes.ok) throw new Error(`Cloud save HTTP ${putRes.status}`);
+async function fetchDematAccountsFromCloud(userKeyOverride) {
+    const user = getSessionUser();
+    const uKey = String(userKeyOverride || (user && (user.email || user.id)) || '').trim().toLowerCase();
+    if (!uKey) return { ok: false, reason: 'no_user', status: 401, error: 'Please sign in first.' };
+
+    const token = getUserSessionToken();
+    if (!token) {
+        return {
+            ok: false,
+            reason: 'no_token',
+            status: 401,
+            error: 'Please sign in again once to enable permanent cloud sync.'
+        };
+    }
+
+    try {
+        const res = await fetch(`${USER_CLOUD_WORKER_URL}/user-demat?t=${Date.now()}`, {
+            cache: 'no-store',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) {
+            if (res.status === 401 || json.code === 'auth_expired') {
+                return { ok: false, reason: 'auth_expired', status: res.status, error: json.error || 'Session expired. Please sign in again.' };
+            }
+            if (res.status === 503 || json.code === 'kv_not_bound') {
+                return { ok: false, reason: 'kv_not_bound', status: res.status, error: json.error || 'Cloud database binding pending.' };
+            }
+            return { ok: false, reason: 'server_error', status: res.status, error: json.error || `Cloud read HTTP ${res.status}` };
+        }
+        const accounts = Array.isArray(json.accounts) ? json.accounts : [];
+        return {
+            ok: true,
+            exists: Boolean(json.exists),
+            accounts,
+            updatedAt: json.updatedAt || null
+        };
+    } catch (err) {
+        return { ok: false, reason: 'network', status: 0, error: err && err.message ? err.message : 'Network error' };
+    }
 }
+
+async function saveDematAccountsToCloud(userKeyOverride, accounts, { allowEmpty = false } = {}) {
+    const user = getSessionUser();
+    const uKey = String(userKeyOverride || (user && (user.email || user.id)) || '').trim().toLowerCase();
+    if (!uKey) return { ok: false, reason: 'no_user', status: 401, error: 'Please sign in first.' };
+
+    const localKey = getUserStorageKey(uKey);
+    const pendingKey = getUserPendingKey(uKey);
+    if (localKey) {
+        try { localStorage.setItem(localKey, JSON.stringify(accounts)); } catch (_) {}
+    }
+    if (pendingKey) {
+        try { localStorage.setItem(pendingKey, '1'); } catch (_) {}
+    }
+
+    const token = getUserSessionToken();
+    if (!token) {
+        return {
+            ok: false,
+            reason: 'no_token',
+            status: 401,
+            error: 'Saved only on this device. Sign in again once to save permanently to your cloud account.'
+        };
+    }
+
+    try {
+        const res = await fetch(`${USER_CLOUD_WORKER_URL}/user-demat/save`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ accounts, allowEmpty: Boolean(allowEmpty) })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) {
+            if (res.status === 401 || json.code === 'auth_expired') {
+                return { ok: false, reason: 'auth_expired', status: res.status, error: json.error || 'Session expired. Please sign in again.' };
+            }
+            if (res.status === 503 || json.code === 'kv_not_bound') {
+                return { ok: false, reason: 'kv_not_bound', status: res.status, error: json.error || 'Cloud database binding pending.' };
+            }
+            return { ok: false, reason: 'server_error', status: res.status, error: json.error || `Cloud save HTTP ${res.status}` };
+        }
+        if (pendingKey) {
+            try { localStorage.removeItem(pendingKey); } catch (_) {}
+        }
+        return { ok: true, count: json.count, updatedAt: json.updatedAt };
+    } catch (err) {
+        return { ok: false, reason: 'network', status: 0, error: err && err.message ? err.message : 'Network error' };
+    }
+}
+
+window.LiveIpoCloudDemat = {
+    WORKER_URL: USER_CLOUD_WORKER_URL,
+    getSessionUser,
+    getSessionToken: getUserSessionToken,
+    getStorageKey: getUserStorageKey,
+    getPendingKey: getUserPendingKey,
+    fetchDematAccounts: fetchDematAccountsFromCloud,
+    saveDematAccounts: saveDematAccountsToCloud,
+    hasPendingSync: (userKey) => {
+        const pk = getUserPendingKey(userKey);
+        return Boolean(pk && localStorage.getItem(pk) === '1');
+    },
+    clearPendingSync: (userKey) => {
+        const pk = getUserPendingKey(userKey);
+        if (pk) localStorage.removeItem(pk);
+    },
+    async checkStoreHealth() {
+        try {
+            const res = await fetch(`${USER_CLOUD_WORKER_URL}/user-store/health?t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) return { ok: false, kvBound: false };
+            return await res.json();
+        } catch (_) {
+            return { ok: false, kvBound: false };
+        }
+    }
+};
 
 window.deleteCurrentUserCloudAccount = async function() {
-    let user = null;
-    try { user = JSON.parse(localStorage.getItem('live_ipo_user') || 'null'); } catch (_) {}
-    const uKey = user ? (user.email || user.id || '').trim().toLowerCase() : '';
-    if (!uKey) return false;
-
-    const record = await fetchAuthStoreRecord();
-    let changed = false;
-    if (record.users && record.users[uKey] !== undefined) {
-        delete record.users[uKey];
-        changed = true;
+    const token = getUserSessionToken();
+    if (!token) return false;
+    try {
+        const res = await fetch(`${USER_CLOUD_WORKER_URL}/user-auth/delete`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const json = await res.json().catch(() => ({}));
+        return Boolean(res.ok && json.ok);
+    } catch (_) {
+        return false;
     }
-    if (record.authProfiles && record.authProfiles[uKey] !== undefined) {
-        delete record.authProfiles[uKey];
-        changed = true;
-    }
-    if (changed) {
-        await writeAuthStoreRecord(record);
-    }
-    return true;
 };
 
 window.handleGoogleSignIn = function(response) {
     if (!response || !response.credential) return;
-    const payload = parseJwt(response.credential);
-    if (payload) {
-        const user = {
-            id: payload.sub,
-            name: payload.name || payload.given_name || "User",
-            email: (payload.email || "").toLowerCase(),
-            provider: "google",
-            avatar: payload.picture || ""
-        };
-        saveUserSession(user);
-        console.log(`✓ Welcome, ${user.name}! Successfully signed in with Google.`);
-    }
+    const idToken = response.credential;
+    const payload = parseJwt(idToken);
+    if (!payload) return;
+
+    const user = {
+        id: payload.sub,
+        name: payload.name || payload.given_name || "User",
+        email: (payload.email || "").toLowerCase(),
+        provider: "google",
+        avatar: payload.picture || ""
+    };
+    // Immediately reflect login in UI while exchanging JWT for verified permanent server session token
+    saveUserSession(user, '');
+    exchangeGoogleTokenForSession(idToken)
+        .then((res) => {
+            const verifiedUser = {
+                ...user,
+                ...(res.user || {}),
+                avatar: (res.user && res.user.avatar) || user.avatar
+            };
+            saveUserSession(verifiedUser, res.sessionToken);
+            console.log(`✓ Verified cloud session established for ${verifiedUser.email}`);
+        })
+        .catch((err) => {
+            console.warn('Google session verification failed:', err.message || err);
+        });
 };
 
 window.handleCustomLogin = function(emailOrId, name) {
     const clean = (emailOrId || '').trim().toLowerCase();
     if (!clean) return;
-    const provider = isAppleEmailDomain(clean) ? 'apple_email' : 'email';
-    const userName = name || clean.split('@')[0];
-    const user = {
-        id: 'user_' + encodeURIComponent(clean),
-        name: userName,
-        email: clean,
-        provider,
-        avatar: buildInitialsAvatar(userName, provider)
-    };
-    saveUserSession(user);
-    console.log(`✓ Welcome, ${user.name}! Successfully signed in.`);
+    openAuthModal('login', true);
+    const emailEl = document.getElementById('authModalEmail');
+    if (emailEl) emailEl.value = clean;
 };
 
 window.handleUserLogout = function() {
     localStorage.removeItem('live_ipo_user');
+    localStorage.removeItem(USER_SESSION_TOKEN_KEY);
     if (window.google && google.accounts && google.accounts.id) {
         google.accounts.id.disableAutoSelect();
     }
     renderUserAuthState();
-    window.dispatchEvent(new CustomEvent('live_ipo_auth_changed', { detail: { user: null } }));
+    window.dispatchEvent(new CustomEvent('live_ipo_auth_changed', { detail: { user: null, sessionReady: false } }));
 };
 
 function ensureHeaderAltLoginButton() {
@@ -3451,68 +3605,43 @@ async function handleEmailPasswordSubmit(e) {
     if (submitTxt) submitTxt.innerText = isSignup ? 'Creating account...' : 'Verifying...';
 
     try {
-        const record = await fetchAuthStoreRecord();
-        const existing = record.authProfiles[email];
-        const provider = isAppleEmailDomain(email) ? 'apple_email' : 'email';
+        const endpoint = isSignup ? '/user-auth/signup' : '/user-auth/login';
+        const res = await fetch(`${USER_CLOUD_WORKER_URL}${endpoint}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(isSignup ? { name: fullName, email, password } : { email, password })
+        });
+        const json = await res.json().catch(() => ({}));
 
-        if (isSignup) {
-            if (existing) {
+        if (!res.ok || !json.ok) {
+            if (json.code === 'already_exists') {
                 setAuthModalMode('login');
                 showAuthModalAlert('This email is already registered. Please enter your password to log in.', 'info');
                 passEl?.focus();
                 return;
             }
-            const salt = generateSaltHex();
-            const passHash = await sha256Hex(`${salt}:${password}`);
-            record.authProfiles[email] = {
-                name: fullName,
-                email,
-                provider,
-                salt,
-                passHash,
-                createdAt: new Date().toISOString()
-            };
-            await writeAuthStoreRecord(record);
-            saveUserSession({
-                id: 'email_' + encodeURIComponent(email),
-                name: fullName,
-                email,
-                provider,
-                avatar: buildInitialsAvatar(fullName, provider)
-            });
-            return;
-        }
-
-        // Login flow
-        if (!existing) {
-            setAuthModalMode('signup');
-            if (record.users[email]) {
-                showAuthModalAlert('Existing Demat accounts were found for this email — please set a password under Create Account to secure them.', 'info');
-            } else {
+            if (json.code === 'not_found') {
+                setAuthModalMode('signup');
                 showAuthModalAlert('No account found for this email. Enter your name and password below to create a free account.', 'info');
+                nameEl?.focus();
+                return;
             }
-            nameEl?.focus();
+            showAuthModalAlert(json.error || `Unable to ${isSignup ? 'create account' : 'log in'} (HTTP ${res.status}).`);
             return;
         }
 
-        const attemptHash = await sha256Hex(`${existing.salt}:${password}`);
-        if (attemptHash !== existing.passHash) {
-            showAuthModalAlert('Incorrect password! Please try again.');
-            passEl?.focus();
-            return;
-        }
-
-        const displayName = existing.name || email.split('@')[0];
+        const provider = (json.user && json.user.provider) || (isAppleEmailDomain(email) ? 'apple_email' : 'email');
+        const displayName = (json.user && json.user.name) || fullName || email.split('@')[0];
         saveUserSession({
-            id: 'email_' + encodeURIComponent(email),
+            id: (json.user && json.user.id) || ('email_' + encodeURIComponent(email)),
             name: displayName,
             email,
-            provider: existing.provider || provider,
-            avatar: buildInitialsAvatar(displayName, existing.provider || provider)
-        });
+            provider,
+            avatar: buildInitialsAvatar(displayName, provider)
+        }, json.sessionToken);
     } catch (err) {
         console.error('Auth error:', err);
-        showAuthModalAlert('Unable to connect to the server. Please try again.');
+        showAuthModalAlert('Unable to connect to the cloud server. Please check your internet and try again.');
     } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (submitTxt) {

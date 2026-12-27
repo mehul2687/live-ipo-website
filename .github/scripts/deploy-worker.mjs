@@ -62,6 +62,7 @@ export async function deployLiveIpoWorker({
   ]);
   let compatDate = cfg.compatibilityDate || DEFAULT_COMPAT_DATE;
   let compatFlags = [];
+  let hasUserStoreBinding = false;
 
   try {
     const settingsRes = await fetchImpl(`${apiBase}/settings`, { headers: authHeaders });
@@ -72,8 +73,11 @@ export async function deployLiveIpoWorker({
       if (Array.isArray(s.compatibility_flags)) compatFlags = s.compatibility_flags;
       for (const b of (s.bindings || [])) {
         if (b && b.type) keepBindingTypes.add(b.type);
+        if (b && b.name === "USER_STORE" && b.type === "kv_namespace") {
+          hasUserStoreBinding = true;
+        }
       }
-      console.log(`ℹ️ Loaded existing settings for ${TARGET_WORKER} (bindings preserved: ${Array.from(keepBindingTypes).join(", ")})`);
+      console.log(`ℹ️ Loaded existing settings for ${TARGET_WORKER} (bindings preserved: ${Array.from(keepBindingTypes).join(", ")}; USER_STORE=${hasUserStoreBinding})`);
     } else {
       console.log(`ℹ️ Existing /settings returned HTTP ${settingsRes.status}; using safe default keep_bindings.`);
     }
@@ -81,12 +85,52 @@ export async function deployLiveIpoWorker({
     console.log(`ℹ️ Skipping optional /settings read (${err.message}); using safe default keep_bindings.`);
   }
 
+  // 1b. Auto-discover or create private KV namespace 'liveipo-user-store' for USER_STORE if not yet bound
+  const extraBindings = [];
+  if (!hasUserStoreBinding) {
+    try {
+      const kvBase = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/storage/kv/namespaces`;
+      const listRes = await fetchImpl(`${kvBase}?per_page=100`, { headers: authHeaders });
+      if (listRes.ok) {
+        const listJson = await listRes.json();
+        const found = (listJson && Array.isArray(listJson.result))
+          ? listJson.result.find(ns => ns && ns.title === "liveipo-user-store")
+          : null;
+        let nsId = found ? found.id : "";
+        if (!nsId) {
+          const createRes = await fetchImpl(kvBase, {
+            method: "POST",
+            headers: { ...authHeaders, "Content-Type": "application/json" },
+            body: JSON.stringify({ title: "liveipo-user-store" })
+          });
+          if (createRes.ok) {
+            const createJson = await createRes.json();
+            nsId = createJson?.result?.id || "";
+            if (nsId) console.log(`✅ Created private KV namespace 'liveipo-user-store' (id: ${nsId})`);
+          } else {
+            console.log(`ℹ️ KV namespace create skipped (HTTP ${createRes.status}); token may not have KV Edit scope.`);
+          }
+        } else {
+          console.log(`ℹ️ Found existing KV namespace 'liveipo-user-store' (id: ${nsId})`);
+        }
+        if (nsId) {
+          extraBindings.push({ type: "kv_namespace", name: "USER_STORE", namespace_id: nsId });
+        }
+      } else {
+        console.log(`ℹ️ KV namespace lookup skipped (HTTP ${listRes.status}); token may not have Workers KV scope.`);
+      }
+    } catch (kvErr) {
+      console.log(`ℹ️ Optional KV auto-setup skipped (${kvErr.message}).`);
+    }
+  }
+
   // 2. Upload ES module strictly to liveipo-sync (never calls account-wide /workers/subdomain)
   const metadata = {
     main_module: ENTRY_FILE,
     compatibility_date: compatDate,
     ...(compatFlags.length > 0 ? { compatibility_flags: compatFlags } : {}),
-    keep_bindings: Array.from(keepBindingTypes)
+    keep_bindings: Array.from(keepBindingTypes),
+    ...(extraBindings.length > 0 ? { bindings: extraBindings } : {})
   };
 
   const form = new FormData();

@@ -5029,7 +5029,7 @@
     "empDiscount": "Nil",
     "totalSize": "28,64,000 shares (agg. up to ₹25.78 Cr)",
     "freshIssue": "27,20,000 shares (agg. up to ₹24.48 Cr)",
-    "ofs": "N/A",
+    "ofs": "Nil",
     "listingAt": "BSE SME",
     "openDate": "2026-12-03",
     "closeDate": "2026-12-07",
@@ -5097,7 +5097,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-17T15:19:05.579Z",
+    "lastUpdated": "2026-12-27T12:09:19.568Z",
     "isinCode": "INE0Q8001010",
     "bseCode": "545048",
     "mcScId": "VRC",
@@ -5184,7 +5184,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Vishwas Refoils & Consumer Ltd.",
+    "companyContactAddress": "Plot No. 12 & 13, Survey No. 112/1, Ruda Transportnagar, Anandpar, Navagam, Behind Saat Hanuman Temple, Ahmedabad Highway, Rajkot, Gujarat, 360003",
+    "companyContactPhone": "+919081063330",
+    "companyContactEmail": "cs@vishwasrefoils.com",
+    "companyContactWebsite": "https://www.vishwasrefoils.com/"
   },
   "IPO156": {
     "id": "IPO156",

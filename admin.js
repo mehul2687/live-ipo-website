@@ -229,6 +229,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 companyContactPhone: document.getElementById('adm_cc_phone')?.value.trim() || '',
                 companyContactEmail: document.getElementById('adm_cc_email')?.value.trim() || '',
                 companyContactWebsite: document.getElementById('adm_cc_web')?.value.trim() || '',
+                rhpLink: document.getElementById('adm_rhpLink')?.value.trim() || '',
+                drhpLink: existingIpo.drhpLink || '',
+                anchorLink: document.getElementById('adm_anchorLink')?.value.trim() || '',
                 valuation: {
                     eps: document.getElementById('val_eps')?.value.trim() || existingIpo.valuation?.eps || '-',
                     pe: document.getElementById('val_pe')?.value.trim() || existingIpo.valuation?.pe || '-',
@@ -1057,7 +1060,7 @@ function openAddDrawer() {
         const el = document.getElementById(id);
         if (el) el.checked = false;
     });
-    ['adm_bseCode', 'adm_nseCode', 'adm_isinCode', 'adm_mcScId', 'adm_listingPriceNse', 'adm_listingPriceBse', 'adm_cc_name', 'adm_cc_address', 'adm_cc_phone', 'adm_cc_email', 'adm_cc_web'].forEach(id => {
+    ['adm_bseCode', 'adm_nseCode', 'adm_isinCode', 'adm_mcScId', 'adm_listingPriceNse', 'adm_listingPriceBse', 'adm_cc_name', 'adm_cc_address', 'adm_cc_phone', 'adm_cc_email', 'adm_cc_web', 'adm_rhpLink', 'adm_anchorLink'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
     });
@@ -1096,6 +1099,8 @@ async function editIpo(id) {
     if (document.getElementById('adm_cc_phone')) document.getElementById('adm_cc_phone').value = ipo.companyContactPhone || '';
     if (document.getElementById('adm_cc_email')) document.getElementById('adm_cc_email').value = ipo.companyContactEmail || '';
     if (document.getElementById('adm_cc_web')) document.getElementById('adm_cc_web').value = ipo.companyContactWebsite || '';
+    if (document.getElementById('adm_rhpLink')) document.getElementById('adm_rhpLink').value = ipo.rhpLink || ipo.drhpLink || '';
+    if (document.getElementById('adm_anchorLink')) document.getElementById('adm_anchorLink').value = ipo.anchorLink || '';
 
     if (ipo.priceBand) {
         const parts = ipo.priceBand.split('to');

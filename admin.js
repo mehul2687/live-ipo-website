@@ -140,6 +140,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     markManualLock('#adm_openDate, #adm_closeDate, #adm_allotmentDate, #adm_listingDate', 'lock_manual_dates');
     markManualLock('#adm_priceStart, #adm_priceEnd, #adm_cutOff, #adm_lotRaw, #adm_faceValue, #adm_totalSize, #adm_freshissue, #adm_ofs', 'lock_manual_issue');
     markManualLock('#adm_bseCode, #adm_nseCode, #adm_isinCode, #adm_mcScId, #adm_listingPriceNse, #adm_listingPriceBse', 'lock_manual_listing');
+    markManualLock('#adm_cc_name, #adm_cc_address, #adm_cc_phone, #adm_cc_email, #adm_cc_web', 'lock_manual_contact');
 
     // ૫. Form Save Helper & Submit Handler (ક્લાઉડ સેવ સાથે)
     window.saveCurrentFormToCloud = async function({ silent = false, closeDrawer = true, deferNewIpoPoster = false } = {}) {
@@ -223,6 +224,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 regWeb: (matchedReg && matchedReg.website) || cleanRegistrarHost(savedRegUrl) || (isSameRegistrar ? (existingIpo.regWeb || '') : ''),
                 regMobile: (isSameRegistrar && existingIpo.regMobile) || (matchedReg && matchedReg.mobile) || '',
                 regEmail: (isSameRegistrar && existingIpo.regEmail) || (matchedReg && matchedReg.email) || '',
+                companyContactName: document.getElementById('adm_cc_name')?.value.trim() || '',
+                companyContactAddress: document.getElementById('adm_cc_address')?.value.trim() || '',
+                companyContactPhone: document.getElementById('adm_cc_phone')?.value.trim() || '',
+                companyContactEmail: document.getElementById('adm_cc_email')?.value.trim() || '',
+                companyContactWebsite: document.getElementById('adm_cc_web')?.value.trim() || '',
                 valuation: {
                     eps: document.getElementById('val_eps')?.value.trim() || existingIpo.valuation?.eps || '-',
                     pe: document.getElementById('val_pe')?.value.trim() || existingIpo.valuation?.pe || '-',
@@ -288,6 +294,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 manualValuation: document.getElementById('lock_manual_val')?.checked || false,
                 manualSub: document.getElementById('lock_manual_sub')?.checked || false,
                 manualListingInfo: document.getElementById('lock_manual_listing')?.checked || false,
+                manualCompanyContact: document.getElementById('lock_manual_contact')?.checked || false,
                 manualLockAll: document.getElementById('lock_manual_all')?.checked || false
             };
 
@@ -1046,11 +1053,11 @@ function openAddDrawer() {
     updateLotCalculations();
 
     // મેન્યુઅલ લોક ચેકબોક્સ અનચેક કરવા (નવા IPO માટે ઓટો-સિંક ચાલુ રહે)
-    ['lock_manual_basic', 'lock_manual_dates', 'lock_manual_issue', 'lock_manual_lots', 'lock_manual_fin', 'lock_manual_val', 'lock_manual_sub', 'lock_manual_listing', 'lock_manual_all'].forEach(id => {
+    ['lock_manual_basic', 'lock_manual_dates', 'lock_manual_issue', 'lock_manual_lots', 'lock_manual_fin', 'lock_manual_val', 'lock_manual_sub', 'lock_manual_listing', 'lock_manual_contact', 'lock_manual_all'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.checked = false;
     });
-    ['adm_bseCode', 'adm_nseCode', 'adm_isinCode', 'adm_mcScId', 'adm_listingPriceNse', 'adm_listingPriceBse'].forEach(id => {
+    ['adm_bseCode', 'adm_nseCode', 'adm_isinCode', 'adm_mcScId', 'adm_listingPriceNse', 'adm_listingPriceBse', 'adm_cc_name', 'adm_cc_address', 'adm_cc_phone', 'adm_cc_email', 'adm_cc_web'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
     });
@@ -1084,6 +1091,11 @@ async function editIpo(id) {
     document.getElementById('adm_isAllotmentOut').checked = ipo.isAllotmentOut || false;
     document.getElementById('adm_allotmentLink').value = ipo.registrarUrl || '';
     syncRegistrarDropdownSelection(ipo.registrarUrl || '', ipo.regName || '', ipo.regWeb || '');
+    if (document.getElementById('adm_cc_name')) document.getElementById('adm_cc_name').value = ipo.companyContactName || '';
+    if (document.getElementById('adm_cc_address')) document.getElementById('adm_cc_address').value = ipo.companyContactAddress || '';
+    if (document.getElementById('adm_cc_phone')) document.getElementById('adm_cc_phone').value = ipo.companyContactPhone || '';
+    if (document.getElementById('adm_cc_email')) document.getElementById('adm_cc_email').value = ipo.companyContactEmail || '';
+    if (document.getElementById('adm_cc_web')) document.getElementById('adm_cc_web').value = ipo.companyContactWebsite || '';
 
     if (ipo.priceBand) {
         const parts = ipo.priceBand.split('to');
@@ -1250,6 +1262,7 @@ async function editIpo(id) {
     if (document.getElementById('lock_manual_val')) document.getElementById('lock_manual_val').checked = !!ipo.manualValuation;
     if (document.getElementById('lock_manual_sub')) document.getElementById('lock_manual_sub').checked = !!ipo.manualSub;
     if (document.getElementById('lock_manual_listing')) document.getElementById('lock_manual_listing').checked = !!ipo.manualListingInfo;
+    if (document.getElementById('lock_manual_contact')) document.getElementById('lock_manual_contact').checked = !!ipo.manualCompanyContact;
     if (document.getElementById('lock_manual_all')) document.getElementById('lock_manual_all').checked = !!ipo.manualLockAll;
 
     const drawerTitle = document.getElementById('drawerTitle');
@@ -2390,7 +2403,13 @@ function parseChittorgarhHtml(html, pageUrl) {
             });
         }
         if (!rawRegUrl) {
-            rawRegUrl = doc.querySelector('a.registrar-website')?.getAttribute('href')?.trim() || '';
+            const candidateRegLinks = Array.from(doc.querySelectorAll('a.registrar-website'));
+            const nonContactLink = candidateRegLinks.find(a => {
+                const card = a.closest('.card') || a.parentElement?.parentElement?.parentElement;
+                const heading = card?.querySelector('h2, h3, h4')?.textContent?.trim() || '';
+                return !/^contact\s*details?$/i.test(heading);
+            });
+            rawRegUrl = nonContactLink?.getAttribute('href')?.trim() || '';
         }
         if (rawRegName || rawRegUrl) {
             const matchedMaster = findRegistrarOptionMatch(rawRegUrl, rawRegName, '');
@@ -2411,6 +2430,64 @@ function parseChittorgarhHtml(html, pageUrl) {
             };
         }
 
+        // Parse Company Contact Details block (h2 "Contact Details")
+        let companyContact = null;
+        const contactHeading = Array.from(doc.querySelectorAll('h2, h3, h4')).find(h => /^contact\s*details?$/i.test((h.textContent || '').replace(/\s+/g, ' ').trim()));
+        if (contactHeading) {
+            const cScope = contactHeading.closest('.card') || contactHeading.parentElement;
+            if (cScope) {
+                const ccName = cScope.querySelector('strong')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+                const addrParts = [];
+                Array.from(cScope.children).forEach(child => {
+                    if (child.tagName !== 'DIV') return;
+                    if (child.querySelector('strong') && addrParts.length === 0) return;
+                    const innerDivs = child.querySelectorAll('div');
+                    if (innerDivs.length > 0) {
+                        innerDivs.forEach(dEl => {
+                            const line = (dEl.textContent || '').replace(/\s+/g, ' ').trim();
+                            if (line) addrParts.push(line);
+                        });
+                    } else {
+                        const line = (child.textContent || '').replace(/\s+/g, ' ').trim();
+                        if (line) addrParts.push(line);
+                    }
+                });
+                const ccAddress = addrParts.join(' ').replace(/\s*,\s*/g, ', ').replace(/,\s*,+/g, ',').replace(/\s+/g, ' ').replace(/^,\s*|\s*,\s*$/g, '').trim();
+                let ccPhone = '';
+                let ccEmail = '';
+                let ccWebsite = cScope.querySelector('a.registrar-website')?.getAttribute('href')?.trim() || '';
+                cScope.querySelectorAll('ul.registrar-info li').forEach(li => {
+                    const txt = (li.textContent || '').replace(/\s+/g, ' ').trim();
+                    if (li.querySelector('.fa-phone') && !ccPhone && txt && !/visit\s*website/i.test(txt)) {
+                        ccPhone = txt;
+                    }
+                    if ((li.querySelector('.fa-envelope') || txt.includes('@')) && !ccEmail && txt.includes('@')) {
+                        ccEmail = txt;
+                    }
+                    if (!ccWebsite && (li.querySelector('.fa-globe') || li.querySelector('a[href]'))) {
+                        const href = li.querySelector('a[href]')?.getAttribute('href')?.trim() || '';
+                        if (/^https?:\/\//i.test(href) && !href.includes('chittorgarh.com')) ccWebsite = href;
+                    }
+                });
+                if (!ccWebsite) {
+                    const extLink = Array.from(cScope.querySelectorAll('a[href]')).find(a => {
+                        const href = (a.getAttribute('href') || '').trim();
+                        return /^https?:\/\//i.test(href) && !href.includes('chittorgarh.com');
+                    });
+                    if (extLink) ccWebsite = (extLink.getAttribute('href') || '').trim();
+                }
+                if (ccName || ccAddress || ccPhone || ccEmail || ccWebsite) {
+                    companyContact = {
+                        name: ccName,
+                        address: ccAddress,
+                        phone: ccPhone,
+                        email: ccEmail,
+                        website: ccWebsite
+                    };
+                }
+            }
+        }
+
         return {
             name,
             type,
@@ -2420,7 +2497,8 @@ function parseChittorgarhHtml(html, pageUrl) {
             customLots,
             valuation: Object.keys(valuation).length > 0 ? valuation : null,
             reservation,
-            registrar
+            registrar,
+            companyContact
         };
     } catch (err) {
         console.error("DOMParser Chittorgarh Error:", err);
@@ -3005,6 +3083,18 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
                     if (d.registrar.regEmail) existing.regEmail = d.registrar.regEmail;
                 }
             }
+            const isContactLocked = Boolean(
+                document.getElementById('lock_manual_contact')?.checked ||
+                document.getElementById('lock_manual_all')?.checked
+            );
+            if (!isContactLocked && d.companyContact) {
+                if (d.companyContact.name) existing.companyContactName = d.companyContact.name;
+                if (d.companyContact.address) existing.companyContactAddress = d.companyContact.address;
+                if (d.companyContact.phone) existing.companyContactPhone = d.companyContact.phone;
+                if (d.companyContact.email) existing.companyContactEmail = d.companyContact.email;
+                if (d.companyContact.website) existing.companyContactWebsite = d.companyContact.website;
+            }
+            existing.manualCompanyContact = Boolean(document.getElementById('lock_manual_contact')?.checked);
             dbData[ipoId] = existing;
             await saveAdminDataToCloud(dbData, {
                 upsertMeta: { action: 'upsert', ipoId, ipoData: existing, deferNewIpoPoster: true }
@@ -3031,6 +3121,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
                 if (formBasicAbout) existing.about = formBasicAbout;
             }
             existing.manualBasicInfo = Boolean(document.getElementById('lock_manual_basic')?.checked);
+            existing.manualCompanyContact = Boolean(document.getElementById('lock_manual_contact')?.checked);
             existing.manualLockAll = Boolean(document.getElementById('lock_manual_all')?.checked);
             existing.registrarUrl = currentAllotmentLink;
             dbData[ipoId] = existing;
@@ -3056,7 +3147,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
 
         if (hasCoreData) {
             setStatus('✅ Chittorgarh પરથી તમામ ડેટા સફળતાપૂર્વક ફોર્મમાં ભરાઈ ગયો!', '#166534');
-            alert(`🎉 Chittorgarh પરથી તમામ વિગતો સફળતાપૂર્વક ફોર્મમાં ભરાઈ ગઈ છે!\n\n✓ Name: ${populatedIpo.name}\n✓ Open Date: ${formatDateReadable(populatedIpo.openDate)}\n✓ Close Date: ${formatDateReadable(populatedIpo.closeDate)}\n✓ Price Band: ${populatedIpo.priceBand || '₹-'}\n✓ Lot Size: ${populatedIpo.lotSize || '-'}\n✓ Registrar: ${populatedIpo.regName || populatedIpo.registrarUrl || '-'}\n\nહવે તમે ફોર્મ ચકાસીને "Save & Publish" કરી શકો છો.`);
+            alert(`🎉 Chittorgarh પરથી તમામ વિગતો સફળતાપૂર્વક ફોર્મમાં ભરાઈ ગઈ છે!\n\n✓ Name: ${populatedIpo.name}\n✓ Open Date: ${formatDateReadable(populatedIpo.openDate)}\n✓ Close Date: ${formatDateReadable(populatedIpo.closeDate)}\n✓ Price Band: ${populatedIpo.priceBand || '₹-'}\n✓ Lot Size: ${populatedIpo.lotSize || '-'}\n✓ Registrar: ${populatedIpo.regName || populatedIpo.registrarUrl || '-'}\n✓ Contact: ${populatedIpo.companyContactName || '-'}\n\nહવે તમે ફોર્મ ચકાસીને "Save & Publish" કરી શકો છો.`);
         } else if (!populatedIpo) {
             setStatus(`⚠️ Cloud Sync પૂર્ણ થયું, પરંતુ IPO "${ipoId}" ક્લાઉડ રેકોર્ડમાં મળ્યો નથી.`, '#dc2626');
             alert(`⚠️ Cloud Sync રન પૂર્ણ થયું, પરંતુ આ IPO (${ipoId}) ક્લાઉડ ડેટાબેઝમાં મળ્યો નથી.\n\nકૃપા કરીને Cloudflare Worker કોડ અપડેટ કરેલો છે કે નહીં અને ઇન્ટરનેટ કનેક્શન ચકાસીને ફરી પ્રયાસ કરો.`);
@@ -3149,7 +3240,7 @@ window.syncSingleIpo = async function(ipoId) {
 
         if (hasCoreData) {
             setBadge('✅ Synced Successfully!', '#dcfce7', '#166534');
-            alert(`🎉 IPO "${updatedIpo.name}" નો તમામ ડેટા Chittorgarh પરથી સફળતાપૂર્વક અપડેટ થઈ ગયો છે!\n\n✓ Open Date: ${formatDateReadable(updatedIpo.openDate)}\n✓ Close Date: ${formatDateReadable(updatedIpo.closeDate)}\n✓ Price Band: ${updatedIpo.priceBand || '₹-'}\n✓ Lot Size: ${updatedIpo.lotSize || '-'}\n✓ Registrar: ${updatedIpo.regName || updatedIpo.registrarUrl || '-'}\n✓ Financials & Valuations Synced!`);
+            alert(`🎉 IPO "${updatedIpo.name}" નો તમામ ડેટા Chittorgarh પરથી સફળતાપૂર્વક અપડેટ થઈ ગયો છે!\n\n✓ Open Date: ${formatDateReadable(updatedIpo.openDate)}\n✓ Close Date: ${formatDateReadable(updatedIpo.closeDate)}\n✓ Price Band: ${updatedIpo.priceBand || '₹-'}\n✓ Lot Size: ${updatedIpo.lotSize || '-'}\n✓ Registrar: ${updatedIpo.regName || updatedIpo.registrarUrl || '-'}\n✓ Contact: ${updatedIpo.companyContactName || '-'}\n✓ Financials & Valuations Synced!`);
         } else if (!updatedIpo) {
             setBadge('⚠️ Sync Done (Record Missing in Cloud)', '#fee2e2', '#991b1b');
             alert(`⚠️ IPO "${ipo.name}" (${ipoId}) માટે Cloud Sync પૂર્ણ થયું, પરંતુ ક્લાઉડ ડેટાબેઝમાં રેકોર્ડ મળ્યો નથી. કૃપા કરીને Cloudflare Worker અને JSONBin કનેક્શન ચકાસો.`);

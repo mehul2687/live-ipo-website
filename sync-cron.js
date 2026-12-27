@@ -100,7 +100,15 @@ function extractChittorgarhRegistrar($) {
     }
 
     if (!rawUrl) {
-        rawUrl = ($("a.registrar-website").first().attr("href") || "").trim();
+        $("a.registrar-website").each((_, a) => {
+            const $a = $(a);
+            const $card = $a.closest(".card").length ? $a.closest(".card") : $a.parent().parent().parent();
+            const heading = $card.find("h2, h3, h4").first().text().replace(/\s+/g, " ").trim();
+            if (!/^contact\s*details?$/i.test(heading)) {
+                rawUrl = ($a.attr("href") || "").trim();
+                return false;
+            }
+        });
     }
 
     if (!rawName && !rawUrl) return null;
@@ -129,6 +137,72 @@ function extractChittorgarhRegistrar($) {
         rawName,
         rawUrl
     };
+}
+
+function extractChittorgarhCompanyContact($) {
+    const heading = $("h2, h3, h4").filter((_, el) => /^contact\s*details?$/i.test($(el).text().replace(/\s+/g, " ").trim())).first();
+    if (!heading.length) return null;
+
+    const scope = heading.closest(".card").length ? heading.closest(".card") : heading.parent();
+    if (!scope || !scope.length) return null;
+
+    const name = scope.find("strong").first().text().replace(/\s+/g, " ").trim();
+    const addrParts = [];
+    scope.children("div").each((_, child) => {
+        const $child = $(child);
+        if ($child.find("strong").length && addrParts.length === 0) return;
+        const innerDivs = $child.find("div");
+        if (innerDivs.length > 0) {
+            innerDivs.each((__, dEl) => {
+                const line = $(dEl).text().replace(/\s+/g, " ").trim();
+                if (line) addrParts.push(line);
+            });
+        } else {
+            const line = $child.text().replace(/\s+/g, " ").trim();
+            if (line) addrParts.push(line);
+        }
+    });
+    const address = addrParts
+        .join(" ")
+        .replace(/\s*,\s*/g, ", ")
+        .replace(/,\s*,+/g, ",")
+        .replace(/\s+/g, " ")
+        .replace(/^,\s*|\s*,\s*$/g, "")
+        .trim();
+
+    let phone = "";
+    let email = "";
+    let website = (scope.find("a.registrar-website").first().attr("href") || "").trim();
+
+    scope.find("ul.registrar-info li").each((_, li) => {
+        const $li = $(li);
+        const txt = $li.text().replace(/\s+/g, " ").trim();
+        if ($li.find(".fa-phone").length && !phone && txt && !/visit\s*website/i.test(txt)) {
+            phone = txt;
+        }
+        if (($li.find(".fa-envelope").length || txt.includes("@")) && !email && txt.includes("@")) {
+            email = txt;
+        }
+        if (!website && ($li.find(".fa-globe").length || $li.find("a[href]").length)) {
+            const href = ($li.find("a[href]").first().attr("href") || "").trim();
+            if (/^https?:\/\//i.test(href) && !href.includes("chittorgarh.com")) {
+                website = href;
+            }
+        }
+    });
+
+    if (!website) {
+        scope.find("a[href]").each((_, a) => {
+            const href = ($(a).attr("href") || "").trim();
+            if (/^https?:\/\//i.test(href) && !href.includes("chittorgarh.com")) {
+                website = href;
+                return false;
+            }
+        });
+    }
+
+    if (!name && !address && !phone && !email && !website) return null;
+    return { name, address, phone, email, website };
 }
 
 function extractIdFromChittorgarh(url) {
@@ -991,6 +1065,7 @@ async function get_Chittorgarh_details_data(key) {
             : 'Mainboard';
 
         const registrar = extractChittorgarhRegistrar($);
+        const companyContact = extractChittorgarhCompanyContact($);
 
         return {
             name: detectedName || null,
@@ -1001,7 +1076,8 @@ async function get_Chittorgarh_details_data(key) {
             customLots,
             valuation: Object.keys(val).length > 0 ? val : null,
             reservation,
-            registrar
+            registrar,
+            companyContact
         };
     } catch (err) {
         console.error("Chittorgarh Detail Scraping Error:", err.message);
@@ -1449,6 +1525,30 @@ async function syncSingleIpoRecord(ipo, istTodayStr) {
                     console.log(`  ✓ Auto-Matched Registrar for ${ipo.name}: ${ipo.regName || ipo.registrarId} (${ipo.registrarUrl})`);
                 }
             }
+
+            // Update Company Contact Details unless manually locked
+            if (!ipo.manualCompanyContact && detailData.companyContact) {
+                const cc = detailData.companyContact;
+                let ccUpdated = false;
+                const applyCc = (field, val) => {
+                    const cleanVal = String(val || "").trim();
+                    if (cleanVal && ipo[field] !== cleanVal) {
+                        ipo[field] = cleanVal;
+                        ccUpdated = true;
+                    }
+                };
+                applyCc("companyContactName", cc.name);
+                applyCc("companyContactAddress", cc.address);
+                applyCc("companyContactPhone", cc.phone);
+                applyCc("companyContactEmail", cc.email);
+                applyCc("companyContactWebsite", cc.website);
+                if (ccUpdated) {
+                    updated = true;
+                    console.log(`  ✓ Updated Company Contact Details for ${ipo.name}: ${ipo.companyContactName || ipo.companyContactEmail || ipo.companyContactWebsite}`);
+                }
+            } else if (ipo.manualCompanyContact) {
+                console.log(`  🔒 Company Contact Details manually locked for ${ipo.name} (Kept custom data)`);
+            }
         }
     }
 
@@ -1865,6 +1965,7 @@ export {
     get_Chittorgarh_subscription_data,
     resolveMasterRegistrar,
     extractChittorgarhRegistrar,
+    extractChittorgarhCompanyContact,
     getDetailUrl,
     getSubscriptionUrl,
     parseSingleDate,

@@ -225,6 +225,8 @@ table, .stat-value, .metric-value, .price, .badge, .pill, .gmp-badge, .chg-val,
     line-height: 1.6;
     margin-top: 4px;
     margin-bottom: 8px;
+    text-align: justify;
+    text-justify: inter-word;
 }
 
 .hero-subtext {
@@ -3830,6 +3832,66 @@ body.theme-dark .doc-row a.btn-download {
     background: rgba(14, 165, 233, 0.2) !important;
     color: #7dd3fc !important;
     border-color: rgba(56, 189, 248, 0.4) !important;
+}
+
+/* Company Contact Details & Registrar Links */
+#section-company-contact .table-data td {
+    vertical-align: top;
+}
+#section-company-contact .table-data td:first-child {
+    width: 112px;
+    white-space: nowrap;
+}
+#cc_address {
+    display: inline-block;
+    line-height: 1.48;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    text-align: right;
+}
+.contact-link {
+    color: #0284c7;
+    text-decoration: none;
+}
+.contact-link:hover {
+    text-decoration: underline;
+}
+.contact-na {
+    color: #64748b !important;
+    font-weight: 500;
+    text-decoration: none !important;
+    cursor: default;
+}
+body.theme-dark #section-company-contact .table-data td a.contact-link,
+body.theme-dark #section-registrar .table-data td a#reg_web,
+body.theme-dark #section-registrar .table-data td a#reg_email {
+    color: #60a5fa !important;
+}
+body.theme-dark #section-company-contact .table-data td a.contact-na {
+    color: #94a3b8 !important;
+}
+body.theme-dark .liveipo-share-export-stage #section-company-contact .table-data td a.contact-link,
+body.theme-dark .liveipo-share-export-stage #section-registrar .table-data td a#reg_web,
+body.theme-dark .liveipo-share-export-stage #section-registrar .table-data td a#reg_email {
+    color: #0284c7 !important;
+}
+body.theme-dark .liveipo-share-export-stage #section-company-contact .table-data td a.contact-na {
+    color: #64748b !important;
+}
+
+@media (max-width: 768px) {
+    body.ipo-detail-page .hero-top {
+        flex-direction: column;
+        gap: 10px;
+    }
+    body.ipo-detail-page .hero-company-info,
+    body.ipo-detail-page .company-title-wrap {
+        width: 100%;
+    }
+    body.ipo-detail-page .company-title-wrap h1 {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
 }
 
 /* IPO Detail Offer Docs */

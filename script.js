@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.27.6";
+        injectScript.src = "mobile-app.js?v=2026.12.27.7";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -1242,6 +1242,54 @@ async function loadDynamicIpoDetails() {
 
     if (document.getElementById('reg_leads')) document.getElementById('reg_leads').innerText = ipo.leadManagers || "Kotak Mahindra Capital, Axis Capital";
 
+    // Company Contact Details (auto-fetched from Chittorgarh "Contact Details" section)
+    const ccName = String(ipo.companyContactName || '').trim();
+    const ccAddress = String(ipo.companyContactAddress || '').trim();
+    const ccPhone = String(ipo.companyContactPhone || '').trim();
+    const ccEmail = String(ipo.companyContactEmail || '').trim();
+    const ccWebRaw = String(ipo.companyContactWebsite || '').trim();
+    const ccWebHref = ccWebRaw
+        ? (/^https?:\/\//i.test(ccWebRaw) ? ccWebRaw : `https://${ccWebRaw}`)
+        : '';
+    const ccWebLabel = ccWebHref
+        ? ccWebHref.replace(/^https?:\/\//i, '').replace(/\/+$/, '')
+        : '';
+
+    const setContactLinkField = (elId, text, href, isExternal = false) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (text && href) {
+            el.innerText = text;
+            el.setAttribute('href', href);
+            if (isExternal) {
+                el.setAttribute('target', '_blank');
+                el.setAttribute('rel', 'noopener noreferrer');
+            }
+            el.classList.remove('contact-na');
+            el.classList.add('contact-link');
+            el.style.pointerEvents = 'auto';
+        } else if (text) {
+            el.innerText = text;
+            el.removeAttribute('href');
+            el.classList.remove('contact-link');
+            el.classList.remove('contact-na');
+            el.style.pointerEvents = 'none';
+        } else {
+            el.innerText = 'N/A';
+            el.removeAttribute('href');
+            el.classList.remove('contact-link');
+            el.classList.add('contact-na');
+            el.style.pointerEvents = 'none';
+        }
+    };
+
+    if (document.getElementById('cc_name')) document.getElementById('cc_name').innerText = ccName || 'N/A';
+    if (document.getElementById('cc_address')) document.getElementById('cc_address').innerText = ccAddress || 'N/A';
+    const ccFirstPhoneDigits = ccPhone.split(/[\/,;]+/)[0].replace(/[^\d+]/g, '');
+    setContactLinkField('cc_phone', ccPhone, ccFirstPhoneDigits.replace(/\D/g, '').length >= 6 ? `tel:${ccFirstPhoneDigits}` : '');
+    setContactLinkField('cc_email', ccEmail, ccEmail && ccEmail.includes('@') ? `mailto:${ccEmail}` : '');
+    setContactLinkField('cc_web', ccWebLabel, ccWebHref, true);
+
     if (document.getElementById('qs_priceband')) {
         document.getElementById('qs_priceband').innerText = ipo.priceBand ? `₹${ipo.priceBand}` : 'N/A';
         
@@ -2043,7 +2091,8 @@ const SHARE_SECTION_LABELS = {
     'section-valuation': '📊 Company Valuation',
     'section-gmp': '📈 Live Unlisted Price',
     'section-reservation': '🎯 IPO Reservation Quota',
-    'section-registrar': '🏢 IPO Registrar'
+    'section-registrar': '🏢 IPO Registrar',
+    'section-company-contact': '📞 Company Contact Details'
 };
 
 function getShareSectionBadgeLabel(sectionEl, sectionId, fileNamePrefix) {

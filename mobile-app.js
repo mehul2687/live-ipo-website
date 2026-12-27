@@ -5,11 +5,18 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.27.4';
+    const APP_PREVIEW_VER = '2026.12.27.5';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const INDICES_CACHE_KEY = 'live_ipo_indices_cache_v1';
     const MASTER_CACHE_KEY = 'live_ipo_master_cloud_data';
-    const TAB_ORDER = ['live', 'upcoming', 'allotment', 'closed'];
+    const TAB_ORDER = ['live', 'upcoming', 'allotment', 'listing', 'closed'];
+    const TAB_LABELS = {
+        live: 'Live',
+        upcoming: 'Upcoming',
+        allotment: 'Allotment',
+        listing: 'Listing Today',
+        closed: 'Closed'
+    };
     const SORT_MODES = ['latest', 'sub', 'profit'];
     const SORT_LABELS = {
         latest: '⇅ Latest First',
@@ -537,8 +544,8 @@
             const urlTab = (new URLSearchParams(window.location.search).get('tab') || '').toLowerCase();
             if (urlTab === 'watchlist') {
                 setTimeout(() => toggleWatchlistSheet(true), 120);
-            } else if (['live', 'upcoming', 'allotment', 'closed'].includes(urlTab)) {
-                state.activeTab = urlTab;
+            } else if (urlTab === 'listing-today' || TAB_ORDER.includes(urlTab)) {
+                state.activeTab = urlTab === 'listing-today' ? 'listing' : urlTab;
             }
             let searchTimer = null;
             document.getElementById('mSearchInput')?.addEventListener('input', (e) => {
@@ -866,7 +873,8 @@
         const l = parseD(ipo.listingDate);
         if (o && today < o) return 'upcoming';
         if (o && c && today >= o && today <= c) return 'live';
-        if (l && today >= l) return 'closed';
+        if (l && l.getTime() === today.getTime()) return 'listing';
+        if (l && today > l) return 'closed';
         return 'allotment';
     }
 
@@ -879,6 +887,7 @@
         let st = { cls: 'listed', label: 'Listed' };
         if (bucket === 'live') st = { cls: 'live', label: 'Live' };
         else if (bucket === 'upcoming') st = { cls: 'upcoming', label: 'Upcoming' };
+        else if (bucket === 'listing') st = { cls: 'listing', label: 'Listing Today' };
         else if (bucket === 'allotment') {
             st = ipo.isAllotmentOut === true
                 ? { cls: 'allotment', label: 'Allotment Out' }
@@ -1003,6 +1012,7 @@
                 upcoming: '#d97706',
                 allotment: '#16a34a',
                 waiting: '#ea580c',
+                listing: '#0284c7',
                 listed: '#475569'
             };
             const stPillBg = stBgMap[m.st.cls] || '#0284c7';
@@ -1167,7 +1177,7 @@
     function ensureParsedIpoCache(masterMap) {
         const now = new Date();
         now.setHours(0, 0, 0, 0);
-        const dayKey = now.toISOString().slice(0, 10);
+        const dayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         if (state.parsedCacheMapRef === masterMap && state.parsedCacheDayKey === dayKey && state.parsedList.length > 0) {
             return state.parsedList;
         }
@@ -1185,7 +1195,8 @@
             let bucket = 'allotment';
             if (!Number.isNaN(oMs) && todayMs < oMs) bucket = 'upcoming';
             else if (!Number.isNaN(oMs) && !Number.isNaN(cMs) && todayMs >= oMs && todayMs <= cMs) bucket = 'live';
-            else if (!Number.isNaN(lMs) && todayMs >= lMs) bucket = 'closed';
+            else if (!Number.isNaN(lMs) && lMs === todayMs) bucket = 'listing';
+            else if (!Number.isNaN(lMs) && todayMs > lMs) bucket = 'closed';
 
             const name = String(ipo.name || '');
             const subVal = computeSubscriptionVal(ipo);
@@ -1234,6 +1245,7 @@
             live: 0,
             upcoming: 0,
             allotment: 0,
+            listing: 0,
             closed: 0
         };
         for (let i = 0; i < baseFiltered.length; i++) {
@@ -1249,6 +1261,7 @@
             { id: 'live', label: 'Live', count: counts.live },
             { id: 'upcoming', label: 'Upcoming', count: counts.upcoming },
             { id: 'allotment', label: 'Allotment', count: counts.allotment },
+            { id: 'listing', label: 'Listing Today', count: counts.listing },
             { id: 'closed', label: 'Closed', count: counts.closed }
         ];
 
@@ -1289,9 +1302,10 @@
 
         const renderSlice = finalEntries.slice(0, 60).map(e => e.ipo);
         if (renderSlice.length === 0) {
+            const tabLabel = TAB_LABELS[state.activeTab] || state.activeTab;
             cardsList.innerHTML = `
                 <div style="text-align:center;padding:34px 16px;color:#94a3b8;font-size:13px;">
-                    No ${escapeMobileHtml(state.activeTab)} IPOs right now matching your filter.
+                    No ${escapeMobileHtml(tabLabel)} IPOs right now matching your filter.
                     ${state.activeTab === 'live' ? '<div style="margin-top:10px;"><button type="button" onclick="window.LiveIpoSwitchMobileTab(\'upcoming\', 1)" style="background:#6c63ff;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">View Upcoming IPOs</button></div>' : ''}
                 </div>
             `;
@@ -1308,6 +1322,7 @@
             let st = { cls: 'listed', label: 'Listed' };
             if (bucket === 'live') st = { cls: 'live', label: 'Live' };
             else if (bucket === 'upcoming') st = { cls: 'upcoming', label: 'Upcoming' };
+            else if (bucket === 'listing') st = { cls: 'listing', label: 'Listing Today' };
             else if (bucket === 'allotment') {
                 st = ipo.isAllotmentOut === true
                     ? { cls: 'allotment', label: 'Allotment Out' }

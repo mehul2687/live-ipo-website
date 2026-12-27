@@ -2601,15 +2601,17 @@ body.is-mobile-ui.home-index-page .mobile-home-feed {
 .m-tabs-bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 2px;
-    padding: 8px 10px 0;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px 12px 0;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     border-bottom: 1px solid #e2e8f0;
 }
 .m-tabs-bar::-webkit-scrollbar { display: none; }
 .m-tab-btn {
+    flex: 0 0 auto;
     background: transparent;
     border: none;
     border-bottom: 2.5px solid transparent;
@@ -2819,6 +2821,8 @@ body.is-mobile-ui.home-index-page .mobile-home-feed {
 .m-pill-upcoming { background: #fef3c7; color: #b45309; }
 .m-pill-allotment { background: #dcfce7; color: #15803d; }
 .m-pill-waiting { background: #ffedd5; color: #c2410c; }
+.m-pill-listing { background: #e0f2fe; color: #0369a1; }
+body.theme-dark .m-pill-listing { background: rgba(14, 165, 233, 0.2); color: #38bdf8; }
 .m-pill-listed { background: #e2e8f0; color: #334155; }
 .m-dot {
     width: 5px;

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Live IPO - Secure Google Sign-In</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,52 +11,67 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
-        body {
-            min-height: 100vh;
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
             background: #10121b;
             color: #f1f5f9;
+        }
+        body {
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 20px 16px;
         }
         .card {
             width: 100%;
-            max-width: 390px;
+            max-width: 400px;
             background: #1c1e2b;
             border: 1px solid #2a2e42;
-            border-radius: 18px;
-            padding: 26px 22px;
+            border-radius: 20px;
+            padding: 30px 22px;
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
         }
         .logo {
-            height: 36px;
-            border-radius: 8px;
+            height: 44px;
+            border-radius: 10px;
             background: #146b3a;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
-        h1 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
-        p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 18px; }
+        h1 { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+        p { font-size: 14px; color: #94a3b8; line-height: 1.5; margin-bottom: 20px; }
         .g-wrap {
             display: flex;
             justify-content: center;
-            min-height: 44px;
-            margin-bottom: 14px;
+            min-height: 48px;
+            margin-bottom: 16px;
+            overflow: hidden;
         }
         .btn-return {
             display: none;
             width: 100%;
-            padding: 12px 16px;
-            background: #16a34a;
+            padding: 15px 18px;
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
             color: #fff;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15.5px;
             text-decoration: none;
-            margin-top: 10px;
+            margin-top: 12px;
+            box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
         }
-        .status { font-size: 12.5px; color: #60a5fa; font-weight: 600; margin-top: 8px; }
+        .btn-alt-link {
+            display: none;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #93c5fd;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        .status { font-size: 13.5px; color: #60a5fa; font-weight: 600; margin-top: 8px; line-height: 1.45; }
     </style>
 </head>
 
@@ -67,27 +82,60 @@
         <p>Authenticate safely with your Google Account to sync your Demat / PAN accounts with the Android app.</p>
         <div class="g-wrap" id="appGoogleBtn"></div>
         <div class="status" id="authStatus">Loading Google Sign-In...</div>
-        <a id="returnAppBtn" href="#" class="btn-return">↩️ Return to Live IPO App</a>
+        <a id="returnAppBtn" href="#" class="btn-return" rel="noreferrer">↩️ Return to Live IPO App</a>
+        <a id="returnAltBtn" href="#" class="btn-alt-link" rel="noreferrer">App not opening? Tap Alternate Return Link</a>
     </div>
 
     <script>
         const GOOGLE_CLIENT_ID = "207372613533-2lvj2glt01tn79f5tnd38kcc6d74h2ch.apps.googleusercontent.com";
 
+        function buildReturnLinks(jwt) {
+            const encoded = encodeURIComponent(jwt);
+            const isAndroid = /android/i.test(navigator.userAgent || '');
+            // Official Android Chrome intent:// URI with explicit package=in.liveipo.app & dot-free scheme=liveipo
+            const intentUrl = `intent://auth?jwt=${encoded}#Intent;scheme=liveipo;package=in.liveipo.app;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`;
+            const directSchemeUrl = `liveipo://auth?jwt=${encoded}`;
+            const legacySchemeUrl = `in.liveipo.app://auth?jwt=${encoded}`;
+            return {
+                primary: isAndroid ? intentUrl : directSchemeUrl,
+                secondary: directSchemeUrl,
+                legacy: legacySchemeUrl
+            };
+        }
+
         function onAppGoogleAuth(response) {
             if (!response || !response.credential) return;
+            const links = buildReturnLinks(response.credential);
             const statusEl = document.getElementById('authStatus');
             const retBtn = document.getElementById('returnAppBtn');
-            const deepLink = `in.liveipo.app://auth#jwt=${encodeURIComponent(response.credential)}`;
+            const altBtn = document.getElementById('returnAltBtn');
 
             if (statusEl) {
                 statusEl.style.color = '#34d399';
-                statusEl.textContent = '✓ Signed in! Returning to Live IPO App...';
+                statusEl.textContent = '✓ Signed in! Opening Live IPO App...';
             }
             if (retBtn) {
-                retBtn.href = deepLink;
+                retBtn.href = links.primary;
                 retBtn.style.display = 'inline-block';
             }
-            window.location.href = deepLink;
+            if (altBtn) {
+                altBtn.href = links.secondary;
+                altBtn.style.display = 'inline-block';
+            }
+
+            // 1. Trigger immediate automatic return via anchor click + location.replace
+            try {
+                window.location.replace(links.primary);
+            } catch (_) {
+                window.location.href = links.primary;
+            }
+
+            // 2. Fallback message if Chrome requires a manual tap due to async redirect policy
+            setTimeout(() => {
+                if (!document.hidden && statusEl) {
+                    statusEl.textContent = '✓ Signed in! Tap the green button below to switch back to Live IPO App.';
+                }
+            }, 900);
         }
 
         function initAppAuthPage() {
@@ -101,13 +149,14 @@
                         callback: onAppGoogleAuth,
                         auto_select: false
                     });
+                    const btnW = Math.min(310, Math.max(250, (window.innerWidth || 360) - 84));
                     google.accounts.id.renderButton(document.getElementById('appGoogleBtn'), {
                         type: 'standard',
                         theme: 'outline',
                         size: 'large',
                         text: 'continue_with',
                         shape: 'pill',
-                        width: 300
+                        width: btnW
                     });
                     const st = document.getElementById('authStatus');
                     if (st) st.textContent = 'Tap Continue with Google above';

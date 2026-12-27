@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.27.3";
+        injectScript.src = "mobile-app.js?v=2026.12.27.4";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -3663,7 +3663,7 @@ function isAppGoogleBridgeNeeded() {
 }
 
 window.openAppGoogleAuthBridge = function () {
-    const bridgeUrl = 'https://mehul2687.github.io/live-ipo-website/app-auth.html';
+    const bridgeUrl = 'https://mehul2687.github.io/live-ipo-website/app-auth.html?v=2026.12.27.4';
     window.open(bridgeUrl, '_blank', 'noopener');
 };
 

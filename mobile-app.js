@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.27.3';
+    const APP_PREVIEW_VER = '2026.12.27.4';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const INDICES_CACHE_KEY = 'live_ipo_indices_cache_v1';
     const MASTER_CACHE_KEY = 'live_ipo_master_cloud_data';
@@ -159,15 +159,22 @@
         } catch (_) {}
     }
 
+    let lastHandledAuthJwt = '';
+
     function handleAppDeepLinkUrl(rawUrl) {
         try {
             const urlStr = String(rawUrl || '').trim();
-            if (!urlStr || !urlStr.includes('in.liveipo.app://auth')) return;
-            const hashPart = urlStr.split('#')[1] || '';
+            if (!urlStr) return;
+            const lower = urlStr.toLowerCase();
+            if (!lower.includes('liveipo://auth') && !lower.includes('in.liveipo.app://auth') && !lower.startsWith('intent://auth')) return;
+
             const queryPart = urlStr.split('#')[0].split('?')[1] || '';
-            const params = new URLSearchParams(hashPart || queryPart);
-            const jwt = params.get('jwt') || params.get('credential') || '';
-            if (!jwt) return;
+            const hashPart = urlStr.split('#')[1] || '';
+            const qParams = new URLSearchParams(queryPart);
+            const hParams = new URLSearchParams(hashPart);
+            const jwt = qParams.get('jwt') || qParams.get('credential') || hParams.get('jwt') || hParams.get('credential') || '';
+            if (!jwt || jwt === lastHandledAuthJwt) return;
+            lastHandledAuthJwt = jwt;
 
             const completeSignIn = () => {
                 if (typeof window.handleGoogleSignIn === 'function') {
@@ -189,11 +196,12 @@
                 let tries = 0;
                 const iv = setInterval(() => {
                     tries++;
-                    if (completeSignIn() || tries > 20) clearInterval(iv);
+                    if (completeSignIn() || tries > 25) clearInterval(iv);
                 }, 150);
             }
         } catch (_) {}
     }
+    window.LiveIpoHandleDeepLink = handleAppDeepLinkUrl;
 
     function initCapacitorNativeHooks() {
         try {

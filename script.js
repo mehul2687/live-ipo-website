@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.27.8";
+        injectScript.src = "mobile-app.js?v=2026.12.27.9";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -926,9 +926,33 @@ async function loadDynamicIpoDetails() {
     if (document.getElementById('l_profit')) document.getElementById('l_profit').innerText = ipo.bookProfit || 'N/A';
     if (document.getElementById('l_stoploss')) document.getElementById('l_stoploss').innerText = ipo.stopLoss || 'N/A';
 
-    if (document.getElementById('doc_drhp')) document.getElementById('doc_drhp').href = ipo.drhpLink || "#";
-    if (document.getElementById('doc_rhp')) document.getElementById('doc_rhp').href = ipo.rhpLink || "#";
-    if (document.getElementById('doc_anchor')) document.getElementById('doc_anchor').href = ipo.anchorLink || "#";
+    const bindOfferDocButton = (elId, url, emptyTitle) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const cleanUrl = String(url || '').trim();
+        if (cleanUrl && cleanUrl !== '#') {
+            el.href = /^https?:\/\//i.test(cleanUrl) ? cleanUrl : `https://${cleanUrl}`;
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+            el.classList.remove('is-unavailable');
+            el.removeAttribute('aria-disabled');
+            el.title = 'Open PDF in new tab (View / Download)';
+            el.onclick = null;
+        } else {
+            el.removeAttribute('href');
+            el.classList.add('is-unavailable');
+            el.setAttribute('aria-disabled', 'true');
+            el.title = emptyTitle;
+            el.onclick = (e) => {
+                e.preventDefault();
+                alert(emptyTitle);
+                return false;
+            };
+        }
+    };
+    const drhpRhpUrl = ipo.rhpLink || ipo.drhpLink || '';
+    bindOfferDocButton('doc_drhp_rhp', drhpRhpUrl, 'DRHP / RHP PDF link is not available yet.');
+    bindOfferDocButton('doc_anchor', ipo.anchorLink || '', 'Anchor Investors List PDF link is not available yet.');
 
     const val = ipo.valuation || {};
     if (document.getElementById('v_eps')) document.getElementById('v_eps').innerText = val.eps || 'N/A';

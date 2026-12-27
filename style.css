@@ -589,6 +589,56 @@ table, .stat-value, .metric-value, .price, .badge, .pill, .gmp-badge, .chg-val,
     color: #ffffff;
 }
 
+.offer-docs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 4px 0 2px;
+}
+
+.offer-doc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #0369a1;
+    background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 1px solid #bae6fd;
+    box-shadow: 0 1px 2px rgba(2, 132, 199, 0.08);
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.offer-doc-btn:hover {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    border-color: #0369a1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+}
+
+.offer-doc-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2);
+}
+
+.offer-doc-btn.is-unavailable {
+    cursor: pointer;
+    opacity: 0.92;
+}
+
+@media (max-width: 480px) {
+    .offer-docs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 /* ==========================================================
    4. HOME PAGE SPECIFIC STYLES (home-style.css)
@@ -3866,6 +3916,23 @@ body.theme-dark .doc-row a.btn-download {
     background: rgba(14, 165, 233, 0.2) !important;
     color: #7dd3fc !important;
     border-color: rgba(56, 189, 248, 0.4) !important;
+}
+body.theme-dark .offer-doc-btn {
+    background: rgba(14, 165, 233, 0.14) !important;
+    color: #7dd3fc !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+    box-shadow: none;
+}
+body.theme-dark .offer-doc-btn:hover {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    color: #ffffff !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.32) !important;
+}
+body.theme-dark .liveipo-share-export-stage .offer-doc-btn {
+    background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+    color: #0369a1 !important;
+    border-color: #bae6fd !important;
 }
 
 /* Company Contact Details & Registrar Links */

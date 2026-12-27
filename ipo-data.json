@@ -9016,7 +9016,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-27T05:24:36.990Z",
+    "lastUpdated": "2026-12-27T11:54:52.939Z",
     "bseCode": "545078",
     "nseCode": "SILLVERTON",
     "isinCode": "INE1C2101020",
@@ -9075,7 +9075,12 @@
       "nav": "21.87",
       "eps": "5.38",
       "pe": "13.38"
-    }
+    },
+    "companyContactName": "Sillverton Industries Ltd.",
+    "companyContactAddress": "9 9 th KM, Bhopa Road, Muzaffarnagar, Uttar Pradesh, 251001",
+    "companyContactPhone": "9762401790",
+    "companyContactEmail": "cs@sillvertonindustries.com",
+    "companyContactWebsite": "https://www.sillvertonindustries.com/"
   },
   "SMD822": {
     "id": "SMD822",
@@ -9084,7 +9089,7 @@
     "type": "Mainboard",
     "logo": "https://www.svatantramicrofin.com/_next/static/media/header_logo.0_bzy0h6uik-f.svg",
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:36.506Z",
+    "lastUpdated": "2026-12-27T11:54:52.432Z",
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "subShares": [
       {
@@ -9246,7 +9251,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Svatantra Microfin Ltd.",
+    "companyContactAddress": "Sunshine Tower, Level 20, Senapati Bapat Marg, Elphinstone Road, Mumbai, Maharashtra, 400013",
+    "companyContactPhone": "22 6141 5900",
+    "companyContactEmail": "cs@svatantramicrofin.com",
+    "companyContactWebsite": "https://www.svatantramicrofin.com/"
   },
   "ACD256": {
     "id": "ACD256",
@@ -9330,7 +9340,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:36.512Z",
+    "lastUpdated": "2026-12-27T11:54:52.877Z",
     "isinCode": "INE1HT701013",
     "bseCode": "545080",
     "nseCode": "APPLCONTNR",
@@ -9417,7 +9427,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Appl Containers Ltd.",
+    "companyContactAddress": "Survey No.131-B, 132, 132P1, Near Khodiyar Mandir, Bhavnagar Rajkot Highway, Shampara (Khodiyar), Shampara, Vartej, Bhavnagar, Gujarat, 364060",
+    "companyContactPhone": "+ 91 2846359240",
+    "companyContactEmail": "info@applcontainers.com",
+    "companyContactWebsite": "http://www.applcontainers.com/"
   },
   "HPT939": {
     "id": "HPT939",
@@ -9499,7 +9514,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:36.523Z",
+    "lastUpdated": "2026-12-27T11:54:52.955Z",
     "openDate": "2026-12-17",
     "closeDate": "2026-12-21",
     "isinCode": "INE2HMM01011",
@@ -9588,7 +9603,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Hotel Polo Towers Ltd.",
+    "companyContactAddress": "Hotel Polo Towers, Polo Grounds, Shillong, Meghalaya, 793001",
+    "companyContactPhone": "+91 33 4814 7157",
+    "companyContactEmail": "cs@hotelpolotowers.co",
+    "companyContactWebsite": "https://www.hotelpolotowers.com/"
   },
   "UP179": {
     "id": "UP179",
@@ -9672,7 +9692,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:36.521Z",
+    "lastUpdated": "2026-12-27T11:54:52.945Z",
     "isinCode": "INE2J9C01014",
     "bseCode": "545081",
     "nseCode": "UJINPHARMA",
@@ -9759,7 +9779,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Ujin Pharma Ltd.",
+    "companyContactAddress": "610/6th floor Neelkanth Corporate Park, Kirol Road, Vidyavihar West, Mumbai, Maharashtra, 400086",
+    "companyContactPhone": "+91 83558 47502",
+    "companyContactEmail": "cs@ujinpharma.com",
+    "companyContactWebsite": "https://www.ujinpharma.com/"
   },
   "CI868": {
     "id": "CI868",
@@ -9843,7 +9868,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:37.659Z",
+    "lastUpdated": "2026-12-27T11:54:53.773Z",
     "gmp": "87",
     "isinCode": "INE2PJK01022",
     "bseCode": "545083",
@@ -9930,7 +9955,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Carlsberg India Ltd.",
+    "companyContactAddress": "4th Floor, Rectangle No. 1, Commercial Complex, D4, Saket, Delhi, New Delhi, 110017",
+    "companyContactPhone": "124 6923530",
+    "companyContactEmail": "cs@carlsberg.asia",
+    "companyContactWebsite": "https://carlsbergindia.com/"
   },
   "AL798": {
     "id": "AL798",
@@ -10014,7 +10044,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:37.246Z",
+    "lastUpdated": "2026-12-27T11:54:54.255Z",
     "gmp": "271",
     "about": "Incorporated in May 2021, Anjali LabTech Limited (formerly known as Anjali Diamonds Private Limited) is an India-based vertically integrated company engaged in the lab-grown diamond (LGD) industry. Headquartered in Surat, Gujarat, the company operates across the entire lab-grown diamond value chain, from machinery manufacturing to diamond processing and jewellery production.  The company's business activities include designing, manufacturing and supplying Microwave Plasma Chemical Vapour Deposition (MPCVD) machines, which are used for growing rough lab-grown diamonds. In addition to supplying machinery to third-party customers, the company operates its own MPCVD machines for in-house diamond production.",
     "bseCode": "545086",
@@ -10101,7 +10131,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Anjali Labtech Ltd.",
+    "companyContactAddress": "Anjali House, 2nd & 3rd Floor, Plot No. 210-211, Opp. Gitanjali Petrol Pump, Varachha Road, Surat, Gujarat, 395006",
+    "companyContactPhone": "+91 261 255 4153",
+    "companyContactEmail": "sales@anjalidiamonds.com",
+    "companyContactWebsite": "https://anjalilabtech.com/"
   },
   "DHD161": {
     "id": "DHD161",
@@ -10185,7 +10220,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:38.434Z",
+    "lastUpdated": "2026-12-27T11:54:54.987Z",
     "nseCode": "DASRA",
     "isinCode": "INE0XR701016",
     "mcScId": "DHL01",
@@ -10272,7 +10307,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Dasra Healthcare Ltd.",
+    "companyContactAddress": "3 rd Floor, Krishna Hospital, Devriya Balaji Road, R C Vyas Colony, Bhilwara, Rajasthan, 311001",
+    "companyContactPhone": "9166149166",
+    "companyContactEmail": "info@dasrahealthcare.com",
+    "companyContactWebsite": "https://dasrahealthcare.com/"
   },
   "IPO702": {
     "id": "IPO702",
@@ -10355,7 +10395,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:38.225Z",
+    "lastUpdated": "2026-12-27T11:54:54.367Z",
     "isinCode": "INE2IXS01013",
     "bseCode": "545071",
     "mcScId": "MTVL",
@@ -10442,7 +10482,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Meta Tech Ventures Ltd.",
+    "companyContactAddress": "D63/6B- 61, Shivaji Nagar Colony, Mahmoorganj, Varanasi, Uttar Pradesh, 221010",
+    "companyContactPhone": "8881045200",
+    "companyContactEmail": "compliance@metatechventures.com",
+    "companyContactWebsite": "https://metatechventures.com/"
   },
   "PCD505": {
     "id": "PCD505",
@@ -10526,7 +10571,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:38.398Z",
+    "lastUpdated": "2026-12-27T11:54:54.387Z",
     "bseCode": "545072",
     "isinCode": "INE2WC201013",
     "mcScId": "PCL04",
@@ -10613,7 +10658,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Paptech Corp Ltd.",
+    "companyContactAddress": "Office No. G-5, Ground Floor, Raghuleela Mega Mall, Behind Poisar Bus Depot, Kandivali West, Mumbai, Maharashtra, 400067",
+    "companyContactPhone": "022-49615770",
+    "companyContactEmail": "paptechsalescorp@gmail.com",
+    "companyContactWebsite": "https://paptechcorp.in/"
   },
   "ADD762": {
     "id": "ADD762",
@@ -10697,7 +10747,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:39.024Z",
+    "lastUpdated": "2026-12-27T11:54:56.729Z",
     "nseCode": "ADD",
     "isinCode": "INE1XFU01025",
     "mcScId": "ADD",
@@ -10784,7 +10834,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Alps Digital Devices Ltd.",
+    "companyContactAddress": "Door No. Old No 28/73-A, G-63 (New Door No. 55/849/A), Elders Forum Road, Panampilly Nagar, Ernakulam, Kerala, 682036",
+    "companyContactPhone": "99958 00798",
+    "companyContactEmail": "cs@alpsd.com",
+    "companyContactWebsite": "https://alpsd.com/"
   },
   "HID547": {
     "id": "HID547",
@@ -10868,7 +10923,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:39.056Z",
+    "lastUpdated": "2026-12-27T11:54:56.479Z",
     "nseCode": "HARITIND",
     "isinCode": "INE1OFO01027",
     "mcScId": "HIL02",
@@ -10955,7 +11010,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Harit Industries Ltd.",
+    "companyContactAddress": "1109, Building E-4, Gala-1, 2nd Floor, Shri Arihant Complex, Kalher, Bhiwandi, Thane, Maharashtra, 421302",
+    "companyContactPhone": "8411008593",
+    "companyContactEmail": "compliance.desk@haritindustries.com",
+    "companyContactWebsite": "https://www.haritindustries.com/"
   },
   "AAD894": {
     "id": "AAD894",
@@ -11039,7 +11099,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:38.670Z",
+    "lastUpdated": "2026-12-27T11:54:56.478Z",
     "about": "Incorporated on January 31, 2014, Alps Digital Devices Limited is engaged in the distribution and stockist business of consumer electronics and digital devices in Kerala, Tamil Nadu and the Union Territory of Puducherry. It operates as a Regional Distributor and Stockist for a leading global digital device manufacturer, distributing its products through the general trade channel. The Company's product portfolio includes smartphones, laptops, desktop computers, tablets, smartwatches, earphones, headphones, charging and connectivity accessories, other electronic accessories and extended warranty packages. Its distribution operations cater to independent retailers, mobile phone stores, consumer electronics dealers and other traditional retail channels across Tier I to Tier V cities in its designated territories. In addition to product distribution, the Company facilitates the sale of extended service and warranty packages, which are independently administered and fulfilled by a third-party service provider.",
     "bseCode": "545084",
     "nseCode": "",
@@ -11126,7 +11186,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Apar Advertisers Ltd.",
+    "companyContactAddress": "Gala No 310 Samruddhi Commercial Complex, Plot No. D Chincholi Bunder Rd Extension, Opp. Serenity Height Ivory, Malad west, Mumbai, Maharashtra, 400064",
+    "companyContactPhone": "993 025 2003",
+    "companyContactEmail": "info@aparadvertisers.com",
+    "companyContactWebsite": "https://www.aparadvertisers.com/"
   },
   "KBD469": {
     "id": "KBD469",
@@ -11208,7 +11273,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:38.679Z",
+    "lastUpdated": "2026-12-27T11:54:55.274Z",
     "priceBand": "129 to 136",
     "listingDate": "2026-12-30",
     "gmp": "10",
@@ -11297,7 +11362,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Krishna Buildspace Ltd.",
+    "companyContactAddress": "510-Zion Prime, Thaltej Shilaj Road, Before Shilaj Railway Crossing, Thaltej, Ahmedabad, Gujarat, 380059",
+    "companyContactPhone": "79 3518 8376",
+    "companyContactEmail": "cs@krishna.build",
+    "companyContactWebsite": "https://www.krishna.build/"
   },
   "SCD859": {
     "id": "SCD859",
@@ -11380,7 +11450,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-27T05:24:39.117Z",
+    "lastUpdated": "2026-12-27T11:54:55.258Z",
     "gmp": "9",
     "about": "Established in 1992, Supreet Chemicals Limited is an India-based specialty chemical intermediates manufacturer, specialising in complex chemical reactions and multi-step manufacturing processes. The company is headquartered in Vapi, Gujarat, and serves customers across domestic and international markets.  The company's product portfolio is broadly divided into three categories: Aromatic Amines and Sulphonamides, Amino Phenols, and Other Specialties. Its products are used in a wide range of industries, including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals, dyes and pigments.",
     "bseCode": "",
@@ -11468,7 +11538,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Supreet Chemicals Ltd.",
+    "companyContactAddress": "Plot No. A1/5401 and 5402, Fourth Phase, G.I.D.C, Pardi, Vapi, Gujarat, 396195",
+    "companyContactPhone": "26024 22624",
+    "companyContactEmail": "cs@supreetgroup.com",
+    "companyContactWebsite": "https://www.supreetchemicals.com/"
   },
   "SDE519": {
     "id": "SDE519",
@@ -11552,7 +11627,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:39.386Z",
+    "lastUpdated": "2026-12-27T11:54:57.009Z",
     "gmp": "1",
     "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an India-based deep-technology company specialising in the design, development, manufacturing and integration of unmanned and autonomous systems across maritime surface, underwater, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs) and Unmanned Ground Vehicles (UGVs). These advanced platforms are designed for applications such as maritime surveillance, coastal security, underwater operations, intelligence gathering, defence missions, logistics and scientific research.",
     "bseCode": "",
@@ -11639,7 +11714,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Sagar Defence Engineering Ltd.",
+    "companyContactAddress": "101/104, Triveni Kripa, Opp. Ambaji Mandir, Carter Road No. 3, Borivali East, Mumbai, Maharashtra, 400066",
+    "companyContactPhone": "21 3569 6300",
+    "companyContactEmail": "investor.relations@sagardefence.com",
+    "companyContactWebsite": "https://www.sagardefence.com/"
   },
   "NHD254": {
     "id": "NHD254",
@@ -11722,7 +11802,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-27T05:24:39.384Z",
+    "lastUpdated": "2026-12-27T11:54:56.995Z",
     "about": "Neptune Holidays Limited is one of the leading IATA approved Travel Agents of India. Our head office is at Kolkata & branch offices at Jaipur and Siliguri. With a sound experience of over 20 years Neptune has proved itself to be the most reliable & efficient among its counter parts in this region.In Neptune we have a team of experienced professionals to take care of all your travel requirements and offer the best to our customers in terms of quality & service. We give all the travel solutions under one roof. We have a Pan India Network and also have a network of worldwide partners to help us deliver the products and services to you at best available rates at minimum time.",
     "bseCode": "",
     "nseCode": "",
@@ -11810,7 +11890,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Neptune Holidays Ltd.",
+    "companyContactAddress": "3rd Floor, 113/F, Matheshwartola Road, Kolkata, West Bengal, 700046",
+    "companyContactPhone": "+91 9163664451",
+    "companyContactEmail": "cs@neptuneholidays.com",
+    "companyContactWebsite": "https://www.neptuneholidays.com/"
   },
   "ESI919": {
     "id": "ESI919",
@@ -11893,7 +11978,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-27T05:24:39.383Z",
+    "lastUpdated": "2026-12-27T11:54:58.137Z",
     "gmp": "17",
     "about": " Eco Fuel Systems (India) Ltd., established in 2003, is one of India's leading companies in alternative fuel technologies, with over two decades of experience in delivering clean, economical and sustainable mobility solutions.  In collaboration with Lovato Gas S.p.A., Italy, a globally recognized pioneer in CNG and LPG conversion technology, Eco Fuel Systems has developed strong expertise across 3-wheelers, passenger vehicles, commercial vehicles, HCVs, LCVs, fleet operations and marine applications. ",
     "bseCode": "",
@@ -11981,7 +12066,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Ecofuel Systems India Ltd.",
+    "companyContactAddress": "B-102, Bellona Bldg., Pant Nagar 90 Feet Road, Ghatkopar (E), Mumbai, Maharashtra, 400075",
+    "companyContactPhone": "+91 022-4089550",
+    "companyContactEmail": "ipo@ecofuelsystemindia.com",
+    "companyContactWebsite": "http://www.ecofuel.in/"
   },
   "MPD609": {
     "id": "MPD609",
@@ -12063,7 +12153,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-27T05:24:39.384Z",
+    "lastUpdated": "2026-12-27T11:54:57.018Z",
     "about": "Incorporated on January 20, 2021, Maharaja Polyfab Limited is engaged in the manufacture of polypropylene (“PP”) woven packaging products used for packaging, storage and transportation across various industries. The Company’s product portfolio includes PP woven bags, PP printed woven bags, PP colour woven bags, PP laminated bags, BOPP laminated bags and PP woven rolls. These products are available in different sizes, colours and fabric weights ranging from 40 GSM to 90 GSM, with load-bearing capacities ranging from 5 kg to 100 kg. Its products serve customers across animal feed and nutrition, FMCG, agriculture, food grains, seeds, mining, minerals, chemicals and other industrial sectors. The Company also supplies PP woven rolls as a base material for customers undertaking further packaging and processing activities.",
     "bseCode": "",
     "nseCode": "",
@@ -12151,7 +12241,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Maharaja Polyfab Ltd.",
+    "companyContactAddress": "Plot No 2492/5767, 2491/5766, Chakarkend, Bargarh, Odisha, 768033",
+    "companyContactPhone": "9237047440",
+    "companyContactEmail": "investor@maharajapolyfab.in",
+    "companyContactWebsite": "https://maharajapolyfab.in/"
   },
   "TTD554": {
     "id": "TTD554",
@@ -12234,7 +12329,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-27T05:24:39.381Z",
+    "lastUpdated": "2026-12-27T11:54:57.003Z",
     "about": "Founded in 2001, Transline Technologies is India’s pioneering AI surveillance and intelligent security company. For over two decades, we have engineered systems that governments, enterprises and national institutions depend on, from biometric identity infrastructure and Aadhaar deployments to AI-powered video analytics and intelligent command centres.  We deliver the complete intelligent security ecosystem, end to end - the hardware on the ground, the AI that processes what it sees, and the intelligence that drives every critical decision.",
     "bseCode": "",
     "nseCode": "",
@@ -12322,7 +12417,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Transline Technologies Ltd.",
+    "companyContactAddress": "23-A, Shivaji Marg, Third Floor, New Delhi, New Delhi, 110015",
+    "companyContactPhone": "+91 11 - 415003",
+    "companyContactEmail": "investor.relation@translineindia.com",
+    "companyContactWebsite": "https://www.translineindia.com/"
   },
   "SFI310": {
     "id": "SFI310",
@@ -12402,7 +12502,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-27T05:24:39.628Z",
+    "lastUpdated": "2026-12-27T11:54:58.427Z",
     "about": "We operate on a business-to-business (“B2B”) model and are primarily engaged in the export of rice to international markets. We are part of the well-diversified Greta Group of Companies, a global business house with presence in diverse sectors such as steel, scrap metals recycling, power generation, mineral exploration and food processing.  Our Company represents the Greta Group’s footprint in the agri-commodity sector, with a particular focus on the rice industry",
     "bseCode": "",
     "nseCode": "",
@@ -12490,7 +12590,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Shriram Food Industry Ltd.",
+    "companyContactAddress": "S.No.181/2, 182/1A, 182/2, Marodi, Mauda Tahsil, Nagpur, Maharashtra, 441104",
+    "companyContactPhone": "71229 97067",
+    "companyContactEmail": "cs@shriramfood.com",
+    "companyContactWebsite": "https://www.shriramfood.com/"
   },
   "OCD975": {
     "id": "OCD975",
@@ -12574,7 +12679,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-27T05:24:39.661Z",
+    "lastUpdated": "2026-12-27T11:54:59.549Z",
     "about": "Incorporated on September 6, 1971, Oswal Cables Limited is an integrated manufacturer of high-voltage conductors and cables, catering to the energy transmission and distribution industry, renewable energy integration, railways and industrial applications. Its products are designed for voltage applications of up to 765 kV. The Company's product portfolio includes standard conductors, advanced conductors, aerial bunched cables, low-voltage energy cables, railway signalling cables, service drop cables and concentric cables. It manufactures conductors and cables of up to six cores, with sizes ranging from 1.5 sq. mm to 1,000 sq. mm. The Company also provides turnkey engineering, procurement and commissioning (EPC) solutions for transmission lines, substations, underground cabling and renewable energy evacuation projects.",
     "bseCode": "",
     "nseCode": "",
@@ -12661,7 +12766,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Oswal Cables Ltd.",
+    "companyContactAddress": "G-8, First and Second Floor, Janpath, Shyam Nagar, Jaipur, Rajasthan, 302019",
+    "companyContactPhone": "0141 236 9420",
+    "companyContactEmail": "cs@oswalcables.com",
+    "companyContactWebsite": "https://www.oswalcables.com/"
   },
   "CTD592": {
     "id": "CTD592",
@@ -12747,7 +12857,7 @@
     "manualBasicInfo": true,
     "awaitingNewIpoTelegram": false,
     "newIpoPosterSent": true,
-    "lastUpdated": "2026-12-27T05:24:39.638Z",
+    "lastUpdated": "2026-12-27T11:54:59.586Z",
     "about": "Conceptia Technologies Limited. is a registered and trademarked Indian engineering technology company dedicated to advancing humankind and the environment through purposeful innovation. Operating through specialized business divisions, Conceptia integrates deep engineering knowledge with modern digital capabilities, serving sectors such as Marine, Oil & Gas, Aviation, Energy, Infrastructure, Manufacturing, and Renewable Power.",
     "bseCode": "",
     "nseCode": "",
@@ -12834,7 +12944,12 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Conceptia Technologies Ltd.",
+    "companyContactAddress": "No. 22, 100 Feet Ring Road, 6th Block, 3rd Phase, Banashankari 3rd Stage, Bangalore Metropolitan Region, Karnataka, 560085",
+    "companyContactPhone": "8884540444",
+    "companyContactEmail": "investor@conceptia.in",
+    "companyContactWebsite": "https://www.conceptia.in/"
   },
   "USD698": {
     "id": "USD698",
@@ -12918,7 +13033,7 @@
     ],
     "awaitingNewIpoTelegram": false,
     "newIpoPosterSent": true,
-    "lastUpdated": "2026-12-27T05:24:39.646Z",
+    "lastUpdated": "2026-12-27T11:54:59.620Z",
     "about": "Incorporated on March 10, 2012, Utazzo Services Limited is an India-based travel solutions company engaged in providing end-to-end holiday planning and travel management services. The company was originally incorporated as Prestybourn Travel Private Limited and subsequently changed its name to Makeyou Travel Private Limited in 2015 and Utazzo Services Private Limited in 2018. It was converted into a public limited company in March 2025.",
     "bseCode": "",
     "nseCode": "",
@@ -13006,6 +13121,11 @@
     "manualValuation": false,
     "manualSub": false,
     "manualListingInfo": false,
-    "manualLockAll": false
+    "manualLockAll": false,
+    "companyContactName": "Utazzo Services Ltd.",
+    "companyContactAddress": "Unit No. 109, First Floor, Best Sky Tower, Netaji Subhash Place, Pitam Pura, Rani Bagh, North West Delhi, New Delhi, 110034",
+    "companyContactPhone": "91155-33759",
+    "companyContactEmail": "Compliance@utazzo.com",
+    "companyContactWebsite": "https://www.utazzo.com/"
   }
 }

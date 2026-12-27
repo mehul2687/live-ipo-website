@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.20.8';
+    const APP_PREVIEW_VER = '2026.12.27.1';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const SORT_MODES = ['latest', 'sub', 'profit'];
     const SORT_LABELS = {
@@ -71,6 +71,7 @@
         clearTimeout(el._timer);
         el._timer = setTimeout(() => el.classList.remove('show'), 2200);
     }
+    window.showLiveIpoMobileToast = showMobileToast;
 
     function getWatchlistIds() {
         try {
@@ -661,25 +662,295 @@
         return 'allotment';
     }
 
-    async function shareMobileIpo(ipoId, name, unlistedText, evt) {
+    function getMobileCardMetrics(ipo) {
+        const id = String(ipo.id || '');
+        const cleanTitle = String(ipo.name || id).replace(/\s+Details$/i, '').trim();
+        const isSme = String(ipo.type || '').toLowerCase().includes('sme');
+        const exchText = isSme ? (ipo.listingAt || 'NSE SME') : (ipo.listingAt ? ipo.listingAt.replace(/,\s*/g, ' • ') : 'Mainboard');
+        const bucket = classifyIpoBucket(ipo);
+        let st = { cls: 'listed', label: 'Listed' };
+        if (bucket === 'live') st = { cls: 'live', label: 'Live' };
+        else if (bucket === 'upcoming') st = { cls: 'upcoming', label: 'Upcoming' };
+        else if (bucket === 'allotment') {
+            st = ipo.isAllotmentOut === true
+                ? { cls: 'allotment', label: 'Allotment Out' }
+                : { cls: 'waiting', label: 'Waiting' };
+        }
+
+        const cutOff = Number(ipo.cutOff) || Number(String(ipo.priceBand || '').split(/to|-/i).pop()?.replace(/[^\d.]/g, '')) || 0;
+        const lotRaw = Number(ipo.lotRaw) || Number(String(ipo.lotSize || '').replace(/[^\d]/g, '')) || 0;
+        const gmpNum = Number(String(ipo.gmp || '').replace(/[^\d.-]/g, ''));
+        const hasGmp = ipo.gmp !== '' && ipo.gmp !== null && ipo.gmp !== undefined && !Number.isNaN(gmpNum);
+
+        const customLots = Array.isArray(ipo.customLots) ? ipo.customLots : [];
+        const retLots = customLots.find(l => /retail/i.test(l.app))?.lot || 1;
+        const shniLots = customLots.find(l => /small\s*hni/i.test(l.app))?.lot || (isSme ? 3 : 14);
+
+        let indProfitText = '—';
+        let hniProfitText = '—';
+        let profitTone = 'muted';
+        let plainUnlisted = cutOff > 0 ? `₹${cutOff} (0.0%)` : 'Awaiting';
+
+        if (hasGmp && cutOff > 0 && lotRaw > 0) {
+            const estP = cutOff + gmpNum;
+            const pct = ((gmpNum / cutOff) * 100).toFixed(1);
+            const sign = gmpNum >= 0 ? '+' : '';
+            profitTone = gmpNum >= 0 ? 'green' : 'red';
+            const indP = Math.round(gmpNum * lotRaw * retLots);
+            const hniP = Math.round(gmpNum * lotRaw * shniLots);
+            plainUnlisted = `₹${estP.toLocaleString('en-IN')} (${sign}${pct}%)`;
+            indProfitText = `₹${indP.toLocaleString('en-IN')}`;
+            hniProfitText = `₹${hniP.toLocaleString('en-IN')}`;
+        }
+
+        const subVal = computeSubscriptionVal(ipo);
+        const subStr = subVal > 0 ? `${subVal.toFixed(2)}x` : '0.00x';
+        const offerStr = ipo.priceBand ? `₹${String(ipo.priceBand).replace(/₹/g, '').replace(/\s+to\s+/i, '–')}` : (cutOff ? `₹${cutOff}` : 'TBA');
+        const dateRange = formatShortRange(ipo.openDate, ipo.closeDate);
+        const issueCr = compactIssueCr(ipo.totalSize);
+        const allotDate = formatCardDate(ipo.allotmentDate);
+        const listDate = formatCardDate(ipo.listingDate);
+        const typeLabel = isSme ? 'SME IPO' : 'Mainboard IPO';
+
+        return {
+            id, cleanTitle, isSme, typeLabel, exchText, bucket, st,
+            cutOff, lotRaw, hasGmp, gmpNum, profitTone,
+            indProfitText, hniProfitText, plainUnlisted,
+            subVal, subStr, offerStr, dateRange, issueCr, allotDate, listDate
+        };
+    }
+
+    async function fallbackEnsureHtml2Canvas() {
+        const utils = window.LiveIpoSharePosterUtils;
+        if (utils && typeof utils.ensureHtml2CanvasAvailable === 'function') {
+            return utils.ensureHtml2CanvasAvailable();
+        }
+        if (typeof window.html2canvas === 'function') return true;
+        return new Promise((resolve) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+            s.async = true;
+            const t = setTimeout(() => resolve(typeof window.html2canvas === 'function'), 10000);
+            s.onload = () => { clearTimeout(t); resolve(typeof window.html2canvas === 'function'); };
+            s.onerror = () => { clearTimeout(t); resolve(false); };
+            (document.head || document.documentElement).appendChild(s);
+        });
+    }
+
+    async function shareMobileIpo(ipoId, evt, btnEl) {
         if (evt) { evt.preventDefault(); evt.stopPropagation(); }
-        const shareUrl = `https://liveipo.in/ipo-detail.html?id=${encodeURIComponent(ipoId)}`;
-        const shareText = `${name}\nUnlisted Price: ${unlistedText}\nCheck details & auto allotment on Live IPO:`;
+        const master = state.masterMap || window.__LIVEIPO_MASTER_IPOS__ || {};
+        const ipo = master[String(ipoId || '')];
+        if (!ipo) {
+            showMobileToast('IPO details not loaded yet.');
+            return;
+        }
+
+        const origBtnHtml = btnEl ? btnEl.innerHTML : '';
+        if (btnEl) {
+            btnEl.innerHTML = '⏳';
+            btnEl.disabled = true;
+        }
+
+        const m = getMobileCardMetrics(ipo);
+        const shareUrl = `https://liveipo.in/ipo-detail.html?id=${encodeURIComponent(m.id)}`;
+        const shareLines = [
+            `📊 ${m.cleanTitle} (${m.typeLabel})`,
+            `📅 ${m.dateRange}  •  💰 Offer: ${m.offerStr}  •  📦 Lot: ${m.lotRaw || 'TBA'}`,
+            `📈 Subscribed: ${m.subStr}  •  Unlisted Price: ${m.plainUnlisted}`,
+            `👉 Track Live on Live IPO Portal: ${shareUrl}`
+        ];
+        const shareText = shareLines.join('\n');
+
+        let posterHost = null;
         try {
-            const Share = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
-            if (Share && typeof Share.share === 'function') {
-                await Share.share({ title: name, text: shareText, url: shareUrl, dialogTitle: 'Share IPO' });
+            const ready = await fallbackEnsureHtml2Canvas();
+            if (!ready) {
+                showMobileToast('Unable to load HD image generator. Check internet.');
                 return;
             }
-            if (navigator.share) {
-                await navigator.share({ title: name, text: shareText, url: shareUrl });
-                return;
+
+            const utils = window.LiveIpoSharePosterUtils || {};
+            const toB64 = typeof utils.convertImageUrlToBase64 === 'function' ? utils.convertImageUrlToBase64 : async () => null;
+            const rawLogo = resolveCleanIpoLogoUrl(ipo.logo);
+            let companyLogoSrc = '';
+            if (rawLogo.startsWith('data:image/')) {
+                companyLogoSrc = rawLogo;
+            } else if (rawLogo.startsWith('http://') || rawLogo.startsWith('https://')) {
+                const converted = await toB64(rawLogo).catch(() => null);
+                if (converted) companyLogoSrc = converted;
             }
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-                showMobileToast('✓ IPO Link copied to clipboard!');
+
+            const rawBrandUrl = new URL('liveipo-logo.jpg', window.location.href).href;
+            let brandLogoSrc = await toB64(rawBrandUrl).catch(() => null);
+            if (!brandLogoSrc) brandLogoSrc = rawBrandUrl;
+
+            const fallbackCode = escapeMobileHtml(m.id.slice(0, 4) || m.cleanTitle.slice(0, 3).toUpperCase());
+            const companyLogoHtml = companyLogoSrc
+                ? `<img src="${escapeMobileHtml(companyLogoSrc)}" alt="${escapeMobileHtml(m.cleanTitle)}" style="max-height:46px;max-width:94px;width:auto;height:auto;display:block;object-fit:contain;" />`
+                : `<span style="font-size:14px;font-weight:800;color:#0f172a;letter-spacing:0.4px;">${fallbackCode}</span>`;
+
+            const stBgMap = {
+                live: '#dc2626',
+                upcoming: '#d97706',
+                allotment: '#16a34a',
+                waiting: '#ea580c',
+                listed: '#475569'
+            };
+            const stPillBg = stBgMap[m.st.cls] || '#0284c7';
+            const toneColor = m.profitTone === 'green' ? '#16a34a' : (m.profitTone === 'red' ? '#dc2626' : '#64748b');
+
+            const metaParts = [];
+            if (m.offerStr && m.offerStr !== 'TBA') metaParts.push(`Price: ${m.offerStr}`);
+            if (m.dateRange && m.dateRange !== 'Dates TBA') metaParts.push(`Dates: ${m.dateRange}`);
+            const metaLine = metaParts.join('  •  ');
+
+            const posterWidth = 860;
+            posterHost = document.createElement('div');
+            posterHost.className = 'liveipo-share-export-stage';
+            posterHost.style.cssText = `
+                position: fixed;
+                left: -99999px;
+                top: 0;
+                width: ${posterWidth}px;
+                background: #ffffff;
+                color: #0f172a;
+                z-index: -1;
+                pointer-events: none;
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            `;
+
+            posterHost.innerHTML = `
+                <div id="mobileCardPosterRoot" style="width:${posterWidth}px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:16px;overflow:hidden;box-sizing:border-box;-webkit-font-smoothing:antialiased;">
+                    <div style="background:linear-gradient(135deg,#09152b 0%,#172a4f 55%,#0f172a 100%);color:#ffffff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:3px solid #38bdf8;box-sizing:border-box;">
+                        <div style="flex:0 0 auto;min-width:60px;max-width:116px;height:54px;background:#ffffff;padding:4px 8px;border-radius:11px;box-shadow:0 4px 12px rgba(0,0,0,0.3);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;">
+                            ${companyLogoHtml}
+                        </div>
+                        <div style="flex:1 1 auto;text-align:center;min-width:0;padding:0 6px;">
+                            <div style="display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;">
+                                <span style="font-size:21px;font-weight:800;color:#ffffff;letter-spacing:-0.25px;line-height:1.25;">${escapeMobileHtml(m.cleanTitle)}</span>
+                                <span style="background:${m.isSme ? 'linear-gradient(135deg,#9333ea 0%,#7e22ce 100%)' : 'linear-gradient(135deg,#0284c7 0%,#0ea5e9 100%)'};color:#ffffff;padding:4px 10px;border-radius:6px;font-size:11.5px;font-weight:800;white-space:nowrap;">${escapeMobileHtml(m.typeLabel)}</span>
+                            </div>
+                            ${metaLine ? `<div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;font-weight:600;">${escapeMobileHtml(metaLine)}</div>` : ''}
+                        </div>
+                        <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+                            <span style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);color:#e2e8f0;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;">${escapeMobileHtml(m.exchText)}</span>
+                            <span style="background:${stPillBg};color:#ffffff;padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;">● ${escapeMobileHtml(m.st.label)}</span>
+                        </div>
+                    </div>
+
+                    <div style="padding:20px 26px 18px;background:#f8fafc;box-sizing:border-box;">
+                        <div style="background:#ffffff;border:1.5px solid #e2e8f0;border-radius:16px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,0.05);">
+                            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center;padding-bottom:16px;border-bottom:1.5px dashed #cbd5e1;">
+                                <div style="padding:10px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+                                    <div style="font-size:12px;color:#64748b;font-weight:600;">Offer Price</div>
+                                    <div style="font-size:17px;color:#0f172a;font-weight:800;margin-top:4px;white-space:nowrap;">${escapeMobileHtml(m.offerStr)}</div>
+                                </div>
+                                <div style="padding:10px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+                                    <div style="font-size:12px;color:#64748b;font-weight:600;">Lot Size</div>
+                                    <div style="font-size:17px;color:#0f172a;font-weight:800;margin-top:4px;white-space:nowrap;">${m.lotRaw ? m.lotRaw : 'TBA'}</div>
+                                </div>
+                                <div style="padding:10px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+                                    <div style="font-size:12px;color:#64748b;font-weight:600;">Subscription</div>
+                                    <div style="font-size:17px;color:${m.subVal > 0 ? '#2563eb' : '#0f172a'};font-weight:800;margin-top:4px;white-space:nowrap;">${escapeMobileHtml(m.subStr)}</div>
+                                </div>
+                                <div style="padding:10px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+                                    <div style="font-size:12px;color:#64748b;font-weight:600;">Issue Size</div>
+                                    <div style="font-size:17px;color:#0f172a;font-weight:800;margin-top:4px;white-space:nowrap;">${escapeMobileHtml(m.issueCr)}</div>
+                                </div>
+                            </div>
+
+                            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding:16px 4px;border-bottom:1.5px solid #e2e8f0;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+                                    <span style="color:#64748b;font-weight:600;">Allotment Date:</span>
+                                    <span style="color:#0f172a;font-weight:800;">${escapeMobileHtml(m.allotDate)}</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+                                    <span style="color:#64748b;font-weight:600;">Listing Date:</span>
+                                    <span style="color:#0f172a;font-weight:800;">${escapeMobileHtml(m.listDate)}</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+                                    <span style="color:#64748b;font-weight:600;">Exp. Profit (IND):</span>
+                                    <span style="color:${toneColor};font-weight:800;">${escapeMobileHtml(m.indProfitText)}</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
+                                    <span style="color:#64748b;font-weight:600;">Exp. Profit (sHNI):</span>
+                                    <span style="color:${toneColor};font-weight:800;">${escapeMobileHtml(m.hniProfitText)}</span>
+                                </div>
+                            </div>
+
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;">
+                                <div>
+                                    <div style="font-size:12px;color:#64748b;font-weight:600;">Unlisted Price (Est.)</div>
+                                    <div style="font-size:19px;color:${toneColor};font-weight:800;margin-top:2px;">${escapeMobileHtml(m.plainUnlisted)}</div>
+                                </div>
+                                <div style="font-size:12.5px;font-weight:700;color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd;padding:7px 14px;border-radius:10px;white-space:nowrap;">
+                                    IPO Dates: ${escapeMobileHtml(m.dateRange)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background:linear-gradient(90deg,#f8fafc 0%,#f1f5f9 100%);border-top:1.5px solid #e2e8f0;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;box-sizing:border-box;">
+                        <div style="display:flex;align-items:center;gap:12px;text-align:left;min-width:0;">
+                            <div style="flex:0 0 auto;background:#ffffff;padding:3px 7px;border-radius:7px;border:1px solid #cbd5e1;box-shadow:0 2px 6px rgba(15,23,42,0.08);display:inline-flex;align-items:center;justify-content:center;">
+                                <img src="${escapeMobileHtml(brandLogoSrc)}" alt="LiveIPO" style="height:28px;width:auto;display:block;object-fit:contain;" />
+                            </div>
+                            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;">
+                                <span style="font-size:13.5px;font-weight:800;color:#0f172a;white-space:nowrap;">Live IPO Portal</span>
+                                <span style="font-size:11.5px;color:#475569;font-weight:600;">• Live IPO Tracking, Unlisted Price, Subscription &amp; Allotment</span>
+                            </div>
+                        </div>
+                        <div style="flex:0 0 auto;font-size:11.5px;font-weight:800;color:#ffffff;background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);padding:6px 14px;border-radius:20px;box-shadow:0 2px 6px rgba(2,132,199,0.25);white-space:nowrap;">
+                            🌐 www.liveipo.in
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(posterHost);
+            const cardEl = posterHost.querySelector('#mobileCardPosterRoot');
+            const imgs = Array.from(posterHost.querySelectorAll('img'));
+            await Promise.all(imgs.map(async (img) => {
+                if (!img.complete) {
+                    await new Promise((res) => {
+                        img.onload = res;
+                        img.onerror = res;
+                        setTimeout(res, 1500);
+                    });
+                }
+                if (typeof img.decode === 'function') await img.decode().catch(() => {});
+            }));
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+            const canvas = await window.html2canvas(cardEl, {
+                scale: 3,
+                width: posterWidth,
+                height: cardEl.scrollHeight,
+                windowWidth: posterWidth + 80,
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                allowTaint: false,
+                imageTimeout: 4000,
+                logging: false,
+                onclone: utils.applyLightPosterOnClone
+            });
+
+            const safeName = m.cleanTitle.replace(/[^a-zA-Z0-9]/g, '_');
+            const fileName = `${safeName}_IPO_Card.png`;
+            if (typeof utils.deliverCapturedPosterCanvas === 'function') {
+                await utils.deliverCapturedPosterCanvas(canvas, fileName, m.cleanTitle, shareText);
             }
-        } catch (_) {}
+        } catch (err) {
+            console.error('Error generating mobile IPO card poster:', err);
+            showMobileToast('Failed to generate HD card image. Please retry.');
+        } finally {
+            if (posterHost) posterHost.remove();
+            if (btnEl) {
+                btnEl.innerHTML = origBtnHtml;
+                btnEl.disabled = false;
+            }
+        }
     }
 
     window.LiveIpoMobileShare = shareMobileIpo;
@@ -861,13 +1132,13 @@
                         </div>
                         <div>
                             <div class="m-metric-lbl">Lot Size</div>
-                            <div class="m-metric-val">${lotRaw ? lotRaw + ' Sh' : 'TBA'}</div>
+                            <div class="m-metric-val">${lotRaw ? lotRaw : 'TBA'}</div>
                         </div>
                         <div>
                             <div class="m-metric-lbl">Subscription</div>
                             <div class="m-metric-val ${subVal > 0 ? 'accent' : ''}">${subStr}</div>
                         </div>
-                        <div class="m-metric-right">
+                        <div>
                             <div class="m-metric-lbl">Issue Size</div>
                             <div class="m-metric-val">${escapeMobileHtml(compactIssueCr(ipo.totalSize))}</div>
                         </div>
@@ -895,7 +1166,7 @@
                             <button type="button" class="m-btn-icon ${isSaved ? 'saved' : ''}" onclick="window.LiveIpoToggleWatchlist('${escapeMobileHtml(id)}', event)" title="Bookmark">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                             </button>
-                            <button type="button" class="m-btn-icon" onclick="window.LiveIpoMobileShare('${escapeMobileHtml(id)}', '${escapeMobileHtml(cleanTitle)}', '${escapeMobileHtml(plainUnlisted)}', event)" title="Share">
+                            <button type="button" class="m-btn-icon" onclick="window.LiveIpoMobileShare('${escapeMobileHtml(id)}', event, this)" title="Share">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                             </button>
                         </div>

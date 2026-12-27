@@ -2818,12 +2818,17 @@ body.is-mobile-ui.home-index-page .mobile-home-feed {
 }
 .m-metrics-grid {
     display: grid;
-    grid-template-columns: 1.08fr 0.92fr 0.92fr 1.02fr;
-    gap: 6px;
+    grid-template-columns: 1.08fr 0.78fr 0.96fr 1.12fr;
+    gap: 4px;
+    text-align: center;
 }
-.m-metric-right { text-align: right; }
-.m-metric-lbl { font-size: 10.5px; color: #64748b; font-weight: 500; }
-.m-metric-val { font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px; white-space: nowrap; }
+.m-metrics-grid > div {
+    text-align: center;
+    min-width: 0;
+}
+.m-metric-right { text-align: center; }
+.m-metric-lbl { font-size: 10.5px; color: #64748b; font-weight: 500; text-align: center; }
+.m-metric-val { font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px; white-space: nowrap; text-align: center; }
 .m-metric-val.accent { color: #2563eb; }
 
 .m-kv-list {
@@ -3093,6 +3098,142 @@ body.is-mobile-ui .mobile-bottom-nav-shell {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 .mobile-toast.show { display: block; }
+
+/* In-App HD Share Preview Modal (Mobile / PC Simulator) */
+.liveipo-share-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(4px);
+    z-index: 1400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+.liveipo-share-modal-backdrop.open {
+    display: flex;
+}
+.liveipo-share-modal-card {
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.liveipo-share-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    font-weight: 800;
+}
+.liveipo-share-modal-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 800;
+    cursor: pointer;
+}
+.liveipo-share-modal-body {
+    padding: 12px 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.liveipo-share-modal-img-wrap {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    justify-content: center;
+}
+.liveipo-share-modal-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+.liveipo-share-modal-caption {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #334155;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+    font-family: inherit;
+}
+.liveipo-share-modal-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 11px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+.liveipo-share-act-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 10px;
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+.liveipo-share-act-btn.primary {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    border-color: #0284c7;
+    color: #ffffff;
+}
+body.theme-dark .liveipo-share-modal-card {
+    background: #171a29;
+    border-color: #2b3048;
+    color: #f8fafc;
+}
+body.theme-dark .liveipo-share-modal-head,
+body.theme-dark .liveipo-share-modal-actions {
+    border-color: #2b3048;
+    background: #131624;
+}
+body.theme-dark .liveipo-share-modal-close {
+    background: #252a40;
+    color: #e2e8f0;
+}
+body.theme-dark .liveipo-share-modal-img-wrap,
+body.theme-dark .liveipo-share-modal-caption {
+    background: #10121b;
+    border-color: #2b3048;
+    color: #cbd5e1;
+}
+body.theme-dark .liveipo-share-act-btn:not(.primary) {
+    background: #22263a;
+    border-color: #343a56;
+    color: #e2e8f0;
+}
 
 /* ==========================================================
    9. DARK FINTECH THEME OVERRIDES (body.theme-dark)

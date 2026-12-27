@@ -31,6 +31,8 @@ const PUBLIC_ASSETS = [
     'style.css',
     'script.js',
     'mobile-app.js',
+    'allotment-poster-shared.js',
+    'listing-poster-shared.js',
     'liveipo-logo.jpg',
     'manifest.json'
 ];

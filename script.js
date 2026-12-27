@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.20.8";
+        injectScript.src = "mobile-app.js?v=2026.12.27.1";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -1976,9 +1976,19 @@ async function convertImageUrlToBase64(url) {
         reader.readAsDataURL(blob);
     });
 
+    const fetchWithTimeout = async (targetUrl, opts = {}, ms = 4500) => {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+        try {
+            return await fetch(targetUrl, ctrl ? { ...opts, signal: ctrl.signal } : opts);
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+    };
+
     // 1. Direct fetch with CORS mode
     try {
-        const res = await fetch(url, { mode: 'cors' });
+        const res = await fetchWithTimeout(url, { mode: 'cors' }, 3500);
         if (res.ok) {
             const blob = await res.blob();
             const b64 = await blobToDataUrl(blob);
@@ -1992,7 +2002,7 @@ async function convertImageUrlToBase64(url) {
     // 2. High-speed weserv CORS proxy
     try {
         const proxyUrl = `https://images.weserv.nl/?url=${encodeURIComponent(url)}`;
-        const res = await fetch(proxyUrl);
+        const res = await fetchWithTimeout(proxyUrl, {}, 4500);
         if (res.ok) {
             const blob = await res.blob();
             const b64 = await blobToDataUrl(blob);
@@ -2006,7 +2016,7 @@ async function convertImageUrlToBase64(url) {
     // 3. Allorigins CORS proxy fallback
     try {
         const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
-        const res = await fetch(proxyUrl);
+        const res = await fetchWithTimeout(proxyUrl, {}, 4500);
         if (res.ok) {
             const blob = await res.blob();
             const b64 = await blobToDataUrl(blob);
@@ -2066,11 +2076,183 @@ async function resolvePosterCompanyAndBrandLogos(ipoNameForFallback) {
     return { companyLogoSrc, brandLogoSrc, companyFallbackText };
 }
 
+function isAppOrMobileShareMode() {
+    if (typeof window === 'undefined') return false;
+    if (window.__LIVEIPO_APP_MODE__ === true) return true;
+    if (window.LiveIpoNativeShare && typeof window.LiveIpoNativeShare.shareImageBase64 === 'function') return true;
+    if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) return true;
+    try {
+        if (new URLSearchParams(window.location.search).get('app') === '1') return true;
+    } catch (_) {}
+    return Boolean(document.body && document.body.classList.contains('is-mobile-ui'));
+}
+
+function showShareStatusToast(msg) {
+    if (typeof window.showLiveIpoMobileToast === 'function') {
+        window.showLiveIpoMobileToast(msg);
+        return;
+    }
+    let el = document.getElementById('liveIpoMobileToast');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'liveIpoMobileToast';
+        el.className = 'mobile-toast';
+        document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function ensureHtml2CanvasAvailable() {
+    if (typeof window.html2canvas === 'function') return Promise.resolve(true);
+    if (window.__liveIpoHtml2CanvasPromise) return window.__liveIpoHtml2CanvasPromise;
+    window.__liveIpoHtml2CanvasPromise = new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        s.async = true;
+        const timer = setTimeout(() => resolve(typeof window.html2canvas === 'function'), 10000);
+        s.onload = () => { clearTimeout(timer); resolve(typeof window.html2canvas === 'function'); };
+        s.onerror = () => { clearTimeout(timer); resolve(false); };
+        (document.head || document.documentElement).appendChild(s);
+    });
+    return window.__liveIpoHtml2CanvasPromise;
+}
+
+function openLiveIpoSharePreviewModal({ dataUrl, blob, fileName, titleText, shareText }) {
+    let modal = document.getElementById('liveIpoSharePreviewModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'liveIpoSharePreviewModal';
+        modal.className = 'liveipo-share-modal-backdrop';
+        modal.innerHTML = `
+            <div class="liveipo-share-modal-card" role="dialog" aria-modal="true" aria-label="Share IPO Poster">
+                <div class="liveipo-share-modal-head">
+                    <span id="liveIpoShareModalTitle">Share IPO Poster</span>
+                    <button type="button" class="liveipo-share-modal-close" id="liveIpoShareModalClose" aria-label="Close">✕</button>
+                </div>
+                <div class="liveipo-share-modal-body">
+                    <div class="liveipo-share-modal-img-wrap">
+                        <img id="liveIpoShareModalImg" alt="IPO HD Poster Preview" />
+                    </div>
+                    <pre class="liveipo-share-modal-caption" id="liveIpoShareModalCaption"></pre>
+                </div>
+                <div class="liveipo-share-modal-actions">
+                    <button type="button" class="liveipo-share-act-btn primary" id="liveIpoShareModalNativeBtn">📤 Share</button>
+                    <button type="button" class="liveipo-share-act-btn" id="liveIpoShareModalCopyBtn">📋 Copy</button>
+                    <button type="button" class="liveipo-share-act-btn" id="liveIpoShareModalSaveBtn">⬇ Save</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('open');
+        });
+        document.getElementById('liveIpoShareModalClose').addEventListener('click', () => {
+            modal.classList.remove('open');
+        });
+    }
+
+    const titleEl = document.getElementById('liveIpoShareModalTitle');
+    const imgEl = document.getElementById('liveIpoShareModalImg');
+    const capEl = document.getElementById('liveIpoShareModalCaption');
+    if (titleEl) titleEl.textContent = titleText ? `Share • ${titleText}` : 'Share IPO Poster';
+    if (imgEl) imgEl.src = dataUrl;
+    if (capEl) capEl.textContent = shareText || '';
+
+    const nativeBtn = document.getElementById('liveIpoShareModalNativeBtn');
+    const copyBtn = document.getElementById('liveIpoShareModalCopyBtn');
+    const saveBtn = document.getElementById('liveIpoShareModalSaveBtn');
+
+    nativeBtn.onclick = async () => {
+        try {
+            if (window.LiveIpoNativeShare && typeof window.LiveIpoNativeShare.shareImageBase64 === 'function') {
+                const ok = window.LiveIpoNativeShare.shareImageBase64(dataUrl, fileName, titleText || 'Live IPO', shareText || '');
+                if (ok) {
+                    showShareStatusToast('✓ Opening share menu...');
+                    modal.classList.remove('open');
+                    return;
+                }
+            }
+            const file = new File([blob], fileName, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: titleText, text: shareText });
+                return;
+            }
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+        }
+        downloadImageBlob(blob, fileName);
+        if (shareText && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareText).catch(() => {});
+        }
+        showShareStatusToast('✓ HD Poster downloaded & text copied!');
+    };
+
+    copyBtn.onclick = async () => {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(shareText || '');
+                showShareStatusToast('✓ Caption copied!');
+                return;
+            }
+        } catch (_) {}
+        showShareStatusToast('Copy unavailable on this browser');
+    };
+
+    saveBtn.onclick = () => {
+        downloadImageBlob(blob, fileName);
+        showShareStatusToast('✓ Saving HD Poster PNG...');
+    };
+
+    modal.classList.add('open');
+}
+
 async function deliverCapturedPosterCanvas(canvas, fileName, titleText, shareText) {
+    const appMode = isAppOrMobileShareMode();
+    let dataUrl = '';
+    try {
+        dataUrl = canvas.toDataURL('image/png');
+    } catch (e) {
+        console.error('Canvas toDataURL failed:', e);
+    }
+
+    // 1. Native Android APK Share Sheet (attaches HD PNG image + caption text)
+    if (dataUrl && window.LiveIpoNativeShare && typeof window.LiveIpoNativeShare.shareImageBase64 === 'function') {
+        try {
+            const ok = window.LiveIpoNativeShare.shareImageBase64(dataUrl, fileName, titleText || 'Live IPO', shareText || '');
+            if (ok) {
+                showShareStatusToast('✓ Opening share menu...');
+                return true;
+            }
+        } catch (nativeErr) {
+            console.error('Native share bridge error:', nativeErr);
+        }
+    }
+
     return new Promise((resolve) => {
         canvas.toBlob(async (blob) => {
-            if (!blob) return resolve();
+            if (!blob) {
+                if (appMode) showShareStatusToast('Unable to generate image. Please retry.');
+                return resolve(false);
+            }
             const file = new File([blob], fileName, { type: 'image/png' });
+
+            // 2. Mobile App / Preview Mode: open HD Preview Modal immediately so user gets instant visual preview
+            //    and a fresh tap gesture for Web Share (avoids WebView/browser gesture timeout & silent failures)
+            if (appMode) {
+                const finalDataUrl = dataUrl || await new Promise((r) => {
+                    const fr = new FileReader();
+                    fr.onloadend = () => r(fr.result || '');
+                    fr.onerror = () => r('');
+                    fr.readAsDataURL(blob);
+                });
+                openLiveIpoSharePreviewModal({ dataUrl: finalDataUrl, blob, fileName, titleText, shareText });
+                return resolve(true);
+            }
+
+            // 3. Desktop Website behavior (unchanged)
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 try {
                     await navigator.share({
@@ -2084,14 +2266,32 @@ async function deliverCapturedPosterCanvas(canvas, fileName, titleText, shareTex
             } else {
                 downloadImageBlob(blob, fileName);
             }
-            resolve();
+            resolve(true);
         }, 'image/png');
     });
 }
 
+window.LiveIpoSharePosterUtils = {
+    convertImageUrlToBase64,
+    deliverCapturedPosterCanvas,
+    applyLightPosterOnClone,
+    ensureHtml2CanvasAvailable,
+    isAppOrMobileShareMode,
+    showShareStatusToast
+};
+
 function applyLightPosterOnClone(clonedDoc) {
     if (clonedDoc && clonedDoc.body) {
         clonedDoc.body.classList.remove('theme-dark', 'is-mobile-ui');
+        // Prevent html2canvas from refetching unrelated 403/CORS-blocked page images & iframes outside the poster stage
+        clonedDoc.querySelectorAll('img, iframe').forEach(el => {
+            if (!el.closest('.liveipo-share-export-stage')) {
+                el.remove();
+            }
+        });
+        clonedDoc.querySelectorAll('.liveipo-share-modal-backdrop, .mobile-bottom-nav-shell, .mobile-drawer, .mobile-market-sheet').forEach(el => {
+            el.remove();
+        });
     }
 }
 
@@ -2198,6 +2398,16 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
     if (shareBtn) {
         shareBtn.innerText = '⏳ Generating HD...';
         shareBtn.disabled = true;
+    }
+
+    const ready = await ensureHtml2CanvasAvailable();
+    if (!ready) {
+        if (isAppOrMobileShareMode()) showShareStatusToast('Unable to load image generator. Check internet.');
+        if (shareBtn) {
+            shareBtn.innerText = originalBtnText;
+            shareBtn.disabled = false;
+        }
+        return;
     }
 
     const escShare = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -2382,8 +2592,18 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
             if (img.src && (img.src.startsWith('http://') || img.src.startsWith('https://'))) {
                 try {
                     const b64 = await convertImageUrlToBase64(img.src);
-                    if (b64) img.src = b64;
-                } catch (_) {}
+                    if (b64) {
+                        img.src = b64;
+                    } else if (window.location && !img.src.startsWith(window.location.origin)) {
+                        img.style.display = 'none';
+                        img.removeAttribute('src');
+                    }
+                } catch (_) {
+                    if (window.location && !img.src.startsWith(window.location.origin)) {
+                        img.style.display = 'none';
+                        img.removeAttribute('src');
+                    }
+                }
             }
         }));
 
@@ -2411,7 +2631,7 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
             backgroundColor: '#ffffff',
             useCORS: true,
             allowTaint: false,
-            imageTimeout: 15000,
+            imageTimeout: 4000,
             logging: false,
             onclone: applyLightPosterOnClone
         });
@@ -2422,6 +2642,7 @@ async function shareSectionAsImage(sectionId, fileNamePrefix) {
         await deliverCapturedPosterCanvas(canvas, fileName, ipoName, shareText);
     } catch (error) {
         console.error('Error generating image:', error);
+        if (isAppOrMobileShareMode()) showShareStatusToast('Failed to generate poster image. Please retry.');
     } finally {
         posterHost.remove();
         if (shareBtn) {
@@ -2438,6 +2659,16 @@ async function captureCustomPosterHtml({ btnId, cardSelector, cardWidth, cardHtm
     if (btn) {
         btn.innerText = '⏳ Generating Poster...';
         btn.disabled = true;
+    }
+
+    const ready = await ensureHtml2CanvasAvailable();
+    if (!ready) {
+        if (isAppOrMobileShareMode()) showShareStatusToast('Unable to load image generator. Check internet.');
+        if (btn) {
+            btn.innerText = originalText;
+            btn.disabled = false;
+        }
+        return;
     }
 
     const posterHost = document.createElement('div');
@@ -2470,7 +2701,7 @@ async function captureCustomPosterHtml({ btnId, cardSelector, cardWidth, cardHtm
             backgroundColor: '#ffffff',
             useCORS: true,
             allowTaint: false,
-            imageTimeout: 15000,
+            imageTimeout: 4000,
             logging: false,
             onclone: applyLightPosterOnClone
         });
@@ -2478,6 +2709,7 @@ async function captureCustomPosterHtml({ btnId, cardSelector, cardWidth, cardHtm
         await deliverCapturedPosterCanvas(canvas, fileName, titleText, shareText);
     } catch (err) {
         console.error('Error generating custom poster:', err);
+        if (isAppOrMobileShareMode()) showShareStatusToast('Failed to generate poster image. Please retry.');
     } finally {
         posterHost.remove();
         if (btn) {

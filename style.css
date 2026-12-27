@@ -4326,3 +4326,355 @@ body.theme-dark .asba-form-sheet textarea {
     color: #0f172a !important;
     border-color: #cbd5e1 !important;
 }
+
+/* ==========================================================
+   DESKTOP & GLOBAL DARK EDITION POLISH (Matches Mobile Dark UI)
+   ========================================================== */
+body.theme-dark .user-header-bar {
+    background: #1c1e2b !important;
+    border-color: #2a2f45 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+}
+body.theme-dark .header-welcome-text {
+    color: #e2e8f0 !important;
+}
+body.theme-dark .btn-google-app-bridge,
+body.theme-dark .btn-alt-login-pill {
+    background: #141724 !important;
+    color: #f1f5f9 !important;
+    border-color: #363e5c !important;
+}
+body.theme-dark .btn-google-app-bridge:hover,
+body.theme-dark .btn-alt-login-pill:hover {
+    background: #23283c !important;
+    border-color: #60a5fa !important;
+}
+body.theme-dark .user-profile-badge {
+    background: #141724 !important;
+    border-color: #363e5c !important;
+    color: #f1f5f9 !important;
+}
+body.theme-dark .user-name-text {
+    color: #f8fafc !important;
+}
+body.theme-dark .btn-user-logout {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #fca5a5 !important;
+    border-color: rgba(248, 113, 113, 0.35) !important;
+}
+body.theme-dark .page-views-widget,
+body.theme-dark .page-views-label,
+body.theme-dark .page-views-sep {
+    color: #94a3b8 !important;
+}
+body.theme-dark .page-views-count {
+    color: #f8fafc !important;
+}
+
+/* Home Page (index.html) Dark Theme Table, Filters, Pagination & Badges */
+body.theme-dark.home-page {
+    background-color: #0f111a !important;
+}
+body.theme-dark.home-page .filter-btn:not(.active-btn) {
+    background: #141724 !important;
+    color: #cbd5e1 !important;
+    border-color: #323954 !important;
+}
+body.theme-dark.home-page .filter-btn:not(.active-btn):hover {
+    background: #23283c !important;
+    color: #f8fafc !important;
+    border-color: #60a5fa !important;
+}
+body.theme-dark.home-page .filter-btn.active-btn {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+}
+body.theme-dark.home-page label[for="homePageSizeSelect"],
+body.theme-dark #homePaginationInfo {
+    color: #cbd5e1 !important;
+}
+body.theme-dark #homePaginationBar {
+    background: #141724 !important;
+    border-top-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.theme-dark .decision-banner-wrap {
+    background: #141724 !important;
+    border-color: #2f3650 !important;
+}
+body.theme-dark .decision-banner-wrap.verdict-sell {
+    background: rgba(239, 68, 68, 0.14) !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+}
+body.theme-dark .decision-banner-wrap.verdict-buy {
+    background: rgba(34, 197, 94, 0.14) !important;
+    border-color: rgba(74, 222, 128, 0.45) !important;
+}
+body.theme-dark .decision-banner-wrap.verdict-neutral {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-color: rgba(251, 191, 36, 0.45) !important;
+}
+body.theme-dark .decision-banner-wrap .decision-main-badge {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+body.theme-dark .decision-score-box {
+    border-left-color: rgba(255, 255, 255, 0.14) !important;
+}
+body.theme-dark .decision-banner-wrap.verdict-sell .decision-primary-label { color: #fca5a5 !important; }
+body.theme-dark .decision-banner-wrap.verdict-buy .decision-primary-label { color: #86efac !important; }
+body.theme-dark .decision-banner-wrap.verdict-neutral .decision-primary-label { color: #fcd34d !important; }
+body.theme-dark .peer-pchg { color: #cbd5e1 !important; }
+body.theme-dark .peer-pchg.val-pos,
+body.theme-dark .peer-pchg.val-positive,
+body.theme-dark .peer-pchg[style*="16a34a"],
+body.theme-dark .peer-pchg[style*="15803d"] { color: #4ade80 !important; }
+body.theme-dark .peer-pchg.val-neg,
+body.theme-dark .peer-pchg.val-negative,
+body.theme-dark .peer-pchg[style*="dc2626"],
+body.theme-dark .peer-pchg[style*="b91c1c"] { color: #f87171 !important; }
+body.theme-dark main a[href="my-demat-accounts.html"][style*="#f1f5f9"],
+body.theme-dark main a[href="privacy-policy.html"][style*="#f8fafc"],
+body.theme-dark main a[href="disclaimer.html"][style*="#fffbeb"],
+body.theme-dark main a[href="disclaimer.html"][style*="#fef"],
+body.theme-dark main a[style*="background:#f8fafc"],
+body.theme-dark main a[style*="background:#f1f5f9"],
+body.theme-dark main button[style*="background:#f1f5f9"],
+body.theme-dark main button[style*="background:#f8fafc"] {
+    background: #141724 !important;
+    color: #e2e8f0 !important;
+    border-color: #363e5c !important;
+}
+body.theme-dark main div[style*="color:#78350f"],
+body.theme-dark main div[style*="color: #78350f"] {
+    color: #fcd34d !important;
+}
+body.theme-dark .demat-auth-lock-card div[style*="background: #f8fafc"],
+body.theme-dark .demat-auth-lock-card div[style*="background:#f8fafc"] {
+    background: #141724 !important;
+    border-color: #2f3650 !important;
+}
+body.theme-dark .demat-auth-lock-card div[style*="height: 1px"] {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+body.theme-dark .demat-auth-lock-card span {
+    color: #cbd5e1 !important;
+}
+body.theme-dark #homePaginationControls button:not(.active),
+body.theme-dark #homePaginationControls button:not(.active-page) {
+    background: #141724 !important;
+    color: #e2e8f0 !important;
+    border-color: #323954 !important;
+}
+body.theme-dark #homePaginationControls button.active,
+body.theme-dark #homePaginationControls button.active-page {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+}
+body.theme-dark.home-page .structured-table {
+    background: #1c1e2b !important;
+    border-color: #2a2f45 !important;
+}
+body.theme-dark.home-page .structured-table th {
+    background: #141724 !important;
+    color: #94a3b8 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.theme-dark.home-page .structured-table tbody tr.row-neutral {
+    background-color: #1c1e2b !important;
+}
+body.theme-dark.home-page .structured-table tbody tr.row-neutral:hover {
+    background-color: #24283a !important;
+}
+body.theme-dark.home-page .structured-table tbody tr.row-live {
+    background-color: rgba(34, 197, 94, 0.11) !important;
+}
+body.theme-dark.home-page .structured-table tbody tr.row-live:hover {
+    background-color: rgba(34, 197, 94, 0.18) !important;
+}
+body.theme-dark.home-page .structured-table tbody tr.row-upcoming {
+    background-color: rgba(249, 115, 22, 0.10) !important;
+}
+body.theme-dark.home-page .structured-table tbody tr.row-upcoming:hover {
+    background-color: rgba(249, 115, 22, 0.17) !important;
+}
+body.theme-dark.home-page .structured-table td {
+    color: #e2e8f0 !important;
+    border-color: rgba(255, 255, 255, 0.07) !important;
+}
+body.theme-dark.home-page .structured-table td.ipo-name-cell a strong {
+    color: #60a5fa !important;
+}
+body.theme-dark.home-page .structured-table td.ipo-name-cell a strong:hover {
+    color: #93c5fd !important;
+}
+body.theme-dark.home-page .structured-table td.ipo-name-cell > span {
+    background: #252b40 !important;
+    color: #cbd5e1 !important;
+    border: 1px solid #323a56 !important;
+}
+body.theme-dark .structured-table td span[style*="color: #16a34a"],
+body.theme-dark .structured-table td span[style*="color:#16a34a"],
+body.theme-dark .structured-table td span[style*="color: #166534"],
+body.theme-dark .structured-table td span[style*="color: #15803d"] {
+    color: #4ade80 !important;
+}
+body.theme-dark .structured-table td span[style*="color: #dc2626"],
+body.theme-dark .structured-table td span[style*="color: #b91c1c"] {
+    color: #f87171 !important;
+}
+body.theme-dark .structured-table td span[style*="background-color: #ffedd5"] {
+    background-color: rgba(249, 115, 22, 0.2) !important;
+    color: #fdba74 !important;
+    border: 1px solid rgba(251, 146, 60, 0.35) !important;
+}
+body.theme-dark .structured-table td a[style*="background-color: #16a34a"],
+body.theme-dark .table-data td a#reg_allotment_url {
+    background-color: #15803d !important;
+    color: #ffffff !important;
+}
+body.theme-dark .structured-table tr[style*="background-color: #f8fafc"] {
+    background-color: #141724 !important;
+}
+body.theme-dark .structured-table tr[style*="background-color: #f8fafc"] td {
+    color: #f8fafc !important;
+}
+body.theme-dark .structured-table tr[style*="background-color: #f8fafc"] td[style*="color: #1d4ed8"] {
+    color: #60a5fa !important;
+}
+body.theme-dark .liveipo-share-export-stage .structured-table tr[style*="background-color: #f8fafc"] {
+    background-color: #f8fafc !important;
+}
+body.theme-dark .liveipo-share-export-stage .structured-table tr[style*="background-color: #f8fafc"] td {
+    color: #0f172a !important;
+}
+body.theme-dark .liveipo-share-export-stage .structured-table tr[style*="background-color: #f8fafc"] td[style*="color: #1d4ed8"] {
+    color: #1d4ed8 !important;
+}
+body.theme-dark .structured-table td,
+body.theme-dark .structured-table th,
+body.theme-dark .allotment-table td,
+body.theme-dark .allotment-table th {
+    border-color: rgba(255, 255, 255, 0.07) !important;
+}
+body.theme-dark .status-upcoming-orange,
+body.theme-dark .status-upcoming-green {
+    background: rgba(249, 115, 22, 0.18) !important;
+    color: #fdba74 !important;
+    border-color: rgba(251, 146, 60, 0.4) !important;
+}
+body.theme-dark .status-live-green,
+body.theme-dark .status-live-blinking {
+    background: rgba(34, 197, 94, 0.18) !important;
+    color: #86efac !important;
+    border-color: rgba(74, 222, 128, 0.45) !important;
+}
+body.theme-dark .status-closing-today {
+    background: rgba(239, 68, 68, 0.2) !important;
+    color: #fca5a5 !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+}
+body.theme-dark .status-waiting-amber,
+body.theme-dark .status-waiting-orange {
+    background: rgba(245, 158, 11, 0.18) !important;
+    color: #fcd34d !important;
+    border-color: rgba(251, 191, 36, 0.4) !important;
+}
+body.theme-dark .status-allotment-parrot {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #6ee7b7 !important;
+    border-color: rgba(52, 211, 153, 0.45) !important;
+}
+body.theme-dark .status-listing-indigo {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #a5b4fc !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+}
+body.theme-dark .status-listed-slate {
+    background: rgba(148, 163, 184, 0.16) !important;
+    color: #cbd5e1 !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+/* Desktop Dark Mode Secondary Buttons, Pills & Contrast across remaining pages */
+body.theme-dark .filter-btn:not(.active):not(.active-btn),
+body.theme-dark .btn-category-tab:not(.active),
+body.theme-dark .btn-index-pill:not(.active),
+body.theme-dark .btn-subfilter:not(.active),
+body.theme-dark .btn-manage-accounts,
+body.theme-dark .btn-demat-provider,
+body.theme-dark .btn-moneycontrol-ext,
+body.theme-dark .market-btn-base.btn-fno-market:not(.active),
+body.theme-dark .indices-status-pill.status-closed {
+    background: #141724 !important;
+    color: #e2e8f0 !important;
+    border-color: #323954 !important;
+}
+body.theme-dark .btn-live-toggle,
+body.theme-dark .btn-toggle-refresh {
+    background: #141724 !important;
+    color: #cbd5e1 !important;
+    border-color: #323954 !important;
+}
+body.theme-dark .btn-live-toggle.active,
+body.theme-dark .btn-toggle-refresh.active {
+    background: rgba(34, 197, 94, 0.2) !important;
+    color: #86efac !important;
+    border-color: rgba(74, 222, 128, 0.5) !important;
+}
+body.theme-dark .btn-manage-accounts,
+body.theme-dark main a[href*="my-demat-accounts"]:not(.btn-share) {
+    color: #93c5fd !important;
+}
+body.theme-dark .fii-tab-btn:not(.active) {
+    color: #94a3b8 !important;
+}
+body.theme-dark .allotment-empty-subtitle,
+body.theme-dark .hero-stat-label,
+body.theme-dark .stock-full-name,
+body.theme-dark .range-val-sub,
+body.theme-dark .tech-section-subtitle,
+body.theme-dark .score-label,
+body.theme-dark .lvl-label,
+body.theme-dark .chart-meta-note,
+body.theme-dark .stat-label {
+    color: #94a3b8 !important;
+}
+body.theme-dark .score-val {
+    color: #f8fafc !important;
+}
+body.theme-dark .score-trend,
+body.theme-dark .crossover-val {
+    color: #fca5a5 !important;
+}
+body.theme-dark .score-trend.bullish,
+body.theme-dark .score-trend.pos {
+    color: #4ade80 !important;
+}
+body.theme-dark main span[style*="color: #64748b"],
+body.theme-dark main label[style*="color: #475569"],
+body.theme-dark main div[style*="color: #64748b"],
+body.theme-dark .card-detail td span[style*="color: #64748b"] {
+    color: #94a3b8 !important;
+}
+body.theme-dark main span[style*="background: #f8fafc"],
+body.theme-dark main span[style*="background-color: #f8fafc"] {
+    background: #1c1e2b !important;
+    color: #94a3b8 !important;
+}
+body.theme-dark .demat-auth-lock-card a,
+body.theme-dark .demat-auth-lock-card button[style*="background: #fff"],
+body.theme-dark .demat-auth-lock-card button[style*="background: #ffffff"],
+body.theme-dark .card-detail a[style*="background: #fff"],
+body.theme-dark .card-detail a[style*="background: #ffffff"],
+body.theme-dark .hero-card a[style*="background: #fff"],
+body.theme-dark .hero-card a[style*="background: #ffffff"],
+body.theme-dark main a[style*="background: #fff"],
+body.theme-dark main a[style*="background:#fff"],
+body.theme-dark main button[style*="background: #fff"],
+body.theme-dark main button[style*="background: #ffffff"] {
+    background: #141724 !important;
+    color: #e2e8f0 !important;
+    border-color: #363e5c !important;
+}

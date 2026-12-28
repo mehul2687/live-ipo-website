@@ -12658,45 +12658,45 @@
     "reservation": [
       {
         "category": "QIB",
-        "percentage": "49.12%",
-        "shares": "2,06,29,318"
+        "percentage": "54.55%",
+        "shares": "2,46,22,730"
       },
       {
         "category": "NII (HNI)",
-        "percentage": "15.26%",
-        "shares": "64,10,400"
+        "percentage": "13.64%",
+        "shares": "61,55,682"
       },
       {
         "category": "Retail",
-        "percentage": "35.62%",
-        "shares": "1,49,57,600"
+        "percentage": "31.82%",
+        "shares": "1,43,63,260"
       }
     ],
     "subShares": [
       {
         "cat": "QIB",
-        "off": 0,
-        "app": 0
+        "off": 12311365,
+        "app": 3948
       },
       {
         "cat": "NII",
-        "off": 0,
-        "app": 0
+        "off": 6155682,
+        "app": 1546347
       },
       {
         "cat": "B-NII(₹10L+)",
-        "off": 0,
-        "app": 0
+        "off": 4103788,
+        "app": 924396
       },
       {
         "cat": "S-NII(₹2-10L)",
-        "off": 0,
-        "app": 0
+        "off": 2051894,
+        "app": 621951
       },
       {
         "cat": "Retail",
-        "off": 0,
-        "app": 0
+        "off": 14363260,
+        "app": 5849808
       },
       {
         "cat": "Employee",
@@ -12782,7 +12782,7 @@
     "manualLockAll": false,
     "awaitingNewIpoTelegram": false,
     "newIpoPosterSent": false,
-    "lastUpdated": "2026-12-28T02:19:50.466Z"
+    "lastUpdated": "2026-12-28T08:13:22.994Z"
   },
   "CTD592": {
     "id": "CTD592",

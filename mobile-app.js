@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.28.2';
+    const APP_PREVIEW_VER = '2026.12.28.3';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const INDICES_CACHE_KEY = 'live_ipo_indices_cache_v1';
     const MASTER_CACHE_KEY = 'live_ipo_master_cloud_data';
@@ -38,7 +38,13 @@
         suppressNextCardClick: false,
         indicesLoaded: false,
         nifty: null,
-        sensex: null
+        sensex: null,
+        liveQuoteCache: {},
+        liveQueue: [],
+        liveQueuedIds: new Set(),
+        liveInFlight: 0,
+        liveObserver: null,
+        liveRenderGen: 0
     };
 
     function isUserPortalPage() {
@@ -878,6 +884,295 @@
         return 'allotment';
     }
 
+    function fmtInr2(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n <= 0) return '';
+        return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtProfitSigned(val) {
+        const n = Math.round(Number(val));
+        if (!Number.isFinite(n)) return '—';
+        return (n < 0 ? '-₹' : '₹') + Math.abs(n).toLocaleString('en-IN');
+    }
+
+    function buildMobileExchRowHtml(label, priceVal, pctVal, decimals) {
+        const formatted = fmtInr2(priceVal);
+        if (!formatted) return '';
+        let pctHtml = '';
+        if (pctVal !== null && pctVal !== undefined && Number.isFinite(Number(pctVal))) {
+            const p = Number(pctVal);
+            const sign = p > 0 ? '+' : '';
+            const cls = p > 0 ? 'm-val-green' : (p < 0 ? 'm-val-red' : 'm-val-muted');
+            pctHtml = ` <span class="m-exch-pct ${cls}">(${sign}${p.toFixed(decimals)}%)</span>`;
+        }
+        return `<div class="m-exch-row"><span class="m-exch-tag">${escapeMobileHtml(label)}:</span> <span class="m-exch-px">₹${formatted}</span>${pctHtml}</div>`;
+    }
+
+    function getExchangeAllowFlags(ipo, overrideNse, overrideBse) {
+        const listAtUpper = String(ipo.listingAt || 'BSE, NSE').toUpperCase();
+        return {
+            allowNse: listAtUpper.includes('NSE') || Boolean(ipo.nseCode) || Number(ipo.listingPriceNse) > 0 || Number(overrideNse) > 0,
+            allowBse: listAtUpper.includes('BSE') || Boolean(ipo.bseCode) || Number(ipo.listingPriceBse) > 0 || Number(overrideBse) > 0
+        };
+    }
+
+    function computeListingCardData(ipo, cutOff, lotRaw, retLots, shniLots, overrideNse, overrideBse) {
+        const { allowNse, allowBse } = getExchangeAllowFlags(ipo, overrideNse, overrideBse);
+        const nseList = allowNse ? (Number(overrideNse) || Number(ipo.listingPriceNse) || 0) : 0;
+        const bseList = allowBse ? (Number(overrideBse) || Number(ipo.listingPriceBse) || 0) : 0;
+        const primaryListPx = nseList > 0 ? nseList : (bseList > 0 ? bseList : 0);
+        const nsePct = (cutOff > 0 && nseList > 0) ? ((nseList - cutOff) / cutOff) * 100 : null;
+        const bsePct = (cutOff > 0 && bseList > 0) ? ((bseList - cutOff) / cutOff) * 100 : null;
+
+        const rows = [];
+        const plainLines = [];
+        if (nseList > 0) {
+            rows.push(buildMobileExchRowHtml('NSE', nseList, nsePct, 1));
+            plainLines.push(`NSE: ₹${fmtInr2(nseList)}${nsePct !== null ? ` (${nsePct > 0 ? '+' : ''}${nsePct.toFixed(1)}%)` : ''}`);
+        }
+        if (bseList > 0) {
+            rows.push(buildMobileExchRowHtml('BSE', bseList, bsePct, 1));
+            plainLines.push(`BSE: ₹${fmtInr2(bseList)}${bsePct !== null ? ` (${bsePct > 0 ? '+' : ''}${bsePct.toFixed(1)}%)` : ''}`);
+        }
+
+        let indProfit = null;
+        let hniProfit = null;
+        let profitTone = 'muted';
+        if (primaryListPx > 0 && cutOff > 0 && lotRaw > 0) {
+            const diff = primaryListPx - cutOff;
+            indProfit = Math.round(diff * lotRaw * retLots);
+            hniProfit = Math.round(diff * lotRaw * shniLots);
+            profitTone = diff >= 0 ? 'green' : 'red';
+        }
+
+        return {
+            allowNse,
+            allowBse,
+            nseList,
+            bseList,
+            primaryListPx,
+            rowsHtml: rows.length > 0 ? rows.join('') : '<div class="m-exch-row"><span class="m-val-muted">Awaiting</span></div>',
+            plainLines,
+            indProfit,
+            hniProfit,
+            indProfitText: indProfit !== null ? fmtProfitSigned(indProfit) : '—',
+            hniProfitText: hniProfit !== null ? fmtProfitSigned(hniProfit) : '—',
+            profitTone
+        };
+    }
+
+    function buildCurrentPriceBoxHtml(quoteEntry) {
+        if (!quoteEntry) return '<div class="m-exch-row"><span class="m-val-muted">Loading...</span></div>';
+        const rows = [];
+        if (quoteEntry.nseQ && quoteEntry.nseQ.price > 0) {
+            rows.push(buildMobileExchRowHtml('NSE', quoteEntry.nseQ.price, quoteEntry.nseQ.pct, 2));
+        }
+        if (quoteEntry.bseQ && quoteEntry.bseQ.price > 0) {
+            rows.push(buildMobileExchRowHtml('BSE', quoteEntry.bseQ.price, quoteEntry.bseQ.pct, 2));
+        }
+        return rows.length > 0 ? rows.join('') : '<div class="m-exch-row"><span class="m-val-muted">—</span></div>';
+    }
+
+    function buildOverallReturnPillHtml(quoteEntry, cutOff) {
+        if (!quoteEntry || !(cutOff > 0)) return '';
+        const px = (quoteEntry.nseQ && quoteEntry.nseQ.price > 0)
+            ? quoteEntry.nseQ.price
+            : ((quoteEntry.bseQ && quoteEntry.bseQ.price > 0) ? quoteEntry.bseQ.price : 0);
+        if (!(px > 0)) return '';
+        const overallPct = ((px - cutOff) / cutOff) * 100;
+        const sign = overallPct > 0 ? '+' : '';
+        const cls = overallPct >= 0 ? 'up' : 'down';
+        return `<span class="m-overall-pill ${cls}">vs Issue: ${sign}${overallPct.toFixed(1)}%</span>`;
+    }
+
+    function parseMcFeedMobile(resJson, expectedIsin, expectedCode, codeField) {
+        if (!resJson || String(resJson.code) !== '200' || !resJson.data) return null;
+        const d = resJson.data;
+        const price = parseFloat(d.pricecurrent);
+        if (!Number.isFinite(price) || price <= 0) return null;
+        if (expectedIsin && d.isinid && String(d.isinid).toUpperCase() !== String(expectedIsin).toUpperCase()) return null;
+        if (expectedCode && d[codeField] && String(d[codeField]).toUpperCase() !== String(expectedCode).toUpperCase()) return null;
+        const pct = parseFloat(d.pricepercentchange);
+        const opn = parseFloat(d.OPN);
+        return {
+            price,
+            pct: Number.isFinite(pct) ? pct : null,
+            opn: Number.isFinite(opn) ? opn : 0,
+            prevdate: d.PREVDATE || '',
+            clMaxDt: d.clMaxDt || '',
+            lastupd: d.lastupd || ''
+        };
+    }
+
+    async function fetchMcWithTimeout(url, ms = 4500) {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+        try {
+            const res = await fetch(url, ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' });
+            if (!res || !res.ok) return null;
+            return await res.json();
+        } catch (_) {
+            return null;
+        } finally {
+            if (tid) clearTimeout(tid);
+        }
+    }
+
+    async function resolveMcScIdMobile(ipo) {
+        if (ipo.mcScId) return String(ipo.mcScId).trim();
+        const queries = [ipo.isinCode, ipo.nseCode, ipo.bseCode].map(v => String(v || '').trim()).filter(Boolean);
+        for (const q of queries) {
+            const data = await fetchMcWithTimeout(`https://www.moneycontrol.com/mccode/common/autosuggestion_solr.php?classic=true&query=${encodeURIComponent(q)}&type=1&format=json`, 3800);
+            if (!Array.isArray(data)) continue;
+            const hits = data.filter(x => x && x.sc_id && x.sc_id !== '0');
+            if (hits.length > 0) {
+                const match = hits.find(h => String(h.pdt_dis_nm || '').toUpperCase().includes(q.toUpperCase()));
+                return String((match || hits[0]).sc_id).trim();
+            }
+        }
+        return '';
+    }
+
+    function applyQuoteToCardDom(ipo, entry) {
+        const id = String(ipo.id || '');
+        const card = document.querySelector(`.mobile-ipo-card[data-live-id="${CSS.escape ? CSS.escape(id) : id}"]`);
+        if (!card) return;
+
+        const currSlot = card.querySelector('.m-curr-price-slot');
+        if (currSlot) currSlot.innerHTML = buildCurrentPriceBoxHtml(entry);
+
+        const isSme = String(ipo.type || '').toLowerCase().includes('sme');
+        const cutOff = Number(ipo.cutOff) || Number(String(ipo.priceBand || '').split(/to|-/i).pop()?.replace(/[^\d.]/g, '')) || 0;
+        const lotRaw = Number(ipo.lotRaw) || Number(String(ipo.lotSize || '').replace(/[^\d]/g, '')) || 0;
+        const customLots = Array.isArray(ipo.customLots) ? ipo.customLots : [];
+        const retLots = customLots.find(l => /retail/i.test(l.app))?.lot || 1;
+        const shniLots = customLots.find(l => /small\s*hni/i.test(l.app))?.lot || (isSme ? 3 : 14);
+
+        const ovSlot = card.querySelector('.m-overall-ret-slot');
+        if (ovSlot) ovSlot.innerHTML = buildOverallReturnPillHtml(entry, cutOff);
+
+        // Listing Day Open fallback if listingPriceNse/Bse not saved yet
+        let ovNse = 0;
+        let ovBse = 0;
+        if (entry && entry.nseQ && !(Number(ipo.listingPriceNse) > 0) && entry.nseQ.opn > 0) {
+            const updDate = entry.nseQ.lastupd.slice(0, 10);
+            if (!entry.nseQ.prevdate || (updDate && ipo.listingDate && updDate === ipo.listingDate) || (entry.nseQ.clMaxDt && updDate && entry.nseQ.clMaxDt === updDate)) {
+                ovNse = entry.nseQ.opn;
+            }
+        }
+        if (entry && entry.bseQ && !(Number(ipo.listingPriceBse) > 0) && entry.bseQ.opn > 0) {
+            const updDate = entry.bseQ.lastupd.slice(0, 10);
+            if (!entry.bseQ.prevdate || (updDate && ipo.listingDate && updDate === ipo.listingDate) || (entry.bseQ.clMaxDt && updDate && entry.bseQ.clMaxDt === updDate)) {
+                ovBse = entry.bseQ.opn;
+            }
+        }
+        if (ovNse > 0 || ovBse > 0) {
+            const lm = computeListingCardData(ipo, cutOff, lotRaw, retLots, shniLots, ovNse, ovBse);
+            const listSlot = card.querySelector('.m-list-price-slot');
+            if (listSlot) listSlot.innerHTML = lm.rowsHtml;
+            const toneCls = lm.profitTone === 'green' ? 'm-val-green' : (lm.profitTone === 'red' ? 'm-val-red' : 'm-val-muted');
+            const indSlot = card.querySelector('.m-ind-profit-slot');
+            const hniSlot = card.querySelector('.m-hni-profit-slot');
+            if (indSlot) indSlot.innerHTML = `<span class="${toneCls}">${escapeMobileHtml(lm.indProfitText)}</span>`;
+            if (hniSlot) hniSlot.innerHTML = `<span class="${toneCls}">${escapeMobileHtml(lm.hniProfitText)}</span>`;
+        }
+    }
+
+    function drainMobileLiveQueue(gen) {
+        while (state.liveInFlight < 3 && state.liveQueue.length > 0) {
+            if (gen !== state.liveRenderGen) return;
+            const id = state.liveQueue.shift();
+            const ipo = state.masterMap && state.masterMap[id];
+            if (!ipo) continue;
+            state.liveInFlight++;
+            (async () => {
+                try {
+                    const cached = state.liveQuoteCache[id];
+                    const ttl = cached && cached.missed ? 300000 : 60000;
+                    if (cached && (Date.now() - cached.ts) < ttl) {
+                        if (gen === state.liveRenderGen) applyQuoteToCardDom(ipo, cached);
+                        return;
+                    }
+                    const scId = (cached && cached.scId) || await resolveMcScIdMobile(ipo);
+                    if (!scId) {
+                        const miss = { ts: Date.now(), scId: '', nseQ: null, bseQ: null, missed: true };
+                        state.liveQuoteCache[id] = miss;
+                        if (gen === state.liveRenderGen) applyQuoteToCardDom(ipo, miss);
+                        return;
+                    }
+                    const { allowNse, allowBse } = getExchangeAllowFlags(ipo, 0, 0);
+                    const ts = Date.now();
+                    const [nseRaw, bseRaw] = await Promise.all([
+                        allowNse ? fetchMcWithTimeout(`https://priceapi.moneycontrol.com/pricefeed/nse/equitycash/${encodeURIComponent(scId)}?_=${ts}`, 4500) : Promise.resolve(null),
+                        allowBse ? fetchMcWithTimeout(`https://priceapi.moneycontrol.com/pricefeed/bse/equitycash/${encodeURIComponent(scId)}?_=${ts}`, 4500) : Promise.resolve(null)
+                    ]);
+                    const nseQ = parseMcFeedMobile(nseRaw, ipo.isinCode, ipo.nseCode, 'NSEID');
+                    const bseQ = parseMcFeedMobile(bseRaw, ipo.isinCode, ipo.bseCode, 'BSEID');
+                    const entry = { ts: Date.now(), scId, nseQ, bseQ, missed: !(nseQ || bseQ) };
+                    state.liveQuoteCache[id] = entry;
+                    if (gen === state.liveRenderGen) applyQuoteToCardDom(ipo, entry);
+                } finally {
+                    state.liveInFlight--;
+                    if (gen === state.liveRenderGen) drainMobileLiveQueue(gen);
+                }
+            })();
+        }
+    }
+
+    function setupMobileCurrentPriceLoader(cardsList) {
+        if (state.liveObserver) {
+            state.liveObserver.disconnect();
+            state.liveObserver = null;
+        }
+        state.liveRenderGen++;
+        state.liveQueue = [];
+        state.liveQueuedIds = new Set();
+        if (state.activeTab !== 'listing' && state.activeTab !== 'closed') return;
+
+        const gen = state.liveRenderGen;
+        const cards = Array.from(cardsList.querySelectorAll('.mobile-ipo-card[data-live-id]'));
+        if (cards.length === 0) return;
+
+        const enqueueId = (id) => {
+            if (!id || state.liveQueuedIds.has(id)) return;
+            state.liveQueuedIds.add(id);
+            state.liveQueue.push(id);
+            drainMobileLiveQueue(gen);
+        };
+
+        const uncached = [];
+        for (const card of cards) {
+            const id = card.getAttribute('data-live-id') || '';
+            const ipo = state.masterMap && state.masterMap[id];
+            if (!ipo) continue;
+            const cached = state.liveQuoteCache[id];
+            const ttl = cached && cached.missed ? 300000 : 60000;
+            if (cached && (Date.now() - cached.ts) < ttl) {
+                applyQuoteToCardDom(ipo, cached);
+            } else {
+                uncached.push(card);
+            }
+        }
+        if (uncached.length === 0) return;
+
+        if (typeof IntersectionObserver === 'function') {
+            state.liveObserver = new IntersectionObserver((entries) => {
+                if (gen !== state.liveRenderGen) return;
+                entries.forEach(en => {
+                    if (en.isIntersecting) {
+                        const cid = en.target.getAttribute('data-live-id') || '';
+                        state.liveObserver.unobserve(en.target);
+                        enqueueId(cid);
+                    }
+                });
+            }, { rootMargin: '160px 0px' });
+            uncached.forEach(c => state.liveObserver.observe(c));
+        } else {
+            uncached.slice(0, 8).forEach(c => enqueueId(c.getAttribute('data-live-id') || ''));
+        }
+    }
+
     function getMobileCardMetrics(ipo) {
         const id = String(ipo.id || '');
         const cleanTitle = String(ipo.name || id).replace(/\s+Details$/i, '').trim();
@@ -903,12 +1198,41 @@
         const retLots = customLots.find(l => /retail/i.test(l.app))?.lot || 1;
         const shniLots = customLots.find(l => /small\s*hni/i.test(l.app))?.lot || (isSme ? 3 : 14);
 
+        const isListedBucket = (bucket === 'listing' || bucket === 'closed');
         let indProfitText = '—';
         let hniProfitText = '—';
         let profitTone = 'muted';
         let plainUnlisted = cutOff > 0 ? `₹${cutOff} (0.0%)` : 'Awaiting';
+        let listingLinesHtml = '';
+        let listingPlainText = '';
+        let currentPlainText = '';
+        let currentLinesHtml = '';
 
-        if (hasGmp && cutOff > 0 && lotRaw > 0) {
+        if (isListedBucket) {
+            const cachedQ = state.liveQuoteCache[id];
+            const ovNse = (cachedQ && cachedQ.nseQ && !(Number(ipo.listingPriceNse) > 0) && cachedQ.nseQ.opn > 0) ? cachedQ.nseQ.opn : 0;
+            const ovBse = (cachedQ && cachedQ.bseQ && !(Number(ipo.listingPriceBse) > 0) && cachedQ.bseQ.opn > 0) ? cachedQ.bseQ.opn : 0;
+            const lm = computeListingCardData(ipo, cutOff, lotRaw, retLots, shniLots, ovNse, ovBse);
+            indProfitText = lm.indProfitText;
+            hniProfitText = lm.hniProfitText;
+            profitTone = lm.profitTone;
+            listingLinesHtml = lm.rowsHtml;
+            listingPlainText = lm.plainLines.join(' | ') || 'Awaiting';
+            plainUnlisted = listingPlainText;
+            if (cachedQ && (cachedQ.nseQ?.price > 0 || cachedQ.bseQ?.price > 0)) {
+                const cParts = [];
+                if (cachedQ.nseQ?.price > 0) {
+                    const p = cachedQ.nseQ.pct;
+                    cParts.push(`NSE: ₹${fmtInr2(cachedQ.nseQ.price)}${p !== null ? ` (${p > 0 ? '+' : ''}${p.toFixed(2)}%)` : ''}`);
+                }
+                if (cachedQ.bseQ?.price > 0) {
+                    const p = cachedQ.bseQ.pct;
+                    cParts.push(`BSE: ₹${fmtInr2(cachedQ.bseQ.price)}${p !== null ? ` (${p > 0 ? '+' : ''}${p.toFixed(2)}%)` : ''}`);
+                }
+                currentPlainText = cParts.join(' | ');
+                currentLinesHtml = buildCurrentPriceBoxHtml(cachedQ);
+            }
+        } else if (hasGmp && cutOff > 0 && lotRaw > 0) {
             const estP = cutOff + gmpNum;
             const pct = ((gmpNum / cutOff) * 100).toFixed(1);
             const sign = gmpNum >= 0 ? '+' : '';
@@ -916,8 +1240,8 @@
             const indP = Math.round(gmpNum * lotRaw * retLots);
             const hniP = Math.round(gmpNum * lotRaw * shniLots);
             plainUnlisted = `₹${estP.toLocaleString('en-IN')} (${sign}${pct}%)`;
-            indProfitText = `₹${indP.toLocaleString('en-IN')}`;
-            hniProfitText = `₹${hniP.toLocaleString('en-IN')}`;
+            indProfitText = fmtProfitSigned(indP);
+            hniProfitText = fmtProfitSigned(hniP);
         }
 
         const subVal = computeSubscriptionVal(ipo);
@@ -930,9 +1254,10 @@
         const typeLabel = isSme ? 'SME IPO' : 'Mainboard IPO';
 
         return {
-            id, cleanTitle, isSme, typeLabel, exchText, bucket, st,
+            id, cleanTitle, isSme, typeLabel, exchText, bucket, st, isListedBucket,
             cutOff, lotRaw, hasGmp, gmpNum, profitTone,
             indProfitText, hniProfitText, plainUnlisted,
+            listingLinesHtml, listingPlainText, currentLinesHtml, currentPlainText,
             subVal, subStr, offerStr, dateRange, issueCr, allotDate, listDate
         };
     }
@@ -971,12 +1296,21 @@
 
         const m = getMobileCardMetrics(ipo);
         const shareUrl = `https://liveipo.in/ipo-detail.html?id=${encodeURIComponent(m.id)}`;
-        const shareLines = [
-            `📊 ${m.cleanTitle} (${m.typeLabel})`,
-            `📅 ${m.dateRange}  •  💰 Offer: ${m.offerStr}  •  📦 Lot: ${m.lotRaw || 'TBA'}`,
-            `📈 Subscribed: ${m.subStr}  •  Unlisted Price: ${m.plainUnlisted}`,
-            `👉 Track Live on Live IPO Portal: ${shareUrl}`
-        ];
+        const shareLines = m.isListedBucket
+            ? [
+                `📊 ${m.cleanTitle} (${m.typeLabel})`,
+                `📅 Listed: ${m.listDate}  •  💰 Issue: ${m.offerStr}  •  📦 Lot: ${m.lotRaw || 'TBA'}`,
+                `🏁 Listing Price: ${m.listingPlainText}`,
+                ...(m.currentPlainText ? [`📈 Current Price: ${m.currentPlainText}`] : []),
+                `💰 Profit (IND): ${m.indProfitText}  •  Profit (sHNI): ${m.hniProfitText}`,
+                `👉 Track Live on Live IPO Portal: ${shareUrl}`
+            ]
+            : [
+                `📊 ${m.cleanTitle} (${m.typeLabel})`,
+                `📅 ${m.dateRange}  •  💰 Offer: ${m.offerStr}  •  📦 Lot: ${m.lotRaw || 'TBA'}`,
+                `📈 Subscribed: ${m.subStr}  •  Unlisted Price: ${m.plainUnlisted}`,
+                `👉 Track Live on Live IPO Portal: ${shareUrl}`
+            ];
         const shareText = shareLines.join('\n');
 
         let posterHost = null;
@@ -1088,15 +1422,28 @@
                                     <span style="color:#0f172a;font-weight:800;">${escapeMobileHtml(m.listDate)}</span>
                                 </div>
                                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
-                                    <span style="color:#64748b;font-weight:600;">Exp. Profit (IND):</span>
+                                    <span style="color:#64748b;font-weight:600;">${m.isListedBucket ? 'Profit (IND):' : 'Exp. Profit (IND):'}</span>
                                     <span style="color:${toneColor};font-weight:800;">${escapeMobileHtml(m.indProfitText)}</span>
                                 </div>
                                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;">
-                                    <span style="color:#64748b;font-weight:600;">Exp. Profit (sHNI):</span>
+                                    <span style="color:#64748b;font-weight:600;">${m.isListedBucket ? 'Profit (sHNI):' : 'Exp. Profit (sHNI):'}</span>
                                     <span style="color:${toneColor};font-weight:800;">${escapeMobileHtml(m.hniProfitText)}</span>
                                 </div>
                             </div>
 
+                            ${m.isListedBucket ? `
+                            <div style="display:grid;grid-template-columns:${m.currentPlainText ? '1fr 1px 1fr' : '1fr'};gap:0 18px;align-items:start;padding-top:14px;">
+                                <div>
+                                    <div style="font-size:12px;color:#64748b;font-weight:700;margin-bottom:4px;">Listing Price</div>
+                                    <div style="font-size:15px;color:#0f172a;font-weight:800;line-height:1.45;">${escapeMobileHtml(m.listingPlainText).replace(/ \| /g, '<br/>')}</div>
+                                </div>
+                                ${m.currentPlainText ? `
+                                <div style="background:#cbd5e1;height:100%;"></div>
+                                <div>
+                                    <div style="font-size:12px;color:#64748b;font-weight:700;margin-bottom:4px;">Current Price</div>
+                                    <div style="font-size:15px;color:#0f172a;font-weight:800;line-height:1.45;">${escapeMobileHtml(m.currentPlainText).replace(/ \| /g, '<br/>')}</div>
+                                </div>` : ''}
+                            </div>` : `
                             <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;">
                                 <div>
                                     <div style="font-size:12px;color:#64748b;font-weight:600;">Unlisted Price (Est.)</div>
@@ -1105,7 +1452,7 @@
                                 <div style="font-size:12.5px;font-weight:700;color:#0369a1;background:#e0f2fe;border:1px solid #bae6fd;padding:7px 14px;border-radius:10px;white-space:nowrap;">
                                     IPO Dates: ${escapeMobileHtml(m.dateRange)}
                                 </div>
-                            </div>
+                            </div>`}
                         </div>
                     </div>
 
@@ -1338,12 +1685,23 @@
             const retLots = customLots.find(l => /retail/i.test(l.app))?.lot || 1;
             const shniLots = customLots.find(l => /small\s*hni/i.test(l.app))?.lot || (isSme ? 3 : 14);
 
+            const isListedBucket = (bucket === 'listing' || bucket === 'closed');
             let indProfitHtml = `<span class="m-val-muted">—</span>`;
             let hniProfitHtml = `<span class="m-val-muted">—</span>`;
             let unlistedHtml = `<span class="m-val-muted">${cutOff > 0 ? '₹' + cutOff + ' (0.0%)' : 'Awaiting'}</span>`;
             let plainUnlisted = cutOff > 0 ? `₹${cutOff}` : 'TBA';
+            let listingData = null;
+            let cachedQ = null;
 
-            if (hasGmp && cutOff > 0 && lotRaw > 0) {
+            if (isListedBucket) {
+                cachedQ = state.liveQuoteCache[id] || null;
+                const ovNse = (cachedQ && cachedQ.nseQ && !(Number(ipo.listingPriceNse) > 0) && cachedQ.nseQ.opn > 0) ? cachedQ.nseQ.opn : 0;
+                const ovBse = (cachedQ && cachedQ.bseQ && !(Number(ipo.listingPriceBse) > 0) && cachedQ.bseQ.opn > 0) ? cachedQ.bseQ.opn : 0;
+                listingData = computeListingCardData(ipo, cutOff, lotRaw, retLots, shniLots, ovNse, ovBse);
+                const toneCls = listingData.profitTone === 'green' ? 'm-val-green' : (listingData.profitTone === 'red' ? 'm-val-red' : 'm-val-muted');
+                indProfitHtml = `<span class="${toneCls}">${escapeMobileHtml(listingData.indProfitText)}</span>`;
+                hniProfitHtml = `<span class="${toneCls}">${escapeMobileHtml(listingData.hniProfitText)}</span>`;
+            } else if (hasGmp && cutOff > 0 && lotRaw > 0) {
                 const estP = cutOff + gmpNum;
                 const pct = ((gmpNum / cutOff) * 100).toFixed(1);
                 const sign = gmpNum >= 0 ? '+' : '';
@@ -1352,8 +1710,8 @@
                 const hniP = Math.round(gmpNum * lotRaw * shniLots);
                 plainUnlisted = `₹${estP.toLocaleString('en-IN')} (${sign}${pct}%)`;
                 unlistedHtml = `<span class="${cls}">${escapeMobileHtml(plainUnlisted)}</span>`;
-                indProfitHtml = `<span class="${cls}">₹${indP.toLocaleString('en-IN')}</span>`;
-                hniProfitHtml = `<span class="${cls}">₹${hniP.toLocaleString('en-IN')}</span>`;
+                indProfitHtml = `<span class="${cls}">${escapeMobileHtml(fmtProfitSigned(indP))}</span>`;
+                hniProfitHtml = `<span class="${cls}">${escapeMobileHtml(fmtProfitSigned(hniP))}</span>`;
             }
 
             const subVal = computeSubscriptionVal(ipo);
@@ -1378,8 +1736,50 @@
 
             const detailHref = buildPageHref(`ipo-detail.html?id=${encodeURIComponent(id)}`);
 
+            const actionsHtml = `
+                <div class="m-card-actions">
+                    <a class="m-btn-view" href="${detailHref}">View</a>
+                    ${ctaHtml}
+                    <button type="button" class="m-btn-icon ${isSaved ? 'saved' : ''}" onclick="window.LiveIpoToggleWatchlist('${escapeMobileHtml(id)}', event)" title="Bookmark">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                    <button type="button" class="m-btn-icon" onclick="window.LiveIpoMobileShare('${escapeMobileHtml(id)}', event, this)" title="Share">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    </button>
+                </div>
+            `;
+
+            const priceAndFooterHtml = isListedBucket ? `
+                    <div class="m-div-dashed"></div>
+                    <div class="m-dual-price-box">
+                        <div class="m-dual-col">
+                            <div class="m-exch-lbl">Listing Price</div>
+                            <div class="m-list-price-slot">${listingData.rowsHtml}</div>
+                        </div>
+                        <div class="m-dual-divider"></div>
+                        <div class="m-dual-col">
+                            <div class="m-exch-lbl">Current Price</div>
+                            <div class="m-curr-price-slot" data-ipo-id="${escapeMobileHtml(id)}">${buildCurrentPriceBoxHtml(cachedQ)}</div>
+                        </div>
+                    </div>
+                    <div class="m-div-solid"></div>
+                    <div class="m-card-footer m-footer-listed" onclick="event.stopPropagation()">
+                        <div class="m-overall-ret-slot">${buildOverallReturnPillHtml(cachedQ, cutOff)}</div>
+                        ${actionsHtml}
+                    </div>
+            ` : `
+                    <div class="m-div-solid"></div>
+                    <div class="m-card-footer" onclick="event.stopPropagation()">
+                        <div>
+                            <div class="m-unlisted-lbl">Unlisted Price (Est.)</div>
+                            <div class="m-unlisted-val">${unlistedHtml}</div>
+                        </div>
+                        ${actionsHtml}
+                    </div>
+            `;
+
             return `
-                <article class="mobile-ipo-card" onclick="window.location.href='${detailHref}'">
+                <article class="mobile-ipo-card"${isListedBucket ? ` data-live-id="${escapeMobileHtml(id)}"` : ''} onclick="window.location.href='${detailHref}'">
                     <div class="m-card-head">
                         <div class="m-logo-box">${logoInner}</div>
                         <div class="m-title-wrap">
@@ -1418,32 +1818,16 @@
                     <div class="m-kv-list">
                         <div class="m-kv-row"><span class="m-kv-k">Allotment Date:</span><span class="m-kv-v">${escapeMobileHtml(formatCardDate(ipo.allotmentDate))}</span></div>
                         <div class="m-kv-row"><span class="m-kv-k">Listing Date:</span><span class="m-kv-v">${escapeMobileHtml(formatCardDate(ipo.listingDate))}</span></div>
-                        <div class="m-kv-row"><span class="m-kv-k">Exp. Profit (IND):</span><span class="m-kv-v">${indProfitHtml}</span></div>
-                        <div class="m-kv-row"><span class="m-kv-k">Exp. Profit (sHNI):</span><span class="m-kv-v">${hniProfitHtml}</span></div>
+                        <div class="m-kv-row"><span class="m-kv-k">${isListedBucket ? 'Profit (IND):' : 'Exp. Profit (IND):'}</span><span class="m-kv-v${isListedBucket ? ' m-ind-profit-slot' : ''}">${indProfitHtml}</span></div>
+                        <div class="m-kv-row"><span class="m-kv-k">${isListedBucket ? 'Profit (sHNI):' : 'Exp. Profit (sHNI):'}</span><span class="m-kv-v${isListedBucket ? ' m-hni-profit-slot' : ''}">${hniProfitHtml}</span></div>
                     </div>
 
-                    <div class="m-div-solid"></div>
-
-                    <div class="m-card-footer" onclick="event.stopPropagation()">
-                        <div>
-                            <div class="m-unlisted-lbl">Unlisted Price (Est.)</div>
-                            <div class="m-unlisted-val">${unlistedHtml}</div>
-                        </div>
-                        <div class="m-card-actions">
-                            <a class="m-btn-view" href="${detailHref}">View</a>
-                            ${ctaHtml}
-                            <button type="button" class="m-btn-icon ${isSaved ? 'saved' : ''}" onclick="window.LiveIpoToggleWatchlist('${escapeMobileHtml(id)}', event)" title="Bookmark">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                            </button>
-                            <button type="button" class="m-btn-icon" onclick="window.LiveIpoMobileShare('${escapeMobileHtml(id)}', event, this)" title="Share">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                            </button>
-                        </div>
-                    </div>
+                    ${priceAndFooterHtml}
                 </article>
             `;
         }).join('');
         triggerSlideAnim();
+        setupMobileCurrentPriceLoader(cardsList);
     };
 
     function renderDrawerUserCard() {

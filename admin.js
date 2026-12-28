@@ -891,7 +891,7 @@ async function loadAdminDashboard() {
     const pageItems = filteredList.slice(startIndex, endIndex);
 
     if (pageItems.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="13" style="text-align: center; color: #64748b; padding: 25px; font-size: 13px;">કોઈ IPO રેકોર્ડ મળ્યો નથી.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="14" style="text-align: center; color: #64748b; padding: 25px; font-size: 13px;">કોઈ IPO રેકોર્ડ મળ્યો નથી.</td></tr>`;
     } else {
         pageItems.forEach(ipo => {
             const statusObj = getIpoStatus(ipo.openDate, ipo.closeDate, ipo.allotmentDate, ipo.listingDate, ipo.isAllotmentOut);
@@ -910,7 +910,7 @@ async function loadAdminDashboard() {
             tbody.innerHTML += `
                 <tr class="${isDraftRow ? 'row-neutral row-draft' : statusObj.rowClass}">
                     <td style="text-align: center;"><strong>${ipo.id}</strong></td>
-                    <td style="text-align: left; padding-left: 14px;">
+                    <td style="text-align: left; padding-left: 8px;">
                         <span onclick="editIpo('${ipo.id}')" style="color: #1d4ed8; font-weight: 600; cursor: pointer; text-decoration: none;" title="Click for Full Edit">${ipo.name}</span>${draftChip}
                     </td>
                     <td style="text-align: center;">${typeHtml}</td>
@@ -921,17 +921,13 @@ async function loadAdminDashboard() {
                     <td style="text-align: center; font-weight: bold;">₹${ipo.priceBand || '-'}</td>
                     <td style="text-align: center;">${ipo.lotSize || (ipo.lotRaw + ' Shares')}</td>
                     <td style="text-align: center;">
-                        <input type="text" id="dash_gmp_${ipo.id}" value="${ipo.gmp || ''}" placeholder="0" style="width: 70px; padding: 4px; text-align: center; font-weight: 700; color: ${parseFloat(ipo.gmp) < 0 ? '#dc2626' : (parseFloat(ipo.gmp) > 0 ? '#16a34a' : '#64748b')}; border: 1px solid #cbd5e1; border-radius: 4px;">
+                        <input type="text" id="dash_gmp_${ipo.id}" value="${ipo.gmp || ''}" placeholder="0" style="width: 48px; padding: 3px 4px; text-align: center; font-weight: 700; font-size: 11px; color: ${parseFloat(ipo.gmp) < 0 ? '#dc2626' : (parseFloat(ipo.gmp) > 0 ? '#16a34a' : '#64748b')}; border: 1px solid #cbd5e1; border-radius: 4px;">
                     </td>
                     <td style="text-align: center;">
-                        <div style="display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1;">
-                            <label style="cursor: pointer; font-size: 10.5px; font-weight: 700; color: #166534; display: inline-flex; align-items: center; gap: 3px;" title="Publish on Live Website & App">
-                                <input type="checkbox" id="dash_pub_${ipo.id}" ${isPubChecked} style="width: 13px; height: 13px; margin: 0; accent-color: #16a34a;"> Pub
-                            </label>
-                            <label style="cursor: pointer; font-size: 10.5px; font-weight: 600; color: #7c3aed; display: inline-flex; align-items: center; gap: 3px;" title="Mark Allotment Out">
-                                <input type="checkbox" id="dash_allot_${ipo.id}" ${isChecked} style="width: 13px; height: 13px; margin: 0;"> Out
-                            </label>
-                        </div>
+                        <input type="checkbox" id="dash_pub_${ipo.id}" ${isPubChecked} title="Publish on Live Website & App" aria-label="Publish ${ipo.name}" style="width: 15px; height: 15px; margin: 0; cursor: pointer; accent-color: #16a34a; vertical-align: middle;">
+                    </td>
+                    <td style="text-align: center;">
+                        <input type="checkbox" id="dash_allot_${ipo.id}" ${isChecked} title="Mark Allotment Out" aria-label="Allotment Out ${ipo.name}" style="width: 15px; height: 15px; margin: 0; cursor: pointer; accent-color: #7c3aed; vertical-align: middle;">
                     </td>
                     <td style="text-align: center;">
                         ${statusDisplayHtml}

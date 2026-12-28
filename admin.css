@@ -175,14 +175,14 @@ body {
 .admin-table th { background: #f8fafc; color: #475569; font-weight: 700; vertical-align: middle; border-bottom: 1.5px solid #cbd5e1; }
 #masterRecordSection .admin-table th,
 #masterRecordSection .admin-table td {
-    padding: 5px 4px;
+    padding: 5px 3px;
 }
 #masterRecordSection .admin-table th {
     white-space: normal;
     line-height: 1.18;
 }
 #masterRecordSection .admin-table td:nth-child(2) {
-    max-width: 152px;
+    max-width: 138px;
     white-space: normal;
     line-height: 1.25;
 }

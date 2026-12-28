@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="admin.css?v=2026.12.28.1">
+    <link rel="stylesheet" href="admin.css?v=2026.12.28.3">
     <link rel="stylesheet" href="style.css">
 
     <style id="adminAuthGateStyle">
@@ -40,7 +40,7 @@
 
     <!-- JavaScript Links -->
     <script src="script.js?v=2026.12.28.1"></script>
-    <script src="admin.js?v=2026.12.28.1"></script>
+    <script src="admin.js?v=2026.12.28.2"></script>
 </head>
 
 <body>
@@ -82,7 +82,7 @@
                 style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
                 <div style="font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 10px;">➕ Add New
                     Registrar</div>
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr) auto; gap: 10px; margin-bottom: 10px;">
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px;">
                     <input type="text" id="manageNewRegName" placeholder="Registrar Name (e.g. Skyline Financial)"
                         style="padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
                     <input type="text" id="manageNewRegWeb" placeholder="Registrar Website (e.g. linkintime.co.in)"
@@ -162,7 +162,7 @@
                             <label>Confirm New Password</label>
                             <input type="password" id="secConfirmPass" required minlength="8" placeholder="Re-enter password" autocomplete="new-password">
                         </div>
-                        <button type="submit" id="secPassSubmitBtn" style="background: #2563eb; color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; height: 36px; white-space: nowrap;">Update Password</button>
+                        <button type="submit" id="secPassSubmitBtn" style="background: #2563eb; color: #fff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; height: 34px; white-space: nowrap;">Update Password</button>
                     </div>
                 </form>
                 <div id="secPassMsg" style="font-size: 12.5px; font-weight: 600; margin-top: 8px; min-height: 16px;"></div>
@@ -184,7 +184,7 @@
                             </div>
                             <div class="form-group" style="margin: 0;">
                                 <label>Role</label>
-                                <select id="secAddRole" style="height: 36px;">
+                                <select id="secAddRole" style="height: 34px;">
                                     <option value="admin">Admin (Manage IPOs)</option>
                                     <option value="owner">Owner (Full Access + Users)</option>
                                 </select>
@@ -193,7 +193,7 @@
                                 <label>Password (8+ chars)</label>
                                 <input type="password" id="secAddPass" required minlength="8" placeholder="Temporary strong password" autocomplete="new-password">
                             </div>
-                            <button type="submit" id="secAddSubmitBtn" style="background: #166534; color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; height: 36px; white-space: nowrap;">Add User</button>
+                            <button type="submit" id="secAddSubmitBtn" style="background: #166534; color: #fff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; height: 34px; white-space: nowrap;">Add User</button>
                         </div>
                     </form>
                     <div id="secAddMsg" style="font-size: 12.5px; font-weight: 600; margin-top: 8px; min-height: 16px;"></div>
@@ -906,25 +906,25 @@
         <!-- Master Record Table Card -->
         <div class="content-card" id="masterRecordSection">
             <div class="content-card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                    <h3 style="margin: 0;">Manage IPO Records (Master Feed)</h3>
-                    <span id="smartCronBadge" style="font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 12px; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;" title="Mon–Fri 9:30 AM – 5:30 PM IST: 5m Market Sync | Off-Hours: 30m Backup Sync">🤖 Smart Auto-Sync: Active</span>
-                    <span id="syncStatusBadge" style="display: none; font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 12px; background: #e0f2fe; color: #0369a1;">Ready</span>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;">
+                    <h3 style="margin: 0; white-space: nowrap;">Manage IPO Records</h3>
+                    <span id="smartCronBadge" style="font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 12px; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; white-space: nowrap;" title="Mon–Fri 9:30 AM – 5:30 PM IST: 5m Market Sync | Off-Hours: 30m Backup Sync">🤖 Smart Auto-Sync: Active</span>
+                    <span id="syncStatusBadge" style="display: none; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 12px; background: #e0f2fe; color: #0369a1; white-space: nowrap;">Ready</span>
                 </div>
-                <div style="display: flex; gap: 10px; align-items: center;">
-                    <button type="button" class="btn-sync-now" id="btnSyncNow" onclick="triggerInstantSync(event)" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: none; padding: 9px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 7px; box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25); transition: all 0.2s;">
-                        <span id="syncIcon" style="font-size: 14px;">⚡</span>
+                <div class="admin-header-actions">
+                    <button type="button" class="btn-sync-now" id="btnSyncNow" onclick="triggerInstantSync(event)" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: none; box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);">
+                        <span id="syncIcon" style="font-size: 13px;">⚡</span>
                         <span id="syncText">Auto-Sync Data Now</span>
                     </button>
-                    <button type="button" id="btnSubTgNow" onclick="triggerSubscriptionPosterManual(event)" title="બધા Live અને Closing Today IPOs નો Subscription સ્ક્રીનશોટ તરત Telegram ચેનલમાં મોકલો" style="background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); color: #ffffff; border: none; padding: 9px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 4px rgba(13, 148, 136, 0.25); transition: all 0.2s;">
+                    <button type="button" id="btnSubTgNow" onclick="triggerSubscriptionPosterManual(event)" title="બધા Live અને Closing Today IPOs નો Subscription સ્ક્રીનશોટ તરત Telegram ચેનલમાં મોકલો" style="background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); color: #ffffff; border: none; box-shadow: 0 2px 4px rgba(13, 148, 136, 0.25);">
                         <span>📨</span>
                         <span id="subTgBtnText">Post TG Sub</span>
                     </button>
-                    <button type="button" id="btnGithubToken" onclick="configureGithubToken()" title="Set GitHub Token for Cloud Sync" style="background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; padding: 9px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.2s;">
+                    <button type="button" id="btnGithubToken" onclick="configureGithubToken()" title="Set GitHub Token for Cloud Sync" style="background: #f8fafc; color: #475569; border: 1px solid #cbd5e1;">
                         <span>🔑</span>
                         <span>Token</span>
                     </button>
-                    <button class="btn-add-ipo" onclick="openAddDrawer()">+ Add New IPO</button>
+                    <button type="button" class="btn-add-ipo" onclick="openAddDrawer()">+ Add New IPO</button>
                 </div>
             </div>
 

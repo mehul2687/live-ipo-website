@@ -145,10 +145,65 @@ body {
 }
 .btn-add-ipo:hover { background: #0369a1; }
 
-/* Table Design - Space Optimized */
+/* Master Record Header Action Buttons — Uniform crisp height */
+.admin-header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+.admin-header-actions > button,
+.admin-header-actions > .btn-add-ipo,
+.admin-header-actions > .btn-sync-now {
+    height: 34px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+}
+
+/* Table Design - Space Optimized (Fits all columns cleanly on Desktop) */
 .admin-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
-.admin-table th, .admin-table td { padding: 7px 8px; border-bottom: 1px solid #f1f5f9; font-size: 12px; vertical-align: middle; }
+.admin-table th, .admin-table td { padding: 6px 5px; border-bottom: 1px solid #f1f5f9; font-size: 11px; vertical-align: middle; }
 .admin-table th { background: #f8fafc; color: #475569; font-weight: 700; vertical-align: middle; border-bottom: 1.5px solid #cbd5e1; }
+#masterRecordSection .admin-table th,
+#masterRecordSection .admin-table td {
+    padding: 5px 4px;
+}
+#masterRecordSection .admin-table th {
+    white-space: normal;
+    line-height: 1.18;
+}
+#masterRecordSection .admin-table td:nth-child(2) {
+    max-width: 152px;
+    white-space: normal;
+    line-height: 1.25;
+}
+#masterRecordSection .admin-table input[type="number"] {
+    width: 48px !important;
+    padding: 3px 4px !important;
+    font-size: 11px !important;
+}
+#masterRecordSection .btn-action-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+}
+#registrarsSection .admin-table td:nth-child(5) a {
+    display: inline-block;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
 
 /* Table Rows Dynamic Background & Hover for Admin */
 .admin-table tbody tr {
@@ -328,8 +383,10 @@ body {
 .form-group input[type="number"],
 .form-group input[type="date"],
 .form-group input[type="email"],
+.form-group input[type="url"],
+.form-group input[type="password"],
 .form-group select {
-    height: 33px;
+    height: 34px;
 }
 
 .form-group textarea {

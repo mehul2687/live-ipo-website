@@ -9,8 +9,99 @@ let adminSearchQuery = '';
 
 const ADMIN_BIN_ID = "6aaf80f9ac6210605ae1bce6";
 const ADMIN_API_KEY = "$2a$10$Pl5b/ekYZXhRBmQVY6DwieMC10GztytHM9d7CnR0zqmje7BWYj6yC";
+const ADMIN_SESSION_STORAGE_KEY = 'live_ipo_admin_session_v1';
+let currentAdminUser = null;
+
+function getStoredAdminSession() {
+    try {
+        const raw = sessionStorage.getItem(ADMIN_SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        const s = JSON.parse(raw);
+        if (!s || !s.token) return null;
+        if (s.expiresAt && Date.now() >= Number(s.expiresAt)) {
+            sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
+            return null;
+        }
+        return s;
+    } catch (_) {
+        return null;
+    }
+}
+
+function getStoredAdminToken() {
+    return getStoredAdminSession()?.token || '';
+}
+
+function saveAdminSession(token, expiresAt, user) {
+    sessionStorage.setItem(ADMIN_SESSION_STORAGE_KEY, JSON.stringify({
+        token,
+        expiresAt: expiresAt || (Date.now() + 12 * 60 * 60 * 1000),
+        user: user || currentAdminUser || {}
+    }));
+    if (user) currentAdminUser = user;
+}
+
+function clearAdminSessionAndRedirect(showExpiredMsg = false) {
+    try {
+        sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
+        localStorage.removeItem('live_ipo_admin_logged');
+    } catch (_) {}
+    if (showExpiredMsg) {
+        alert('🔒 તમારું Admin Session સમાપ્ત થઈ ગયું છે. કૃપા કરીને ફરીથી Login કરો.');
+    }
+    window.location.replace('login.html');
+}
+
+function getAdminAuthHeaders(extra = {}) {
+    const headers = { ...extra };
+    const token = getStoredAdminToken();
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    } else {
+        const pin = (typeof getStoredAdminPin === 'function' ? getStoredAdminPin() : '') || '';
+        if (pin) headers['x-admin-key'] = pin;
+    }
+    return headers;
+}
+
+async function verifyAdminSessionOnServer() {
+    const sess = getStoredAdminSession();
+    if (!sess || !sess.token) {
+        clearAdminSessionAndRedirect(false);
+        return false;
+    }
+    try {
+        const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/admin-auth/verify?_t=${Date.now()}`, {
+            headers: { 'Authorization': `Bearer ${sess.token}` },
+            cache: 'no-store'
+        }, 7000);
+        if (res.status === 401 || res.status === 403) {
+            clearAdminSessionAndRedirect(false);
+            return false;
+        }
+        if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && data.user) {
+                currentAdminUser = data.user;
+                saveAdminSession(sess.token, sess.expiresAt, data.user);
+                document.documentElement.classList.remove('admin-auth-pending');
+                return true;
+            }
+        }
+    } catch (_) {
+        // Temporary network hiccup — allow UI reveal only if unexpired session token exists; writes still strictly checked by Worker
+        currentAdminUser = sess.user || null;
+        document.documentElement.classList.remove('admin-auth-pending');
+        return true;
+    }
+    clearAdminSessionAndRedirect(false);
+    return false;
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
+    const verified = await verifyAdminSessionOnServer();
+    if (!verified) return;
+
     // ૦. સૌથી પહેલા Cloudflare Cloud Worker અને/અથવા Local Token સ્ટેટસ ચકાસી બટન અપડેટ કરો
     updateSyncTokenButtonUi();
     checkSyncWorkerHealth(true).then(wh => {
@@ -574,9 +665,7 @@ async function saveAdminDataToCloud(dbData, { upsertMeta = null } = {}) {
     }
 
     const tryWorkerUpsert = async () => {
-        const headers = { 'Content-Type': 'application/json' };
-        const pin = getStoredAdminPin();
-        if (pin) headers['x-admin-key'] = pin;
+        const headers = getAdminAuthHeaders({ 'Content-Type': 'application/json' });
 
         const body = (upsertMeta && upsertMeta.action)
             ? upsertMeta
@@ -604,6 +693,7 @@ async function saveAdminDataToCloud(dbData, { upsertMeta = null } = {}) {
         }
         if (wRes.status === 401) {
             localStorage.removeItem(SYNC_ADMIN_PIN_KEY);
+            clearAdminSessionAndRedirect(true);
         }
         throw new Error((wJson && wJson.error) || `Worker HTTP ${wRes.status}`);
     };
@@ -907,8 +997,7 @@ async function dispatchPosterWorkflowFromAdmin(workerEndpoint, workflowFile, { t
     try {
         const transport = await ensureSyncTransport();
         if (transport.mode === 'worker') {
-            const headers = { 'Content-Type': 'application/json' };
-            if (transport.pin) headers['x-admin-key'] = transport.pin;
+            const headers = getAdminAuthHeaders({ 'Content-Type': 'application/json' });
             const body = { forcePost: Boolean(forcePost) };
             if (cleanId) body.targetIpoId = cleanId;
             const res = await fetchWithTimeout(`${SYNC_WORKER_URL}${workerEndpoint}`, {
@@ -1464,6 +1553,7 @@ async function switchAdminView(viewName, event) {
     
     const masterRecordSec = document.getElementById('masterRecordSection');
     const registrarsSec = document.getElementById('registrarsSection');
+    const securitySec = document.getElementById('securitySection');
     const statsGrid = document.querySelector('.stats-grid');
     const formDrawer = document.getElementById('ipoFormDrawer');
     
@@ -1474,14 +1564,24 @@ async function switchAdminView(viewName, event) {
 
     if (viewName === 'registrars') {
         if (masterRecordSec) masterRecordSec.style.display = 'none';
+        if (securitySec) securitySec.style.display = 'none';
         if (statsGrid) statsGrid.style.display = 'none';
         if (registrarsSec) {
             registrarsSec.style.display = 'block';
             loadRegistrarsTable();
         }
+    } else if (viewName === 'security') {
+        if (masterRecordSec) masterRecordSec.style.display = 'none';
+        if (registrarsSec) registrarsSec.style.display = 'none';
+        if (statsGrid) statsGrid.style.display = 'none';
+        if (securitySec) {
+            securitySec.style.display = 'block';
+            await loadSecurityPanel();
+        }
     } else {
         // Default: Dashboard
         if (registrarsSec) registrarsSec.style.display = 'none';
+        if (securitySec) securitySec.style.display = 'none';
         if (statsGrid) statsGrid.style.display = 'grid';
         if (masterRecordSec) masterRecordSec.style.display = 'block';
         await loadAdminDashboard();
@@ -1691,10 +1791,259 @@ function updateLotCalculations() {
 function adminLogout(event) {
     if (event) event.preventDefault();
     if (confirm("શું તમે ખરેખર એડમિન પેનલમાંથી Logout કરવા માંગો છો?")) {
-        localStorage.removeItem('live_ipo_admin_logged');
-        window.location.href = 'login.html';
+        try {
+            sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
+            localStorage.removeItem('live_ipo_admin_logged');
+        } catch (_) {}
+        window.location.replace('login.html');
     }
 }
+
+// ==========================================
+// SECURITY & ADMIN USERS MANAGEMENT
+// ==========================================
+function escAdminHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function setSecMsg(id, msg, isError = false) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.color = isError ? '#dc2626' : '#166534';
+    el.innerText = msg || '';
+}
+
+async function loadSecurityPanel() {
+    const sess = getStoredAdminSession();
+    const user = currentAdminUser || (sess && sess.user) || {};
+    const curUserEl = document.getElementById('secCurrentUser');
+    const roleBadge = document.getElementById('secRoleBadge');
+    const expEl = document.getElementById('secSessionExpiry');
+    const bootWarn = document.getElementById('secBootstrapWarn');
+    const mgmtWrap = document.getElementById('secUsersMgmtWrap');
+    const nonOwnerNote = document.getElementById('secNonOwnerNote');
+
+    if (curUserEl) curUserEl.innerText = `${user.displayName || user.username || '-'} (@${user.username || '-'})`;
+    if (roleBadge) {
+        const isOwner = user.role === 'owner';
+        roleBadge.innerText = isOwner ? '👑 Owner' : '🛡️ Admin';
+        roleBadge.style.background = isOwner ? '#fef3c7' : '#e0f2fe';
+        roleBadge.style.color = isOwner ? '#92400e' : '#0369a1';
+        roleBadge.style.borderColor = isOwner ? '#fde68a' : '#bae6fd';
+    }
+    if (expEl && sess && sess.expiresAt) {
+        expEl.innerText = new Date(Number(sess.expiresAt)).toLocaleString('en-IN');
+    }
+    if (bootWarn) bootWarn.style.display = user.bootstrapPassword ? 'block' : 'none';
+
+    const isOwner = user.role === 'owner';
+    if (mgmtWrap) mgmtWrap.style.display = isOwner ? 'block' : 'none';
+    if (nonOwnerNote) nonOwnerNote.style.display = isOwner ? 'none' : 'block';
+
+    if (!isOwner) return;
+
+    const tbody = document.getElementById('adminUsersTableBody');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:14px;">Loading admin users...</td></tr>';
+
+    try {
+        const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/admin-users?_t=${Date.now()}`, {
+            headers: getAdminAuthHeaders(),
+            cache: 'no-store'
+        }, 8000);
+        if (res.status === 401) {
+            clearAdminSessionAndRedirect(true);
+            return;
+        }
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+            if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#dc2626;padding:14px;">${escAdminHtml(data.error || 'Failed to load users')}</td></tr>`;
+            return;
+        }
+        if (data.currentUser) {
+            currentAdminUser = data.currentUser;
+            if (bootWarn) bootWarn.style.display = data.currentUser.bootstrapPassword ? 'block' : 'none';
+        }
+        const list = Array.isArray(data.users) ? data.users : [];
+        if (tbody) {
+            tbody.innerHTML = list.map(u => {
+                const isSelf = u.username === user.username;
+                const updatedTxt = u.updatedAt ? new Date(u.updatedAt).toLocaleString('en-IN') : '-';
+                const roleChip = u.role === 'owner'
+                    ? '<span style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">Owner</span>'
+                    : '<span style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">Admin</span>';
+                const uSafe = escAdminHtml(u.username);
+                const actions = isSelf
+                    ? '<span style="font-size:11.5px;color:#64748b;font-weight:600;">Current Session</span>'
+                    : `<button type="button" onclick="openResetPassModal('${uSafe}')" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;padding:4px 9px;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer;margin-right:6px;">🔑 Reset Pass</button>`
+                      + `<button type="button" onclick="handleDeleteAdminUser('${uSafe}')" style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;padding:4px 9px;border-radius:5px;font-size:11.5px;font-weight:700;cursor:pointer;">🗑️ Delete</button>`;
+                return `
+                    <tr>
+                        <td><strong>${uSafe}</strong></td>
+                        <td>${escAdminHtml(u.displayName || u.username)}</td>
+                        <td>${roleChip}</td>
+                        <td style="font-size:12px;color:#475569;">${escAdminHtml(updatedTxt)}</td>
+                        <td style="text-align:center;white-space:nowrap;">${actions}</td>
+                    </tr>`;
+            }).join('');
+        }
+    } catch (err) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#dc2626;padding:14px;">Error: ${escAdminHtml(err.message)}</td></tr>`;
+    }
+}
+
+window.handleAdminChangeOwnPassword = async function(e) {
+    e.preventDefault();
+    const curEl = document.getElementById('secCurPass');
+    const newEl = document.getElementById('secNewPass');
+    const cnfEl = document.getElementById('secConfirmPass');
+    const btn = document.getElementById('secPassSubmitBtn');
+    setSecMsg('secPassMsg', '');
+
+    const currentPassword = curEl.value;
+    const newPassword = newEl.value;
+    const confirmPassword = cnfEl.value;
+    if (newPassword.length < 8) return setSecMsg('secPassMsg', '❌ નવો પાસવર્ડ ઓછામાં ઓછા 8 અક્ષરોનો રાખો.', true);
+    if (newPassword !== confirmPassword) return setSecMsg('secPassMsg', '❌ બંને નવા પાસવર્ડ સરખા નથી!', true);
+
+    btn.disabled = true;
+    btn.innerText = 'Updating...';
+    try {
+        const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/admin-users/change-password`, {
+            method: 'POST',
+            headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ currentPassword, newPassword })
+        }, 10000);
+        const data = await res.json();
+        if (res.status === 401 && /session|expired|missing/i.test(data.error || '')) {
+            clearAdminSessionAndRedirect(true);
+            return;
+        }
+        if (!res.ok || !data.ok) {
+            return setSecMsg('secPassMsg', `❌ ${data.error || 'Password update failed'}`, true);
+        }
+        if (data.token) {
+            saveAdminSession(data.token, data.expiresAt, data.user || currentAdminUser);
+        }
+        curEl.value = '';
+        newEl.value = '';
+        cnfEl.value = '';
+        setSecMsg('secPassMsg', '✅ પાસવર્ડ સફળતાપૂર્વક અપડેટ થઈ ગયો છે! (જૂના બધા સેશન રદ થયા.)', false);
+        await loadSecurityPanel();
+    } catch (err) {
+        setSecMsg('secPassMsg', `❌ Network Error: ${err.message}`, true);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = 'Update Password';
+    }
+};
+
+window.handleAddAdminUser = async function(e) {
+    e.preventDefault();
+    const uEl = document.getElementById('secAddUser');
+    const dEl = document.getElementById('secAddDisplay');
+    const rEl = document.getElementById('secAddRole');
+    const pEl = document.getElementById('secAddPass');
+    const btn = document.getElementById('secAddSubmitBtn');
+    setSecMsg('secAddMsg', '');
+
+    const username = uEl.value.trim().toLowerCase();
+    const displayName = dEl.value.trim();
+    const role = rEl.value;
+    const password = pEl.value;
+    if (!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(username)) {
+        return setSecMsg('secAddMsg', '❌ Username 3-32 અક્ષરોનું (a-z, 0-9, . _ -) હોવું જોઈએ.', true);
+    }
+    if (password.length < 8) {
+        return setSecMsg('secAddMsg', '❌ Password ઓછામાં ઓછા 8 અક્ષરોનો હોવો જોઈએ.', true);
+    }
+
+    btn.disabled = true;
+    btn.innerText = 'Adding...';
+    try {
+        const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/admin-users/add`, {
+            method: 'POST',
+            headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ username, displayName, role, password })
+        }, 10000);
+        const data = await res.json();
+        if (res.status === 401) {
+            clearAdminSessionAndRedirect(true);
+            return;
+        }
+        if (!res.ok || !data.ok) {
+            return setSecMsg('secAddMsg', `❌ ${data.error || 'Could not add user'}`, true);
+        }
+        uEl.value = '';
+        dEl.value = '';
+        pEl.value = '';
+        rEl.value = 'admin';
+        setSecMsg('secAddMsg', `✅ નવો એડમિન યુઝર "${username}" સફળતાપૂર્વક ઉમેરાઈ ગયો!`, false);
+        await loadSecurityPanel();
+    } catch (err) {
+        setSecMsg('secAddMsg', `❌ Network Error: ${err.message}`, true);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = 'Add User';
+    }
+};
+
+window.openResetPassModal = function(username) {
+    document.getElementById('resetPassTargetUser').value = username;
+    document.getElementById('resetPassTargetLabel').innerText = username;
+    document.getElementById('resetPassNewInput').value = '';
+    setSecMsg('resetPassMsg', '');
+    document.getElementById('adminResetPassModal').style.display = 'flex';
+};
+
+window.closeResetPassModal = function() {
+    document.getElementById('adminResetPassModal').style.display = 'none';
+};
+
+window.submitResetUserPassword = async function() {
+    const targetUsername = document.getElementById('resetPassTargetUser').value;
+    const newPassword = document.getElementById('resetPassNewInput').value;
+    if (newPassword.length < 8) return setSecMsg('resetPassMsg', '❌ ઓછામાં ઓછા 8 અક્ષરોનો પાસવર્ડ નાખો.', true);
+    try {
+        const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/admin-users/change-password`, {
+            method: 'POST',
+            headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ targetUsername, newPassword })
+        }, 10000);
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+            return setSecMsg('resetPassMsg', `❌ ${data.error || 'Reset failed'}`, true);
+        }
+        closeResetPassModal();
+        setSecMsg('secAddMsg', `✅ "${targetUsername}" નો પાસવર્ડ રીસેટ થઈ ગયો છે!`, false);
+        await loadSecurityPanel();
+    } catch (err) {
+        setSecMsg('resetPassMsg', `❌ ${err.message}`, true);
+    }
+};
+
+window.handleDeleteAdminUser = async function(username) {
+    if (!confirm(`શું તમે ખરેખર એડમિન યુઝર "${username}" ને હટાવવા માંગો છો?`)) return;
+    try {
+        const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/admin-users/delete`, {
+            method: 'POST',
+            headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ username })
+        }, 10000);
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+            return setSecMsg('secAddMsg', `❌ ${data.error || 'Delete failed'}`, true);
+        }
+        setSecMsg('secAddMsg', `🗑️ એડમિન યુઝર "${username}" હટાવી દેવાયો છે.`, false);
+        await loadSecurityPanel();
+    } catch (err) {
+        setSecMsg('secAddMsg', `❌ ${err.message}`, true);
+    }
+};
 
 // ==========================================
 // CHITTORGARH SCRAPING & CLIENT-SIDE PARSER ENGINE
@@ -2715,6 +3064,10 @@ async function ensureSyncTransport() {
     updateSyncTokenButtonUi();
 
     if (wh.hasToken) {
+        const sessionToken = getStoredAdminToken();
+        if (sessionToken) {
+            return { mode: 'worker', token: sessionToken, pin: '' };
+        }
         let pin = getStoredAdminPin();
         if (wh.requiresPin && !pin) {
             const entered = prompt('🔐 Cloudflare Worker માટે તમારો Admin Sync PIN દાખલ કરો:');
@@ -2749,8 +3102,7 @@ async function dispatchCloudSync(targetIpoId = '', syncMode = 'all', transport =
         const cleanUrl = String(targetChittorgarhUrl || '').trim();
 
         if (activeTransport.mode === 'worker') {
-            const headers = { 'Content-Type': 'application/json' };
-            if (activeTransport.pin) headers['x-admin-key'] = activeTransport.pin;
+            const headers = getAdminAuthHeaders({ 'Content-Type': 'application/json' });
 
             const workerBody = {
                 targetIpoId: targetIpoId || '',
@@ -2780,6 +3132,7 @@ async function dispatchCloudSync(targetIpoId = '', syncMode = 'all', transport =
 
             if (res.status === 401) {
                 localStorage.removeItem(SYNC_ADMIN_PIN_KEY);
+                clearAdminSessionAndRedirect(true);
             }
             return {
                 ok: false,
@@ -2849,8 +3202,7 @@ async function dispatchCloudSync(targetIpoId = '', syncMode = 'all', transport =
 async function fetchLatestWorkflowRun(transport, dispatchStartedAt, matchedRunId = null) {
     try {
         if (transport && transport.mode === 'worker') {
-            const headers = {};
-            if (transport.pin) headers['x-admin-key'] = transport.pin;
+            const headers = getAdminAuthHeaders();
             const qs = new URLSearchParams({
                 since: String(dispatchStartedAt || 0),
                 runId: matchedRunId ? String(matchedRunId) : '',

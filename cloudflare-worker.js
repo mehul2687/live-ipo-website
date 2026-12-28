@@ -17,7 +17,6 @@ const SUB_POSTER_WORKFLOW = "ipo-sub-poster-telegram.yml";
 const LISTING_POSTER_WORKFLOW = "ipo-listing-poster-telegram.yml";
 const FII_POSTER_WORKFLOW = "fii-poster-telegram.yml";
 const JSONBIN_BIN_ID = "6aaf80f9ac6210605ae1bce6";
-const DEFAULT_JSONBIN_KEY = "$2a$10$Pl5b/ekYZXhRBmQVY6DwieMC10GztytHM9d7CnR0zqmje7BWYj6yC";
 const IST_OFFSET_MS = 330 * 60 * 1000;
 const MARKET_OPEN_MINUTES_IST = 9 * 60 + 30;  // 09:30 IST
 const MARKET_CLOSE_MINUTES_IST = 17 * 60 + 30; // 17:30 IST
@@ -67,6 +66,11 @@ function isAllowedOrigin(origin) {
 const GOOGLE_CLIENT_ID = "207372613533-2lvj2glt01tn79f5tnd38kcc6d74h2ch.apps.googleusercontent.com";
 const USER_SESSION_TTL_SEC = 365 * 24 * 60 * 60; // 1 year signed session
 const USER_DEMAT_MAX_ACCOUNTS = 100;
+const ADMIN_SESSION_TTL_SEC = 12 * 60 * 60; // 12 hours admin session
+const ADMIN_USERS_KV_KEY = "admin:users";
+const ADMIN_RL_MAX_FAILS = 5;
+const ADMIN_RL_WINDOW_SEC = 15 * 60;
+const ADMIN_PBKDF2_ITERATIONS = 100000;
 
 function base64UrlEncodeBytes(bytes) {
   let bin = "";
@@ -178,6 +182,188 @@ function generateHexSalt(byteLen = 16) {
   const bytes = new Uint8Array(byteLen);
   crypto.getRandomValues(bytes);
   return Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function getAdminSessionSecret(env) {
+  const raw = (env.ADMIN_SESSION_SECRET || env.ADMIN_KEY || env.GITHUB_PAT || "").trim();
+  return raw ? `liveipo-admin-session-v1:${raw}` : "";
+}
+
+function normalizeAdminUsername(raw) {
+  const clean = String(raw || "").trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(clean)) return "";
+  return clean;
+}
+
+async function hashAdminPassword(password, saltHex, iterations = ADMIN_PBKDF2_ITERATIONS) {
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(String(password || "")),
+    { name: "PBKDF2" },
+    false,
+    ["deriveBits"]
+  );
+  const derived = await crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      salt: enc.encode(String(saltHex || "")),
+      iterations,
+      hash: "SHA-256"
+    },
+    baseKey,
+    256
+  );
+  return Array.from(new Uint8Array(derived)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function getAdminUsersMap(env) {
+  if (!env.USER_STORE) return null;
+  const stored = await env.USER_STORE.get(ADMIN_USERS_KV_KEY, "json");
+  return (stored && typeof stored === "object" && !Array.isArray(stored)) ? stored : {};
+}
+
+async function saveAdminUsersMap(env, usersMap) {
+  await env.USER_STORE.put(ADMIN_USERS_KV_KEY, JSON.stringify(usersMap));
+}
+
+function sanitizeAdminUserPublic(rec) {
+  return {
+    username: rec.username,
+    displayName: rec.displayName || rec.username,
+    role: rec.role === "owner" ? "owner" : "admin",
+    bootstrapPassword: Boolean(rec.bootstrapPassword),
+    createdAt: rec.createdAt || null,
+    updatedAt: rec.updatedAt || null
+  };
+}
+
+async function signAdminSessionToken(env, userRec) {
+  const secret = getAdminSessionSecret(env);
+  if (!secret) throw new Error("Missing admin session secret");
+  const nowSec = Math.floor(Date.now() / 1000);
+  const expSec = nowSec + ADMIN_SESSION_TTL_SEC;
+  const payload = {
+    typ: "admin",
+    u: userRec.username,
+    role: userRec.role === "owner" ? "owner" : "admin",
+    tv: Number(userRec.tokenVersion || 1),
+    iat: nowSec,
+    exp: expSec
+  };
+  const enc = new TextEncoder();
+  const payloadB64 = base64UrlEncodeBytes(enc.encode(JSON.stringify(payload)));
+  const key = await importHmacKey(secret);
+  const sigBuf = await crypto.subtle.sign("HMAC", key, enc.encode(payloadB64));
+  const sigB64 = base64UrlEncodeBytes(new Uint8Array(sigBuf));
+  return { token: `${payloadB64}.${sigB64}`, expiresAt: expSec * 1000 };
+}
+
+async function verifyAdminSessionToken(request, env) {
+  const secret = getAdminSessionSecret(env);
+  if (!secret) return { ok: false, status: 500, error: "Server admin auth secret not configured." };
+
+  const authHeader = (request.headers.get("Authorization") || "").trim();
+  const token = authHeader.toLowerCase().startsWith("bearer ")
+    ? authHeader.slice(7).trim()
+    : "";
+
+  if (!token || !token.includes(".")) {
+    return { ok: false, status: 401, error: "Admin session missing. Please log in." };
+  }
+  const parts = token.split(".");
+  if (parts.length !== 2) {
+    return { ok: false, status: 401, error: "Invalid admin session format." };
+  }
+
+  try {
+    const enc = new TextEncoder();
+    const key = await importHmacKey(secret);
+    const expectedSig = base64UrlEncodeBytes(
+      new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(parts[0])))
+    );
+    if (!constantTimeEqual(parts[1], expectedSig)) {
+      return { ok: false, status: 401, error: "Invalid admin session signature." };
+    }
+    const payload = JSON.parse(new TextDecoder().decode(base64UrlDecodeToBytes(parts[0])));
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (payload.typ !== "admin" || !payload.u || !payload.exp || nowSec > Number(payload.exp)) {
+      return { ok: false, status: 401, error: "Admin session expired. Please log in again." };
+    }
+    if (env.USER_STORE) {
+      const usersMap = await getAdminUsersMap(env);
+      const rec = usersMap && usersMap[payload.u];
+      if (!rec) {
+        return { ok: false, status: 401, error: "Admin account no longer active." };
+      }
+      if (Number(rec.tokenVersion || 1) !== Number(payload.tv || 1)) {
+        return { ok: false, status: 401, error: "Admin password changed. Please log in again." };
+      }
+      return { ok: true, user: sanitizeAdminUserPublic(rec), record: rec, usersMap };
+    }
+    return {
+      ok: true,
+      user: { username: payload.u, displayName: payload.u, role: payload.role || "owner", bootstrapPassword: false },
+      record: null,
+      usersMap: null
+    };
+  } catch (_) {
+    return { ok: false, status: 401, error: "Malformed admin session token." };
+  }
+}
+
+function getClientIpKey(request) {
+  const ip = (request.headers.get("CF-Connecting-IP") || request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+  return `admin_rl:${ip.slice(0, 64)}`;
+}
+
+async function checkAdminRateLimit(env, request) {
+  if (!env.USER_STORE) return { blocked: false };
+  const key = getClientIpKey(request);
+  const data = await env.USER_STORE.get(key, "json");
+  if (!data || typeof data !== "object") return { blocked: false };
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (data.blockedUntil && nowSec < Number(data.blockedUntil)) {
+    return { blocked: true, retryAfterSec: Math.max(1, Number(data.blockedUntil) - nowSec) };
+  }
+  return { blocked: false, fails: Number(data.fails || 0) };
+}
+
+async function recordAdminLoginFailure(env, request) {
+  if (!env.USER_STORE) return;
+  const key = getClientIpKey(request);
+  const prev = await env.USER_STORE.get(key, "json");
+  const fails = Number(prev?.fails || 0) + 1;
+  const nowSec = Math.floor(Date.now() / 1000);
+  const payload = fails >= ADMIN_RL_MAX_FAILS
+    ? { fails, blockedUntil: nowSec + ADMIN_RL_WINDOW_SEC }
+    : { fails, blockedUntil: 0 };
+  await env.USER_STORE.put(key, JSON.stringify(payload), { expirationTtl: ADMIN_RL_WINDOW_SEC });
+}
+
+async function clearAdminLoginFailures(env, request) {
+  if (!env.USER_STORE) return;
+  await env.USER_STORE.delete(getClientIpKey(request));
+}
+
+async function authorizeAdminRequest(request, env, origin) {
+  if (origin && !isAdminOrigin(origin)) {
+    return { ok: false, status: 403, error: "Forbidden origin." };
+  }
+  const authHeader = (request.headers.get("Authorization") || "").trim();
+  if (authHeader.toLowerCase().startsWith("bearer ")) {
+    return verifyAdminSessionToken(request, env);
+  }
+  const requiredPin = (env.ADMIN_KEY || "").trim();
+  const providedPin = (request.headers.get("x-admin-key") || "").trim();
+  if (requiredPin && providedPin && constantTimeEqual(providedPin, requiredPin)) {
+    return {
+      ok: true,
+      viaPin: true,
+      user: { username: "admin-key", displayName: "Admin PIN", role: "owner", bootstrapPassword: false }
+    };
+  }
+  return { ok: false, status: 401, error: "કૃપા કરીને Admin Login કરો (Session ખૂટે છે અથવા સમાપ્ત થયું છે)." };
 }
 
 function sanitizeDematAccountItem(raw, fallbackIdx = 0) {
@@ -1749,11 +1935,14 @@ async function writeGitHubIpoData(env, dbData, commitMessage, expectedSha = null
 }
 
 function getJsonBinKey(env) {
-  return (env.JSONBIN_KEY || env.ADMIN_API_KEY || "").trim() || DEFAULT_JSONBIN_KEY;
+  return (env.JSONBIN_KEY || env.ADMIN_API_KEY || "").trim();
 }
 
 async function readJsonBinRecord(env) {
   const binKey = getJsonBinKey(env);
+  if (!binKey) {
+    return { ok: false, status: 0, reason: "jsonbin_key_not_configured" };
+  }
   const binRes = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest?t=${Date.now()}`, {
     headers: { "X-Master-Key": binKey },
     signal: AbortSignal.timeout(7000)
@@ -1779,6 +1968,9 @@ async function writeJsonBinRecord(env, envelope, dbData) {
     }
   }
   const { payload: putPayload, compacted, tier } = fitJsonBinPayload(dbData, envelopeExtras, MAX_JSONBIN_BYTES);
+  if (!binKey) {
+    return { ok: false, status: 0, payload: putPayload, compacted, tier, detail: "jsonbin_key_not_configured" };
+  }
   const putRes = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
     method: "PUT",
     headers: {
@@ -2008,6 +2200,8 @@ export default {
         ok: true,
         hasToken: Boolean(token),
         requiresPin: Boolean((env.ADMIN_KEY || "").trim()),
+        adminAuth: true,
+        adminUserStore: Boolean(env.USER_STORE),
         allotmentProxy: true,
         cloudProxy: true,
         hybridArchive: true,
@@ -2220,6 +2414,259 @@ export default {
       }, 200, origin);
     }
 
+    // 1C. Server-Side Admin Authentication & Multi-User Management (PBKDF2 + HMAC + KV)
+    if (request.method === "POST" && path === "/admin-auth/login") {
+      if (origin && !isAdminOrigin(origin)) {
+        return jsonResponse({ ok: false, error: "Forbidden origin." }, 403, origin);
+      }
+      if (!env.USER_STORE) {
+        return jsonResponse({ ok: false, error: "USER_STORE KV binding missing on liveipo-sync Worker." }, 503, origin);
+      }
+      const rl = await checkAdminRateLimit(env, request);
+      if (rl.blocked) {
+        const mins = Math.ceil((rl.retryAfterSec || 900) / 60);
+        return jsonResponse({
+          ok: false,
+          code: "rate_limited",
+          error: `ઘણા ખોટા પ્રયાસો! સુરક્ષા માટે ${mins} મિનિટ પછી ફરી પ્રયાસ કરો.`
+        }, 429, origin);
+      }
+
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      const username = normalizeAdminUsername(body.username);
+      const password = String(body.password || "");
+      if (!username || !password) {
+        await recordAdminLoginFailure(env, request);
+        return jsonResponse({ ok: false, error: "ખોટું યુઝરનેમ અથવા પાસવર્ડ!" }, 401, origin);
+      }
+
+      const usersMap = await getAdminUsersMap(env);
+      const hasAnyAdmin = Object.keys(usersMap).length > 0;
+      let userRec = null;
+
+      if (!hasAnyAdmin) {
+        // First-time bootstrap from encrypted Cloudflare Secrets (ADMIN_USER defaults to "admin", password = ADMIN_KEY)
+        const bootUser = normalizeAdminUsername(env.ADMIN_USER || "admin") || "admin";
+        const bootPass = (env.ADMIN_KEY || "").trim();
+        if (!bootPass) {
+          return jsonResponse({ ok: false, error: "Cloudflare Worker માં ADMIN_KEY Secret સેટ કરેલું નથી." }, 503, origin);
+        }
+        if (constantTimeEqual(username, bootUser) && constantTimeEqual(password, bootPass)) {
+          const salt = generateHexSalt(16);
+          const passHash = await hashAdminPassword(password, salt);
+          const nowIso = new Date().toISOString();
+          userRec = {
+            username: bootUser,
+            displayName: "Site Owner",
+            role: "owner",
+            salt,
+            passHash,
+            iterations: ADMIN_PBKDF2_ITERATIONS,
+            tokenVersion: 1,
+            bootstrapPassword: true,
+            createdAt: nowIso,
+            updatedAt: nowIso
+          };
+          usersMap[bootUser] = userRec;
+          await saveAdminUsersMap(env, usersMap);
+        }
+      } else {
+        const candidate = usersMap[username];
+        if (candidate && candidate.salt && candidate.passHash) {
+          const attemptHash = await hashAdminPassword(password, candidate.salt, Number(candidate.iterations || ADMIN_PBKDF2_ITERATIONS));
+          if (constantTimeEqual(attemptHash, candidate.passHash)) {
+            userRec = candidate;
+          }
+        }
+      }
+
+      if (!userRec) {
+        await recordAdminLoginFailure(env, request);
+        return jsonResponse({ ok: false, error: "ખોટું યુઝરનેમ અથવા પાસવર્ડ!" }, 401, origin);
+      }
+
+      await clearAdminLoginFailures(env, request);
+      const { token: sessionToken, expiresAt } = await signAdminSessionToken(env, userRec);
+      return jsonResponse({
+        ok: true,
+        token: sessionToken,
+        expiresAt,
+        user: sanitizeAdminUserPublic(userRec)
+      }, 200, origin);
+    }
+
+    if (request.method === "GET" && path === "/admin-auth/verify") {
+      if (origin && !isAdminOrigin(origin)) {
+        return jsonResponse({ ok: false, error: "Forbidden origin." }, 403, origin);
+      }
+      const sess = await verifyAdminSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, error: sess.error }, sess.status, origin);
+      return jsonResponse({ ok: true, user: sess.user }, 200, origin);
+    }
+
+    if (request.method === "GET" && path === "/admin-users") {
+      if (origin && !isAdminOrigin(origin)) {
+        return jsonResponse({ ok: false, error: "Forbidden origin." }, 403, origin);
+      }
+      const sess = await verifyAdminSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, error: sess.error }, sess.status, origin);
+      const users = Object.values(sess.usersMap || {}).map(sanitizeAdminUserPublic);
+      users.sort((a, b) => (a.role === b.role ? a.username.localeCompare(b.username) : (a.role === "owner" ? -1 : 1)));
+      return jsonResponse({ ok: true, users, currentUser: sess.user }, 200, origin);
+    }
+
+    if (request.method === "POST" && path === "/admin-users/add") {
+      if (origin && !isAdminOrigin(origin)) {
+        return jsonResponse({ ok: false, error: "Forbidden origin." }, 403, origin);
+      }
+      const sess = await verifyAdminSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, error: sess.error }, sess.status, origin);
+      if (sess.user.role !== "owner") {
+        return jsonResponse({ ok: false, error: "ફક્ત Owner જ નવો એડમિન યુઝર ઉમેરી શકે છે." }, 403, origin);
+      }
+      if (!env.USER_STORE) return jsonResponse({ ok: false, error: "USER_STORE KV binding missing." }, 503, origin);
+
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      const newUsername = normalizeAdminUsername(body.username);
+      const displayName = String(body.displayName || "").trim().slice(0, 80) || newUsername;
+      const role = body.role === "owner" ? "owner" : "admin";
+      const password = String(body.password || "");
+
+      if (!newUsername) {
+        return jsonResponse({ ok: false, error: "Username ઓછામાં ઓછા 3 અક્ષરોનું હોવું જોઈએ (a-z, 0-9, . _ -)." }, 400, origin);
+      }
+      if (password.length < 8) {
+        return jsonResponse({ ok: false, error: "Password ઓછામાં ઓછા 8 અક્ષરોનો હોવો જોઈએ." }, 400, origin);
+      }
+      const usersMap = await getAdminUsersMap(env);
+      if (usersMap[newUsername]) {
+        return jsonResponse({ ok: false, error: `Username "${newUsername}" પહેલેથી અસ્તિત્વમાં છે.` }, 409, origin);
+      }
+      const salt = generateHexSalt(16);
+      const passHash = await hashAdminPassword(password, salt);
+      const nowIso = new Date().toISOString();
+      usersMap[newUsername] = {
+        username: newUsername,
+        displayName,
+        role,
+        salt,
+        passHash,
+        iterations: ADMIN_PBKDF2_ITERATIONS,
+        tokenVersion: 1,
+        bootstrapPassword: false,
+        createdAt: nowIso,
+        updatedAt: nowIso
+      };
+      await saveAdminUsersMap(env, usersMap);
+      return jsonResponse({ ok: true, user: sanitizeAdminUserPublic(usersMap[newUsername]) }, 200, origin);
+    }
+
+    if (request.method === "POST" && path === "/admin-users/change-password") {
+      if (origin && !isAdminOrigin(origin)) {
+        return jsonResponse({ ok: false, error: "Forbidden origin." }, 403, origin);
+      }
+      const sess = await verifyAdminSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, error: sess.error }, sess.status, origin);
+      if (!env.USER_STORE) return jsonResponse({ ok: false, error: "USER_STORE KV binding missing." }, 503, origin);
+
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      const targetUsername = normalizeAdminUsername(body.targetUsername || sess.user.username);
+      const isSelf = targetUsername === sess.user.username;
+      const newPassword = String(body.newPassword || "");
+      const currentPassword = String(body.currentPassword || "");
+
+      if (!targetUsername) {
+        return jsonResponse({ ok: false, error: "અમાન્ય Username." }, 400, origin);
+      }
+      if (!isSelf && sess.user.role !== "owner") {
+        return jsonResponse({ ok: false, error: "બીજા યુઝરનો પાસવર્ડ ફક્ત Owner બદલી શકે છે." }, 403, origin);
+      }
+      if (newPassword.length < 8) {
+        return jsonResponse({ ok: false, error: "નવો Password ઓછામાં ઓછા 8 અક્ષરોનો હોવો જોઈએ." }, 400, origin);
+      }
+
+      const usersMap = await getAdminUsersMap(env);
+      const targetRec = usersMap[targetUsername];
+      if (!targetRec) {
+        return jsonResponse({ ok: false, error: "Admin user મળ્યો નથી." }, 404, origin);
+      }
+
+      if (isSelf) {
+        if (!currentPassword) {
+          return jsonResponse({ ok: false, error: "હાલનો Password દાખલ કરવો જરૂરી છે." }, 400, origin);
+        }
+        const checkHash = await hashAdminPassword(currentPassword, targetRec.salt, Number(targetRec.iterations || ADMIN_PBKDF2_ITERATIONS));
+        if (!constantTimeEqual(checkHash, targetRec.passHash)) {
+          return jsonResponse({ ok: false, error: "હાલનો Password ખોટો છે!" }, 401, origin);
+        }
+      }
+
+      const newSalt = generateHexSalt(16);
+      const newHash = await hashAdminPassword(newPassword, newSalt);
+      targetRec.salt = newSalt;
+      targetRec.passHash = newHash;
+      targetRec.iterations = ADMIN_PBKDF2_ITERATIONS;
+      targetRec.tokenVersion = Number(targetRec.tokenVersion || 1) + 1;
+      targetRec.bootstrapPassword = false;
+      targetRec.updatedAt = new Date().toISOString();
+      usersMap[targetUsername] = targetRec;
+      await saveAdminUsersMap(env, usersMap);
+
+      let refreshed = null;
+      if (isSelf) {
+        refreshed = await signAdminSessionToken(env, targetRec);
+      }
+      return jsonResponse({
+        ok: true,
+        updatedUsername: targetUsername,
+        ...(refreshed ? { token: refreshed.token, expiresAt: refreshed.expiresAt, user: sanitizeAdminUserPublic(targetRec) } : {})
+      }, 200, origin);
+    }
+
+    if (request.method === "POST" && path === "/admin-users/delete") {
+      if (origin && !isAdminOrigin(origin)) {
+        return jsonResponse({ ok: false, error: "Forbidden origin." }, 403, origin);
+      }
+      const sess = await verifyAdminSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, error: sess.error }, sess.status, origin);
+      if (sess.user.role !== "owner") {
+        return jsonResponse({ ok: false, error: "ફક્ત Owner જ એડમિન યુઝર હટાવી શકે છે." }, 403, origin);
+      }
+      if (!env.USER_STORE) return jsonResponse({ ok: false, error: "USER_STORE KV binding missing." }, 503, origin);
+
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      const targetUsername = normalizeAdminUsername(body.username);
+      if (!targetUsername) return jsonResponse({ ok: false, error: "અમાન્ય Username." }, 400, origin);
+      if (targetUsername === sess.user.username) {
+        return jsonResponse({ ok: false, error: "તમે તમારું પોતાનું ચાલુ એકાઉન્ટ હટાવી શકતા નથી." }, 400, origin);
+      }
+
+      const usersMap = await getAdminUsersMap(env);
+      const targetRec = usersMap[targetUsername];
+      if (!targetRec) return jsonResponse({ ok: false, error: "Admin user મળ્યો નથી." }, 404, origin);
+
+      const ownerCount = Object.values(usersMap).filter(u => u && u.role === "owner").length;
+      if (targetRec.role === "owner" && ownerCount <= 1) {
+        return jsonResponse({ ok: false, error: "છેલ્લું Owner એકાઉન્ટ હટાવી શકાતું નથી." }, 400, origin);
+      }
+
+      delete usersMap[targetUsername];
+      await saveAdminUsersMap(env, usersMap);
+      return jsonResponse({ ok: true, deletedUsername: targetUsername }, 200, origin);
+    }
+
     // 1A. Reliable Hybrid Cloud Proxy (GitHub full archive + JSONBin compacted live store)
     if (request.method === "GET" && path === "/cloud-data") {
       const auth = authorizeRequest(request, env, origin, { checkPin: false });
@@ -2247,7 +2694,7 @@ export default {
     }
 
     if (request.method === "POST" && path === "/cloud-upsert") {
-      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      const auth = await authorizeAdminRequest(request, env, origin);
       if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
 
       let body = {};
@@ -2383,7 +2830,7 @@ export default {
 
     // 1B. Manual test/trigger endpoint for Smart Market-Aware Sync (PIN / origin protected)
     if ((request.method === "GET" || request.method === "POST") && path === "/cron-sync") {
-      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      const auth = await authorizeAdminRequest(request, env, origin);
       if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
       const force = url.searchParams.get("force") === "1";
       const dryRun = url.searchParams.get("dryRun") === "1";
@@ -2513,7 +2960,7 @@ export default {
 
     // 4A. Dispatch Allotment Out Telegram Poster workflow (manual/fallback)
     if (request.method === "POST" && path === "/dispatch-allotment-poster") {
-      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      const auth = await authorizeAdminRequest(request, env, origin);
       if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
       if (!token) {
         return jsonResponse({ ok: false, error: "Cloudflare Worker માં GITHUB_PAT Secret સેટ કરેલું નથી." }, 500, origin);
@@ -2528,7 +2975,7 @@ export default {
 
     // 4B. Dispatch Live & Closing Today Subscription Telegram Poster workflow (manual/immediate)
     if (request.method === "POST" && path === "/dispatch-sub-poster") {
-      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      const auth = await authorizeAdminRequest(request, env, origin);
       if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
       if (!token) {
         return jsonResponse({ ok: false, error: "Cloudflare Worker માં GITHUB_PAT Secret સેટ કરેલું નથી." }, 500, origin);
@@ -2544,7 +2991,7 @@ export default {
 
     // 4C. Dispatch New IPO Important Dates & Details Telegram Poster workflow (fallback / manual)
     if (request.method === "POST" && path === "/dispatch-new-ipo-poster") {
-      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      const auth = await authorizeAdminRequest(request, env, origin);
       if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
       if (!token) {
         return jsonResponse({ ok: false, error: "Cloudflare Worker માં GITHUB_PAT Secret સેટ કરેલું નથી." }, 500, origin);
@@ -2562,7 +3009,7 @@ export default {
 
     // 4. Dispatch GitHub Actions sync workflow
     if (request.method === "POST" && path === "/dispatch") {
-      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      const auth = await authorizeAdminRequest(request, env, origin);
       if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
 
       if (!token) {
@@ -2619,7 +3066,7 @@ export default {
 
     // 5. Poll latest workflow run status
     if (request.method === "GET" && path === "/status") {
-      const auth = authorizeRequest(request, env, origin, { checkPin: true });
+      const auth = await authorizeAdminRequest(request, env, origin);
       if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
 
       if (!token) {

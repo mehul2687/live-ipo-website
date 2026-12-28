@@ -4,90 +4,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live IPO - Admin Login</title>
-        <!-- Google Fonts: Inter (Preconnected & Crisp Rendering) -->
+    <title>Live IPO - Secure Admin Login</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
         body {
-            background-color: #0d1b2a;
+            background: radial-gradient(circle at top, #162447 0%, #0d1324 55%, #070a14 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 16px;
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
         }
 
         .login-card {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
+            background: #14192a;
+            border: 1px solid #26304d;
+            padding: 32px 28px;
+            border-radius: 14px;
             width: 100%;
-            max-width: 380px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            color: #f1f5f9;
         }
 
-        .login-card h2 {
-            margin-bottom: 20px;
-            color: #0f172a;
-            font-size: 22px;
+        .login-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .login-brand h2 {
+            margin: 0;
+            color: #f8fafc;
+            font-size: 21px;
+            font-weight: 800;
             text-align: center;
         }
 
+        .sec-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .form-group label {
             display: block;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            color: #334155;
-            margin-bottom: 5px;
+            color: #cbd5e1;
+            margin-bottom: 6px;
         }
 
         .form-group input {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
+            padding: 10px 12px;
+            background: #0d1220;
+            border: 1px solid #2e3a59;
+            border-radius: 8px;
             font-size: 14px;
+            color: #f8fafc;
             box-sizing: border-box;
             outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
 
         .form-group input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
         }
 
         .btn-login {
             width: 100%;
-            background-color: #2563eb;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: #ffffff;
             border: none;
             padding: 11px;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s;
-            margin-top: 10px;
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+            margin-top: 8px;
         }
 
-        .btn-login:hover {
-            background-color: #1d4ed8;
+        .btn-login:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.38);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.65;
+            cursor: wait;
         }
 
         .error-msg {
-            color: #dc2626;
+            color: #fca5a5;
             font-size: 12.5px;
             text-align: center;
-            margin-top: 10px;
+            margin-top: 12px;
             font-weight: 600;
+            min-height: 18px;
+        }
+
+        .hint-note {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 11.5px;
+            color: #94a3b8;
+            text-align: center;
+            line-height: 1.5;
         }
     </style>
 </head>
@@ -95,37 +140,110 @@
 <body>
 
     <div class="login-card">
-        <h2>📊 Admin Central Login</h2>
-        <form id="loginForm" onsubmit="handleAdminLogin(event)">
+        <div class="login-brand">
+            <h2>📊 Live IPO Admin Login</h2>
+            <span class="sec-pill">🔒 Server-Side Encrypted Auth</span>
+        </div>
+        <form id="loginForm" onsubmit="handleAdminLogin(event)" autocomplete="off">
             <div class="form-group">
-                <label>Username</label>
-                <input type="text" id="adminUser" required placeholder="Enter username">
+                <label for="adminUser">Username</label>
+                <input type="text" id="adminUser" required placeholder="Enter admin username" autocomplete="username">
             </div>
             <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="adminPass" required placeholder="Enter password">
+                <label for="adminPass">Password</label>
+                <input type="password" id="adminPass" required placeholder="Enter password" autocomplete="current-password">
             </div>
-            <button type="submit" class="btn-login">Login to Dashboard</button>
+            <button type="submit" class="btn-login" id="loginSubmitBtn">Secure Login</button>
             <div id="errorMsg" class="error-msg"></div>
         </form>
+        <div class="hint-note">
+            No passwords are stored in GitHub. Verified live via Cloudflare Worker (PBKDF2 + Rate Limit Protection).
+        </div>
     </div>
 
     <script>
-        function handleAdminLogin(e) {
+        const SYNC_WORKER_URL = 'https://liveipo-sync.mehul2687.workers.dev';
+        const ADMIN_SESSION_STORAGE_KEY = 'live_ipo_admin_session_v1';
+
+        // Remove legacy insecure localStorage bypass flag
+        try { localStorage.removeItem('live_ipo_admin_logged'); } catch (_) {}
+
+        function readExistingSession() {
+            try {
+                const raw = sessionStorage.getItem(ADMIN_SESSION_STORAGE_KEY);
+                if (!raw) return null;
+                const s = JSON.parse(raw);
+                if (!s || !s.token || (s.expiresAt && Date.now() >= Number(s.expiresAt))) {
+                    sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
+                    return null;
+                }
+                return s;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        (async function checkAlreadySignedIn() {
+            const existing = readExistingSession();
+            if (!existing) return;
+            try {
+                const res = await fetch(`${SYNC_WORKER_URL}/admin-auth/verify`, {
+                    headers: { 'Authorization': `Bearer ${existing.token}` },
+                    cache: 'no-store'
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.ok) {
+                        window.location.replace('admin.html');
+                        return;
+                    }
+                }
+                sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
+            } catch (_) {}
+        })();
+
+        async function handleAdminLogin(e) {
             e.preventDefault();
-            const user = document.getElementById('adminUser').value.trim();
-            const pass = document.getElementById('adminPass').value.trim();
+            const userInput = document.getElementById('adminUser');
+            const passInput = document.getElementById('adminPass');
+            const btn = document.getElementById('loginSubmitBtn');
+            const errEl = document.getElementById('errorMsg');
 
-            // અહીં તમે તમારો મનપસંદ યુઝરનેમ અને પાસવર્ડ રાખી શકો છો
-            const correctUser = "admin";
-            const correctPass = "liveipo2026";
+            const username = userInput.value.trim().toLowerCase();
+            const password = passInput.value;
 
-            if (user === correctUser && pass === correctPass) {
-                // લોગિન સફળ થાય એટલે લોકલસ્ટોરેજમાં ટોકન સેવ કરો અને એડમિન પર મોકલો
-                localStorage.setItem('live_ipo_admin_logged', 'true');
-                window.location.href = 'admin.html';
-            } else {
-                document.getElementById('errorMsg').innerText = "❌ ખોટું યુઝરનેમ અથવા પાસવર્ડ!";
+            errEl.innerText = '';
+            btn.disabled = true;
+            btn.innerText = 'Verifying...';
+
+            try {
+                const res = await fetch(`${SYNC_WORKER_URL}/admin-auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                    cache: 'no-store'
+                });
+                let data = {};
+                try { data = await res.json(); } catch (_) {}
+
+                if (res.ok && data && data.ok && data.token) {
+                    sessionStorage.setItem(ADMIN_SESSION_STORAGE_KEY, JSON.stringify({
+                        token: data.token,
+                        expiresAt: data.expiresAt || (Date.now() + 12 * 60 * 60 * 1000),
+                        user: data.user || { username, displayName: username, role: 'admin' }
+                    }));
+                    passInput.value = '';
+                    window.location.replace('admin.html');
+                    return;
+                }
+
+                errEl.innerText = (data && data.error) ? `❌ ${data.error}` : `❌ Login failed (HTTP ${res.status})`;
+                passInput.focus();
+            } catch (err) {
+                errEl.innerText = '❌ Server સાથે કનેક્ટ ન થઈ શક્યું. ઇન્ટરનેટ તપાસી ફરી પ્રયાસ કરો.';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Secure Login';
             }
         }
     </script>

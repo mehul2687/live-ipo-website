@@ -12,18 +12,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="admin.css?v=2026.11.10.3">
+    <link rel="stylesheet" href="admin.css?v=2026.12.28.1">
     <link rel="stylesheet" href="style.css">
+
+    <style id="adminAuthGateStyle">
+        html.admin-auth-pending body {
+            visibility: hidden !important;
+        }
+    </style>
+    <script>
+        // Immediate fail-closed auth check (no legacy localStorage bypass)
+        try { localStorage.removeItem('live_ipo_admin_logged'); } catch (_) {}
+        document.documentElement.classList.add('admin-auth-pending');
+        (function () {
+            try {
+                const raw = sessionStorage.getItem('live_ipo_admin_session_v1');
+                const sess = raw ? JSON.parse(raw) : null;
+                if (!sess || !sess.token || (sess.expiresAt && Date.now() >= Number(sess.expiresAt))) {
+                    sessionStorage.removeItem('live_ipo_admin_session_v1');
+                    window.location.replace('login.html');
+                }
+            } catch (_) {
+                window.location.replace('login.html');
+            }
+        })();
+    </script>
 
     <!-- JavaScript Links -->
     <script src="script.js?v=2026.11.11.1"></script>
-    <script src="admin.js?v=2026.12.27.10"></script>
-    <script>
-        // જો લોગિન ના કરેલું હોય તો સીધું લોગિન પેજ પર મોકલી દો
-        if (localStorage.getItem('live_ipo_admin_logged') !== 'true') {
-            window.location.href = 'login.html';
-        }
-    </script>
+    <script src="admin.js?v=2026.12.28.1"></script>
 </head>
 
 <body>
@@ -36,6 +53,7 @@
         <ul class="admin-menu">
             <li><a href="#" class="active" onclick="switchAdminView('dashboard', event)">🏠 Dashboard</a></li>
             <li><a href="#" onclick="switchAdminView('registrars', event)">🏢 Manage Registrars</a></li>
+            <li><a href="#" onclick="switchAdminView('security', event)">🔐 Security & Users</a></li>
             <li><a href="index.html" target="_blank">🌐 View Live Website ↗</a></li>
             <li><a href="#" onclick="adminLogout(event)" style="color: #fca5a5;">🚪 Logout</a></li>
         </ul>
@@ -99,6 +117,128 @@
                         <!-- Dynamic Registrar Rows -->
                     </tbody>
                 </table>
+            </div>
+        </div>
+
+        <!-- Security & Admin Users Section -->
+        <div id="securitySection" class="content-card" style="display: none;">
+            <div class="content-card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="margin: 0;">🔐 Security &amp; Admin Users</h3>
+                    <p style="margin: 4px 0 0; font-size: 12.5px; color: #64748b;">Server-side PBKDF2-encrypted credentials stored privately in Cloudflare KV — never on GitHub.</p>
+                </div>
+                <span id="secRoleBadge" style="font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">Verified Session</span>
+            </div>
+
+            <!-- Current Session Summary -->
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="font-size: 13px; color: #334155;">
+                    Logged in as: <strong id="secCurrentUser" style="color: #0f172a;">-</strong>
+                    <span style="color: #94a3b8; margin: 0 6px;">|</span>
+                    Session expires: <strong id="secSessionExpiry" style="color: #0f172a;">-</strong>
+                </div>
+                <button type="button" onclick="adminLogout(event)" style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;">🚪 Logout Now</button>
+            </div>
+
+            <!-- Bootstrap Warning Banner -->
+            <div id="secBootstrapWarn" style="display: none; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 11px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; margin-bottom: 16px;">
+                ⚠️ તમે હાલ Cloudflare Secret (<strong>ADMIN_KEY</strong>) bootstrap પાસવર્ડથી લોગિન છો. નીચે <strong>Change My Password</strong> માં તરત નવો સ્વતંત્ર પાસવર્ડ (8+ અક્ષરો) સેટ કરો — જેથી જૂનું <strong>ADMIN_KEY</strong> લોગિન બંધ થઈ જાય અને સુરક્ષા 100% મજબૂત બને.
+            </div>
+
+            <!-- Change My Password Card -->
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+                <div style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">🔑 Change My Password</div>
+                <form id="secChangePassForm" onsubmit="handleAdminChangeOwnPassword(event)" autocomplete="off">
+                    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end;">
+                        <div class="form-group" style="margin: 0;">
+                            <label>Current Password</label>
+                            <input type="password" id="secCurPass" required placeholder="Current password" autocomplete="current-password">
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>New Password (8+ chars)</label>
+                            <input type="password" id="secNewPass" required minlength="8" placeholder="Strong new password" autocomplete="new-password">
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>Confirm New Password</label>
+                            <input type="password" id="secConfirmPass" required minlength="8" placeholder="Re-enter password" autocomplete="new-password">
+                        </div>
+                        <button type="submit" id="secPassSubmitBtn" style="background: #2563eb; color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; height: 36px; white-space: nowrap;">Update Password</button>
+                    </div>
+                </form>
+                <div id="secPassMsg" style="font-size: 12.5px; font-weight: 600; margin-top: 8px; min-height: 16px;"></div>
+            </div>
+
+            <!-- Manage Admin Users (Owner Only) -->
+            <div id="secUsersMgmtWrap">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                    <div style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">➕ Add New Admin User</div>
+                    <form id="secAddUserForm" onsubmit="handleAddAdminUser(event)" autocomplete="off">
+                        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 10px; align-items: end;">
+                            <div class="form-group" style="margin: 0;">
+                                <label>Username (a-z, 0-9)</label>
+                                <input type="text" id="secAddUser" required minlength="3" maxlength="32" placeholder="e.g. editor1">
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label>Display Name</label>
+                                <input type="text" id="secAddDisplay" required placeholder="e.g. Team Editor">
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label>Role</label>
+                                <select id="secAddRole" style="height: 36px;">
+                                    <option value="admin">Admin (Manage IPOs)</option>
+                                    <option value="owner">Owner (Full Access + Users)</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label>Password (8+ chars)</label>
+                                <input type="password" id="secAddPass" required minlength="8" placeholder="Temporary strong password" autocomplete="new-password">
+                            </div>
+                            <button type="submit" id="secAddSubmitBtn" style="background: #166534; color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; height: 36px; white-space: nowrap;">Add User</button>
+                        </div>
+                    </form>
+                    <div id="secAddMsg" style="font-size: 12.5px; font-weight: 600; margin-top: 8px; min-height: 16px;"></div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Display Name</th>
+                                <th>Role</th>
+                                <th>Last Updated</th>
+                                <th style="text-align: center;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTableBody">
+                            <!-- Dynamic Admin Users -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="secNonOwnerNote" style="display: none; font-size: 12.5px; color: #64748b; padding: 10px 12px; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0;">
+                ℹ️ ફક્ત <strong>Owner</strong> રોલ ધરાવતો એડમિન જ નવા યુઝર્સ ઉમેરી, હટાવી અથવા અન્ય યુઝરનો પાસવર્ડ રીસેટ કરી શકે છે. તમે ઉપરથી તમારો પોતાનો પાસવર્ડ બદલી શકો છો.
+            </div>
+        </div>
+
+        <!-- Owner Reset User Password Modal -->
+        <div id="adminResetPassModal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2100; align-items: center; justify-content: center;">
+            <div style="background: #ffffff; width: 100%; max-width: 400px; border-radius: 12px; padding: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                    <h3 style="margin: 0; font-size: 16px; color: #0f172a;">🔑 Reset Password: <span id="resetPassTargetLabel">-</span></h3>
+                    <button type="button" onclick="closeResetPassModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b;">×</button>
+                </div>
+                <input type="hidden" id="resetPassTargetUser">
+                <div class="form-group">
+                    <label>New Password (min 8 chars)</label>
+                    <input type="password" id="resetPassNewInput" placeholder="Enter new strong password" autocomplete="new-password">
+                </div>
+                <div id="resetPassMsg" style="font-size: 12px; font-weight: 600; min-height: 16px; margin-bottom: 10px;"></div>
+                <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                    <button type="button" onclick="closeResetPassModal()" style="background: #e2e8f0; color: #0f172a; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;">Cancel</button>
+                    <button type="button" onclick="submitResetUserPassword()" style="background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer;">Save New Password</button>
+                </div>
             </div>
         </div>
 

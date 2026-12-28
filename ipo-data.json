@@ -11632,7 +11632,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-28T10:14:59.018Z",
+    "lastUpdated": "2026-12-28T15:21:28.643Z",
     "gmp": "1",
     "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an India-based deep-technology company specialising in the design, development, manufacturing and integration of unmanned and autonomous systems across maritime surface, underwater, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs) and Unmanned Ground Vehicles (UGVs). These advanced platforms are designed for applications such as maritime surveillance, coastal security, underwater operations, intelligence gathering, defence missions, logistics and scientific research.",
     "bseCode": "",
@@ -11724,7 +11724,8 @@
     "companyContactAddress": "101/104, Triveni Kripa, Opp. Ambaji Mandir, Carter Road No. 3, Borivali East, Mumbai, Maharashtra, 400066",
     "companyContactPhone": "21 3569 6300",
     "companyContactEmail": "investor.relations@sagardefence.com",
-    "companyContactWebsite": "https://www.sagardefence.com/"
+    "companyContactWebsite": "https://www.sagardefence.com/",
+    "isPublished": false
   },
   "NHD254": {
     "id": "NHD254",

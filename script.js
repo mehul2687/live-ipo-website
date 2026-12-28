@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.27.13";
+        injectScript.src = "mobile-app.js?v=2026.12.28.1";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -567,10 +567,11 @@ async function loadHomeIpoTable(filterType = currentHomeFilter) {
             const logoVal = ipo.logo ? ipo.logo.trim() : '';
             
             let logoHtml = '';
+            const safeFallbackCode = String(ipo.id || 'IPO').replace(/[^a-zA-Z0-9]/g, '').slice(0, 6) || 'IPO';
             if (logoVal.startsWith("http://") || logoVal.startsWith("https://") || logoVal.startsWith("data:image/")) {
-                logoHtml = `<div style="background: #ffffff; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid #e2e8f0; overflow: hidden; margin: 0 auto;"><img src="${logoVal}" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;"></div>`;
+                logoHtml = `<div style="background: #ffffff; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid #e2e8f0; overflow: hidden; margin: 0 auto;"><img src="${logoVal}" alt="${safeFallbackCode}" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.onerror=null;this.parentElement.style.cssText='background:#eff6ff;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid #bfdbfe;font-weight:700;color:#1e3a8a;font-size:9px;margin:0 auto;';this.parentElement.textContent='${safeFallbackCode}';"></div>`;
             } else {
-                logoHtml = `<div style="background: #ffffff; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid #e2e8f0; font-weight: bold; color: #1e3a8a; font-size: 9.5px; margin: 0 auto;">${logoVal || ipo.id}</div>`;
+                logoHtml = `<div style="background: #ffffff; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid #e2e8f0; font-weight: bold; color: #1e3a8a; font-size: 9.5px; margin: 0 auto;">${logoVal || safeFallbackCode}</div>`;
             }
 
             const statusObj = getIpoStatus(ipo.openDate, ipo.closeDate, ipo.allotmentDate, ipo.listingDate, ipo.isAllotmentOut);
@@ -764,7 +765,7 @@ async function loadCalendarTable(filterType = 'all') {
                     <td style="text-align: center;">${formatDateReadable(ipo.listingDate)}</td>
                     <td style="text-align: center; font-weight: bold;">₹${ipo.priceBand}</td>
                     <td style="text-align: center;">
-                        <a href="ipo-detail.html?id=${ipo.id}" class="view-details-btn" style="background-color: #1d4ed8; color: #ffffff; text-decoration: none; padding: 7px 14px; border-radius: 6px; font-size: 12.5px; display: inline-block;">View Details →</a>
+                        <a href="ipo-detail.html?id=${ipo.id}" class="view-details-btn" style="background-color: #1d4ed8; color: #ffffff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; display: inline-block; white-space: nowrap;">View Details →</a>
                     </td>
                 </tr>
             `;

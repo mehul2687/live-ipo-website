@@ -677,6 +677,27 @@ body.home-page {
     margin-top: 10px;
     display: flex;
     gap: 6px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.home-toolbar-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+}
+
+.home-toolbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 260px;
 }
 
 .home-page .filter-btn {
@@ -722,6 +743,23 @@ body.home-page {
 .home-page .structured-table td.ipo-name-cell,
 .home-page .structured-table td:nth-child(2) {
     text-align: left !important;
+}
+
+.home-page .structured-table th,
+.home-page .structured-table td {
+    padding: 6px 6px !important;
+    font-size: 11.5px !important;
+}
+
+.home-page .structured-table td:nth-child(10),
+.home-page .structured-table td:nth-child(11),
+.home-page .structured-table td:nth-child(12) {
+    white-space: nowrap;
+}
+
+.home-page .view-details-btn,
+.calendar-page .view-details-btn {
+    white-space: nowrap !important;
 }
 
 .home-page .structured-table tbody tr {
@@ -821,6 +859,7 @@ body.home-page {
     background-color: #ffedd5;
     color: #c2410c;
     border: 1px solid #fed7aa;
+    white-space: nowrap;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 20px;
@@ -833,6 +872,7 @@ body.home-page {
     background-color: #dcfce7;
     color: #15803d;
     border: 1px solid #86efac;
+    white-space: nowrap;
     font-weight: 800;
     animation: blinkGreen 1.5s infinite ease-in-out;
     display: inline-block;
@@ -846,6 +886,7 @@ body.home-page {
     color: #b91c1c;
     border: 1px solid #fca5a5;
     font-weight: 800;
+    white-space: nowrap;
     animation: blinkRed 1.2s infinite ease-in-out;
     display: inline-block;
     padding: 4px 10px;
@@ -858,6 +899,7 @@ body.home-page {
     background-color: #fef3c7;
     color: #b45309;
     border: 1px solid #fde68a;
+    white-space: nowrap;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 20px;
@@ -870,6 +912,7 @@ body.home-page {
     color: #047857;
     border: 1px solid #6ee7b7;
     font-weight: 800;
+    white-space: nowrap;
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 11.5px;
@@ -881,6 +924,7 @@ body.home-page {
     color: #4338ca;
     border: 1px solid #a5b4fc;
     font-weight: 800;
+    white-space: nowrap;
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 11.5px;

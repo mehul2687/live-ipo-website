@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.28.1";
+        injectScript.src = "mobile-app.js?v=2026.12.28.2";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -165,7 +165,20 @@ function mergePublicIpoRecords(archiveRec = {}, liveRec = {}) {
     return merged;
 }
 
-async function getMasterIpoData() {
+function isIpoPublished(ipo) {
+    return Boolean(ipo && typeof ipo === 'object' && ipo.isPublished !== false);
+}
+
+function filterPublishedIpos(rawMap) {
+    const out = {};
+    if (!rawMap || typeof rawMap !== 'object') return out;
+    for (const [id, rec] of Object.entries(rawMap)) {
+        if (isIpoPublished(rec)) out[id] = rec;
+    }
+    return out;
+}
+
+async function getMasterIpoData({ includeUnpublished = false } = {}) {
     const fetchWithTimeout = async (url, opts = {}, ms = 7500) => {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), ms);
@@ -233,15 +246,16 @@ async function getMasterIpoData() {
             }
         }
         if (Object.keys(merged).length > 0) {
-            localStorage.setItem(MASTER_IPO_KEY, JSON.stringify(merged));
-            return merged;
+            const visible = includeUnpublished ? merged : filterPublishedIpos(merged);
+            localStorage.setItem(MASTER_IPO_KEY, JSON.stringify(filterPublishedIpos(merged)));
+            return visible;
         }
     }
 
     try {
         let localData = JSON.parse(localStorage.getItem(MASTER_IPO_KEY));
         if (localData && typeof localData === 'object' && Object.keys(localData).length > 0) {
-            return localData;
+            return includeUnpublished ? localData : filterPublishedIpos(localData);
         }
     } catch (err) {
         console.error("Local storage parse error:", err);
@@ -798,9 +812,15 @@ function filterCalendar(type) {
 // ==========================================
 async function loadDynamicIpoDetails() {
     const urlParams = new URLSearchParams(window.location.search);
-    let ipoId = urlParams.get('id');
+    const requestedId = urlParams.get('id');
+    let ipoId = requestedId;
 
     let dbData = await getMasterIpoData();
+    if (requestedId && !dbData[requestedId]) {
+        if (document.getElementById('d_name')) document.getElementById('d_name').innerText = 'IPO Not Published Yet';
+        if (document.getElementById('d_about')) document.getElementById('d_about').innerText = 'This IPO is currently saved as a draft or is unavailable.';
+        return;
+    }
     if (!ipoId || !dbData[ipoId]) {
         ipoId = Object.keys(dbData)[0];
     }

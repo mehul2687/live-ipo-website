@@ -432,6 +432,10 @@ async function main() {
         console.log(`⚠️ IPO ${opts.targetIpoId} not found in master dataset. Nothing to post.`);
         return;
     }
+    if (!opts.force && ipo.isPublished === false) {
+        console.log(`📝 IPO ${opts.targetIpoId} is still a Draft (isPublished=false). Skipping Telegram post.`);
+        return;
+    }
 
     const state = readState(opts.stateFile);
     if (!opts.force && !opts.dryRun && state.postedIds[ipo.id]) {

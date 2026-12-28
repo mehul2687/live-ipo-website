@@ -74,7 +74,7 @@ function isIpoLiveOnDate(ipo, istIsoDate) {
     const openIso = normalizeIsoDate(ipo.openDate);
     const closeIso = normalizeIsoDate(ipo.closeDate);
     const listIso = normalizeIsoDate(ipo.listingDate);
-    if (ipo.isAllotmentOut === true) return false;
+    if (ipo.isPublished === false || ipo.isAllotmentOut === true) return false;
     if (listIso && istIsoDate >= listIso) return false;
     const isClosingToday = Boolean(closeIso && istIsoDate === closeIso);
     const isOpenLive = Boolean(openIso && closeIso && istIsoDate >= openIso && istIsoDate < closeIso);

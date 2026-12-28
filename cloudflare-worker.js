@@ -2103,7 +2103,7 @@ async function dispatchTelegramWorkflowIfPendingToday(token, workflowFile, {
 
 function hasLiveOrClosingIposToday(dbData, todayStr) {
   return Object.values(dbData || {}).some(ipo => {
-    if (!ipo || ipo.isAllotmentOut === true) return false;
+    if (!ipo || ipo.isPublished === false || ipo.isAllotmentOut === true) return false;
     const open = (ipo.openDate || "").trim();
     const close = (ipo.closeDate || "").trim();
     const list = (ipo.listingDate || "").trim();
@@ -2114,7 +2114,7 @@ function hasLiveOrClosingIposToday(dbData, todayStr) {
 }
 
 function hasListingIposToday(dbData, todayStr) {
-  return Object.values(dbData || {}).some(ipo => ipo && (ipo.listingDate || "").trim() === todayStr);
+  return Object.values(dbData || {}).some(ipo => ipo && ipo.isPublished !== false && (ipo.listingDate || "").trim() === todayStr);
 }
 
 async function runScheduledTelegramDispatchers(env, clock = getIstClock(), preloadedDb = null) {
@@ -2787,17 +2787,20 @@ export default {
           }, 502, origin);
         }
 
-        // 3. Auto-trigger Telegram Allotment Out Poster when isAllotmentOut newly flips to true
+        // 3. Auto-trigger Telegram Allotment Out Poster ONLY when published & isAllotmentOut is true (newly flipped or newly published)
+        const wasPublished = Boolean(baseMerged?.[cleanId] ? baseMerged[cleanId].isPublished !== false : false);
+        const isNowPublished = Boolean(nextData?.[cleanId] && nextData[cleanId].isPublished !== false);
         const isNowAllotmentOut = Boolean(action !== "delete" && action !== "replace" && cleanId && nextData?.[cleanId]?.isAllotmentOut);
         let allotmentPosterDispatched = false;
-        if (!wasAllotmentOut && isNowAllotmentOut && token) {
+        if (isNowPublished && isNowAllotmentOut && (!wasAllotmentOut || !wasPublished) && token) {
           const disp = await dispatchAllotmentPosterWorkflow(token, cleanId, false);
           allotmentPosterDispatched = Boolean(disp && disp.ok);
         }
 
-        // 3B. Auto-trigger New IPO Important Dates & Details Poster strictly when finalized (after Auto-Fetch -> Update IPO Details, or fresh Save & Publish)
+        // 3B. Auto-trigger New IPO Important Dates & Details Poster strictly when published & finalized
         let newIpoPosterDispatched = false;
         const shouldDispatchNewIpo = Boolean(
+          isNowPublished &&
           action === "upsert" &&
           !body.deferNewIpoPoster &&
           !stillAwaitingNewTg &&

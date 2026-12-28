@@ -308,6 +308,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Chittorgarh Key સેવ કરવા માટે
                 chittorgarhKey: document.getElementById('adm_chittorgarhKey')?.value.trim() || '',
                 
+                isPublished: Boolean(document.getElementById('adm_isPublished')?.checked),
                 isAllotmentOut: document.getElementById('adm_isAllotmentOut').checked,
                 registrarUrl: savedRegUrl,
                 registrarId: matchedCanonicalId || (isSameRegistrar ? (existingIpo.registrarId || '') : ''),
@@ -392,13 +393,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                 manualLockAll: document.getElementById('lock_manual_all')?.checked || false
             };
 
+            const wasPublished = Boolean(existingIpo ? existingIpo.isPublished !== false : false);
+            const isNowPublished = Boolean(ipoData.isPublished);
             const wasAllotmentOut = Boolean(existingIpo && existingIpo.isAllotmentOut);
             const wasAwaitingNewTg = Boolean(existingIpo && existingIpo.awaitingNewIpoTelegram);
             const alreadySentNewTg = Boolean(existingIpo && existingIpo.newIpoPosterSent);
-            const finalizeNewIpoPoster = Boolean((isBrandNewIpo || wasAwaitingNewTg) && !deferNewIpoPoster && !alreadySentNewTg);
+            const shouldTriggerNewTgNow = Boolean(isNowPublished && (isBrandNewIpo || wasAwaitingNewTg) && !deferNewIpoPoster && !alreadySentNewTg);
+            const shouldTriggerAllotTgNow = Boolean(isNowPublished && ipoData.isAllotmentOut && (!wasAllotmentOut || !wasPublished));
 
-            ipoData.awaitingNewIpoTelegram = Boolean((isBrandNewIpo || wasAwaitingNewTg) && deferNewIpoPoster && !alreadySentNewTg);
-            ipoData.newIpoPosterSent = Boolean(alreadySentNewTg || finalizeNewIpoPoster);
+            ipoData.awaitingNewIpoTelegram = Boolean((isBrandNewIpo || wasAwaitingNewTg) && !alreadySentNewTg && (!isNowPublished || deferNewIpoPoster));
+            ipoData.newIpoPosterSent = Boolean(alreadySentNewTg || shouldTriggerNewTgNow);
 
             const oldEditingId = (currentEditingId && currentEditingId !== ipoId) ? currentEditingId : '';
             dbData[ipoId] = ipoData;
@@ -410,28 +414,31 @@ document.addEventListener('DOMContentLoaded', async () => {
                     ipoId,
                     ipoData,
                     oldIpoId: oldEditingId,
-                    deferNewIpoPoster: Boolean(deferNewIpoPoster)
+                    deferNewIpoPoster: Boolean(deferNewIpoPoster || !isNowPublished)
                 }
             });
             currentEditingId = ipoId;
             window.__lastSavedBrandNewIpoId = (isBrandNewIpo && deferNewIpoPoster) ? ipoId : '';
 
             let posterQueued = Boolean(saveRes && saveRes.allotmentPosterDispatched);
-            if (!wasAllotmentOut && ipoData.isAllotmentOut && !posterQueued) {
+            if (shouldTriggerAllotTgNow && !posterQueued) {
                 posterQueued = await triggerAllotmentPosterDispatch(ipoId).catch(() => false);
             }
 
             let newIpoPosterQueued = Boolean(saveRes && saveRes.newIpoPosterDispatched);
-            if (finalizeNewIpoPoster && !newIpoPosterQueued) {
+            if (shouldTriggerNewTgNow && !newIpoPosterQueued) {
                 newIpoPosterQueued = await triggerNewIpoPosterDispatch(ipoId).catch(() => false);
             }
 
             if (!silent && !window._isSaveAndSyncTriggered) {
                 const tgNotes = [];
-                if (!wasAllotmentOut && ipoData.isAllotmentOut) {
+                if (!isNowPublished) {
+                    tgNotes.push('📝 આ IPO હાલ Draft (Unpublished) તરીકે સેવ થયો છે — Live Website/App પર નહીં દેખાય. "Publish" ટિક કરીને Save કરતાં જ લાઇવ થશે.');
+                }
+                if (shouldTriggerAllotTgNow) {
                     tgNotes.push('📣 Allotment Out પોસ્ટર Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયું છે (~45 સેકન્ડમાં લાઇવ થશે)!');
                 }
-                if (finalizeNewIpoPoster && newIpoPosterQueued) {
+                if (shouldTriggerNewTgNow && newIpoPosterQueued) {
                     tgNotes.push('🆕 નવા IPO નો "Important Dates & Details" સ્ક્રીનશોટ Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયો છે (~45 સેકન્ડમાં લાઇવ થશે)!');
                 }
                 alert(`✓ IPO "${ipoData.name}" successfully saved & synced to cloud!${tgNotes.length ? '\n\n' + tgNotes.join('\n') : ''}`);
@@ -888,17 +895,23 @@ async function loadAdminDashboard() {
     } else {
         pageItems.forEach(ipo => {
             const statusObj = getIpoStatus(ipo.openDate, ipo.closeDate, ipo.allotmentDate, ipo.listingDate, ipo.isAllotmentOut);
+            const isPubChecked = ipo.isPublished !== false ? 'checked' : '';
+            const isDraftRow = ipo.isPublished === false;
             const isChecked = ipo.isAllotmentOut === true ? 'checked' : '';
             const isSme = (ipo.type || '').toLowerCase().includes('sme');
             const typeText = isSme ? 'SME' : 'Mainboard';
             const typeColor = isSme ? '#7c3aed' : '#1d4ed8';
             const typeHtml = `<span style="color: ${typeColor}; font-weight: 700; font-size: 12px; background: transparent;">${typeText}</span>`;
+            const draftChip = isDraftRow ? ` <span style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:1px 5px;border-radius:4px;font-size:9.5px;font-weight:700;white-space:nowrap;">Draft</span>` : '';
+            const statusDisplayHtml = isDraftRow
+                ? `<span style="background:#f1f5f9;color:#475569;border:1px dashed #94a3b8;padding:3px 7px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;">📝 Draft</span>`
+                : `<span class="${statusObj.class}">${statusObj.text}</span>`;
 
             tbody.innerHTML += `
-                <tr class="${statusObj.rowClass}">
+                <tr class="${isDraftRow ? 'row-neutral row-draft' : statusObj.rowClass}">
                     <td style="text-align: center;"><strong>${ipo.id}</strong></td>
                     <td style="text-align: left; padding-left: 14px;">
-                        <span onclick="editIpo('${ipo.id}')" style="color: #1d4ed8; font-weight: 600; cursor: pointer; text-decoration: none;" title="Click for Full Edit">${ipo.name}</span>
+                        <span onclick="editIpo('${ipo.id}')" style="color: #1d4ed8; font-weight: 600; cursor: pointer; text-decoration: none;" title="Click for Full Edit">${ipo.name}</span>${draftChip}
                     </td>
                     <td style="text-align: center;">${typeHtml}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.openDate)}</td>
@@ -911,16 +924,21 @@ async function loadAdminDashboard() {
                         <input type="text" id="dash_gmp_${ipo.id}" value="${ipo.gmp || ''}" placeholder="0" style="width: 70px; padding: 4px; text-align: center; font-weight: 700; color: ${parseFloat(ipo.gmp) < 0 ? '#dc2626' : (parseFloat(ipo.gmp) > 0 ? '#16a34a' : '#64748b')}; border: 1px solid #cbd5e1; border-radius: 4px;">
                     </td>
                     <td style="text-align: center;">
-                        <label style="cursor: pointer; font-size: 11.5px; font-weight: 600; color: #7c3aed; display: inline-flex; align-items: center; gap: 4px;">
-                            <input type="checkbox" id="dash_allot_${ipo.id}" ${isChecked} style="width: 15px; height: 15px;"> Out
-                        </label>
+                        <div style="display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1;">
+                            <label style="cursor: pointer; font-size: 10.5px; font-weight: 700; color: #166534; display: inline-flex; align-items: center; gap: 3px;" title="Publish on Live Website & App">
+                                <input type="checkbox" id="dash_pub_${ipo.id}" ${isPubChecked} style="width: 13px; height: 13px; margin: 0; accent-color: #16a34a;"> Pub
+                            </label>
+                            <label style="cursor: pointer; font-size: 10.5px; font-weight: 600; color: #7c3aed; display: inline-flex; align-items: center; gap: 3px;" title="Mark Allotment Out">
+                                <input type="checkbox" id="dash_allot_${ipo.id}" ${isChecked} style="width: 13px; height: 13px; margin: 0;"> Out
+                            </label>
+                        </div>
                     </td>
                     <td style="text-align: center;">
-                        <span class="${statusObj.class}">${statusObj.text}</span>
+                        ${statusDisplayHtml}
                     </td>
                     <td style="text-align: center;">
                         <div class="action-btns">
-                            <button type="button" onclick="quickSaveFromDashboard('${ipo.id}')" class="btn-action-edit btn-action-icon" style="background: #166534; color: #fff;" title="Save GMP & Allotment" aria-label="Save GMP & Allotment">💾</button>
+                            <button type="button" onclick="quickSaveFromDashboard('${ipo.id}')" class="btn-action-edit btn-action-icon" style="background: #166534; color: #fff;" title="Save GMP, Publish & Allotment" aria-label="Save GMP, Publish & Allotment">💾</button>
                             <button type="button" onclick="editIpo('${ipo.id}')" class="btn-action-edit btn-action-icon" title="Edit IPO Details" aria-label="Edit IPO Details">✏️</button>
                             <button type="button" onclick="syncSingleIpo('${ipo.id}')" class="btn-action-edit btn-action-icon" style="background: #0284c7; color: #fff;" title="Auto-Sync Data from Chittorgarh" aria-label="Auto-Sync Data">⚡</button>
                             <button type="button" onclick="deleteIpo('${ipo.id}')" class="btn-action-del btn-action-icon" title="Delete IPO" aria-label="Delete IPO">🗑️</button>
@@ -1073,27 +1091,43 @@ async function quickSaveFromDashboard(ipoId) {
         let dbData = await fetchAdminDataFromCloud({ strictCloud: true });
         if (!dbData[ipoId]) return;
 
+        const wasPublished = Boolean(dbData[ipoId].isPublished !== false);
         const wasAllotmentOut = Boolean(dbData[ipoId].isAllotmentOut);
+        const wasAwaitingNewTg = Boolean(dbData[ipoId].awaitingNewIpoTelegram && !dbData[ipoId].newIpoPosterSent);
         const gmpInput = document.getElementById(`dash_gmp_${ipoId}`);
+        const pubCheckbox = document.getElementById(`dash_pub_${ipoId}`);
         const allotCheckbox = document.getElementById(`dash_allot_${ipoId}`);
 
         if (gmpInput) dbData[ipoId].gmp = gmpInput.value.trim();
+        if (pubCheckbox) dbData[ipoId].isPublished = pubCheckbox.checked;
         if (allotCheckbox) dbData[ipoId].isAllotmentOut = allotCheckbox.checked;
+        const isNowPublished = Boolean(dbData[ipoId].isPublished !== false);
         const isNowAllotmentOut = Boolean(dbData[ipoId].isAllotmentOut);
+        const shouldFireNewTg = Boolean(isNowPublished && wasAwaitingNewTg);
+        const shouldFireAllotTg = Boolean(isNowPublished && isNowAllotmentOut && (!wasAllotmentOut || !wasPublished));
+        if (shouldFireNewTg) {
+            dbData[ipoId].awaitingNewIpoTelegram = false;
+            dbData[ipoId].newIpoPosterSent = true;
+        }
 
         const saveRes = await saveAdminDataToCloud(dbData, {
-            upsertMeta: { action: 'upsert', ipoId, ipoData: dbData[ipoId] }
+            upsertMeta: { action: 'upsert', ipoId, ipoData: dbData[ipoId], deferNewIpoPoster: !isNowPublished }
         });
 
         let posterQueued = Boolean(saveRes && saveRes.allotmentPosterDispatched);
-        if (!wasAllotmentOut && isNowAllotmentOut && !posterQueued) {
+        if (shouldFireAllotTg && !posterQueued) {
             posterQueued = await triggerAllotmentPosterDispatch(ipoId).catch(() => false);
         }
+        let newPosterQueued = Boolean(saveRes && saveRes.newIpoPosterDispatched);
+        if (shouldFireNewTg && !newPosterQueued) {
+            newPosterQueued = await triggerNewIpoPosterDispatch(ipoId).catch(() => false);
+        }
 
-        const tgNote = (!wasAllotmentOut && isNowAllotmentOut)
-            ? '\n\n📣 Allotment Out પોસ્ટર Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયું છે (~45 સેકન્ડમાં લાઇવ થશે)!'
-            : '';
-        alert(`✓ IPO "${dbData[ipoId].name}" સફળતાપૂર્વક ક્લાઉડ પર અપડેટ થઈ ગયો છે!${tgNote}`);
+        const notes = [];
+        if (!isNowPublished) notes.push('📝 Status: Draft (Unpublished) — Website/App પરથી છુપાવેલ છે.');
+        if (shouldFireAllotTg) notes.push('📣 Allotment Out પોસ્ટર Telegram ચેનલમાં ઓટો-પોસ્ટ માટે મોકલી દેવાયું છે (~45 સેકન્ડમાં લાઇવ થશે)!');
+        if (shouldFireNewTg && newPosterQueued) notes.push('🆕 નવા IPO પોસ્ટર Telegram ચેનલમાં મોકલી દેવાયું છે!');
+        alert(`✓ IPO "${dbData[ipoId].name}" સફળતાપૂર્વક ક્લાઉડ પર અપડેટ થઈ ગયો છે!${notes.length ? '\n\n' + notes.join('\n') : ''}`);
         await loadAdminDashboard();
     } catch (err) {
         alert(`❌ ક્લાઉડ અપડેટ નિષ્ફળ:\n${err.message}`);
@@ -1154,13 +1188,26 @@ function openAddDrawer() {
         if (el) el.value = '';
     });
 
+    const pubEl = document.getElementById('adm_isPublished');
+    if (pubEl) pubEl.checked = false; // Brand-new IPO starts as Draft until explicitly ticked!
+
     const drawerTitle = document.getElementById('drawerTitle');
-    const saveBtn = document.getElementById('saveBtn');
     if (drawerTitle) drawerTitle.innerText = '➕ Add New IPO Complete Profile';
-    if (saveBtn) saveBtn.innerText = '💾 Save & Publish IPO';
+    updateAdminSaveButtonLabel();
     
     toggleDrawer(true);
 }
+
+window.updateAdminSaveButtonLabel = function() {
+    const saveBtn = document.getElementById('saveBtn');
+    const pubChecked = Boolean(document.getElementById('adm_isPublished')?.checked);
+    if (!saveBtn) return;
+    if (currentEditingId) {
+        saveBtn.innerText = pubChecked ? 'Update & Publish IPO' : 'Update IPO (Draft)';
+    } else {
+        saveBtn.innerText = pubChecked ? '💾 Save & Publish IPO' : '📝 Save as Draft';
+    }
+};
 
 // એડિટ કરવા માટે
 async function editIpo(id) {
@@ -1180,7 +1227,9 @@ async function editIpo(id) {
     document.getElementById('adm_type').value = ipo.type || 'Mainboard';
     document.getElementById('adm_about').value = ipo.about || '';
     
+    if (document.getElementById('adm_isPublished')) document.getElementById('adm_isPublished').checked = ipo.isPublished !== false;
     document.getElementById('adm_isAllotmentOut').checked = ipo.isAllotmentOut || false;
+    updateAdminSaveButtonLabel();
     document.getElementById('adm_allotmentLink').value = ipo.registrarUrl || '';
     syncRegistrarDropdownSelection(ipo.registrarUrl || '', ipo.regName || '', ipo.regWeb || '');
     if (document.getElementById('adm_cc_name')) document.getElementById('adm_cc_name').value = ipo.companyContactName || '';
@@ -1360,9 +1409,8 @@ async function editIpo(id) {
     if (document.getElementById('lock_manual_all')) document.getElementById('lock_manual_all').checked = !!ipo.manualLockAll;
 
     const drawerTitle = document.getElementById('drawerTitle');
-    const saveBtn = document.getElementById('saveBtn');
     if (drawerTitle) drawerTitle.innerText = `✏️ Edit IPO Profile: ${ipo.id}`;
-    if (saveBtn) saveBtn.innerText = 'Update IPO Details';
+    updateAdminSaveButtonLabel();
     toggleDrawer(true);
 }
 
@@ -3401,6 +3449,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
                 chittorgarhKey: rawVal,
                 type: isBasicLocked ? (formBasicType || existing.type || 'Mainboard') : (d.type || formBasicType || existing.type || 'Mainboard'),
                 manualBasicInfo: Boolean(document.getElementById('lock_manual_basic')?.checked),
+                isPublished: (isNewBeforeFetch && existing.isPublished === undefined) ? Boolean(document.getElementById('adm_isPublished')?.checked) : (existing.isPublished !== false),
                 awaitingNewIpoTelegram: Boolean((existing.awaitingNewIpoTelegram || isNewBeforeFetch) && !existing.newIpoPosterSent)
             };
             if (isBasicLocked) {
@@ -3469,6 +3518,7 @@ window.fetchAndAutoFillFromChittorgarh = async function() {
             existing.name = companyName || existing.name || 'New IPO';
             existing.chittorgarhKey = rawVal;
             existing.type = formBasicType || existing.type || 'Mainboard';
+            existing.isPublished = (isNewBeforeFetch && existing.isPublished === undefined) ? Boolean(document.getElementById('adm_isPublished')?.checked) : (existing.isPublished !== false);
             existing.awaitingNewIpoTelegram = Boolean((existing.awaitingNewIpoTelegram || isNewBeforeFetch) && !existing.newIpoPosterSent);
             if (isBasicLocked) {
                 existing.logo = formBasicLogo;

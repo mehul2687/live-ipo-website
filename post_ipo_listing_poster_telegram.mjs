@@ -289,12 +289,12 @@ async function main() {
     let candidates = [];
     if (opts.targetIpoId) {
         const match = dbData[opts.targetIpoId] || Object.values(dbData).find(x => String(x?.id || '').toUpperCase() === opts.targetIpoId);
-        if (match && (opts.force || String(match.listingDate || '').trim() === istToday)) {
+        if (match && (opts.force || (match.isPublished !== false && String(match.listingDate || '').trim() === istToday))) {
             candidates = [match];
         }
     } else {
         candidates = Object.values(dbData).filter(ipo =>
-            ipo && ipo.id && String(ipo.listingDate || '').trim() === istToday
+            ipo && ipo.id && ipo.isPublished !== false && String(ipo.listingDate || '').trim() === istToday
         );
     }
 

@@ -234,8 +234,8 @@ async function main() {
             console.log(`ℹ️ IPO ID "${opts.targetIpoId}" not found in master dataset. Exiting.`);
             return;
         }
-        if (!opts.force && ipo.isAllotmentOut !== true) {
-            console.log(`ℹ️ IPO ${opts.targetIpoId} is not marked Allotment Out yet. Skipping.`);
+        if (!opts.force && (ipo.isPublished === false || ipo.isAllotmentOut !== true)) {
+            console.log(`ℹ️ IPO ${opts.targetIpoId} is unpublished or not marked Allotment Out yet. Skipping.`);
             return;
         }
         if (!opts.force && !opts.dryRun && state.postedIds[ipo.id]) {
@@ -246,7 +246,7 @@ async function main() {
     } else {
         // Safe recent window guard: never blast historical IPOs!
         targets = Object.values(dbData).filter(ipo => {
-            if (!ipo || !ipo.id || ipo.isAllotmentOut !== true) return false;
+            if (!ipo || !ipo.id || ipo.isPublished === false || ipo.isAllotmentOut !== true) return false;
             if (!opts.force && !opts.dryRun && state.postedIds[ipo.id]) return false;
             const aDate = String(ipo.allotmentDate || '').trim();
             return aDate === istToday || aDate === istYesterday;

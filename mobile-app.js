@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.28.1';
+    const APP_PREVIEW_VER = '2026.12.28.2';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const INDICES_CACHE_KEY = 'live_ipo_indices_cache_v1';
     const MASTER_CACHE_KEY = 'live_ipo_master_cloud_data';
@@ -1485,7 +1485,13 @@
             try {
                 const cachedMaster = JSON.parse(localStorage.getItem(MASTER_CACHE_KEY) || 'null');
                 if (cachedMaster && typeof cachedMaster === 'object' && Object.keys(cachedMaster).length > 0) {
-                    window.renderMobileHomeFeed(cachedMaster);
+                    const publishedOnly = {};
+                    Object.entries(cachedMaster).forEach(([k, v]) => {
+                        if (v && v.isPublished !== false) publishedOnly[k] = v;
+                    });
+                    if (Object.keys(publishedOnly).length > 0) {
+                        window.renderMobileHomeFeed(publishedOnly);
+                    }
                 }
             } catch (_) {}
         }

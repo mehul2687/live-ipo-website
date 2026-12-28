@@ -3028,12 +3028,11 @@ body.theme-dark .m-pill-listing { background: rgba(14, 165, 233, 0.2); color: #3
 .m-dual-price-box {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-    gap: 0 8px;
+    gap: 0 10px;
     align-items: start;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 9px;
-    padding: 7px 9px;
+    background: transparent;
+    border: none;
+    padding: 2px 0;
 }
 .m-dual-col { min-width: 0; }
 .m-dual-divider {
@@ -3527,8 +3526,8 @@ body.theme-dark .m-metric-val,
 body.theme-dark .m-exch-px,
 body.theme-dark .m-kv-v { color: #f8fafc; }
 body.theme-dark .m-dual-price-box {
-    background: #141622;
-    border-color: #2a2e42;
+    background: transparent;
+    border: none;
 }
 body.theme-dark .m-dual-divider { background: #2a2e42; }
 body.theme-dark .m-overall-pill.up {

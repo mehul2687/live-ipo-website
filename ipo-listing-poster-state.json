@@ -77,7 +77,19 @@
       "listingDate": "2026-12-28",
       "postedAt": "2026-12-28T04:16:35.295Z",
       "messageId": 724
+    },
+    "NHD254": {
+      "name": "Neptune Holidays IPO Details",
+      "listingDate": "2026-12-29",
+      "postedAt": "2026-12-29T04:16:59.688Z",
+      "messageId": 737
+    },
+    "ESI919": {
+      "name": "Ecofuel Systems India IPO Details",
+      "listingDate": "2026-12-29",
+      "postedAt": "2026-12-29T04:17:23.572Z",
+      "messageId": 738
     }
   },
-  "lastRunAt": "2026-12-28T04:16:35.295Z"
+  "lastRunAt": "2026-12-29T04:17:23.572Z"
 }

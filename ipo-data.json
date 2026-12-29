@@ -11394,7 +11394,7 @@
     "allotmentDate": "2026-12-28",
     "listingDate": "2026-12-30",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -11455,7 +11455,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-28T21:03:24.400Z",
+    "lastUpdated": "2026-12-29T02:20:07.364Z",
     "gmp": "9",
     "about": "Established in 1992, Supreet Chemicals Limited is an India-based specialty chemical intermediates manufacturer, specialising in complex chemical reactions and multi-step manufacturing processes. The company is headquartered in Vapi, Gujarat, and serves customers across domestic and international markets.  The company's product portfolio is broadly divided into three categories: Aromatic Amines and Sulphonamides, Amino Phenols, and Other Specialties. Its products are used in a wide range of industries, including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals, dyes and pigments.",
     "bseCode": "",
@@ -11548,7 +11548,8 @@
     "companyContactAddress": "Plot No. A1/5401 and 5402, Fourth Phase, G.I.D.C, Pardi, Vapi, Gujarat, 396195",
     "companyContactPhone": "26024 22624",
     "companyContactEmail": "cs@supreetgroup.com",
-    "companyContactWebsite": "https://www.supreetchemicals.com/"
+    "companyContactWebsite": "https://www.supreetchemicals.com/",
+    "isPublished": true
   },
   "SDE519": {
     "id": "SDE519",

@@ -11571,7 +11571,7 @@
     "allotmentDate": "2026-12-28",
     "listingDate": "2026-12-30",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -11633,7 +11633,7 @@
       }
     ],
     "manualBasicInfo": true,
-    "lastUpdated": "2026-12-28T21:03:26.300Z",
+    "lastUpdated": "2026-12-29T02:20:23.908Z",
     "gmp": "1",
     "about": "Incorporated in May 2015, Sagar Defence Engineering Limited is an India-based deep-technology company specialising in the design, development, manufacturing and integration of unmanned and autonomous systems across maritime surface, underwater, aerial and land domains.  The company's product portfolio includes Unmanned Surface Vehicles (USVs), Unmanned Underwater Vehicles (UUVs), Unmanned Aerial Vehicles (UAVs) and Unmanned Ground Vehicles (UGVs). These advanced platforms are designed for applications such as maritime surveillance, coastal security, underwater operations, intelligence gathering, defence missions, logistics and scientific research.",
     "bseCode": "",

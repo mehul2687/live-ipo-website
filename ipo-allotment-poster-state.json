@@ -54,7 +54,12 @@
       "name": "Neptune Holidays IPO Details",
       "postedAt": "2026-12-24T12:55:45.243Z",
       "messageId": 718
+    },
+    "SCD859": {
+      "name": "Supreet Chemicals IPO",
+      "postedAt": "2026-12-29T02:20:45.079Z",
+      "messageId": 735
     }
   },
-  "lastRunAt": "2026-12-24T12:55:45.243Z"
+  "lastRunAt": "2026-12-29T02:20:45.079Z"
 }

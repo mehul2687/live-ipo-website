@@ -89,7 +89,31 @@
       "listingDate": "2026-12-29",
       "postedAt": "2026-12-29T04:17:23.572Z",
       "messageId": 738
+    },
+    "KBD469": {
+      "name": "Krishna Buildspace IPO Details",
+      "listingDate": "2026-12-30",
+      "postedAt": "2026-12-30T04:16:30.316Z",
+      "messageId": 750
+    },
+    "SCD859": {
+      "name": "Supreet Chemicals IPO",
+      "listingDate": "2026-12-30",
+      "postedAt": "2026-12-30T04:16:44.171Z",
+      "messageId": 751
+    },
+    "SDE519": {
+      "name": "Sagar Defence Engineering IPO",
+      "listingDate": "2026-12-30",
+      "postedAt": "2026-12-30T04:16:56.735Z",
+      "messageId": 752
+    },
+    "MPD609": {
+      "name": "Maharaja Polyfab IPO Details",
+      "listingDate": "2026-12-30",
+      "postedAt": "2026-12-30T04:17:10.054Z",
+      "messageId": 753
     }
   },
-  "lastRunAt": "2026-12-29T04:17:23.572Z"
+  "lastRunAt": "2026-12-30T04:17:10.054Z"
 }

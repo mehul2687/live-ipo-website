@@ -538,27 +538,81 @@
             color: #64748b;
         }
 
+        /* Technical Chart + Side Fundamentals Balanced 2-Col Grid */
+        .chart-and-side-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            gap: 14px;
+            align-items: stretch;
+            margin-bottom: 14px;
+        }
+
+        .side-cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .side-cards-stack .bifurcation-card {
+            flex: 1;
+            padding: 13px 16px;
+        }
+
+        .side-cards-stack .bifurcation-card-header {
+            padding-bottom: 7px;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .side-cards-stack .stat-table td {
+            padding: 5px 0;
+            font-size: 12px;
+        }
+
+        .bottom-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 1080px) {
+            .chart-and-side-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .bottom-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Technical Chart Section */
         .chart-section-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 16px;
+            padding: 14px 16px;
+            margin-bottom: 0;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
         }
 
         .chart-header-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .chart-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 750;
             color: #0f172a;
             display: flex;
@@ -568,13 +622,15 @@
         }
 
         .chart-meta-note {
-            font-size: 11.5px;
+            font-size: 11px;
             color: #64748b;
         }
 
         .tv-chart-container-box {
-            height: 540px;
+            height: 410px;
             width: 100%;
+            flex: 1;
+            min-height: 360px;
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid #e2e8f0;
@@ -737,7 +793,8 @@
             }
 
             .tv-chart-container-box {
-                height: 400px;
+                height: 340px;
+                min-height: 320px;
             }
         }
 
@@ -1252,15 +1309,155 @@
 
         .tech-widget-body {
             flex: 1;
-            min-height: 450px;
+            min-height: 0;
+            padding: 14px 16px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
             position: relative;
             background: #ffffff;
         }
 
-        .tv-gauge-container-box {
+        .signal-gauge-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .signal-gauge-svg {
             width: 100%;
-            height: 100%;
-            min-height: 450px;
+            max-width: 268px;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        .signal-gauge-status {
+            font-size: 17px;
+            font-weight: 850;
+            letter-spacing: 0.2px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .signal-gauge-status.zone-green { color: #15803d; }
+        .signal-gauge-status.zone-amber { color: #b45309; }
+        .signal-gauge-status.zone-red { color: #b91c1c; }
+
+        .signal-gauge-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .signal-zone-legend {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 280px;
+            font-size: 10.5px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .signal-snapshot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .signal-snap-tile {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .signal-snap-lbl {
+            font-size: 10px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+        }
+
+        .signal-snap-val {
+            font-size: 12px;
+            font-weight: 800;
+            color: #0f172a;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sebi-disclaimer-strip {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #64748b;
+            border-radius: 7px;
+            font-size: 11px;
+            line-height: 1.45;
+            color: #475569;
+        }
+
+        /* Dark Mode support for new signal gauge & disclaimer */
+        .signal-needle-body { fill: #1e293b; }
+        .signal-needle-dot { fill: #f8fafc; }
+
+        body.theme-dark .signal-needle-body { fill: #f1f5f9; }
+        body.theme-dark .signal-needle-dot { fill: #0f172a; }
+        body.theme-dark .decision-banner-wrap.verdict-buy .score-trend { color: #86efac !important; }
+        body.theme-dark .decision-banner-wrap.verdict-neutral .score-trend { color: #fcd34d !important; }
+        body.theme-dark .decision-banner-wrap.verdict-sell .score-trend { color: #fca5a5 !important; }
+        body.theme-dark .signal-snap-tile {
+            background: #141724 !important;
+            border-color: #2a2e42 !important;
+        }
+        body.theme-dark .signal-snap-lbl,
+        body.theme-dark .signal-gauge-sub {
+            color: #94a3b8 !important;
+        }
+        body.theme-dark .signal-snap-val {
+            color: #f8fafc !important;
+        }
+        body.theme-dark .signal-gauge-status.zone-green { color: #4ade80 !important; }
+        body.theme-dark .signal-gauge-status.zone-amber { color: #fcd34d !important; }
+        body.theme-dark .signal-gauge-status.zone-red { color: #f87171 !important; }
+        body.theme-dark .sebi-disclaimer-strip {
+            background: #141724 !important;
+            border-color: #2a2e42 !important;
+            border-left-color: #64748b !important;
+            color: #94a3b8 !important;
+        }
+        body.theme-dark .crossover-status-row,
+        body.theme-dark .rsi-takeaway-note,
+        body.theme-dark .action-levels-bar,
+        body.theme-dark .indicator-subcard,
+        body.theme-dark .decision-summary-box {
+            background: #141724 !important;
+            border-color: #2a2e42 !important;
+        }
+        body.theme-dark .ma-name,
+        body.theme-dark .ma-val-col,
+        body.theme-dark .rsi-big-number,
+        body.theme-dark .lvl-val,
+        body.theme-dark .summary-text-en,
+        body.theme-dark .subcard-title,
+        body.theme-dark .tech-section-title,
+        body.theme-dark .widget-header-title,
+        body.theme-dark .chart-title {
+            color: #f1f5f9 !important;
+        }
+        body.theme-dark .tech-timeframe-tag {
+            background: #1c1e2b !important;
+            border-color: #2a2e42 !important;
+            color: #cbd5e1 !important;
         }
 
         .tech-widget-footer {
@@ -1471,18 +1668,18 @@
         </div>
 
         <!-- ==========================================================
-             TECHNICAL RATING & ACTION DECISION DASHBOARD (HYBRID)
+             TECHNICAL TREND & INDICATOR SIGNALS (SEBI-SAFE EDUCATIONAL)
              ========================================================== -->
         <div class="tech-decision-section">
             <div class="tech-section-header">
                 <div class="tech-header-left">
                     <h2 class="tech-section-title">
                         <span>🎯</span>
-                        <span>Technical Rating & Action Verdict</span>
-                        <span class="tech-live-pill">⚡ LIVE ANALYSIS</span>
+                        <span>Technical Trend &amp; Indicator Signals</span>
+                        <span class="tech-live-pill">📊 INDICATOR SUMMARY</span>
                     </h2>
                     <div class="tech-section-subtitle">
-                        Automated Technical Decision based on Exponential Moving Averages (20 EMA, 50 DMA, 200 DMA) and RSI (14) Momentum
+                        Educational indicator snapshot based on Moving Averages (20 EMA, 50 DMA, 200 DMA) and RSI (14) Momentum — not investment advice
                     </div>
                 </div>
                 <div class="tech-header-right">
@@ -1491,29 +1688,29 @@
             </div>
 
             <div class="tech-dashboard-grid">
-                <!-- Left Column: Custom Live IPO Action & Decision Engine -->
+                <!-- Left Column: Diplomatic Green / Amber / Red Signal Summary -->
                 <div class="tech-decision-card">
                     <!-- Top Signal Banner -->
-                    <div class="decision-banner-wrap verdict-buy" id="techVerdictBanner">
+                    <div class="decision-banner-wrap verdict-neutral" id="techVerdictBanner">
                         <div class="decision-main-badge">
-                            <span class="decision-icon" id="techVerdictIcon">🟢</span>
+                            <span class="decision-icon" id="techVerdictIcon">🟡</span>
                             <div class="decision-texts">
-                                <div class="decision-sub-label">RECOMMENDED ACTION</div>
-                                <div class="decision-primary-label" id="techVerdictTitle">BUY (LONG)</div>
+                                <div class="decision-sub-label">TECHNICAL SIGNAL ZONE</div>
+                                <div class="decision-primary-label" id="techVerdictTitle">AMBER SIGNAL — NEUTRAL ZONE</div>
                             </div>
                         </div>
                         <div class="decision-score-box">
-                            <div class="score-label">Technical Score</div>
-                            <div class="score-val" id="techScoreVal">8.5 / 10</div>
-                            <div class="score-trend" id="techScoreTrend">Strong Bullish</div>
+                            <div class="score-label">Signal Strength</div>
+                            <div class="score-val" id="techScoreVal">5.0 / 10</div>
+                            <div class="score-trend" id="techScoreTrend">Sideways / Consolidation</div>
                         </div>
                     </div>
 
-                    <!-- Practical Verdict Summary -->
+                    <!-- Descriptive Technical Observation -->
                     <div class="decision-summary-box">
                         <div class="summary-quote-icon">💡</div>
                         <div class="summary-content">
-                            <div class="summary-text-en" id="techSummaryEn">Trading firmly above key moving averages with strong upward momentum. RSI supports sustained upside. Favorable for long / accumulation positions.</div>
+                            <div class="summary-text-en" id="techSummaryEn">Price is moving within a consolidation range with mixed signals across moving averages and RSI momentum. For educational reference only.</div>
                         </div>
                     </div>
 
@@ -1522,7 +1719,7 @@
                         <!-- Sub-Card 1: EMA & Moving Averages Health -->
                         <div class="indicator-subcard">
                             <div class="subcard-header">
-                                <span class="subcard-title">📉 Moving Averages (EMA / SMA)</span>
+                                <span class="subcard-title">📉 Moving Averages</span>
                                 <span class="subcard-tag" id="emaOverallTrendTag">BULLISH</span>
                             </div>
 
@@ -1607,105 +1804,188 @@
                         </div>
                     </div>
 
-                    <!-- Quick Action Levels (Pivot, Support, Resistance) -->
+                    <!-- Reference Levels (Support, Pivot, Resistance) -->
                     <div class="action-levels-bar">
                         <div class="level-box">
-                            <span class="lvl-label">Support 1 (SL)</span>
+                            <span class="lvl-label">Key Support (S1)</span>
                             <span class="lvl-val val-neg" id="lvlSupport">₹-</span>
                         </div>
                         <div class="level-box">
-                            <span class="lvl-label">Pivot Equilibrium</span>
+                            <span class="lvl-label">Pivot Point (P)</span>
                             <span class="lvl-val" id="lvlPivot">₹-</span>
                         </div>
                         <div class="level-box">
-                            <span class="lvl-label">Resistance 1 (Target)</span>
+                            <span class="lvl-label">Key Resistance (R1)</span>
                             <span class="lvl-val val-pos" id="lvlResistance">₹-</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Official TradingView Technical Analysis Speedometer Widget -->
+                <!-- Right Column: SEBI-Safe Custom Signal Strength Meter (No Buy/Sell Labels) -->
                 <div class="tech-widget-card">
                     <div class="tech-widget-card-header">
                         <div class="widget-header-title">
                             <span>🧭</span>
-                            <span>TradingView Technical Speedometer</span>
+                            <span>Trend Signal Meter</span>
                         </div>
-                        <span class="tv-live-badge">REAL-TIME</span>
+                        <span class="tv-live-badge">EDUCATIONAL</span>
                     </div>
                     <div class="tech-widget-body">
-                        <div id="tv_technical_gauge_container" class="tv-gauge-container-box">
-                            <!-- TradingView Technical Analysis Widget will be dynamically injected here -->
+                        <div class="signal-gauge-wrap">
+                            <svg class="signal-gauge-svg" viewBox="0 0 240 135" role="img" aria-label="Technical Signal Strength Meter">
+                                <!-- Red Zone (0 - 4.4 => 0deg - 79.2deg from left) -->
+                                <path d="M 24 120 A 96 96 0 0 1 102 25.7" fill="none" stroke="#ef4444" stroke-width="18" stroke-linecap="butt"></path>
+                                <!-- Amber Zone (4.4 - 5.5 => 79.2deg - 99deg) -->
+                                <path d="M 102 25.7 A 96 96 0 0 1 135 25.2" fill="none" stroke="#f59e0b" stroke-width="18" stroke-linecap="butt"></path>
+                                <!-- Green Zone (5.5 - 10 => 99deg - 180deg) -->
+                                <path d="M 135 25.2 A 96 96 0 0 1 216 120" fill="none" stroke="#22c55e" stroke-width="18" stroke-linecap="butt"></path>
+                                <!-- Needle Pivot Group -->
+                                <g id="signalGaugeNeedle" transform="rotate(0 120 120)" style="transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                                    <polygon class="signal-needle-body" points="116,120 120,38 124,120"></polygon>
+                                    <circle class="signal-needle-body" cx="120" cy="120" r="8"></circle>
+                                    <circle class="signal-needle-dot" cx="120" cy="120" r="3.5"></circle>
+                                </g>
+                            </svg>
+                            <div class="signal-gauge-status zone-amber" id="signalGaugeStatus">AMBER SIGNAL</div>
+                            <div class="signal-gauge-sub" id="signalGaugeSub">Score 5.0 / 10 • Neutral Consolidation</div>
+                            <div class="signal-zone-legend">
+                                <span style="color:#dc2626;">Red Zone (Weak)</span>
+                                <span style="color:#d97706;">Amber</span>
+                                <span style="color:#16a34a;">Green Zone (Strong)</span>
+                            </div>
+                        </div>
+
+                        <div class="signal-snapshot-grid">
+                            <div class="signal-snap-tile">
+                                <span class="signal-snap-lbl">MA Alignment</span>
+                                <span class="signal-snap-val" id="snapMaAlign">- / 3 Above</span>
+                            </div>
+                            <div class="signal-snap-tile">
+                                <span class="signal-snap-lbl">MA Crossover</span>
+                                <span class="signal-snap-val" id="snapCross">-</span>
+                            </div>
+                            <div class="signal-snap-tile">
+                                <span class="signal-snap-lbl">RSI (14) Zone</span>
+                                <span class="signal-snap-val" id="snapRsiZone">-</span>
+                            </div>
+                            <div class="signal-snap-tile">
+                                <span class="signal-snap-lbl">52W Position</span>
+                                <span class="signal-snap-val" id="snap52Pos">-</span>
+                            </div>
                         </div>
                     </div>
                     <div class="tech-widget-footer">
-                        <span>Multi-indicator aggregation across 15+ Oscillators &amp; Moving Averages</span>
+                        <span>Calculated from Moving Averages, RSI &amp; 52W Range • Informational only</span>
                     </div>
                 </div>
             </div>
+
+            <div class="sebi-disclaimer-strip">
+                ℹ️ <strong>Disclaimer (Educational Only):</strong> Live IPO is not a SEBI-registered investment advisor or research analyst. Technical signal zones (Green / Amber / Red), scores, moving averages, and pivot levels are auto-calculated from market data strictly for educational and informational purposes only and do not constitute advice or a recommendation to buy, sell, or hold any security.
+            </div>
         </div>
 
-        <!-- Technical Candlestick Chart Box (TradingView) -->
-        <div class="chart-section-card">
-            <div class="chart-header-row">
-                <h2 class="chart-title">
-                    <span>📈</span>
-                    <span>Interactive Technical Chart</span>
-                    <span id="chartSymbolBadge" class="badge-pill badge-symbol"
-                        style="font-size: 11.5px;">NSE:ASIANPAINT</span>
-                </h2>
-                <div class="chart-meta-note">
-                    Real-time Candlesticks • Technical Indicators (RSI, MACD, MA) • Full Timeframes
+        <!-- Balanced 2-Col Section: Compact Interactive Chart + Snapshot Cards -->
+        <div class="chart-and-side-grid">
+            <!-- Left: Compact Interactive Technical Chart (TradingView) -->
+            <div class="chart-section-card">
+                <div class="chart-header-row">
+                    <h2 class="chart-title">
+                        <span>📈</span>
+                        <span>Interactive Technical Chart</span>
+                        <span id="chartSymbolBadge" class="badge-pill badge-symbol"
+                            style="font-size: 11px;">NSE:ASIANPAINT</span>
+                    </h2>
+                    <div class="chart-meta-note">
+                        Candlesticks • Indicators • Expandable
+                    </div>
                 </div>
+                <div id="tv_chart_container" class="tv-chart-container-box"></div>
             </div>
 
-            <!-- TradingView Chart Container -->
-            <div id="tv_chart_container" class="tv-chart-container-box"></div>
+            <!-- Right: Stacked Snapshot Cards matching Chart height -->
+            <div class="side-cards-stack">
+                <!-- Card 1: Today's Trading Summary -->
+                <div class="bifurcation-card">
+                    <div class="bifurcation-card-header">
+                        <span>⏱️</span>
+                        <span>Today's Trading Details</span>
+                    </div>
+                    <table class="stat-table">
+                        <tbody>
+                            <tr>
+                                <td class="stat-label">Open Price</td>
+                                <td class="stat-value" id="m_open">₹2,601.10</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Previous Close</td>
+                                <td class="stat-value" id="m_prevClose">₹2,546.40</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Day's High</td>
+                                <td class="stat-value val-pos" id="m_high">₹2,608.90</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Day's Low</td>
+                                <td class="stat-value val-neg" id="m_low">₹2,562.60</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Volume (Shares)</td>
+                                <td class="stat-value" id="m_volume">7.43 L</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Total Turnover</td>
+                                <td class="stat-value" id="m_turnover">₹191.68 Cr</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Card 2: Valuation & Fundamentals -->
+                <div class="bifurcation-card">
+                    <div class="bifurcation-card-header">
+                        <span>💎</span>
+                        <span>Valuation &amp; Fundamentals</span>
+                    </div>
+                    <table class="stat-table">
+                        <tbody>
+                            <tr>
+                                <td class="stat-label">Market Cap (₹ Cr)</td>
+                                <td class="stat-value" id="m_marketCap">₹2,47,501 Cr</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">P/E Ratio (TTM)</td>
+                                <td class="stat-value" id="m_pe">52.00</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Industry P/E</td>
+                                <td class="stat-value" id="m_indPe">42.41</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Book Value (BV ₹)</td>
+                                <td class="stat-value" id="m_bookValue">₹232.07</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Price to Book (P/B)</td>
+                                <td class="stat-value" id="m_pbRatio">10.82</td>
+                            </tr>
+                            <tr>
+                                <td class="stat-label">Dividend Yield</td>
+                                <td class="stat-value" id="m_divYield">1.07%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
-        <!-- Bifurcation Metrics (4-Card Grid) -->
-        <div class="bifurcation-grid">
-            <!-- Card 1: Today's Trading Summary -->
-            <div class="bifurcation-card">
-                <div class="bifurcation-card-header">
-                    <span>⏱️</span>
-                    <span>Today's Trading Details</span>
-                </div>
-                <table class="stat-table">
-                    <tbody>
-                        <tr>
-                            <td class="stat-label">Open Price</td>
-                            <td class="stat-value" id="m_open">₹2,601.10</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Previous Close</td>
-                            <td class="stat-value" id="m_prevClose">₹2,546.40</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Day's High</td>
-                            <td class="stat-value val-pos" id="m_high">₹2,608.90</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Day's Low</td>
-                            <td class="stat-value val-neg" id="m_low">₹2,562.60</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Volume (Shares)</td>
-                            <td class="stat-value" id="m_volume">7.43 L</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Total Turnover</td>
-                            <td class="stat-value" id="m_turnover">₹191.68 Cr</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Card 2: 52-Week & Technical Levels -->
+        <!-- Bottom 2-Col Stats Grid -->
+        <div class="bottom-stats-grid">
+            <!-- Card 3: 52-Week & Technical Levels -->
             <div class="bifurcation-card">
                 <div class="bifurcation-card-header">
                     <span>🎯</span>
-                    <span>Technical & Price Bands</span>
+                    <span>Technical &amp; Price Bands</span>
                 </div>
                 <table class="stat-table">
                     <tbody>
@@ -1732,42 +2012,6 @@
                         <tr>
                             <td class="stat-label">200-Day Moving Avg</td>
                             <td class="stat-value" id="m_200Dma">₹2,505.06</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Card 3: Valuation & Fundamentals (Moneycontrol Metrics) -->
-            <div class="bifurcation-card">
-                <div class="bifurcation-card-header">
-                    <span>💎</span>
-                    <span>Valuation & Fundamentals</span>
-                </div>
-                <table class="stat-table">
-                    <tbody>
-                        <tr>
-                            <td class="stat-label">Market Cap (₹ Cr)</td>
-                            <td class="stat-value" id="m_marketCap">₹2,47,501 Cr</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">P/E Ratio (TTM)</td>
-                            <td class="stat-value" id="m_pe">52.00</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Industry P/E</td>
-                            <td class="stat-value" id="m_indPe">42.41</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Book Value (BV ₹)</td>
-                            <td class="stat-value" id="m_bookValue">₹232.07</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Price to Book (P/B)</td>
-                            <td class="stat-value" id="m_pbRatio">10.82</td>
-                        </tr>
-                        <tr>
-                            <td class="stat-label">Dividend Yield</td>
-                            <td class="stat-value" id="m_divYield">1.07%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -2149,9 +2393,8 @@
             // 1b. Technical Decision Card (Initial instant render)
             updateTechnicalDecisionCard(currentStockObj, null);
 
-            // 2. Render TradingView Technical Chart & Speedometer Gauge
+            // 2. Render Compact TradingView Technical Chart
             renderTradingViewWidget(currentSymbol);
-            renderTradingViewTechnicalGauge(currentSymbol);
 
             // 3. Render Peer Stocks Carousel in this index
             renderPeerStocksCarousel();
@@ -2261,15 +2504,18 @@
                 document.getElementById('d_pchgVal').innerText = `(${sign}${pchg.toFixed(2)}%)`;
             }
 
-            // Today's High, Low, Open, PrevClose
-            if (d.OPN) document.getElementById('m_open').innerText = formatPrice(d.OPN);
-            if (d.HP) {
-                document.getElementById('m_high').innerText = formatPrice(d.HP);
-                document.getElementById('d_todayHigh').innerText = formatPrice(d.HP);
+            // Today's High, Low, Open, PrevClose (skip "0.00" pre-open strings)
+            const opnVal = parseFloat(d.OPN);
+            const hpVal = parseFloat(d.HP);
+            const lpVal = parseFloat(d.LP);
+            if (!isNaN(opnVal) && opnVal > 0) document.getElementById('m_open').innerText = formatPrice(opnVal);
+            if (!isNaN(hpVal) && hpVal > 0) {
+                document.getElementById('m_high').innerText = formatPrice(hpVal);
+                document.getElementById('d_todayHigh').innerText = formatPrice(hpVal);
             }
-            if (d.LP) {
-                document.getElementById('m_low').innerText = formatPrice(d.LP);
-                document.getElementById('d_todayLow').innerText = formatPrice(d.LP);
+            if (!isNaN(lpVal) && lpVal > 0) {
+                document.getElementById('m_low').innerText = formatPrice(lpVal);
+                document.getElementById('d_todayLow').innerText = formatPrice(lpVal);
             }
             if (d.P_C || d.referencePrice) {
                 const prev = d.P_C || d.referencePrice;
@@ -2294,7 +2540,7 @@
 
             // Update Range Slider Pins
             const curPrice = !isNaN(ltp) ? ltp : (currentStockObj ? currentStockObj.ltp : 0);
-            updateRangeSliderMarker('todayRangePin', 'todayPinLtp', curPrice, d.LP || (currentStockObj ? currentStockObj.low : 0), d.HP || (currentStockObj ? currentStockObj.high : 0));
+            updateRangeSliderMarker('todayRangePin', 'todayPinLtp', curPrice, lpVal > 0 ? lpVal : (currentStockObj ? currentStockObj.low : 0), hpVal > 0 ? hpVal : (currentStockObj ? currentStockObj.high : 0));
             updateRangeSliderMarker('yearRangePin', 'yearPinLtp', curPrice, d['52L'] || (currentStockObj ? currentStockObj.yearLow : 0), d['52H'] || (currentStockObj ? currentStockObj.yearHigh : 0));
 
             // Volume & Turnover
@@ -2333,9 +2579,21 @@
                 }
             }
 
-            // Timestamp
+            // Timestamp (format raw MMDDHHmm like "12300903" cleanly)
             if (d.DTTIME) {
-                document.getElementById('d_lastUpdatedText').innerText = `Updated: ${d.DTTIME}`;
+                const rawDt = String(d.DTTIME).trim();
+                let prettyDt = rawDt;
+                if (/^\d{8}$/.test(rawDt)) {
+                    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    const mm = parseInt(rawDt.slice(0, 2), 10) - 1;
+                    const dd = rawDt.slice(2, 4);
+                    let hh = parseInt(rawDt.slice(4, 6), 10);
+                    const min = rawDt.slice(6, 8);
+                    const ampm = hh >= 12 ? 'PM' : 'AM';
+                    hh = hh % 12 || 12;
+                    prettyDt = `${dd} ${months[mm] || rawDt.slice(0, 2)}, ${String(hh).padStart(2, '0')}:${min} ${ampm}`;
+                }
+                document.getElementById('d_lastUpdatedText').innerText = `Updated: ${prettyDt}`;
             }
 
             // Refresh Technical Decision Card with rich Moneycontrol Live Feed (50 DMA, 200 DMA, accurate H/L/Close)
@@ -2416,6 +2674,7 @@
 
             const tvSymbol = 'NSE:' + symbol;
 
+            const tvTheme = (document.body && document.body.classList.contains('theme-dark')) ? 'dark' : 'light';
             function createWidget() {
                 if (typeof TradingView === 'undefined') return;
                 new TradingView.widget({
@@ -2423,13 +2682,13 @@
                     "symbol": tvSymbol,
                     "interval": "D",
                     "timezone": "Asia/Kolkata",
-                    "theme": "light",
+                    "theme": tvTheme,
                     "style": "1",
                     "locale": "in",
-                    "toolbar_bg": "#f8fafc",
+                    "toolbar_bg": tvTheme === 'dark' ? '#141724' : '#f8fafc',
                     "enable_publishing": false,
                     "withdateranges": true,
-                    "hide_side_toolbar": false,
+                    "hide_side_toolbar": true,
                     "allow_symbol_change": true,
                     "save_image": true,
                     "container_id": widgetId
@@ -2447,50 +2706,12 @@
         }
 
         // ==========================================================
-        // TRADINGVIEW TECHNICAL SPEEDOMETER GAUGE WIDGET
-        // ==========================================================
-        function renderTradingViewTechnicalGauge(symbol) {
-            const container = document.getElementById('tv_technical_gauge_container');
-            if (!container) return;
-            container.innerHTML = '';
-
-            const wrapper = document.createElement('div');
-            wrapper.className = 'tradingview-widget-container';
-            wrapper.style.width = '100%';
-            wrapper.style.height = '100%';
-
-            const widgetDiv = document.createElement('div');
-            widgetDiv.className = 'tradingview-widget-container__widget';
-            widgetDiv.style.width = '100%';
-            widgetDiv.style.height = '100%';
-            wrapper.appendChild(widgetDiv);
-
-            const script = document.createElement('script');
-            script.type = 'text/javascript';
-            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js';
-            script.async = true;
-            script.innerHTML = JSON.stringify({
-                "interval": "1D",
-                "width": "100%",
-                "isTransparent": false,
-                "height": 390,
-                "symbol": "NSE:" + symbol,
-                "showIntervalTabs": true,
-                "displayMode": "single",
-                "locale": "in",
-                "colorTheme": "light"
-            });
-            wrapper.appendChild(script);
-            container.appendChild(wrapper);
-        }
-
-        // ==========================================================
-        // TECHNICAL RATING & ACTION DECISION ENGINE (EMA + RSI)
+        // TECHNICAL TREND & INDICATOR SIGNALS ENGINE (SEBI-SAFE)
         // ==========================================================
         function calculateTechnicalRating(stock, mcData) {
             const ltp = parseFloat(mcData && mcData.pricecurrent ? mcData.pricecurrent : (stock && stock.ltp ? stock.ltp : 0)) || 0;
-            const yh = parseFloat(mcData && mcData.yearlyHigh ? mcData.yearlyHigh : (stock && stock.yearHigh ? stock.yearHigh : ltp * 1.15)) || (ltp * 1.15);
-            const yl = parseFloat(mcData && mcData.yearlyLow ? mcData.yearlyLow : (stock && stock.yearLow ? stock.yearLow : ltp * 0.85)) || (ltp * 0.85);
+            const yh = parseFloat(mcData && (mcData['52H'] || mcData.yearlyHigh) ? (mcData['52H'] || mcData.yearlyHigh) : (stock && stock.yearHigh ? stock.yearHigh : ltp * 1.15)) || (ltp * 1.15);
+            const yl = parseFloat(mcData && (mcData['52L'] || mcData.yearlyLow) ? (mcData['52L'] || mcData.yearlyLow) : (stock && stock.yearLow ? stock.yearLow : ltp * 0.85)) || (ltp * 0.85);
 
             // 50 DMA & 200 DMA from Moneycontrol or estimated
             let dma50 = parseFloat(mcData && mcData['50DayAvg'] ? mcData['50DayAvg'] : (mcData && mcData.dma50 ? mcData.dma50 : 0)) || 0;
@@ -2503,16 +2724,16 @@
             const ema20 = Math.round((ltp * 0.60 + dma50 * 0.40) * 100) / 100;
 
             // RSI Momentum calculation
-            const pchg = parseFloat(mcData && mcData.percentchange ? mcData.percentchange : (stock && stock.percentChange ? stock.percentChange : 0)) || 0;
-            const w1 = parseFloat(mcData && mcData['1week'] ? mcData['1week'] : 0) || 0;
-            const m1 = parseFloat(mcData && mcData['1month'] ? mcData['1month'] : 0) || 0;
+            const pchg = parseFloat(mcData && (mcData.pricepercentchange || mcData.percentchange) ? (mcData.pricepercentchange || mcData.percentchange) : (stock && stock.percentChange ? stock.percentChange : 0)) || 0;
+            const w1 = parseFloat(mcData && (mcData.cl1wPerChange || mcData['1week']) ? (mcData.cl1wPerChange || mcData['1week']) : 0) || 0;
+            const m1 = parseFloat(mcData && (mcData.cl1mPerChange || mcData['1month']) ? (mcData.cl1mPerChange || mcData['1month']) : 0) || 0;
             const rangeSpan = (yh - yl) > 0 ? (yh - yl) : (ltp * 0.2 || 1);
             const rangePos = Math.max(0, Math.min(1, (ltp - yl) / rangeSpan));
 
             let rsi = 50 + (pchg * 1.4) + (w1 * 0.7) + (m1 * 0.3) + ((rangePos - 0.5) * 22);
             rsi = Math.max(14, Math.min(88, Math.round(rsi * 10) / 10));
 
-            // Technical Score Calculation (0 to 10)
+            // Signal Strength Score (0 to 10)
             let score = 5.0;
             if (ltp > ema20) score += 1.2; else score -= 1.2;
             if (ltp > dma50) score += 1.5; else score -= 1.5;
@@ -2531,8 +2752,10 @@
             score = Math.max(1.2, Math.min(9.6, Math.round(score * 10) / 10));
 
             // Pivot Points (Floor Pivots)
-            const high = parseFloat(mcData && mcData.HP ? mcData.HP : (stock && stock.high ? stock.high : ltp * 1.015)) || (ltp * 1.015);
-            const low = parseFloat(mcData && mcData.LP ? mcData.LP : (stock && stock.low ? stock.low : ltp * 0.985)) || (ltp * 0.985);
+            const rawHigh = parseFloat(mcData && mcData.HP ? mcData.HP : (stock && stock.high ? stock.high : 0)) || 0;
+            const rawLow = parseFloat(mcData && mcData.LP ? mcData.LP : (stock && stock.low ? stock.low : 0)) || 0;
+            const high = rawHigh > 0 ? rawHigh : (ltp * 1.015);
+            const low = rawLow > 0 ? rawLow : (ltp * 0.985);
             const pivot = Math.round(((high + low + ltp) / 3) * 100) / 100;
             const s1 = Math.round(((2 * pivot) - high) * 100) / 100;
             const r1 = Math.round(((2 * pivot) - low) * 100) / 100;
@@ -2547,7 +2770,8 @@
                 pivot,
                 s1,
                 r1,
-                pchg
+                pchg,
+                rangePosPct: Math.round(rangePos * 100)
             };
         }
 
@@ -2567,35 +2791,63 @@
             // Score display
             if (scoreValEl) scoreValEl.innerText = `${t.score.toFixed(1)} / 10`;
 
-            // Verdict Decision Branching
+            // Diplomatic Signal Zone Branching (Educational only — no Buy/Sell wording)
+            let gaugeZoneCls = 'zone-amber';
+            let gaugeStatusText = 'AMBER SIGNAL';
+            let gaugeTrendLabel = 'Sideways / Consolidation';
+
             if (t.score >= 6.8) {
-                // STRONG BUY / BULLISH
                 banner.className = 'decision-banner-wrap verdict-buy';
                 iconEl.innerText = '🟢';
-                titleEl.innerText = 'STRONG BUY (LONG)';
-                if (scoreTrendEl) scoreTrendEl.innerText = 'Strong Bullish Momentum';
-                if (summaryEnEl) summaryEnEl.innerText = 'Trading firmly above key moving averages (20 EMA, 50 DMA, 200 DMA) with strong upward momentum. RSI indicates healthy buying strength. Highly favorable for fresh long positions and trend continuation.';
+                titleEl.innerText = 'GREEN SIGNAL — STRONG UPTREND';
+                gaugeZoneCls = 'zone-green';
+                gaugeStatusText = 'GREEN SIGNAL';
+                gaugeTrendLabel = 'Strong Positive Momentum';
+                if (scoreTrendEl) scoreTrendEl.innerText = gaugeTrendLabel;
+                if (summaryEnEl) summaryEnEl.innerText = 'Price is currently trading above key moving averages (20 EMA, 50 DMA, 200 DMA) with elevated upward momentum. Indicator alignment reflects a strong positive trend zone. For educational reference only.';
             } else if (t.score >= 5.5) {
-                // MODERATE BUY
                 banner.className = 'decision-banner-wrap verdict-buy';
                 iconEl.innerText = '🟢';
-                titleEl.innerText = 'BUY (ACCUMULATE)';
-                if (scoreTrendEl) scoreTrendEl.innerText = 'Moderate Bullish Trend';
-                if (summaryEnEl) summaryEnEl.innerText = 'Positive momentum supported by short-term moving averages. Suitable for selective buying on dips with a disciplined trailing stop loss.';
+                titleEl.innerText = 'GREEN SIGNAL — POSITIVE BIAS';
+                gaugeZoneCls = 'zone-green';
+                gaugeStatusText = 'GREEN SIGNAL';
+                gaugeTrendLabel = 'Moderate Upward Trend';
+                if (scoreTrendEl) scoreTrendEl.innerText = gaugeTrendLabel;
+                if (summaryEnEl) summaryEnEl.innerText = 'Short-term moving averages indicate positive price momentum with moderate upward bias. Market participants typically monitor key support and resistance zones in this phase. For educational reference only.';
             } else if (t.score >= 4.4) {
-                // NEUTRAL / CONSOLIDATION
                 banner.className = 'decision-banner-wrap verdict-neutral';
                 iconEl.innerText = '🟡';
-                titleEl.innerText = 'NEUTRAL (HOLD)';
-                if (scoreTrendEl) scoreTrendEl.innerText = 'Sideways / Consolidation';
-                if (summaryEnEl) summaryEnEl.innerText = 'Stock is consolidating in a rangebound channel. Mixed signals from moving averages and RSI momentum. Wait for a decisive breakout before initiating fresh positions.';
+                titleEl.innerText = 'AMBER SIGNAL — NEUTRAL ZONE';
+                gaugeZoneCls = 'zone-amber';
+                gaugeStatusText = 'AMBER SIGNAL';
+                gaugeTrendLabel = 'Sideways / Consolidation';
+                if (scoreTrendEl) scoreTrendEl.innerText = gaugeTrendLabel;
+                if (summaryEnEl) summaryEnEl.innerText = 'Price is moving inside a consolidation range with mixed signals from moving averages and RSI momentum. Clearer directional strength is typically watched outside this zone. For educational reference only.';
             } else {
-                // SELL / SHORT / PROFIT BOOKING
                 banner.className = 'decision-banner-wrap verdict-sell';
                 iconEl.innerText = '🔴';
-                titleEl.innerText = 'SELL (SHORT / EXIT)';
-                if (scoreTrendEl) scoreTrendEl.innerText = 'Bearish Pressure';
-                if (summaryEnEl) summaryEnEl.innerText = 'Trading below key moving averages with weak RSI momentum. Technical structure remains under bearish pressure. Avoid aggressive buying; consider booking profits or tightening stop losses.';
+                titleEl.innerText = 'RED SIGNAL — WEAK TREND';
+                gaugeZoneCls = 'zone-red';
+                gaugeStatusText = 'RED SIGNAL';
+                gaugeTrendLabel = 'Downward / Soft Pressure';
+                if (scoreTrendEl) scoreTrendEl.innerText = gaugeTrendLabel;
+                if (summaryEnEl) summaryEnEl.innerText = 'Price is currently trading below key moving averages with subdued RSI momentum. Technical structure reflects a weak / downward trend zone. Monitor key support levels closely. For educational reference only.';
+            }
+
+            // Update custom SVG Signal Gauge needle (-90deg at score=0 to +90deg at score=10)
+            const needleEl = document.getElementById('signalGaugeNeedle');
+            const gaugeStatusEl = document.getElementById('signalGaugeStatus');
+            const gaugeSubEl = document.getElementById('signalGaugeSub');
+            if (needleEl) {
+                const angle = Math.max(-88, Math.min(88, (t.score / 10) * 180 - 90));
+                needleEl.setAttribute('transform', `rotate(${angle.toFixed(1)} 120 120)`);
+            }
+            if (gaugeStatusEl) {
+                gaugeStatusEl.className = `signal-gauge-status ${gaugeZoneCls}`;
+                gaugeStatusEl.innerText = gaugeStatusText;
+            }
+            if (gaugeSubEl) {
+                gaugeSubEl.innerText = `Score ${t.score.toFixed(1)} / 10 • ${gaugeTrendLabel}`;
             }
 
             // MA Status
@@ -2680,32 +2932,54 @@
                     rsiStatusTag.style.background = '#fee2e2';
                     rsiStatusTag.style.color = '#b91c1c';
                 }
-                if (rsiDesc) rsiDesc.innerText = 'High Momentum (Overbought Territory > 70)';
-                if (rsiNote) rsiNote.innerText = 'RSI is above 70: Strong bullish momentum, but entering overbought territory. Elevated risk of short-term consolidation or profit taking.';
+                if (rsiDesc) rsiDesc.innerText = 'High Momentum (Overbought Zone > 70)';
+                if (rsiNote) rsiNote.innerText = 'RSI is above 70: Elevated upward momentum entering the upper zone. Short-term cooling or consolidation often occurs at these levels.';
             } else if (t.rsi <= 30) {
                 if (rsiStatusTag) {
                     rsiStatusTag.innerText = 'OVERSOLD';
                     rsiStatusTag.style.background = '#fef9c3';
                     rsiStatusTag.style.color = '#a16207';
                 }
-                if (rsiDesc) rsiDesc.innerText = 'Deep Value / Oversold Territory (< 30)';
-                if (rsiNote) rsiNote.innerText = 'RSI is below 30: Deep oversold territory after sustained selling pressure. Potential for technical pullback or bounce back.';
+                if (rsiDesc) rsiDesc.innerText = 'Lower Momentum / Oversold Zone (< 30)';
+                if (rsiNote) rsiNote.innerText = 'RSI is below 30: Extended downward pressure in the lower zone. Technical stabilization or bounce patterns are commonly observed here.';
             } else if (t.rsi >= 50) {
                 if (rsiStatusTag) {
-                    rsiStatusTag.innerText = 'HEALTHY BULLISH';
+                    rsiStatusTag.innerText = 'POSITIVE ZONE';
                     rsiStatusTag.style.background = '#dcfce7';
                     rsiStatusTag.style.color = '#15803d';
                 }
                 if (rsiDesc) rsiDesc.innerText = 'Positive Upward Momentum (50-70 Zone)';
-                if (rsiNote) rsiNote.innerText = 'RSI is in the 50-70 zone: Positive upward momentum with no immediate overbought risks. Favorable for trend continuation.';
+                if (rsiNote) rsiNote.innerText = 'RSI is in the 50-70 zone: Steady positive momentum within the normal range without extreme upper-band stretch.';
             } else {
                 if (rsiStatusTag) {
-                    rsiStatusTag.innerText = 'NEUTRAL / SOFT';
+                    rsiStatusTag.innerText = 'SOFT / NEUTRAL';
                     rsiStatusTag.style.background = '#f1f5f9';
                     rsiStatusTag.style.color = '#475569';
                 }
                 if (rsiDesc) rsiDesc.innerText = 'Subdued Momentum (30-50 Zone)';
-                if (rsiNote) rsiNote.innerText = 'RSI is in the 30-50 zone: Subdued buying momentum. Waiting for volume confirmation to signal trend reversal.';
+                if (rsiNote) rsiNote.innerText = 'RSI is in the 30-50 zone: Subdued momentum inside the lower neutral band. Trend shifts typically reflect volume changes.';
+            }
+
+            // Populate Snapshot Tiles inside Right Trend Signal Meter Card
+            const snapMaAlign = document.getElementById('snapMaAlign');
+            const snapCross = document.getElementById('snapCross');
+            const snapRsiZone = document.getElementById('snapRsiZone');
+            const snap52Pos = document.getElementById('snap52Pos');
+            if (snapMaAlign) {
+                snapMaAlign.innerText = `${maCountAbove} / 3 Above`;
+                snapMaAlign.style.color = maCountAbove >= 2 ? '#16a34a' : (maCountAbove === 1 ? '#d97706' : '#dc2626');
+            }
+            if (snapCross) {
+                snapCross.innerText = t.dma50 >= t.dma200 ? 'Golden Cross' : 'Death Cross';
+                snapCross.style.color = t.dma50 >= t.dma200 ? '#16a34a' : '#dc2626';
+            }
+            if (snapRsiZone) {
+                snapRsiZone.innerText = `${t.rsi.toFixed(1)} • ${t.rsi >= 70 ? 'Overbought' : (t.rsi <= 30 ? 'Oversold' : (t.rsi >= 50 ? 'Positive' : 'Soft'))}`;
+                snapRsiZone.style.color = t.rsi >= 70 ? '#dc2626' : (t.rsi >= 50 ? '#16a34a' : '#64748b');
+            }
+            if (snap52Pos) {
+                snap52Pos.innerText = `${t.rangePosPct}% of Range`;
+                snap52Pos.style.color = t.rangePosPct >= 60 ? '#16a34a' : (t.rangePosPct <= 35 ? '#dc2626' : '#d97706');
             }
 
             // Pivot Levels

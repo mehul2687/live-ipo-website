@@ -771,19 +771,42 @@ async function saveAdminDataToCloud(dbData, { upsertMeta = null } = {}) {
 // ==========================================
 // IPO સ્ટેટસ નક્કી કરવા માટેનું કોમન ફંક્શન
 // ==========================================
+function parseLocalIsoDate(dateStr) {
+    if (!dateStr) return null;
+    const s = String(dateStr).trim();
+    const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s}T00:00:00` : s);
+    if (Number.isNaN(d.getTime())) return null;
+    d.setHours(0, 0, 0, 0);
+    return d;
+}
+
+function isAllotmentTodayPending(ipo) {
+    if (!ipo || ipo.isAllotmentOut === true) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const allotDate = parseLocalIsoDate(ipo.allotmentDate);
+    if (!allotDate || allotDate.getTime() !== today.getTime()) return false;
+    const listDate = parseLocalIsoDate(ipo.listingDate);
+    if (listDate && today >= listDate) return false;
+    return true;
+}
+
+function formatAllotmentDateWithTodayBadge(ipo) {
+    const baseDate = formatDateReadable(ipo && ipo.allotmentDate);
+    if (isAllotmentTodayPending(ipo)) {
+        return `${baseDate}<br><span class="allot-today-mini">Today</span>`;
+    }
+    return baseDate;
+}
+
 function getIpoStatus(openStr, closeStr, allotStr, listStr, isAllotmentOut) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    const openDate = openStr ? new Date(openStr) : null;
-    const closeDate = closeStr ? new Date(closeStr) : null;
-    const allotDate = allotStr ? new Date(allotStr) : null;
-    const listDate = listStr ? new Date(listStr) : null;
-
-    if (openDate) openDate.setHours(0, 0, 0, 0);
-    if (closeDate) closeDate.setHours(0, 0, 0, 0);
-    if (allotDate) allotDate.setHours(0, 0, 0, 0);
-    if (listDate) listDate.setHours(0, 0, 0, 0);
+    const openDate = parseLocalIsoDate(openStr);
+    const closeDate = parseLocalIsoDate(closeStr);
+    const allotDate = parseLocalIsoDate(allotStr);
+    const listDate = parseLocalIsoDate(listStr);
 
     // ૧. લિસ્ટિંગ તારીખ વીતી ગઈ હોય તો 'Listed'
     if (listDate && today > listDate) {
@@ -808,6 +831,11 @@ function getIpoStatus(openStr, closeStr, allotStr, listStr, isAllotmentOut) {
     // ૫. Bidding ચાલુ હોય (ઓપન ડેટથી ક્લોઝ ડેટ પહેલાં સુધી 'Live')
     if (openDate && closeDate && today >= openDate && today < closeDate) {
         return { text: "🔴 Live", class: "status-live-green", rowClass: "row-live" };
+    }
+
+    // ૫b. આજે અલોટમેન્ટનો દિવસ હોય અને હજુ અલોટમેન્ટ જાહેર ન થયું હોય તો 'Allotment Today ⏳'
+    if (allotDate && today.getTime() === allotDate.getTime()) {
+        return { text: "Allotment Today ⏳", class: "status-allotment-today", rowClass: "row-allotment-today" };
     }
 
     // ૬. ક્લોઝ થઈ ગયા પછી લિસ્ટિંગ સુધી 'Allotment Waiting'
@@ -916,7 +944,7 @@ async function loadAdminDashboard() {
                     <td style="text-align: center;">${typeHtml}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.openDate)}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.closeDate)}</td>
-                    <td style="text-align: center;">${formatDateReadable(ipo.allotmentDate)}</td>
+                    <td style="text-align: center;">${formatAllotmentDateWithTodayBadge(ipo)}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.listingDate)}</td>
                     <td style="text-align: center; font-weight: bold;">₹${ipo.priceBand || '-'}</td>
                     <td style="text-align: center;">${ipo.lotSize || (ipo.lotRaw + ' Shares')}</td>

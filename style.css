@@ -907,6 +907,54 @@ body.home-page {
     display: inline-block;
 }
 
+@keyframes pulseAllotToday {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(126, 34, 206, 0.25); }
+    50% { box-shadow: 0 0 0 4px rgba(126, 34, 206, 0); }
+}
+
+.status-allotment-today {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+    border: 1px solid #c084fc;
+    white-space: nowrap;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    display: inline-block;
+    animation: pulseAllotToday 1.8s infinite ease-in-out;
+}
+
+.allot-today-mini {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #f3e8ff;
+    color: #7e22ce;
+    border: 1px solid #d8b4fe;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.2px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.allot-today-mini.inline {
+    margin-top: 0;
+    margin-left: 4px;
+    font-size: 9px;
+    padding: 1px 5px;
+}
+
+.row-allotment-today {
+    background-color: #faf5ff !important;
+}
+.row-allotment-today:hover {
+    background-color: #f3e8ff !important;
+}
+
 .status-allotment-parrot {
     background-color: #d1fae5;
     color: #047857;
@@ -2965,6 +3013,8 @@ body.is-mobile-ui.home-index-page .mobile-home-feed {
 .m-pill-live { background: #fee2e2; color: #dc2626; }
 .m-pill-upcoming { background: #fef3c7; color: #b45309; }
 .m-pill-allotment { background: #dcfce7; color: #15803d; }
+.m-pill-allot-today { background: #f3e8ff; color: #7e22ce; border: 1px solid #c084fc; }
+body.theme-dark .m-pill-allot-today { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; border-color: rgba(192, 132, 252, 0.55); }
 .m-pill-waiting { background: #ffedd5; color: #c2410c; }
 .m-pill-listing { background: #e0f2fe; color: #0369a1; }
 body.theme-dark .m-pill-listing { background: rgba(14, 165, 233, 0.2); color: #38bdf8; }
@@ -4700,6 +4750,22 @@ body.theme-dark .status-waiting-orange {
     background: rgba(245, 158, 11, 0.18) !important;
     color: #fcd34d !important;
     border-color: rgba(251, 191, 36, 0.4) !important;
+}
+body.theme-dark .status-allotment-today {
+    background: rgba(168, 85, 247, 0.22) !important;
+    color: #e9d5ff !important;
+    border-color: rgba(192, 132, 252, 0.55) !important;
+}
+body.theme-dark .allot-today-mini {
+    background: rgba(168, 85, 247, 0.24) !important;
+    color: #e9d5ff !important;
+    border-color: rgba(192, 132, 252, 0.5) !important;
+}
+body.theme-dark .row-allotment-today {
+    background-color: rgba(168, 85, 247, 0.08) !important;
+}
+body.theme-dark .row-allotment-today:hover {
+    background-color: rgba(168, 85, 247, 0.14) !important;
 }
 body.theme-dark .status-allotment-parrot {
     background: rgba(16, 185, 129, 0.2) !important;

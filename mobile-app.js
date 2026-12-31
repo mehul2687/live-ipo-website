@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.28.3';
+    const APP_PREVIEW_VER = '2026.12.31.1';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const INDICES_CACHE_KEY = 'live_ipo_indices_cache_v1';
     const MASTER_CACHE_KEY = 'live_ipo_master_cloud_data';
@@ -1173,6 +1173,26 @@
         }
     }
 
+    function isAllotmentTodayPendingMobile(ipo) {
+        if (!ipo || ipo.isAllotmentOut === true || !ipo.allotmentDate) return false;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const s = String(ipo.allotmentDate).trim();
+        const a = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s}T00:00:00` : s);
+        if (Number.isNaN(a.getTime())) return false;
+        a.setHours(0, 0, 0, 0);
+        if (a.getTime() !== today.getTime()) return false;
+        if (ipo.listingDate) {
+            const ls = String(ipo.listingDate).trim();
+            const l = new Date(/^\d{4}-\d{2}-\d{2}$/.test(ls) ? `${ls}T00:00:00` : ls);
+            if (!Number.isNaN(l.getTime())) {
+                l.setHours(0, 0, 0, 0);
+                if (today >= l) return false;
+            }
+        }
+        return true;
+    }
+
     function getMobileCardMetrics(ipo) {
         const id = String(ipo.id || '');
         const cleanTitle = String(ipo.name || id).replace(/\s+Details$/i, '').trim();
@@ -1184,9 +1204,13 @@
         else if (bucket === 'upcoming') st = { cls: 'upcoming', label: 'Upcoming' };
         else if (bucket === 'listing') st = { cls: 'listing', label: 'Listing Today' };
         else if (bucket === 'allotment') {
-            st = ipo.isAllotmentOut === true
-                ? { cls: 'allotment', label: 'Allotment Out' }
-                : { cls: 'waiting', label: 'Waiting' };
+            if (ipo.isAllotmentOut === true) {
+                st = { cls: 'allotment', label: 'Allotment Out' };
+            } else if (isAllotmentTodayPendingMobile(ipo)) {
+                st = { cls: 'allot-today', label: 'Allotment Today' };
+            } else {
+                st = { cls: 'waiting', label: 'Waiting' };
+            }
         }
 
         const cutOff = Number(ipo.cutOff) || Number(String(ipo.priceBand || '').split(/to|-/i).pop()?.replace(/[^\d.]/g, '')) || 0;
@@ -1666,14 +1690,19 @@
             const isSme = String(ipo.type || '').toLowerCase().includes('sme');
             const exchText = isSme ? (ipo.listingAt || 'NSE SME') : (ipo.listingAt ? ipo.listingAt.replace(/,\s*/g, ' • ') : 'Mainboard');
             const bucket = classifyIpoBucket(ipo);
+            const isAllotToday = isAllotmentTodayPendingMobile(ipo);
             let st = { cls: 'listed', label: 'Listed' };
             if (bucket === 'live') st = { cls: 'live', label: 'Live' };
             else if (bucket === 'upcoming') st = { cls: 'upcoming', label: 'Upcoming' };
             else if (bucket === 'listing') st = { cls: 'listing', label: 'Listing Today' };
             else if (bucket === 'allotment') {
-                st = ipo.isAllotmentOut === true
-                    ? { cls: 'allotment', label: 'Allotment Out' }
-                    : { cls: 'waiting', label: 'Waiting' };
+                if (ipo.isAllotmentOut === true) {
+                    st = { cls: 'allotment', label: 'Allotment Out' };
+                } else if (isAllotToday) {
+                    st = { cls: 'allot-today', label: 'Allotment Today' };
+                } else {
+                    st = { cls: 'waiting', label: 'Waiting' };
+                }
             }
 
             const cutOff = Number(ipo.cutOff) || Number(String(ipo.priceBand || '').split(/to|-/i).pop()?.replace(/[^\d.]/g, '')) || 0;
@@ -1816,7 +1845,7 @@
                     <div class="m-div-dashed"></div>
 
                     <div class="m-kv-list">
-                        <div class="m-kv-row"><span class="m-kv-k">Allotment Date:</span><span class="m-kv-v">${escapeMobileHtml(formatCardDate(ipo.allotmentDate))}</span></div>
+                        <div class="m-kv-row"><span class="m-kv-k">Allotment Date:</span><span class="m-kv-v">${escapeMobileHtml(formatCardDate(ipo.allotmentDate))}${isAllotToday ? ' <span class="allot-today-mini inline">Today</span>' : ''}</span></div>
                         <div class="m-kv-row"><span class="m-kv-k">Listing Date:</span><span class="m-kv-v">${escapeMobileHtml(formatCardDate(ipo.listingDate))}</span></div>
                         <div class="m-kv-row"><span class="m-kv-k">${isListedBucket ? 'Profit (IND):' : 'Exp. Profit (IND):'}</span><span class="m-kv-v${isListedBucket ? ' m-ind-profit-slot' : ''}">${indProfitHtml}</span></div>
                         <div class="m-kv-row"><span class="m-kv-k">${isListedBucket ? 'Profit (sHNI):' : 'Exp. Profit (sHNI):'}</span><span class="m-kv-v${isListedBucket ? ' m-hni-profit-slot' : ''}">${hniProfitHtml}</span></div>

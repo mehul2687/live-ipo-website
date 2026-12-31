@@ -12277,7 +12277,7 @@
     "allotmentDate": "2026-12-31",
     "listingDate": "2027-01-04",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/transline-technologies-ipo/2575/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://ipo.bigshareonline.com/IPO_Status.html",
     "registrarId": "BIGSHARE",
     "regName": "Bigshare Services Private Limited",
@@ -12338,7 +12338,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-30T22:43:53.112Z",
+    "lastUpdated": "2026-12-31T02:15:11.290Z",
     "about": "Founded in 2001, Transline Technologies is India’s pioneering AI surveillance and intelligent security company. For over two decades, we have engineered systems that governments, enterprises and national institutions depend on, from biometric identity infrastructure and Aadhaar deployments to AI-powered video analytics and intelligent command centres.  We deliver the complete intelligent security ecosystem, end to end - the hardware on the ground, the AI that processes what it sees, and the intelligence that drives every critical decision.",
     "bseCode": "",
     "nseCode": "",
@@ -12431,7 +12431,8 @@
     "companyContactAddress": "23-A, Shivaji Marg, Third Floor, New Delhi, New Delhi, 110015",
     "companyContactPhone": "+91 11 - 415003",
     "companyContactEmail": "investor.relation@translineindia.com",
-    "companyContactWebsite": "https://www.translineindia.com/"
+    "companyContactWebsite": "https://www.translineindia.com/",
+    "isPublished": true
   },
   "SFI310": {
     "id": "SFI310",

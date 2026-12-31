@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.31.1";
+        injectScript.src = "mobile-app.js?v=2026.12.31.2";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -408,25 +408,6 @@ function parseLocalIsoDate(dateStr) {
     return d;
 }
 
-function isAllotmentTodayPending(ipo) {
-    if (!ipo || ipo.isAllotmentOut === true) return false;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const allotDate = parseLocalIsoDate(ipo.allotmentDate);
-    if (!allotDate || allotDate.getTime() !== today.getTime()) return false;
-    const listDate = parseLocalIsoDate(ipo.listingDate);
-    if (listDate && today >= listDate) return false;
-    return true;
-}
-
-function formatAllotmentDateWithTodayBadge(ipo) {
-    const baseDate = formatDateReadable(ipo && ipo.allotmentDate);
-    if (isAllotmentTodayPending(ipo)) {
-        return `${baseDate}<br><span class="allot-today-mini">Today</span>`;
-    }
-    return baseDate;
-}
-
 function getIpoStatus(openStr, closeStr, allotStr, listStr, isAllotmentOut) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -653,7 +634,7 @@ async function loadHomeIpoTable(filterType = currentHomeFilter) {
                     </td>
                     <td style="text-align: center; padding: 6px 8px; font-size: 12px;">${formatDateReadable(ipo.openDate)}</td>
                     <td style="text-align: center; padding: 6px 8px; font-size: 12px;">${formatDateReadable(ipo.closeDate)}</td>
-                    <td style="text-align: center; padding: 6px 8px; font-size: 12px;">${formatAllotmentDateWithTodayBadge(ipo)}</td>
+                    <td style="text-align: center; padding: 6px 8px; font-size: 12px;">${formatDateReadable(ipo.allotmentDate)}</td>
                     <td style="text-align: center; padding: 6px 8px; font-size: 12px;">${formatDateReadable(ipo.listingDate)}</td>
                     <td style="text-align: center; font-weight: bold; padding: 6px 8px; font-size: 12px;">₹${ipo.priceBand}</td>
                     <td style="text-align: center; padding: 6px 8px; font-size: 12px;">${ipo.lotSize}</td>
@@ -803,7 +784,7 @@ async function loadCalendarTable(filterType = 'all') {
                     </td>
                     <td style="text-align: center;">${formatDateReadable(ipo.openDate)}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.closeDate)}</td>
-                    <td style="text-align: center;">${formatAllotmentDateWithTodayBadge(ipo)}</td>
+                    <td style="text-align: center;">${formatDateReadable(ipo.allotmentDate)}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.listingDate)}</td>
                     <td style="text-align: center; font-weight: bold;">₹${ipo.priceBand}</td>
                     <td style="text-align: center;">

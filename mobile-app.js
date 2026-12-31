@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const APP_PREVIEW_VER = '2026.12.31.1';
+    const APP_PREVIEW_VER = '2026.12.31.2';
     const WATCHLIST_KEY = 'live_ipo_watchlist_v1';
     const INDICES_CACHE_KEY = 'live_ipo_indices_cache_v1';
     const MASTER_CACHE_KEY = 'live_ipo_master_cloud_data';
@@ -1845,7 +1845,7 @@
                     <div class="m-div-dashed"></div>
 
                     <div class="m-kv-list">
-                        <div class="m-kv-row"><span class="m-kv-k">Allotment Date:</span><span class="m-kv-v">${escapeMobileHtml(formatCardDate(ipo.allotmentDate))}${isAllotToday ? ' <span class="allot-today-mini inline">Today</span>' : ''}</span></div>
+                        <div class="m-kv-row"><span class="m-kv-k">Allotment Date:</span><span class="m-kv-v">${escapeMobileHtml(formatCardDate(ipo.allotmentDate))}</span></div>
                         <div class="m-kv-row"><span class="m-kv-k">Listing Date:</span><span class="m-kv-v">${escapeMobileHtml(formatCardDate(ipo.listingDate))}</span></div>
                         <div class="m-kv-row"><span class="m-kv-k">${isListedBucket ? 'Profit (IND):' : 'Exp. Profit (IND):'}</span><span class="m-kv-v${isListedBucket ? ' m-ind-profit-slot' : ''}">${indProfitHtml}</span></div>
                         <div class="m-kv-row"><span class="m-kv-k">${isListedBucket ? 'Profit (sHNI):' : 'Exp. Profit (sHNI):'}</span><span class="m-kv-v${isListedBucket ? ' m-hni-profit-slot' : ''}">${hniProfitHtml}</span></div>

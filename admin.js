@@ -780,25 +780,6 @@ function parseLocalIsoDate(dateStr) {
     return d;
 }
 
-function isAllotmentTodayPending(ipo) {
-    if (!ipo || ipo.isAllotmentOut === true) return false;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const allotDate = parseLocalIsoDate(ipo.allotmentDate);
-    if (!allotDate || allotDate.getTime() !== today.getTime()) return false;
-    const listDate = parseLocalIsoDate(ipo.listingDate);
-    if (listDate && today >= listDate) return false;
-    return true;
-}
-
-function formatAllotmentDateWithTodayBadge(ipo) {
-    const baseDate = formatDateReadable(ipo && ipo.allotmentDate);
-    if (isAllotmentTodayPending(ipo)) {
-        return `${baseDate}<br><span class="allot-today-mini">Today</span>`;
-    }
-    return baseDate;
-}
-
 function getIpoStatus(openStr, closeStr, allotStr, listStr, isAllotmentOut) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -944,7 +925,7 @@ async function loadAdminDashboard() {
                     <td style="text-align: center;">${typeHtml}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.openDate)}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.closeDate)}</td>
-                    <td style="text-align: center;">${formatAllotmentDateWithTodayBadge(ipo)}</td>
+                    <td style="text-align: center;">${formatDateReadable(ipo.allotmentDate)}</td>
                     <td style="text-align: center;">${formatDateReadable(ipo.listingDate)}</td>
                     <td style="text-align: center; font-weight: bold;">₹${ipo.priceBand || '-'}</td>
                     <td style="text-align: center;">${ipo.lotSize || (ipo.lotRaw + ' Shares')}</td>

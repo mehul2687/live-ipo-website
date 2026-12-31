@@ -12454,7 +12454,7 @@
     "allotmentDate": "2026-12-31",
     "listingDate": "2027-01-04",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/shriram-food-industry-ipo/2613/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -12515,7 +12515,7 @@
         "app": 0
       }
     ],
-    "lastUpdated": "2026-12-31T12:06:20.784Z",
+    "lastUpdated": "2026-12-31T15:16:09.343Z",
     "about": "We operate on a business-to-business (“B2B”) model and are primarily engaged in the export of rice to international markets. We are part of the well-diversified Greta Group of Companies, a global business house with presence in diverse sectors such as steel, scrap metals recycling, power generation, mineral exploration and food processing.  Our Company represents the Greta Group’s footprint in the agri-commodity sector, with a particular focus on the rice industry",
     "bseCode": "",
     "nseCode": "",
@@ -12608,7 +12608,8 @@
     "companyContactAddress": "S.No.181/2, 182/1A, 182/2, Marodi, Mauda Tahsil, Nagpur, Maharashtra, 441104",
     "companyContactPhone": "71229 97067",
     "companyContactEmail": "cs@shriramfood.com",
-    "companyContactWebsite": "https://www.shriramfood.com/"
+    "companyContactWebsite": "https://www.shriramfood.com/",
+    "isPublished": true
   },
   "OCD975": {
     "id": "OCD975",

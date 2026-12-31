@@ -2339,7 +2339,114 @@ export default {
       }
       await env.USER_STORE.delete(`demat:${sess.user.email}`);
       await env.USER_STORE.delete(`auth:${sess.user.email}`);
+      await env.USER_STORE.delete(`legal_ack:${sess.user.email}`);
       return jsonResponse({ ok: true, deleted: true }, 200, origin);
+    }
+
+    // 1C. Editable Legal Pages (Terms & Conditions, Privacy Policy, Disclaimer) & User Consent Log
+    if (request.method === "GET" && path === "/legal-pages") {
+      try {
+        const stored = env.USER_STORE ? await env.USER_STORE.get("site:legal", "json") : null;
+        const headers = { "Cache-Control": "public, max-age=120" };
+        if (stored && typeof stored === "object") {
+          return new Response(JSON.stringify({ ok: true, exists: true, legal: stored }), {
+            status: 200,
+            headers: { "Content-Type": "application/json", ...corsHeaders(origin), ...headers }
+          });
+        }
+        return new Response(JSON.stringify({ ok: true, exists: false, legal: null }), {
+          status: 200,
+          headers: { "Content-Type": "application/json", ...corsHeaders(origin), ...headers }
+        });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: err.message || "Failed to load legal pages" }, 502, origin);
+      }
+    }
+
+    if (request.method === "POST" && path === "/admin-legal/save") {
+      const auth = await authorizeAdminRequest(request, env, origin);
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      if (!env.USER_STORE) {
+        return jsonResponse({ ok: false, error: "USER_STORE KV binding missing on liveipo-sync Worker." }, 503, origin);
+      }
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      const prev = (await env.USER_STORE.get("site:legal", "json")) || {};
+      const cleanEmail = String(body.officialEmail || prev.officialEmail || "support@liveipo.in").trim().slice(0, 120);
+      const grievanceDays = Math.max(1, Math.min(365, parseInt(body.grievanceDays, 10) || 30));
+      let version = String(body.version || prev.version || "1.0").trim().slice(0, 20);
+      if (body.bumpVersion) {
+        const parts = version.split(".").map(n => parseInt(n, 10));
+        if (parts.length >= 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+          version = `${parts[0]}.${parts[1] + 1}`;
+        } else {
+          version = `${version}.1`;
+        }
+      }
+      const legal = {
+        version,
+        effectiveDate: String(body.effectiveDate || prev.effectiveDate || new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })).trim().slice(0, 60),
+        entityName: String(body.entityName || prev.entityName || "Live IPO (liveipo.in)").trim().slice(0, 120),
+        officialEmail: cleanEmail,
+        jurisdiction: String(body.jurisdiction || prev.jurisdiction || "Ahmedabad, Gujarat, India").trim().slice(0, 120),
+        grievanceDays,
+        termsHtml: String(body.termsHtml || prev.termsHtml || "").slice(0, 60000),
+        privacyHtml: String(body.privacyHtml || prev.privacyHtml || "").slice(0, 60000),
+        disclaimerHtml: String(body.disclaimerHtml || prev.disclaimerHtml || "").slice(0, 60000),
+        updatedAt: new Date().toISOString(),
+        updatedBy: (auth.user && auth.user.username) || "admin"
+      };
+      await env.USER_STORE.put("site:legal", JSON.stringify(legal));
+      return jsonResponse({ ok: true, legal }, 200, origin);
+    }
+
+    if (request.method === "GET" && path === "/user-legal/status") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      const sess = await verifyUserSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, code: "auth_expired", error: sess.error }, sess.status, origin);
+      if (!env.USER_STORE) {
+        return jsonResponse({ ok: true, acceptedVersion: "", acceptedAt: null, currentVersion: "1.0" }, 200, origin);
+      }
+      const [ack, legal] = await Promise.all([
+        env.USER_STORE.get(`legal_ack:${sess.user.email}`, "json"),
+        env.USER_STORE.get("site:legal", "json")
+      ]);
+      return jsonResponse({
+        ok: true,
+        email: sess.user.email,
+        acceptedVersion: (ack && ack.version) || "",
+        acceptedAt: (ack && ack.acceptedAt) || null,
+        currentVersion: (legal && legal.version) || "1.0"
+      }, 200, origin);
+    }
+
+    if (request.method === "POST" && path === "/user-legal/accept") {
+      const auth = authorizeRequest(request, env, origin, { checkPin: false });
+      if (!auth.ok) return jsonResponse({ ok: false, error: auth.error }, auth.status, origin);
+      const sess = await verifyUserSessionToken(request, env);
+      if (!sess.ok) return jsonResponse({ ok: false, code: "auth_expired", error: sess.error }, sess.status, origin);
+      if (!env.USER_STORE) {
+        return jsonResponse({ ok: false, code: "kv_not_bound", error: "Cloud USER_STORE KV binding is not configured yet." }, 503, origin);
+      }
+      let body = {};
+      try { body = await request.json(); } catch (_) {
+        return jsonResponse({ ok: false, error: "Invalid JSON payload." }, 400, origin);
+      }
+      const legal = await env.USER_STORE.get("site:legal", "json");
+      const version = String(body.version || (legal && legal.version) || "1.0").trim().slice(0, 20);
+      const acceptedAt = new Date().toISOString();
+      const record = {
+        email: sess.user.email,
+        name: sess.user.name || "",
+        provider: sess.user.provider || "",
+        version,
+        acceptedAt
+      };
+      await env.USER_STORE.put(`legal_ack:${sess.user.email}`, JSON.stringify(record));
+      return jsonResponse({ ok: true, acceptedVersion: version, acceptedAt }, 200, origin);
     }
 
     if (request.method === "GET" && path === "/user-demat") {

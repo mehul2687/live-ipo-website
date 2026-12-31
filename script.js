@@ -45,7 +45,7 @@
     // Load mobile dark card UI + bottom nav automatically on user-facing pages
     if (typeof document !== "undefined" && !/\/(admin|login)\.html$/i.test(window.location.pathname || "")) {
         const injectScript = document.createElement("script");
-        injectScript.src = "mobile-app.js?v=2026.12.31.2";
+        injectScript.src = "mobile-app.js?v=2026.12.31.3";
         injectScript.defer = true;
         (document.head || document.documentElement).appendChild(injectScript);
     }
@@ -3296,6 +3296,9 @@ function saveUserSession(user, sessionToken) {
     window.dispatchEvent(new CustomEvent('live_ipo_auth_changed', {
         detail: { user, sessionReady: Boolean(getUserSessionToken()) }
     }));
+    if (typeof checkAndEnforceTermsGate === 'function') {
+        checkAndEnforceTermsGate({ forceCheckServer: true });
+    }
 }
 
 async function exchangeGoogleTokenForSession(idToken) {
@@ -3490,6 +3493,7 @@ window.handleCustomLogin = function(emailOrId, name) {
 window.handleUserLogout = function() {
     localStorage.removeItem('live_ipo_user');
     localStorage.removeItem(USER_SESSION_TOKEN_KEY);
+    if (typeof hideTermsGateModal === 'function') hideTermsGateModal();
     if (window.google && google.accounts && google.accounts.id) {
         google.accounts.id.disableAutoSelect();
     }
@@ -3575,6 +3579,12 @@ function ensureAuthModalDom() {
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
                     <span id="authModalSubmitText">Continue with Email / iCloud</span>
                 </button>
+                <p style="font-size:11px;color:#64748b;text-align:center;margin:10px 0 0;line-height:1.45;">
+                    After sign-in, you must accept our
+                    <a href="terms-conditions.html" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;text-decoration:none;">Terms &amp; Conditions</a>,
+                    <a href="privacy-policy.html" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;text-decoration:none;">Privacy Policy</a> &amp;
+                    <a href="disclaimer.html" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;text-decoration:none;">Disclaimer</a>.
+                </p>
             </form>
         </div>
     `;
@@ -3854,9 +3864,322 @@ function renderUserAuthState() {
     renderGoogleSignInButtons();
 }
 
+// ==========================================================
+// LEGAL PAGES HYDRATION & MANDATORY LOGIN TERMS CONSENT GATE
+// ==========================================================
+const LEGAL_CFG_CACHE_KEY = "live_ipo_legal_cfg_v1";
+const LEGAL_DEFAULT_FALLBACK = {
+    version: "1.0",
+    effectiveDate: "December 31, 2026",
+    entityName: "Live IPO (liveipo.in)",
+    officialEmail: "support@liveipo.in",
+    jurisdiction: "Ahmedabad, Gujarat, India",
+    grievanceDays: 30
+};
+
+function sanitizeLegalHtml(rawHtml) {
+    if (!rawHtml || typeof rawHtml !== 'string') return '';
+    try {
+        const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+        doc.querySelectorAll('script, iframe, object, embed, style, link, meta, form').forEach(el => el.remove());
+        doc.querySelectorAll('*').forEach(el => {
+            Array.from(el.attributes).forEach(attr => {
+                const n = attr.name.toLowerCase();
+                const v = String(attr.value || '').trim().toLowerCase();
+                if (n.startsWith('on')) el.removeAttribute(attr.name);
+                if ((n === 'href' || n === 'src') && v.startsWith('javascript:')) el.removeAttribute(attr.name);
+            });
+        });
+        return doc.body.innerHTML;
+    } catch (_) {
+        return rawHtml.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+\s*=\s*["'][^"']*["']/gi, '');
+    }
+}
+
+function getTermsAckStorageKey(user) {
+    const raw = String((user && (user.email || user.id)) || '').trim().toLowerCase();
+    return raw ? `live_ipo_terms_ack_${encodeURIComponent(raw)}` : '';
+}
+
+function isLegalDocumentPage() {
+    const p = (window.location.pathname || '').toLowerCase();
+    return /\/(terms-conditions|privacy-policy|disclaimer)\.html$/i.test(p) || Boolean(document.body && document.body.getAttribute('data-legal-page'));
+}
+
+async function fetchActiveLegalConfig({ forceFresh = false } = {}) {
+    if (!forceFresh) {
+        try {
+            const cached = JSON.parse(sessionStorage.getItem(LEGAL_CFG_CACHE_KEY) || 'null');
+            if (cached && cached.ts && (Date.now() - cached.ts) < 60000 && cached.data) {
+                return cached.data;
+            }
+        } catch (_) {}
+    }
+
+    const saveCache = (cfg) => {
+        try { sessionStorage.setItem(LEGAL_CFG_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: cfg })); } catch (_) {}
+        return cfg;
+    };
+
+    try {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+        const res = await fetch(`${USER_CLOUD_WORKER_URL}/legal-pages?t=${Date.now()}`, ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' });
+        if (tid) clearTimeout(tid);
+        if (res && res.ok) {
+            const json = await res.json().catch(() => null);
+            if (json && json.ok && json.legal && typeof json.legal === 'object') {
+                return saveCache({ ...LEGAL_DEFAULT_FALLBACK, ...json.legal });
+            }
+        }
+    } catch (_) {}
+
+    try {
+        const localRes = await fetch(`./legal-data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (localRes && localRes.ok) {
+            const localJson = await localRes.json().catch(() => null);
+            if (localJson && typeof localJson === 'object') {
+                return saveCache({ ...LEGAL_DEFAULT_FALLBACK, ...localJson });
+            }
+        }
+    } catch (_) {}
+
+    return LEGAL_DEFAULT_FALLBACK;
+}
+
+async function hydrateLegalPageIfNeeded() {
+    const pageType = document.body ? document.body.getAttribute('data-legal-page') : '';
+    if (!pageType) return;
+    const cfg = await fetchActiveLegalConfig({ forceFresh: true });
+    if (!cfg) return;
+
+    const verEl = document.getElementById('legalVersionBadge');
+    const effEl = document.getElementById('legalEffectiveDate');
+    const entEl = document.getElementById('legalEntityName');
+    const emailEl = document.getElementById('legalOfficialEmailLink');
+    const noticeEmailEl = document.getElementById('legalNoticeEmailLink');
+    const daysEl = document.getElementById('legalNoticeDaysText');
+    const jurEl = document.getElementById('legalJurisdictionText');
+    const bodyEl = document.getElementById('legalBodyContainer');
+
+    if (verEl && cfg.version) verEl.textContent = cfg.version;
+    if (effEl && cfg.effectiveDate) effEl.textContent = cfg.effectiveDate;
+    if (entEl && cfg.entityName) entEl.textContent = cfg.entityName;
+    if (emailEl && cfg.officialEmail) {
+        emailEl.textContent = cfg.officialEmail;
+        emailEl.href = `mailto:${cfg.officialEmail}`;
+    }
+    if (noticeEmailEl && cfg.officialEmail) {
+        noticeEmailEl.textContent = cfg.officialEmail;
+        noticeEmailEl.href = `mailto:${cfg.officialEmail}`;
+    }
+    if (daysEl && cfg.grievanceDays) daysEl.textContent = String(cfg.grievanceDays);
+    if (jurEl && cfg.jurisdiction) jurEl.textContent = cfg.jurisdiction;
+
+    const htmlKey = pageType === 'terms' ? 'termsHtml' : (pageType === 'privacy' ? 'privacyHtml' : 'disclaimerHtml');
+    if (bodyEl && cfg[htmlKey] && String(cfg[htmlKey]).trim().length > 40) {
+        bodyEl.innerHTML = sanitizeLegalHtml(cfg[htmlKey]);
+    }
+}
+
+function hideTermsGateModal() {
+    const modal = document.getElementById('liveIpoTermsGateModal');
+    if (modal) modal.classList.remove('open');
+    document.body.classList.remove('terms-gate-locked');
+}
+
+function ensureTermsGateModalDom(cfg) {
+    let modal = document.getElementById('liveIpoTermsGateModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'liveIpoTermsGateModal';
+        modal.className = 'terms-gate-backdrop';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'termsGateTitle');
+        modal.innerHTML = `
+            <div class="terms-gate-card">
+                <div class="terms-gate-head">
+                    <div>
+                        <div class="terms-gate-eyebrow">MANDATORY LEGAL AGREEMENT</div>
+                        <h2 id="termsGateTitle">Accept Terms &amp; Disclaimer</h2>
+                    </div>
+                    <span class="terms-gate-ver" id="termsGateVerBadge">v1.0</span>
+                </div>
+                <div class="terms-gate-notice">
+                    <strong>⚠️ Not SEBI-Registered &bull; Educational Only:</strong>
+                    <span id="termsGateEntity">Live IPO (liveipo.in)</span> provides IPO &amp; market data strictly for educational and informational purposes. It is <strong>not</strong> investment advice.
+                </div>
+                <div class="terms-gate-links">
+                    <a href="terms-conditions.html" target="_blank" rel="noopener">📜 Terms &amp; Conditions ↗</a>
+                    <a href="privacy-policy.html" target="_blank" rel="noopener">🔒 Privacy Policy ↗</a>
+                    <a href="disclaimer.html" target="_blank" rel="noopener">⚠️ Risk Disclaimer ↗</a>
+                </div>
+                <p class="terms-gate-meta">
+                    Before initiating any grievance or legal claim, you must send a written notice to
+                    <a id="termsGateEmailLink" href="mailto:support@liveipo.in">support@liveipo.in</a>
+                    and allow a mandatory <strong id="termsGateDays">30</strong>-day resolution window. Jurisdiction:
+                    <strong id="termsGateJur">Ahmedabad, Gujarat, India</strong>.
+                </p>
+                <label class="terms-gate-check">
+                    <input type="checkbox" id="termsGateAgreeChk">
+                    <span>I have read and agree to the <strong>Terms &amp; Conditions</strong>, <strong>Privacy Policy</strong>, and <strong>Risk Disclaimer</strong>. I understand Live IPO is NOT SEBI-registered and agree to the mandatory 30-day written notice clause.</span>
+                </label>
+                <div id="termsGateError" class="terms-gate-err" style="display:none;"></div>
+                <div class="terms-gate-actions">
+                    <button type="button" id="termsGateDeclineBtn" class="btn-terms-decline">🚪 Decline &amp; Logout</button>
+                    <button type="button" id="termsGateAcceptBtn" class="btn-terms-agree" disabled>✅ I Agree &amp; Continue</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const chk = document.getElementById('termsGateAgreeChk');
+        const acceptBtn = document.getElementById('termsGateAcceptBtn');
+        const declineBtn = document.getElementById('termsGateDeclineBtn');
+        chk.addEventListener('change', () => {
+            acceptBtn.disabled = !chk.checked;
+        });
+        declineBtn.addEventListener('click', () => {
+            if (typeof window.handleUserLogout === 'function') window.handleUserLogout();
+        });
+        acceptBtn.addEventListener('click', async () => {
+            if (!chk.checked) return;
+            const user = getSessionUser();
+            if (!user) { hideTermsGateModal(); return; }
+            const targetVer = modal.getAttribute('data-terms-ver') || '1.0';
+            const errEl = document.getElementById('termsGateError');
+            acceptBtn.disabled = true;
+            acceptBtn.textContent = 'Saving consent...';
+            if (errEl) errEl.style.display = 'none';
+
+            try {
+                const token = getUserSessionToken();
+                if (token) {
+                    const res = await fetch(`${USER_CLOUD_WORKER_URL}/user-legal/accept`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ version: targetVer })
+                    });
+                    if (!res.ok) {
+                        const j = await res.json().catch(() => ({}));
+                        if (res.status !== 503) {
+                            console.warn('Legal accept cloud save warning:', j.error || res.status);
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('Legal accept offline fallback:', err && err.message ? err.message : err);
+            }
+
+            const key = getTermsAckStorageKey(user);
+            if (key) {
+                try {
+                    localStorage.setItem(key, JSON.stringify({ version: targetVer, acceptedAt: new Date().toISOString() }));
+                } catch (_) {}
+            }
+            acceptBtn.textContent = '✅ I Agree & Continue';
+            hideTermsGateModal();
+        });
+    }
+
+    const ver = (cfg && cfg.version) || '1.0';
+    modal.setAttribute('data-terms-ver', ver);
+    const vEl = document.getElementById('termsGateVerBadge');
+    const entEl = document.getElementById('termsGateEntity');
+    const emEl = document.getElementById('termsGateEmailLink');
+    const dEl = document.getElementById('termsGateDays');
+    const jEl = document.getElementById('termsGateJur');
+    if (vEl) vEl.textContent = `v${ver}`;
+    if (entEl && cfg.entityName) entEl.textContent = cfg.entityName;
+    if (emEl && cfg.officialEmail) {
+        emEl.textContent = cfg.officialEmail;
+        emEl.href = `mailto:${cfg.officialEmail}`;
+    }
+    if (dEl && cfg.grievanceDays) dEl.textContent = String(cfg.grievanceDays);
+    if (jEl && cfg.jurisdiction) jEl.textContent = cfg.jurisdiction;
+    const chk = document.getElementById('termsGateAgreeChk');
+    const acceptBtn = document.getElementById('termsGateAcceptBtn');
+    if (chk) chk.checked = false;
+    if (acceptBtn) {
+        acceptBtn.disabled = true;
+        acceptBtn.textContent = '✅ I Agree & Continue';
+    }
+    return modal;
+}
+
+async function checkAndEnforceTermsGate({ forceCheckServer = false } = {}) {
+    if (typeof window === 'undefined' || /\/(admin|login)\.html$/i.test(window.location.pathname || '')) return;
+    if (isLegalDocumentPage()) {
+        hideTermsGateModal();
+        return;
+    }
+    const user = getSessionUser();
+    if (!user) {
+        hideTermsGateModal();
+        return;
+    }
+
+    const cfg = await fetchActiveLegalConfig({ forceFresh: forceCheckServer });
+    const requiredVer = String((cfg && cfg.version) || '1.0').trim();
+    const ackKey = getTermsAckStorageKey(user);
+    let localAckVer = '';
+    if (ackKey) {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(ackKey) || 'null');
+            if (parsed && parsed.version) localAckVer = String(parsed.version).trim();
+        } catch (_) {}
+    }
+
+    const alreadyLocal = localAckVer === requiredVer;
+    if (!alreadyLocal) {
+        const modal = ensureTermsGateModalDom(cfg);
+        modal.classList.add('open');
+        document.body.classList.add('terms-gate-locked');
+    } else {
+        hideTermsGateModal();
+    }
+
+    // Verify with Cloudflare KV when signed in with session token (cross-device sync & version bump detection)
+    const token = getUserSessionToken();
+    if (token && (forceCheckServer || !alreadyLocal)) {
+        try {
+            const res = await fetch(`${USER_CLOUD_WORKER_URL}/user-legal/status?t=${Date.now()}`, {
+                cache: 'no-store',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res && res.ok) {
+                const json = await res.json().catch(() => null);
+                if (json && json.ok) {
+                    const serverVer = String(json.currentVersion || requiredVer).trim();
+                    const userAck = String(json.acceptedVersion || '').trim();
+                    if (userAck && userAck === serverVer) {
+                        if (ackKey) {
+                            try {
+                                localStorage.setItem(ackKey, JSON.stringify({ version: userAck, acceptedAt: json.acceptedAt || new Date().toISOString() }));
+                            } catch (_) {}
+                        }
+                        hideTermsGateModal();
+                    } else if (serverVer !== requiredVer || !alreadyLocal) {
+                        const freshCfg = serverVer !== requiredVer ? await fetchActiveLegalConfig({ forceFresh: true }) : cfg;
+                        const modal = ensureTermsGateModalDom({ ...freshCfg, version: serverVer });
+                        modal.classList.add('open');
+                        document.body.classList.add('terms-gate-locked');
+                    }
+                }
+            }
+        } catch (_) {}
+    }
+}
+
 function initGoogleSignIn() {
     ensureAuthModalDom();
     renderUserAuthState();
+    hydrateLegalPageIfNeeded();
+    checkAndEnforceTermsGate();
 
     if (isAppGoogleBridgeNeeded()) {
         renderAppGoogleBridgeButtons();

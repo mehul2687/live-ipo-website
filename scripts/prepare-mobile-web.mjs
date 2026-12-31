@@ -23,6 +23,7 @@ const PUBLIC_HTML_PAGES = [
     'fii-dii-activity.html',
     'profile.html',
     'help-support.html',
+    'terms-conditions.html',
     'privacy-policy.html',
     'disclaimer.html'
 ];
@@ -34,7 +35,8 @@ const PUBLIC_ASSETS = [
     'allotment-poster-shared.js',
     'listing-poster-shared.js',
     'liveipo-logo.jpg',
-    'manifest.json'
+    'manifest.json',
+    'legal-data.json'
 ];
 
 fs.rmSync(OUT_DIR, { recursive: true, force: true });

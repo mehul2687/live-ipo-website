@@ -1607,6 +1607,7 @@ async function switchAdminView(viewName, event) {
     const masterRecordSec = document.getElementById('masterRecordSection');
     const registrarsSec = document.getElementById('registrarsSection');
     const securitySec = document.getElementById('securitySection');
+    const legalSec = document.getElementById('legalSection');
     const statsGrid = document.querySelector('.stats-grid');
     const formDrawer = document.getElementById('ipoFormDrawer');
     
@@ -1618,6 +1619,7 @@ async function switchAdminView(viewName, event) {
     if (viewName === 'registrars') {
         if (masterRecordSec) masterRecordSec.style.display = 'none';
         if (securitySec) securitySec.style.display = 'none';
+        if (legalSec) legalSec.style.display = 'none';
         if (statsGrid) statsGrid.style.display = 'none';
         if (registrarsSec) {
             registrarsSec.style.display = 'block';
@@ -1626,20 +1628,220 @@ async function switchAdminView(viewName, event) {
     } else if (viewName === 'security') {
         if (masterRecordSec) masterRecordSec.style.display = 'none';
         if (registrarsSec) registrarsSec.style.display = 'none';
+        if (legalSec) legalSec.style.display = 'none';
         if (statsGrid) statsGrid.style.display = 'none';
         if (securitySec) {
             securitySec.style.display = 'block';
             await loadSecurityPanel();
         }
+    } else if (viewName === 'legal') {
+        if (masterRecordSec) masterRecordSec.style.display = 'none';
+        if (registrarsSec) registrarsSec.style.display = 'none';
+        if (securitySec) securitySec.style.display = 'none';
+        if (statsGrid) statsGrid.style.display = 'none';
+        if (legalSec) {
+            legalSec.style.display = 'block';
+            await loadAdminLegalPanel();
+        }
     } else {
         // Default: Dashboard
         if (registrarsSec) registrarsSec.style.display = 'none';
         if (securitySec) securitySec.style.display = 'none';
+        if (legalSec) legalSec.style.display = 'none';
         if (statsGrid) statsGrid.style.display = 'grid';
         if (masterRecordSec) masterRecordSec.style.display = 'block';
         await loadAdminDashboard();
     }
 }
+
+// ==========================================================
+// LEGAL PAGES ADMIN EDITOR (Terms, Privacy Policy, Disclaimer)
+// ==========================================================
+let adminLegalState = {
+    activeTab: 'terms',
+    previewOn: false,
+    version: '1.0',
+    effectiveDate: 'December 31, 2026',
+    entityName: 'Live IPO (liveipo.in)',
+    officialEmail: 'support@liveipo.in',
+    jurisdiction: 'Ahmedabad, Gujarat, India',
+    grievanceDays: 30,
+    termsHtml: '',
+    privacyHtml: '',
+    disclaimerHtml: ''
+};
+
+function getLegalFieldKeyForTab(tab) {
+    return tab === 'privacy' ? 'privacyHtml' : (tab === 'disclaimer' ? 'disclaimerHtml' : 'termsHtml');
+}
+
+function syncLegalEditorTextareaToState() {
+    const ed = document.getElementById('legalAdmEditor');
+    if (!ed) return;
+    adminLegalState[getLegalFieldKeyForTab(adminLegalState.activeTab)] = ed.value;
+}
+
+window.switchLegalEditorTab = function(tab) {
+    syncLegalEditorTextareaToState();
+    adminLegalState.activeTab = (tab === 'privacy' || tab === 'disclaimer') ? tab : 'terms';
+    const tabBtns = {
+        terms: document.getElementById('legalTabTerms'),
+        privacy: document.getElementById('legalTabPrivacy'),
+        disclaimer: document.getElementById('legalTabDisclaimer')
+    };
+    Object.entries(tabBtns).forEach(([k, btn]) => {
+        if (!btn) return;
+        const active = k === adminLegalState.activeTab;
+        btn.style.background = active ? '#0284c7' : '#f1f5f9';
+        btn.style.color = active ? '#ffffff' : '#334155';
+        btn.style.border = active ? 'none' : '1px solid #cbd5e1';
+    });
+    const ed = document.getElementById('legalAdmEditor');
+    const prev = document.getElementById('legalAdmPreview');
+    const content = adminLegalState[getLegalFieldKeyForTab(adminLegalState.activeTab)] || '';
+    if (ed) ed.value = content;
+    if (prev && adminLegalState.previewOn) {
+        prev.innerHTML = typeof sanitizeLegalHtml === 'function' ? sanitizeLegalHtml(content) : content;
+    }
+};
+
+window.toggleLegalEditorPreview = function() {
+    syncLegalEditorTextareaToState();
+    adminLegalState.previewOn = !adminLegalState.previewOn;
+    const ed = document.getElementById('legalAdmEditor');
+    const prev = document.getElementById('legalAdmPreview');
+    const btn = document.getElementById('legalPreviewToggleBtn');
+    const content = adminLegalState[getLegalFieldKeyForTab(adminLegalState.activeTab)] || '';
+    if (adminLegalState.previewOn) {
+        if (ed) ed.style.display = 'none';
+        if (prev) {
+            prev.innerHTML = typeof sanitizeLegalHtml === 'function' ? sanitizeLegalHtml(content) : content;
+            prev.style.display = 'block';
+        }
+        if (btn) btn.textContent = '✏️ Edit HTML';
+    } else {
+        if (prev) prev.style.display = 'none';
+        if (ed) ed.style.display = 'block';
+        if (btn) btn.textContent = '👁️ Show Preview';
+    }
+};
+
+function applyLegalStateToInputs() {
+    const vBadge = document.getElementById('legalAdmVersionBadge');
+    if (vBadge) vBadge.textContent = `v${adminLegalState.version || '1.0'}`;
+    if (document.getElementById('legalAdmEntity')) document.getElementById('legalAdmEntity').value = adminLegalState.entityName || 'Live IPO (liveipo.in)';
+    if (document.getElementById('legalAdmEmail')) document.getElementById('legalAdmEmail').value = adminLegalState.officialEmail || 'support@liveipo.in';
+    if (document.getElementById('legalAdmJurisdiction')) document.getElementById('legalAdmJurisdiction').value = adminLegalState.jurisdiction || 'Ahmedabad, Gujarat, India';
+    if (document.getElementById('legalAdmDays')) document.getElementById('legalAdmDays').value = adminLegalState.grievanceDays || 30;
+    if (document.getElementById('legalAdmEffective')) document.getElementById('legalAdmEffective').value = adminLegalState.effectiveDate || 'December 31, 2026';
+    const ed = document.getElementById('legalAdmEditor');
+    if (ed) ed.value = adminLegalState[getLegalFieldKeyForTab(adminLegalState.activeTab)] || '';
+    const prev = document.getElementById('legalAdmPreview');
+    if (prev && adminLegalState.previewOn) {
+        const c = ed ? ed.value : '';
+        prev.innerHTML = typeof sanitizeLegalHtml === 'function' ? sanitizeLegalHtml(c) : c;
+    }
+}
+
+window.loadAdminLegalPanel = async function() {
+    const msgEl = document.getElementById('legalAdmMsg');
+    if (msgEl) { msgEl.style.color = '#64748b'; msgEl.textContent = 'Loading legal documents...'; }
+    let loaded = null;
+    try {
+        const wRes = await fetchWithTimeout(`${SYNC_WORKER_URL}/legal-pages?t=${Date.now()}`, { cache: 'no-store' }, 6000);
+        if (wRes && wRes.ok) {
+            const wJson = await wRes.json().catch(() => null);
+            if (wJson && wJson.ok && wJson.legal) loaded = wJson.legal;
+        }
+    } catch (_) {}
+    if (!loaded) {
+        try {
+            const lRes = await fetchWithTimeout(`./legal-data.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
+            if (lRes && lRes.ok) loaded = await lRes.json().catch(() => null);
+        } catch (_) {}
+    }
+    if (loaded && typeof loaded === 'object') {
+        adminLegalState = {
+            ...adminLegalState,
+            ...loaded,
+            activeTab: adminLegalState.activeTab,
+            previewOn: adminLegalState.previewOn
+        };
+        applyLegalStateToInputs();
+        if (msgEl) { msgEl.style.color = '#166534'; msgEl.textContent = loaded.updatedAt ? `Last saved: ${new Date(loaded.updatedAt).toLocaleString()}` : 'Loaded default legal template'; }
+    } else if (msgEl) {
+        msgEl.style.color = '#b91c1c';
+        msgEl.textContent = 'Could not load legal-data.json';
+    }
+};
+
+window.resetLegalEditorDefaults = async function() {
+    if (!confirm('Load default Terms, Privacy Policy & Disclaimer from legal-data.json into the editor? (Click Save to publish.)')) return;
+    try {
+        const lRes = await fetchWithTimeout(`./legal-data.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
+        if (!lRes.ok) throw new Error('HTTP ' + lRes.status);
+        const def = await lRes.json();
+        adminLegalState = {
+            ...adminLegalState,
+            ...def,
+            activeTab: adminLegalState.activeTab,
+            previewOn: adminLegalState.previewOn
+        };
+        applyLegalStateToInputs();
+        const msgEl = document.getElementById('legalAdmMsg');
+        if (msgEl) { msgEl.style.color = '#92400e'; msgEl.textContent = 'Defaults loaded — click Save to publish.'; }
+    } catch (err) {
+        alert('Failed to load defaults: ' + err.message);
+    }
+};
+
+window.saveAdminLegalPages = async function() {
+    syncLegalEditorTextareaToState();
+    const saveBtn = document.getElementById('legalAdmSaveBtn');
+    const msgEl = document.getElementById('legalAdmMsg');
+    const payload = {
+        version: adminLegalState.version || '1.0',
+        bumpVersion: Boolean(document.getElementById('legalAdmBumpVer')?.checked),
+        entityName: (document.getElementById('legalAdmEntity')?.value || '').trim() || 'Live IPO (liveipo.in)',
+        officialEmail: (document.getElementById('legalAdmEmail')?.value || '').trim() || 'support@liveipo.in',
+        jurisdiction: (document.getElementById('legalAdmJurisdiction')?.value || '').trim() || 'Ahmedabad, Gujarat, India',
+        grievanceDays: parseInt(document.getElementById('legalAdmDays')?.value, 10) || 30,
+        effectiveDate: (document.getElementById('legalAdmEffective')?.value || '').trim() || 'December 31, 2026',
+        termsHtml: adminLegalState.termsHtml,
+        privacyHtml: adminLegalState.privacyHtml,
+        disclaimerHtml: adminLegalState.disclaimerHtml
+    };
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving...'; }
+    if (msgEl) { msgEl.style.color = '#64748b'; msgEl.textContent = 'Publishing to Cloudflare KV...'; }
+    try {
+        const res = await fetchWithTimeout(`${SYNC_WORKER_URL}/admin-legal/save`, {
+            method: 'POST',
+            headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(payload)
+        }, 9000);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok || !json.legal) {
+            throw new Error(json.error || `HTTP ${res.status}`);
+        }
+        adminLegalState = {
+            ...adminLegalState,
+            ...json.legal,
+            activeTab: adminLegalState.activeTab,
+            previewOn: adminLegalState.previewOn
+        };
+        if (document.getElementById('legalAdmBumpVer')) document.getElementById('legalAdmBumpVer').checked = false;
+        applyLegalStateToInputs();
+        try { sessionStorage.removeItem('live_ipo_legal_cfg_v1'); } catch (_) {}
+        if (msgEl) {
+            msgEl.style.color = '#166534';
+            msgEl.textContent = `✓ Saved & live (v${adminLegalState.version})!`;
+        }
+    } catch (err) {
+        if (msgEl) { msgEl.style.color = '#b91c1c'; msgEl.textContent = `❌ Save failed: ${err.message}`; }
+    } finally {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '💾 Save & Publish Legal Pages'; }
+    }
+};
 
 // રજિસ્ટ્રાર ટેબલ લોડ કરવા માટે
 function loadRegistrarsTable() {

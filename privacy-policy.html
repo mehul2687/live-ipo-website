@@ -8,12 +8,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.12.31.2">
+    <link rel="stylesheet" href="style.css?v=2026.12.31.3">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="script.js?v=2026.12.31.2"></script>
+    <script src="script.js?v=2026.12.31.3"></script>
 </head>
 
-<body class="home-page">
+<body class="home-page" data-legal-page="privacy">
     <aside class="sidebar">
         <a href="index.html" class="sidebar-brand">📊 <span>Live IPO</span></a>
         <ul class="sidebar-menu">
@@ -29,10 +29,11 @@
             <li class="menu-item"><a href="index-stocks.html">🏢 <span>Index Stocks</span></a></li>
             <li class="menu-item"><a href="stock-detail.html">📊 <span>Stock Analysis</span></a></li>
             <li class="menu-item"><a href="fii-dii-activity.html">📊 <span>FII/DII Activity</span></a></li>
-            <li class="menu-heading"><span>Account & Info</span></li>
+            <li class="menu-heading"><span>Account &amp; Info</span></li>
             <li class="menu-item"><a href="my-demat-accounts.html">👥 <span>My Demat Accounts</span></a></li>
             <li class="menu-item"><a href="profile.html">👤 <span>My Profile</span></a></li>
             <li class="menu-item"><a href="help-support.html">💬 <span>Help / Support</span></a></li>
+            <li class="menu-item"><a href="terms-conditions.html">📜 <span>Terms &amp; Conditions</span></a></li>
             <li class="menu-item"><a href="privacy-policy.html" class="active">🔒 <span>Privacy Policy</span></a></li>
             <li class="menu-item"><a href="disclaimer.html">⚠️ <span>Disclaimer</span></a></li>
         </ul>
@@ -62,35 +63,48 @@
 
         <div class="hero-card">
             <h1 style="font-size: 22px; color: #0f172a; margin-bottom: 6px;">🔒 Privacy Policy</h1>
-            <p style="color: #64748b; font-size: 13px;">Effective Date: December 20, 2026 &bull; Applies to Live IPO Website (<code>liveipo.in</code>) &amp; Live IPO Mobile App</p>
+            <p style="color: #64748b; font-size: 13px;">
+                Version <strong id="legalVersionBadge">1.0</strong> &bull;
+                Effective Date: <strong id="legalEffectiveDate">December 31, 2026</strong> &bull;
+                <span id="legalEntityName">Live IPO (liveipo.in)</span> &bull;
+                Grievance Email: <a id="legalOfficialEmailLink" href="mailto:support@liveipo.in" style="color:#2563eb;font-weight:600;">support@liveipo.in</a>
+            </p>
         </div>
 
-        <div class="card-detail policy-prose">
-            <h2>1. Overview &amp; Commitment</h2>
-            <p>Live IPO ("we", "our", "us") provides informational tracking for Indian Mainboard &amp; SME IPOs, Live Indices, Stock Analytics, FII/DII flows, Auto Allotment checking, and Pre-filled ASBA Form printing. Your privacy is central to how we engineer our web portal and Android/iOS mobile application.</p>
-
-            <h2>2. Information We Collect</h2>
+        <div id="legalBodyContainer" class="card-detail policy-prose">
+            <h2>1. Overview &amp; Statutory Commitment</h2>
+            <p><strong>Live IPO (liveipo.in)</strong> respects your privacy and handles personal data responsibly in alignment with the Information Technology Act, 2000, the IT (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, and the principles of the Digital Personal Data Protection Act, 2023 (DPDP Act, India). This Privacy Policy applies to the Live IPO Website, Android/iOS Mobile App, and related cloud sync services.</p>
+            <h2>2. Data We Collect &amp; Legal Basis (Consent)</h2>
             <ul>
-                <li><strong>Account Authentication Info:</strong> When you voluntarily sign in using Google Sign-In or Email/Password, we store your display name, email address, and avatar locally and in your isolated cloud profile to sync your preferences across devices.</li>
-                <li><strong>User-Entered Demat / PAN Profiles:</strong> If you use <em>My Demat Accounts</em>, <em>Auto Allotment Checker</em>, or <em>Form Print</em>, your entered Account Holder Name, PAN number, DP ID / Client ID (CDSL/NSDL), Bank Name, and UPI ID are stored in your local browser/app storage and synced under your signed-in account key solely so you do not have to re-type details repeatedly.</li>
-                <li><strong>App Preferences &amp; Watchlist:</strong> Bookmarked IPOs, Dark/Light theme selection, and notification filter choices are saved locally on your device.</li>
+                <li><strong>Authentication &amp; Profile Data:</strong> When you sign in voluntarily via Google Sign-In or Apple/iCloud/Email, we collect your name, email address, login provider, and profile avatar strictly to maintain your isolated cloud account and sync preferences across devices.</li>
+                <li><strong>User-Entered Demat / PAN Profiles:</strong> If you choose to use <em>My Demat Accounts</em>, <em>Auto Allotment Checker</em>, or <em>Form Print</em>, details you voluntarily submit (Account Holder Name, PAN, DP/Client ID, Bank Name, UPI ID) are stored locally and in your isolated cloud profile solely for your personal convenience and allotment verification.</li>
+                <li><strong>Terms Acceptance Audit Record:</strong> To comply with legal consent requirements, we record the Terms &amp; Conditions version accepted, your registered email ID, and acceptance timestamp.</li>
+                <li><strong>Device Preferences:</strong> Watchlist bookmarks, Dark/Light theme, and display filters are saved locally on your device.</li>
             </ul>
-
-            <h2>3. How We Use &amp; Protect Your Data</h2>
+            <h2>3. Purpose-Bound Use &amp; Zero Selling Policy</h2>
             <ul>
-                <li><strong>Purpose-Bound Usage:</strong> PAN numbers you add are transmitted strictly when you initiate an Allotment Check request via our encrypted HTTPS Cloudflare proxy solely to query the official Registrar to the Issue (such as KFintech, Link Intime/MUFG, Bigshare, Purva, Maashitla, Abhipra, Accurate, or MAS) and display the response back to you.</li>
-                <li><strong>Zero Third-Party Selling:</strong> We do <strong>not</strong> sell, rent, or trade your personal or financial information (PAN, UPI ID, Email, Demat IDs) with advertising networks, telemarketers, or unauthorized third parties.</li>
-                <li><strong>Encryption in Transit:</strong> All communication between your app/browser and our backend endpoints uses HTTPS/TLS encryption.</li>
+                <li>PAN numbers are transmitted strictly over encrypted HTTPS/TLS when <strong>you</strong> trigger an allotment check via our Cloudflare proxy solely to query the official Registrar portal (such as KFintech, Bigshare, Purva, Maashitla, Abhipra, Accurate, or MAS).</li>
+                <li>We do <strong>NOT</strong> sell, rent, lease, or trade your email, PAN, UPI ID, or Demat data to advertisers, brokers, telemarketers, or unauthorized third parties.</li>
+                <li>We <strong>NEVER</strong> ask for or store Demat trading passwords, net-banking passwords, OTPs, CVVs, or UPI PINs.</li>
             </ul>
+            <h2>4. Data Security, Storage &amp; Retention</h2>
+            <p>Data in transit is protected by HTTPS/TLS encryption, and account credentials (for Email/iCloud sign-up) are hashed using strong salted cryptographic hashing (PBKDF2-SHA256) on isolated Cloudflare infrastructure. While we implement industry-standard safeguards, no internet transmission can be guaranteed 100% immune from cyber risk, and you use the Platform understanding this residual risk. Your data is retained only while your account remains active or until you delete it.</p>
+            <h2>5. Third-Party Services &amp; External Links</h2>
+            <p>The Platform embeds or links to official external resources (such as Registrar portals, Exchanges, TradingView charts, Google Sign-In, Telegram, and DRHP/RHP PDFs). Your interaction with third-party sites is governed by their respective privacy policies.</p>
+            <h2>6. Your Rights &amp; Self-Service Account Deletion</h2>
+            <p>In compliance with Google Play, Apple App Store Data Safety, and Indian DPDP principles, you can review, export, update, or permanently delete your saved Demat accounts, cloud profile, and consent record directly inside <a href="profile.html#delete-account">My Profile &rarr; Delete Account &amp; Data</a>, or by emailing <a href="mailto:support@liveipo.in">support@liveipo.in</a>.</p>
+            <h2>7. Grievance Officer &amp; Mandatory 30-Day Notice Window</h2>
+            <p>For any privacy complaint, correction, deletion request, or legal concern, please email our Official Grievance Desk at <a href="mailto:support@liveipo.in">support@liveipo.in</a> with your registered email and clear details. We will review and respond within <strong>30 (thirty) calendar days</strong>. You agree to allow this 30-day written redressal window before escalating any privacy claim to external authorities or courts at <strong>Ahmedabad, Gujarat, India</strong>.</p>
+            <h2>8. Policy Updates</h2>
+            <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with a revised Effective Date and, for material changes, logged-in users may be prompted to re-acknowledge acceptance.</p>
+        </div>
 
-            <h2>4. Financial &amp; Sensitive Data Notice</h2>
-            <p>Live IPO <strong>never</strong> asks for or stores your Demat trading passwords, banking passwords, OTPs, CVV numbers, or UPI PINs.</p>
-
-            <h2>5. Account &amp; Data Deletion (User Control)</h2>
-            <p>In compliance with Google Play and Apple App Store Data Safety standards, you can permanently delete your saved Demat accounts, cloud profile credentials, and local app storage at any time directly inside the app/website from <a href="profile.html#delete-account" style="color:#2563eb;font-weight:600;">My Profile &rarr; Delete Account &amp; Data</a>, or by emailing our support desk from <a href="help-support.html" style="color:#2563eb;font-weight:600;">Help / Support</a>.</p>
-
-            <h2>6. Updates to This Policy</h2>
-            <p>We may revise this Privacy Policy to reflect app updates or regulatory changes. The updated version will always be published at <code>https://liveipo.in/privacy-policy.html</code> with an updated effective date.</p>
+        <div class="card-detail" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; color: #64748b;">Jurisdiction: <strong id="legalJurisdictionText">Ahmedabad, Gujarat, India</strong></span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="terms-conditions.html" style="font-size: 12.5px; color: #2563eb; font-weight: 700; text-decoration: none;">📜 Terms &amp; Conditions</a>
+                <a href="disclaimer.html" style="font-size: 12.5px; color: #2563eb; font-weight: 700; text-decoration: none;">⚠️ Risk Disclaimer</a>
+            </div>
         </div>
     </main>
 </body>

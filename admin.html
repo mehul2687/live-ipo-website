@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="admin.css?v=2026.12.28.5">
-    <link rel="stylesheet" href="style.css?v=2026.12.31.2">
+    <link rel="stylesheet" href="style.css?v=2026.12.31.3">
 
     <style id="adminAuthGateStyle">
         html.admin-auth-pending body {
@@ -39,8 +39,8 @@
     </script>
 
     <!-- JavaScript Links -->
-    <script src="script.js?v=2026.12.31.2"></script>
-    <script src="admin.js?v=2026.12.31.2"></script>
+    <script src="script.js?v=2026.12.31.3"></script>
+    <script src="admin.js?v=2026.12.31.3"></script>
 </head>
 
 <body>
@@ -54,6 +54,7 @@
             <li><a href="#" class="active" onclick="switchAdminView('dashboard', event)">🏠 Dashboard</a></li>
             <li><a href="#" onclick="switchAdminView('registrars', event)">🏢 Manage Registrars</a></li>
             <li><a href="#" onclick="switchAdminView('security', event)">🔐 Security & Users</a></li>
+            <li><a href="#" onclick="switchAdminView('legal', event)">⚖️ Legal Pages</a></li>
             <li><a href="index.html" target="_blank">🌐 View Live Website ↗</a></li>
             <li><a href="#" onclick="adminLogout(event)" style="color: #fca5a5;">🚪 Logout</a></li>
         </ul>
@@ -238,6 +239,75 @@
                 <div style="display: flex; gap: 8px; justify-content: flex-end;">
                     <button type="button" onclick="closeResetPassModal()" style="background: #e2e8f0; color: #0f172a; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;">Cancel</button>
                     <button type="button" onclick="submitResetUserPassword()" style="background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer;">Save New Password</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Pages Editor Section -->
+        <div id="legalSection" class="content-card" style="display: none;">
+            <div class="content-card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="margin: 0;">⚖️ Legal Pages Manager</h3>
+                    <p style="margin: 4px 0 0; font-size: 12.5px; color: #64748b;">Edit Terms &amp; Conditions, Privacy Policy &amp; Disclaimer live — changes sync instantly to Website &amp; Android App via Cloudflare KV.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span id="legalAdmVersionBadge" style="font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">v1.0</span>
+                    <a href="terms-conditions.html" target="_blank" rel="noopener" class="btn-action-edit" style="text-decoration:none;padding:6px 10px;">📜 Terms ↗</a>
+                    <a href="privacy-policy.html" target="_blank" rel="noopener" class="btn-action-edit" style="text-decoration:none;padding:6px 10px;">🔒 Privacy ↗</a>
+                    <a href="disclaimer.html" target="_blank" rel="noopener" class="btn-action-edit" style="text-decoration:none;padding:6px 10px;">⚠️ Disclaimer ↗</a>
+                </div>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+                <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;">
+                    <div class="form-group" style="margin: 0;">
+                        <label>Entity / Brand</label>
+                        <input type="text" id="legalAdmEntity" value="Live IPO (liveipo.in)">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label>Official Email (Notice)</label>
+                        <input type="email" id="legalAdmEmail" value="support@liveipo.in">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label>Jurisdiction City / State</label>
+                        <input type="text" id="legalAdmJurisdiction" value="Ahmedabad, Gujarat, India">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label>Notice Days</label>
+                        <input type="number" id="legalAdmDays" min="1" max="365" value="30">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label>Effective Date</label>
+                        <input type="text" id="legalAdmEffective" value="December 31, 2026">
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button type="button" id="legalTabTerms" onclick="switchLegalEditorTab('terms')" style="background:#0284c7;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-size:12.5px;font-weight:700;cursor:pointer;">📜 Terms &amp; Conditions</button>
+                    <button type="button" id="legalTabPrivacy" onclick="switchLegalEditorTab('privacy')" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:7px 14px;border-radius:6px;font-size:12.5px;font-weight:700;cursor:pointer;">🔒 Privacy Policy</button>
+                    <button type="button" id="legalTabDisclaimer" onclick="switchLegalEditorTab('disclaimer')" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:7px 14px;border-radius:6px;font-size:12.5px;font-weight:700;cursor:pointer;">⚠️ Disclaimer</button>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button type="button" id="legalPreviewToggleBtn" onclick="toggleLegalEditorPreview()" style="background:#ffffff;color:#334155;border:1px solid #cbd5e1;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">👁️ Show Preview</button>
+                    <button type="button" onclick="resetLegalEditorDefaults()" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">↻ Load Defaults</button>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin: 0 0 12px;">
+                <textarea id="legalAdmEditor" rows="16" style="width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.5;padding:12px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;" placeholder="<h2>1. Section Title</h2><p>Content...</p>"></textarea>
+                <div id="legalAdmPreview" class="policy-prose" style="display:none;max-height:420px;overflow-y:auto;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:16px 20px;"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0;">
+                <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#7c3aed;cursor:pointer;margin:0;">
+                    <input type="checkbox" id="legalAdmBumpVer" style="width:16px;height:16px;accent-color:#7c3aed;">
+                    <span>Bump version &amp; require ALL logged-in users to re-agree</span>
+                </label>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span id="legalAdmMsg" style="font-size:12.5px;font-weight:700;"></span>
+                    <button type="button" id="legalAdmSaveBtn" onclick="saveAdminLegalPages()" style="background:#166534;color:#fff;border:none;padding:9px 18px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;">💾 Save &amp; Publish Legal Pages</button>
                 </div>
             </div>
         </div>

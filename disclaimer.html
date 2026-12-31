@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live IPO - Financial Disclaimer</title>
+    <title>Live IPO - Financial Disclaimer &amp; Regulatory Notice</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2026.12.31.2">
+    <link rel="stylesheet" href="style.css?v=2026.12.31.3">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="script.js?v=2026.12.31.2"></script>
+    <script src="script.js?v=2026.12.31.3"></script>
 </head>
 
-<body class="home-page">
+<body class="home-page" data-legal-page="disclaimer">
     <aside class="sidebar">
         <a href="index.html" class="sidebar-brand">📊 <span>Live IPO</span></a>
         <ul class="sidebar-menu">
@@ -29,10 +29,11 @@
             <li class="menu-item"><a href="index-stocks.html">🏢 <span>Index Stocks</span></a></li>
             <li class="menu-item"><a href="stock-detail.html">📊 <span>Stock Analysis</span></a></li>
             <li class="menu-item"><a href="fii-dii-activity.html">📊 <span>FII/DII Activity</span></a></li>
-            <li class="menu-heading"><span>Account & Info</span></li>
+            <li class="menu-heading"><span>Account &amp; Info</span></li>
             <li class="menu-item"><a href="my-demat-accounts.html">👥 <span>My Demat Accounts</span></a></li>
             <li class="menu-item"><a href="profile.html">👤 <span>My Profile</span></a></li>
             <li class="menu-item"><a href="help-support.html">💬 <span>Help / Support</span></a></li>
+            <li class="menu-item"><a href="terms-conditions.html">📜 <span>Terms &amp; Conditions</span></a></li>
             <li class="menu-item"><a href="privacy-policy.html">🔒 <span>Privacy Policy</span></a></li>
             <li class="menu-item"><a href="disclaimer.html" class="active">⚠️ <span>Disclaimer</span></a></li>
         </ul>
@@ -62,24 +63,37 @@
 
         <div class="hero-card">
             <h1 style="font-size: 22px; color: #0f172a; margin-bottom: 6px;">⚠️ Risk Disclaimer &amp; Regulatory Notice</h1>
-            <p style="color: #64748b; font-size: 13px;">Please read carefully before acting on any IPO, Unlisted Price, or Stock Market data displayed on Live IPO.</p>
+            <p style="color: #64748b; font-size: 13px;">
+                Version <strong id="legalVersionBadge">1.0</strong> &bull;
+                Effective Date: <strong id="legalEffectiveDate">December 31, 2026</strong> &bull;
+                <span id="legalEntityName">Live IPO (liveipo.in)</span> &bull;
+                Grievance Email: <a id="legalOfficialEmailLink" href="mailto:support@liveipo.in" style="color:#2563eb;font-weight:600;">support@liveipo.in</a>
+            </p>
         </div>
 
-        <div class="card-detail policy-prose">
-            <h2>1. Educational &amp; Informational Purpose Only</h2>
-            <p>All IPO schedules, financial metrics, subscription numbers, live indices, FII/DII statistics, and technical stock indicators presented across <strong>Live IPO</strong> (website and mobile application) are solely for educational, informational, and personal tracking purposes.</p>
+        <div id="legalBodyContainer" class="card-detail policy-prose">
+            <h2>1. STRICT EDUCATIONAL &amp; INFORMATIONAL PURPOSE ONLY</h2>
+            <p>All content published on <strong>Live IPO (liveipo.in)</strong> — including the Website, Android/iOS Mobile App, Telegram posters, shareable graphics, IPO schedules, financial ratios, subscription figures, Unlisted Price indications, live indices, FII/DII data, and Stock Analysis trend signals (Green / Amber / Red zones) — is provided <strong>solely for educational, informational, and personal tracking purposes</strong>.</p>
+            <h2>2. NOT SEBI-REGISTERED — NO INVESTMENT ADVICE</h2>
+            <p><strong>Live IPO (liveipo.in) is NOT registered with SEBI (Securities and Exchange Board of India)</strong> as an Investment Advisor, Research Analyst, Stock Broker, Sub-Broker, Portfolio Manager, or Depository Participant. Nothing on this Platform constitutes investment advice, tax/legal advice, a buy/sell/hold recommendation, a research report, or an offer/solicitation to subscribe to or trade in any IPO, equity, derivative, or security. Always consult a SEBI-registered financial advisor prior to making any financial decision.</p>
+            <h2>3. Unlisted Price / Grey Market Premium (GMP) Warning</h2>
+            <p>Any <strong>Unlisted Price (Est.)</strong>, GMP value, or estimated listing gain/loss shown on Live IPO reflects unofficial, unregulated, publicly discussed market indications only. Grey market data does <strong>not</strong> originate from NSE, BSE, or any recognized stock exchange, is highly volatile, and carries zero guarantee of actual listing performance or profit.</p>
+            <h2>4. Stock Analysis Signals &amp; Automated Indicators</h2>
+            <p>Green, Amber, and Red signal zones, moving averages (20 EMA, 50 DMA, 200 DMA), RSI (14), and pivot levels displayed on Stock Analysis are mathematically derived from public market feeds purely for technical learning and observation. They are <strong>not</strong> trading recommendations, price targets, or stop-loss instructions.</p>
+            <h2>5. Data Accuracy, Upstream Delays &amp; &ldquo;AS IS&rdquo; Basis</h2>
+            <p>Live IPO aggregates data from DRHP/RHP filings, exchanges, registrars, and third-party APIs. Automated syncs, exchange downtime, or upstream discrepancies can cause delays or errors. Content is provided strictly <strong>&ldquo;AS IS&rdquo;</strong> without warranty of any kind. Users must always verify allotment outcomes, issue dates, lot sizes, prices, and bank ASBA/UPI status directly from official Registrar, Exchange, or Broker portals.</p>
+            <h2>6. Market Risk &amp; Complete Liability Disclaimer</h2>
+            <p>Investments in Mainboard IPOs, SME IPOs, and equity markets are subject to substantial market risk, including possible loss of principal. Past performance is not indicative of future results. Live IPO, its owners, administrators, and affiliates accept <strong>no liability whatsoever</strong> for any direct, indirect, incidental, consequential, or trading loss arising from reliance on information displayed on this Platform.</p>
+            <h2>7. Mandatory 30-Day Pre-Dispute Notice &amp; Jurisdiction</h2>
+            <p>Any grievance, objection, correction request, or claim relating to information displayed on Live IPO must first be sent in writing to <a href="mailto:support@liveipo.in">support@liveipo.in</a> with full factual details and supporting documentation. Live IPO shall have <strong>30 (thirty) calendar days</strong> to respond or resolve the matter amicably before any legal action may be considered. All disputes are governed by the laws of India under the exclusive jurisdiction of courts at <strong>Ahmedabad, Gujarat, India</strong>.</p>
+        </div>
 
-            <h2>2. Not SEBI-Registered Advisors or Brokers</h2>
-            <p><strong>Live IPO is NOT registered with SEBI</strong> (Securities and Exchange Board of India) as an Investment Advisor, Research Analyst, Stock Broker, or Depository Participant. Nothing on this platform constitutes investment advice, a buy/sell recommendation, or an offer/solicitation to subscribe to any IPO or security. Consult a SEBI-registered financial advisor before investing.</p>
-
-            <h2>3. Unlisted Price / Grey Market Indications</h2>
-            <p>Any <strong>Unlisted Price (Est.)</strong>, expected listing gain/loss percentage, or grey market indication displayed on Live IPO is based solely on publicly discussed market indications and does <strong>not</strong> originate from NSE, BSE, or any regulated exchange. Grey market activity is unofficial and unregulated — actual listing prices can differ substantially.</p>
-
-            <h2>4. Accuracy of Registrar &amp; Exchange Data</h2>
-            <p>While we synchronize feeds frequently from public disclosures (DRHP/RHP filings, exchanges, and registrars), automated scrapes or upstream delays can cause temporary discrepancies. Always cross-verify allotment outcomes directly with your Registrar's official portal, DP, or bank ASBA/UPI status.</p>
-
-            <h2>5. Market Risk Warning</h2>
-            <p>Investments in equity markets, SME IPOs, and Mainboard IPOs are subject to market risks. Past listing performance does not guarantee future returns. Live IPO shall not be liable for any direct, indirect, or consequential financial losses resulting from investment decisions made using information on this platform.</p>
+        <div class="card-detail" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; color: #64748b;">Jurisdiction: <strong id="legalJurisdictionText">Ahmedabad, Gujarat, India</strong></span>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="terms-conditions.html" style="font-size: 12.5px; color: #2563eb; font-weight: 700; text-decoration: none;">📜 Terms &amp; Conditions</a>
+                <a href="privacy-policy.html" style="font-size: 12.5px; color: #2563eb; font-weight: 700; text-decoration: none;">🔒 Privacy Policy</a>
+            </div>
         </div>
     </main>
 </body>

@@ -12641,7 +12641,7 @@
     "estPrice": "",
     "bookProfit": "",
     "chittorgarhKey": "https://www.chittorgarh.com/ipo/oswal-cables-ipo/2677/",
-    "isAllotmentOut": false,
+    "isAllotmentOut": true,
     "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
     "registrarId": "MUFG",
     "regName": "MUFG Intime India Private Limited",
@@ -12791,7 +12791,8 @@
     "manualLockAll": false,
     "awaitingNewIpoTelegram": false,
     "newIpoPosterSent": false,
-    "lastUpdated": "2026-12-31T20:07:51.359Z"
+    "lastUpdated": "2027-01-01T00:41:49.080Z",
+    "isPublished": true
   },
   "CTD592": {
     "id": "CTD592",
